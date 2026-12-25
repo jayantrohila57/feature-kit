@@ -1,0 +1,35 @@
+{
+  "name": "@modules/website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@packages/ui": "workspace:*",
+    "@modules/registry": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "next-themes": "catalog:",
+    "lucide-react": "catalog:",
+    "lenis": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:"
+  },
+  "exports": {
+    "./chrome": "./src/chrome/index.ts",
+    "./brand": "./src/brand/index.ts",
+    "./origin": "./src/origin/index.ts",
+    "./home": "./src/home/index.ts",
+    "./providers": "./src/providers/index.ts",
+    "./theme": "./src/theme/index.ts",
+    "./navigation": "./src/navigation/index.ts",
+    "./catalog": "./src/catalog/index.ts"
+  }
+}

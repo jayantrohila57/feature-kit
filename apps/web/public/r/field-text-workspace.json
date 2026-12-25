@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-text-workspace",
+  "title": "Text field",
+  "description": "Native text, email, password, search, phone and URL inputs.",
+  "registryDependencies": [
+    "@feature-kit/field-kit-core-workspace",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-text.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, Ref } from \"react\";\nimport { Input } from \"@/components/ui/input\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type TextFieldProps = FieldBaseProps &\n  FieldValueProps<string> & {\n    type?: \"text\" | \"email\" | \"password\" | \"search\" | \"tel\" | \"url\";\n    placeholder?: string;\n    autoComplete?: string;\n    maxLength?: number;\n    inputMode?: ComponentProps<\"input\">[\"inputMode\"];\n    ref?: Ref<HTMLInputElement> | undefined;\n  };\n\nexport function TextField({\n  type = \"text\",\n  value,\n  defaultValue,\n  onValueChange,\n  placeholder,\n  autoComplete,\n  maxLength,\n  inputMode,\n  ref,\n  ...field\n}: TextFieldProps) {\n  return (\n    <FieldShell {...field}>\n      {(control) => (\n        <Input\n          {...control}\n          ref={ref}\n          name={field.name}\n          type={type}\n          value={value}\n          defaultValue={defaultValue}\n          onChange={(event) => onValueChange?.(event.currentTarget.value)}\n          onBlur={field.onBlur}\n          required={field.required}\n          readOnly={field.readOnly}\n          placeholder={placeholder}\n          autoComplete={autoComplete}\n          maxLength={maxLength}\n          inputMode={inputMode}\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/fields/field-text.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "monorepo"
+    }
+  },
+  "type": "registry:block"
+}

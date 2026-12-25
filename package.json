@@ -10,8 +10,8 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "dev": "pnpm --filter web dev",
-    "registry:build": "node scripts/build-feature-kit-registry.mjs",
+    "dev": "pnpm registry:build && pnpm --filter web dev",
+    "registry:build": "node modules/registry/tooling/tooling.build-registry.mjs",
     "build": "pnpm --filter web build",
     "check-types": "pnpm -r run check-types",
     "lint": "biome lint --error-on-warnings .",
@@ -21,7 +21,9 @@
     "check": "biome check --error-on-warnings .",
     "check:fix": "biome check --write --error-on-warnings .",
     "validate": "pnpm check && pnpm check-types && pnpm test",
-    "test": "pnpm --filter web test"
+    "test": "pnpm --filter @modules/documentation test",
+    "registry:validate": "node modules/registry/tooling/tooling.build-registry.mjs --validate",
+    "registry:check": "node modules/registry/tooling/tooling.build-registry.mjs --check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12"

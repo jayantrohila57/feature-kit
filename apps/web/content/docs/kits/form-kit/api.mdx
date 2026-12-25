@@ -1,0 +1,110 @@
+---
+title: API reference
+description: Public Form Kit props, compound components, typed error contracts and hooks.
+icon: CodeXml
+---
+
+Import the root and hooks from the installed Form Kit entry. In a single application:
+
+```tsx
+import {
+  FormKit,
+  useFormKitPending,
+  useFormContext,
+  useFormState,
+  useController,
+  useWatch,
+  useFieldArray,
+} from "@/src/features/form-kit";
+```
+
+## FormKit root
+
+FormKit accepts FormKitProps with typed input and output generics inferred from the Zod schema.
+
+| Prop | Type | Default or behavior |
+| --- | --- | --- |
+| schema | ZodType of output and input | Required; resolver parses the editable values. |
+| defaultValues | DefaultValues of input | Required; initial editable state. |
+| onSubmit | `(values: output) => void or Promise<void>` | Required; invoked only after successful validation. |
+| children | ReactNode or typed render callback | Required; the callback receives UseFormReturn. |
+| isPending | boolean | false; caller-owned pending state. |
+| resetOnSuccess | boolean | false; reset to original defaults after a successful operation. |
+| mapServerError | (error: unknown) => FormKitServerErrors | Optional; map to safe form or field messages. |
+| fallbackError | string | Something went wrong. Please try again. |
+| validationMode | onBlur, onChange, onSubmit, onTouched, all | onSubmit. |
+
+The native form accepts normal HTML form props such as id, className, aria-label and data attributes, except action, children, onSubmit and onReset which are owned by the root. noValidate and aria-busy are managed by Form Kit. The form is a client-side JavaScript form; it is not a native action-based progressive-enhancement abstraction.
+
+### Types
+
+```tsx
+import type {
+  FormKitProps,
+  FormKitServerErrors,
+  FieldPath,
+  FieldValues,
+  UseFormReturn,
+} from "@/src/features/form-kit";
+```
+
+The input type describes editable state; the output type describes the parsed payload. Prefer inference from the schema. When using a typed form context manually, provide the matching input/output types.
+
+## Compound components
+
+### FormKit.Field
+
+An alias of React Hook Form Controller. The important props are control, name and render. React Hook Form also supports rules, disabled and shouldUnregister as appropriate; use schema validation as your primary rule source. Keep controller names stable and typed.
+
+### FormKit.Actions
+
+A plain div with data-slot="form-kit-actions". It does not decide order, alignment or layout. Supply className and children appropriate to the page.
+
+```tsx
+<FormKit.Actions className="flex justify-end gap-2">
+  <FormKit.Reset>Discard changes</FormKit.Reset>
+  <FormKit.Submit pendingChildren="Saving…">Save changes</FormKit.Submit>
+</FormKit.Actions>
+```
+
+### FormKit.Submit
+
+A local shadcn Button with type submit. It accepts ordinary button props other than type; children defaults to Submit and pendingChildren to Submitting…. It is disabled when the form is pending or the caller explicitly disables it. Use a custom button only if you preserve equivalent behavior.
+
+### FormKit.Reset
+
+A shadcn Button with type reset and outline variant by default. The root intercepts reset and restores the initial/defaultValues snapshot, clearing errors and form state according to React Hook Form reset semantics. It is disabled while pending.
+
+<DocsCallout variant="warning" title="Reset is not a server mutation">
+  Reset restores the editable form state. It does not undo persisted changes or reset external application state. If a saved response contains canonical values, reset to that response explicitly through the form instance.
+</DocsCallout>
+
+## Error mapping
+
+```tsx
+type FormKitServerErrors<TInput extends FieldValues> = {
+  form?: string;
+  fields?: Partial<Record<FieldPath<TInput>, string>>;
+};
+```
+
+Return only user-safe messages and known registered field paths. Unknown transport response shapes require runtime validation in the adapter.
+
+If fields are present, the first mapped path is queued for focus. If no valid field messages or global message are supplied, the fallback error is shown at the root. If both are supplied, users see both field-specific feedback and the global message.
+
+## Re-exported hooks
+
+| Hook | Use |
+| --- | --- |
+| useFormContext | Access the existing form in nested child components. |
+| useFormState | Subscribe to specific form state, such as errors or dirty state. |
+| useController | Build a reusable controlled adapter. |
+| useWatch | Subscribe to selected field values without watching the entire form. |
+| useFieldArray | Manage typed repeating fields with stable item IDs. |
+| useFormKitPending | Read the root's pending state from inside the form. |
+
+Controller is also exported directly. React Hook Form's own documentation is the definitive reference for its hooks and options; Form Kit does not redefine their semantics. See [React Hook Form](https://react-hook-form.com/) and [Zod](https://zod.dev/) for their API contracts.
+
+## Implementation boundaries
+
+Form Kit does not expose a built-in stepper, autosave, file-upload pipeline or global schema registry. It does not infer role permissions, start API calls, persist form values, or perform server-side authorization. Compose those in your domain application. Use scoped forms for independent business actions, not one giant form for an entire enterprise settings area.

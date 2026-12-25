@@ -1,0 +1,255 @@
+---
+title: Installation
+description: Prepare your project, install the capabilities you need, and maintain your source.
+icon: Download
+---
+
+Feature Kit distributes editable source through the shadcn CLI. Choose the capabilities that fit your application, install them into your existing structure, and keep control of the design system and implementation.
+
+## Requirements
+
+Before installing, confirm you have:
+
+- A React or Next.js project using TypeScript.
+- A working package manager and Tailwind setup.
+- A shadcn configuration that uses Base UI primitives.
+- A clean Git worktree so installation changes are easy to review.
+
+In the consumer project, inspect the existing shadcn setup:
+
+```bash
+pnpm dlx shadcn@latest info
+```
+
+If needed, follow the [official shadcn installation guide](https://ui.shadcn.com/docs/installation).
+
+<DocsCallout variant="tip" title="Keep your design system">
+
+If shadcn is already configured, preserve its theme and customized components. There is no need to reinitialize a working UI.
+
+</DocsCallout>
+
+Each registry entry declares the dependencies and runtime constraints for that capability.
+
+## Single application
+
+A standalone project owns both its UI primitives and installed features. Run the CLI from the application root, using its existing Base UI shadcn aliases.
+
+The official default Next.js template uses a root-level app and components directory. To create a fresh consumer for development:
+
+```bash
+pnpm dlx shadcn@latest init --defaults --no-monorepo --name my-app --yes
+```
+
+The current target structure is:
+
+```text
+app/                 # Default Next.js routes
+components/ui/       # Existing shadcn primitives
+src/features/
+  field-kit/
+  form-kit/
+package.json
+components.json
+```
+
+The registry installs kit source beneath src/features regardless of the UI directory. With the default root alias (`@/*` maps to `./*`), import a full kit from `@/src/features/field-kit`. If the project already uses a source-directory alias (`@/*` maps to `./src/*`), the import is `@/features/field-kit`. Partial installs do not create the full kit barrel; import the selected file directly.
+
+Do not change the application's existing UI aliases to fit a documentation example. The CLI rewrites the kit's component imports to match its configured UI alias.
+
+## Monorepo
+
+Create an official Base UI monorepo for a fresh consumer (or use an existing workspace):
+
+```bash
+pnpm dlx shadcn@latest init --template next --base base --preset nova --monorepo --name my-monorepo --yes
+```
+
+Keep reusable features separate from app routes and the shared UI workspace. Install each kit from its own feature workspace, with its own manifest, local primitives and public exports.
+
+```text
+apps/web/
+packages/ui/
+features/
+  field-kit/
+    package.json
+    components.json
+    tsconfig.json
+    src/
+      components/ui/
+      lib/utils.ts
+      styles/globals.css
+      index.ts
+  form-kit/
+    # Same package structure, separate dependencies and UI
+pnpm-workspace.yaml
+```
+
+<Steps>
+  <Step title="Register the feature workspaces">
+
+  Add `features/*` to the existing package manager workspace configuration, alongside apps and packages. Each feature must have its own package.json, React dependencies and TypeScript configuration.
+
+  </Step>
+  <Step title="Configure the feature's own aliases">
+
+  Use package-qualified aliases that point to files in the feature's own source directory. Unlike a generic @ alias, these also work when the app compiles the feature's TypeScript source. A Field Kit example:
+
+  ```json
+  {
+    "aliases": {
+      "components": "@workspace/field-kit/components",
+      "ui": "@workspace/field-kit/components/ui",
+      "utils": "@workspace/field-kit/lib/utils",
+      "lib": "@workspace/field-kit/lib",
+      "hooks": "@workspace/field-kit/hooks"
+    }
+  }
+  ```
+
+  For Form Kit, use the corresponding package name. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset.
+
+  </Step>
+  <Step title="Configure TypeScript and source exports">
+
+  For unbuilt source consumed by a bundler, use moduleResolution Bundler and module ESNext (the default shadcn React-library base config may use NodeNext). Resolve the package-qualified paths within the feature:
+
+  ```json
+  {
+    "compilerOptions": {
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
+      "noEmit": true,
+      "paths": {
+        "@workspace/field-kit/*": ["./src/*"]
+      }
+    }
+  }
+  ```
+
+  Declare the package exports in its package.json. This example assumes the full Field Kit is installed and owns its shadcn primitives:
+
+  ```json
+  {
+    "name": "@workspace/field-kit",
+    "private": true,
+    "type": "module",
+    "exports": {
+      ".": "./src/index.ts",
+      "./components/*": "./src/components/*.tsx",
+      "./lib/*": "./src/lib/*.ts",
+      "./hooks/*": "./src/hooks/*.ts"
+    }
+  }
+  ```
+
+  </Step>
+  <Step title="Register and install from the feature workspace">
+
+  Register the Feature Kit namespace in each selected package, not only in apps/web. Choose the workspace entry, preview, then install it separately in the appropriate workspace. The CLI resolves dependencies and rewrites component imports without moving the package's source out of its explicit target.
+
+  </Step>
+  <Step title="Consume the feature from your web application">
+
+  Add the installed feature package as an application workspace dependency (for pnpm, workspace:*). Import its public API using the package name, for example:
+
+  ```tsx
+  import { TextField } from "@workspace/field-kit";
+  import { FormKit } from "@workspace/form-kit";
+  ```
+
+  Configure Next.js transpilePackages for the feature packages when consuming source. Ensure Tailwind scans `features/**/*.{ts,tsx}` from the actual stylesheet location (for the default shared stylesheet `packages/ui/src/styles/globals.css`, use `@source "../../../../features/**/*.{ts,tsx}";`). Keep the shared theme in the app; there is no need to import multiple global themes.
+
+  Run typecheck in the features and in the consuming app, then build the app itself.
+
+  </Step>
+</Steps>
+
+<DocsCallout variant="important" title="Use feature-qualified local aliases">
+
+The native shadcn CLI uses the selected workspace's aliases to determine file and dependency placement. Running the workspace variant from apps/web in the official monorepo would put feature source in the app and primitives in packages/ui. Instead install from features/field-kit or features/form-kit. Keep package-qualified aliases and validate the actual app build; a feature-only typecheck does not prove cross-package import resolution.
+
+</DocsCallout>
+
+The [shadcn monorepo guide](https://ui.shadcn.com/docs/monorepo) explains the underlying workspace behavior.
+
+## Registry
+
+Register the Feature Kit namespace with the existing shadcn CLI. Choose your project layout and package manager below.
+
+<InstallPanel />
+
+<DocsCallout variant="note" title="Namespace registration">
+
+Registration alone does not install a kit. It tells the shadcn CLI where to resolve Feature Kit entries.
+
+</DocsCallout>
+
+<DocsLinkCards>
+  <DocsLinkCard href="/import" title="Import Builder" description="Generate setup, preview and install commands for your project layout." icon="import" />
+  <DocsLinkCard href="/kits" title="Feature catalog" description="Browse available entries and inspect the source and dependencies." icon="kit" />
+</DocsLinkCards>
+
+The [registry JSON](/r/registry.json) is also available for developers and tools.
+
+### Install a capability
+
+<Steps>
+  <Step title="Choose the capability">
+
+  Select a full kit or individual required items from the catalog.
+
+  </Step>
+  <Step title="Choose the project layout">
+
+  Select the registry item variant matching the standalone application or monorepo workspace.
+
+  </Step>
+  <Step title="Preview the installation">
+
+  Run the generated dry-run command to inspect file targets and dependencies.
+
+  </Step>
+  <Step title="Install and integrate">
+
+  Run the installation command, review the Git diff and connect the feature to your application's data and domain logic.
+
+  </Step>
+</Steps>
+
+<DocsCallout variant="warning" title="Do not overwrite customizations">
+
+Keep existing UI components. Resolve any differences in the proposed file targets and review changes before writing the installed source.
+
+</DocsCallout>
+
+## Dependencies
+
+Registry entries describe three kinds of dependencies.
+
+| Dependency | Responsibility |
+| --- | --- |
+| npm packages | Third-party libraries needed by the capability |
+| UI components | Shadcn primitives imported by the feature, resolved in the selected workspace |
+| Registry items | Other required reusable capabilities |
+
+Optional capabilities remain individually installable. A full kit composes its declared dependencies; a smaller capability should not pull unrelated functionality into your project.
+
+Review package versions, file placement and the selected workspace's UI before applying changes. Features may depend on other reusable features, but the graph must remain acyclic and independent of product-specific business rules. See [Contributing](/docs/contributing#architecture) to understand the layer boundaries.
+
+## Updates and ownership
+
+Because the installer distributes editable source, local customizations are expected. Treat upgrades as reviewable changes, not automatic replacements.
+
+1. Start from a clean worktree or preserve your existing edits.
+2. Check the [Changelog](/docs/changelog) and the kit's compatibility requirements.
+3. Compare incoming source with your current implementation.
+4. Apply the changes you need on a separate branch, then typecheck and build.
+
+<DocsCallout variant="important" title="Preserve application behavior">
+
+Never overwrite customized code merely to match upstream. Contribute generic improvements back where appropriate; keep product-specific validation, API calls, permissions and business decisions inside your own modules.
+
+</DocsCallout>
+
+Optional agent guidance can be copied from the Import Builder. It is not installed silently with feature source.

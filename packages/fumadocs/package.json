@@ -1,0 +1,28 @@
+{
+  "name": "@packages/fumadocs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fumadocs-core": "catalog:",
+    "fumadocs-mdx": "catalog:",
+    "react": "catalog:",
+    "next": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:"
+  },
+  "exports": {
+    "./source": "./src/source/source.server.ts",
+    "./search/server": "./src/search/search.server.ts",
+    "./search/client": "./src/search/search.client.ts",
+    "./next": "./src/next/next.config.ts",
+    "./toc": "./src/toc/toc.client.ts"
+  }
+}

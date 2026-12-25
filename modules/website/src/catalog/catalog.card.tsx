@@ -1,0 +1,265 @@
+import { getRegisteredItem, getRegisteredItems, type RegistryCatalogItem } from "@modules/registry";
+import { cn } from "@packages/ui/lib/utils";
+import {
+  AlignLeft,
+  ArrowRight,
+  Box,
+  CircleDot,
+  Hash,
+  Layers3,
+  List,
+  ListChecks,
+  SquareCheck,
+  ToggleRight,
+  Type,
+} from "lucide-react";
+import Link from "next/link";
+
+export function RegistryIllustration({ name }: { name: string }) {
+  const type = name.replace(/-workspace$/, "");
+  return (
+    <div
+      className="relative flex min-h-20 items-center justify-center overflow-hidden bg-secondary/40 text-muted-foreground"
+      aria-hidden="true"
+    >
+      <div className="absolute inset-0 [background-image:radial-gradient(currentColor_0.65px,transparent_0.65px)] [background-size:12px_12px] opacity-20" />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 128 64"
+        className="relative h-16 w-full max-w-36"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {type === "form-kit" ? (
+          <>
+            <rect x="31" y="8" width="66" height="48" rx="4" opacity=".7" />
+            <path d="M39 17h22M39 32h16" opacity=".7" />
+            <rect x="39" y="21" width="50" height="7" rx="1.5" />
+            <rect x="39" y="36" width="50" height="7" rx="1.5" />
+            <rect
+              x="66"
+              y="47"
+              width="23"
+              height="5"
+              rx="1.5"
+              className="fill-primary/15 stroke-primary"
+            />
+          </>
+        ) : type === "field-kit-core" ? (
+          <>
+            <rect x="23" y="14" width="82" height="36" rx="2" opacity=".65" />
+            <path d="M23 23h82M23 41h82M40 23v18" />
+            <rect
+              x="47"
+              y="28"
+              width="45"
+              height="7"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="M29 32h5M47 46h38" opacity=".75" />
+          </>
+        ) : type === "field-kit" ? (
+          <>
+            <rect x="23" y="14" width="82" height="36" rx="4" opacity=".55" />
+            <rect x="32" y="21" width="41" height="11" rx="2" />
+            <rect x="32" y="37" width="64" height="7" rx="2" />
+            <path d="M39 26h23" />
+            <rect
+              x="79"
+              y="21"
+              width="17"
+              height="11"
+              rx="2"
+              className="fill-primary/15 stroke-primary"
+            />
+          </>
+        ) : type === "field-checkbox" ? (
+          <>
+            <rect
+              x="32"
+              y="22"
+              width="20"
+              height="20"
+              rx="3"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="m37 32 4 4 6-8" className="stroke-primary" />
+            <path d="M59 30h38M59 36h25" opacity=".75" />
+          </>
+        ) : type === "field-switch" ? (
+          <>
+            <rect
+              x="29"
+              y="24"
+              width="36"
+              height="16"
+              rx="8"
+              className="fill-primary/15 stroke-primary"
+            />
+            <circle cx="57" cy="32" r="5.5" className="fill-primary stroke-primary" />
+            <path d="M73 29h25M73 36h16" opacity=".75" />
+          </>
+        ) : type === "field-radio" ? (
+          <>
+            <circle cx="37" cy="23" r="6" className="stroke-primary" />
+            <circle cx="37" cy="23" r="3" className="fill-primary stroke-primary" />
+            <circle cx="37" cy="41" r="6" />
+            <path d="M50 23h36M50 41h28" />
+          </>
+        ) : type === "field-select" ? (
+          <>
+            <rect x="26" y="14" width="76" height="15" rx="3" />
+            <path d="M34 21h34M89 20l4 4 4-4" />
+            <rect x="26" y="32" width="76" height="22" rx="3" opacity=".55" />
+            <rect
+              x="30"
+              y="36"
+              width="68"
+              height="6"
+              rx="1.5"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="M34 48h37" opacity=".6" />
+          </>
+        ) : type === "field-number" ? (
+          <>
+            <rect x="26" y="23" width="76" height="18" rx="3" />
+            <path d="M44 23v18M84 23v18M32 32h6M89 32h8M93 28v8" />
+            <path d="M59 29h8v6h-8" className="stroke-primary" />
+          </>
+        ) : type === "field-textarea" ? (
+          <>
+            <rect x="26" y="14" width="76" height="36" rx="3" />
+            <path d="M34 22h55M34 29h42M34 36h48" opacity=".8" />
+            <path d="M93 45l4-4" className="stroke-primary" />
+          </>
+        ) : (
+          <>
+            <rect x="26" y="22" width="76" height="20" rx="3" />
+            <path d="M34 32h31" />
+            <path d="M69 26v12" className="stroke-primary" />
+          </>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+const registryIcons = {
+  "form-kit": ListChecks,
+  "field-kit": Box,
+  "field-kit-core": Layers3,
+  "field-text": Type,
+  "field-number": Hash,
+  "field-textarea": AlignLeft,
+  "field-checkbox": SquareCheck,
+  "field-switch": ToggleRight,
+  "field-select": List,
+  "field-radio": CircleDot,
+} as const;
+
+export function RegistryCard({
+  item,
+  href,
+  connected = false,
+}: {
+  item: RegistryCatalogItem;
+  href?: string | undefined;
+  connected?: boolean;
+}) {
+  const canonical = item.name.replace(/-workspace$/, "");
+  const isFullKit = canonical === item.meta?.featureKit?.kit;
+  const kind = isFullKit
+    ? "Full kit"
+    : canonical.endsWith("-core")
+      ? "Shared core"
+      : "Subcomponent";
+  const Icon = registryIcons[canonical as keyof typeof registryIcons] ?? Box;
+  const isBoth =
+    item.meta?.featureKit?.layout === "both" ||
+    Boolean(getRegisteredItem(`${canonical}-workspace`));
+  return (
+    <Link
+      href={href ?? `/kits/${encodeURIComponent(item.name)}`}
+      className={cn(
+        "group flex min-w-0 cursor-pointer flex-col bg-background transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        !connected && "border border-border",
+      )}
+    >
+      <div className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/20">
+        <span className="chrome-icon-cell border-e border-border text-link" aria-hidden>
+          <Icon className="size-4" />
+        </span>
+        <h3 className="flex min-w-0 flex-1 items-center px-3 text-sm font-semibold group-hover:text-link">
+          {item.title ?? item.name}
+        </h3>
+        <span
+          className="chrome-icon-cell border-s border-border text-muted-foreground group-hover:text-link"
+          aria-hidden
+        >
+          <ArrowRight className="size-4" />
+        </span>
+      </div>
+      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7.5rem]">
+        <div className="flex min-w-0 flex-col gap-2 px-3 py-3">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-wide text-link">
+            {kind}
+          </span>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {item.description ?? item.name}
+          </p>
+        </div>
+        <div className="grid min-w-0 border-s border-border">
+          <RegistryIllustration name={item.name} />
+        </div>
+      </div>
+      <div className="flex min-h-[var(--chrome-row-height)] items-center gap-2 border-t border-border px-3 text-xs text-muted-foreground">
+        <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+        {isBoth
+          ? "Single app · Monorepo"
+          : item.meta?.featureKit?.layout === "monorepo"
+            ? "Monorepo"
+            : "Single app"}
+      </div>
+    </Link>
+  );
+}
+
+export function RegistryCards({
+  names,
+  hrefByName,
+}: {
+  names: readonly string[];
+  hrefByName?: Record<string, string>;
+}) {
+  const items = names.flatMap((name) => {
+    const item = getRegisteredItem(name);
+    return item ? [item] : [];
+  });
+  return (
+    <div
+      data-slot="registry-cards"
+      className={cn(
+        "my-4 grid min-w-0 gap-px border border-border bg-border",
+        items.length > 1 && "sm:grid-cols-2",
+      )}
+    >
+      {items.map((item) => (
+        <RegistryCard connected key={item.name} item={item} href={hrefByName?.[item.name]} />
+      ))}
+    </div>
+  );
+}
+
+export function getCatalogCards() {
+  const items = getRegisteredItems();
+  return items.filter(
+    (item) =>
+      item.meta?.featureKit?.layout !== "monorepo" ||
+      !items.some((other) => other.name === item.name.replace(/-workspace$/, "")),
+  );
+}

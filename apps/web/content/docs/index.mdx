@@ -1,8 +1,31 @@
 ---
 title: Introduction
-description: Reusable feature kits for React and Next.js.
+description: A reusable feature system for React and Next.js.
+icon: BookOpen
 ---
 
-Feature Kits is a collection of independently installable application features built on shared UI primitives.
+Feature Kit brings the source-code ownership model of shadcn to application features. Rather than rebuild the same form behaviors, table controls or other workflows in every project, install the generic implementation and connect it to your own domain.
 
-The registry is currently empty. New kits will have documented APIs, working examples, and installation instructions.
+<DocsCallout variant="note" title="Source ownership">
+
+Every capability declares its dependencies explicitly. Installing a feature copies the reusable source into your project; it does not introduce a separate UI framework.
+
+</DocsCallout>
+
+## How it fits into a project
+
+- **UI primitives:** your project's own shadcn components, theme and styling.
+- **Features:** reusable application capabilities with explicit dependencies.
+- **Modules:** your product-specific rules, data access and workflows.
+- **Apps:** the routes and composition that connect everything.
+
+The installed source belongs to your project. You can read it, adapt it and review changes before updating.
+
+## Start here
+
+<DocsLinkCards>
+  <DocsLinkCard href="/docs/installation" title="Installation" description="Prepare a single application or monorepo and install your first capability." icon="installation" />
+  <DocsLinkCard href="/import" title="Import Builder" description="Choose registry entries and generate a layout-aware installation plan." icon="import" />
+  <DocsLinkCard href="/docs/contributing" title="Contributing" description="Understand the architecture and author independently installable features." icon="contributing" />
+  <DocsLinkCard href="/docs/changelog" title="Changelog" description="Follow verified development milestones and improvements." icon="changelog" />
+</DocsLinkCards>

@@ -1,5 +1,5 @@
+import { cn } from "@packages/ui/lib/utils";
 import type * as React from "react";
-import { cn } from "@/packages/ui/lib/utils";
 
 function Card({
   className,

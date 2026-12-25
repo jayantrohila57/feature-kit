@@ -1,0 +1,53 @@
+---
+title: Introduction
+description: Independently installable form orchestration for React and Next.js.
+icon: BookOpen
+---
+
+Form Kit coordinates validation and submission with React Hook Form and Zod. It works with ordinary shadcn inputs, custom controls and optional Field Kit controls.
+
+## Installation
+
+<RegistryCards names={["form-kit"]} />
+
+See [installation](/docs/installation) for registry setup and dependency choices. Form Kit does not automatically install Field Kit.
+
+## Try a form
+
+Submit with the fields empty, complete them, then reset. The preview is local only: no data is sent.
+
+<FormKitPreview />
+
+The kit exposes typed controllers and form hooks, accessible form-level errors, a pending state, submit and reset actions. Read [core concepts](/docs/kits/form-kit/concepts) for the form lifecycle.
+
+## What Form Kit owns
+
+Form Kit coordinates a native form, React Hook Form state and Zod parsing. It provides the lifecycle and composition points, not product-specific fields, visual layout or data persistence.
+
+| Capability | Responsibility |
+| --- | --- |
+| Schema and editable defaults | Typed input values and parsed submission output. |
+| Field controller | Controlled third-party inputs and accessible field feedback. |
+| Form state | Validation, dirty state, touched state and submission status via React Hook Form. |
+| Submit and reset | Duplicate-submit protection, pending actions and explicit reset. |
+| Error recovery | Safe global and field errors supplied by the caller; focus recovery for registered fields. |
+| Application mutation | Owned by your application; authorization and server validation remain mandatory. |
+
+## Pick your composition
+
+- Use a native shadcn Input with React Hook Form register when the input forwards native events and refs.
+- Use FormKit.Field for controlled controls, including Field Kit, date pickers or special adapters.
+- Use React Hook Form context/hooks inside child sections of the same form instead of nesting forms.
+
+<DocsLinkCards>
+  <DocsLinkCard icon="kit" title="Core concepts" description="Understand input/output schemas, ownership and the complete form lifecycle." href="/docs/kits/form-kit/concepts" />
+  <DocsLinkCard icon="kit" title="API reference" description="Exact public props, compound controls and re-exported hooks." href="/docs/kits/form-kit/api" />
+  <DocsLinkCard icon="kit" title="Production patterns" description="Server mutations, dynamic arrays, edit forms, pending states and recovery." href="/docs/kits/form-kit/patterns" />
+  <DocsLinkCard icon="kit" title="Field Kit" description="Install optional reusable field controls independently." href="/docs/kits/field-kit" />
+</DocsLinkCards>
+
+## Supported environment
+
+Form Kit targets React and Next.js client components. The registry installs its source together with React Hook Form, the hook-form Zod resolver, Zod and the local shadcn Button. It does not require Field Kit; install only the controls you want.
+
+The examples use standalone source paths under `@/src/features/form-kit` (the default shadcn Next.js template maps `@/*` to the project root). If your alias maps to `src/*`, import from `@/features/form-kit` instead. In a feature workspace, expose the installed src/index.ts through your package's exports and import from that package instead.

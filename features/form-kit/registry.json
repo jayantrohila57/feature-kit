@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "items": [
+    {
+      "name": "form-kit",
+      "type": "registry:lib",
+      "title": "Form Kit",
+      "description": "Typed, accessible form lifecycle with React Hook Form and Zod.",
+      "dependencies": ["react-hook-form@7.91.0", "@hookform/resolvers@5.9.2", "zod@4.6.7"],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/form-kit/index.ts"
+        },
+        {
+          "path": "src/form-kit.types.ts",
+          "type": "registry:file",
+          "target": "~/src/features/form-kit/form-kit.types.ts"
+        },
+        {
+          "path": "src/form-kit.errors.ts",
+          "type": "registry:file",
+          "target": "~/src/features/form-kit/form-kit.errors.ts"
+        },
+        {
+          "path": "src/form-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/form-kit/form-kit.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "form-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "form-kit-workspace",
+      "type": "registry:lib",
+      "title": "Form Kit",
+      "description": "Typed, accessible form lifecycle with React Hook Form and Zod.",
+      "dependencies": ["react-hook-form@7.91.0", "@hookform/resolvers@5.9.2", "zod@4.6.7"],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        },
+        {
+          "path": "src/form-kit.types.ts",
+          "type": "registry:file",
+          "target": "~/src/form-kit.types.ts"
+        },
+        {
+          "path": "src/form-kit.errors.ts",
+          "type": "registry:file",
+          "target": "~/src/form-kit.errors.ts"
+        },
+        {
+          "path": "src/form-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/form-kit.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "form-kit",
+          "layout": "monorepo"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+import { RegistryCards } from "@modules/website/catalog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@packages/ui/components/table";
+import { cn } from "@packages/ui/lib/utils";
+import { ArrowUpRight } from "lucide-react";
+import type { MDXComponents } from "mdx/types";
+import { Children, type ComponentProps, cloneElement, isValidElement, type ReactNode } from "react";
+import { CodeViewer } from "../code/index";
+import { InstallPanel } from "../install/index";
+import { DocsPreview } from "../preview/index";
+import { BasicFieldPreview, FieldGroupPreview } from "../preview/preview.field-kit";
+import { FormKitPreview, FormRecoveryPreview } from "../preview/preview.form-kit";
+import { DocsCallout } from "./mdx.callout";
+import { DocsLinkCard, DocsLinkCards } from "./mdx.cards";
+import { Step, Steps } from "./mdx.steps";
+
+export function MdxLink({ href, className, children, target, rel, ...props }: ComponentProps<"a">) {
+  const external = Boolean(href && /^https?:\/\//i.test(href));
+  const newTab = external || target === "_blank";
+  return (
+    <a
+      href={href}
+      className={cn(
+        "font-medium text-link underline underline-offset-4 hover:bg-hover-surface hover:decoration-link",
+        className,
+      )}
+      {...props}
+      target={newTab ? "_blank" : target}
+      rel={newTab ? "noreferrer" : rel}
+    >
+      {children}
+      {newTab && (
+        <>
+          <ArrowUpRight aria-hidden className="ms-0.5 inline-block size-3 align-baseline" />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </>
+      )}
+    </a>
+  );
+}
+
+function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6", classes: string) {
+  return function Heading({ className, id, children, ...props }: ComponentProps<"h2">) {
+    return (
+      <Tag
+        id={id}
+        className={cn("group scroll-mt-2 font-semibold tracking-tight", classes, className)}
+        {...props}
+      >
+        {children}
+        {id && (
+          <a
+            href={`#${id}`}
+            aria-label="Link to heading"
+            className="ms-2 text-muted-foreground opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+          >
+            #
+          </a>
+        )}
+      </Tag>
+    );
+  };
+}
+
+function elementChildren(node: ReactNode): ReactNode[] {
+  return isValidElement<{ children?: ReactNode }>(node)
+    ? Children.toArray(node.props.children)
+    : [];
+}
+
+function textContent(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  return elementChildren(node).map(textContent).join("");
+}
+
+/** Documentation tables have author-provided column headings, so compact screens
+ * can show each record vertically without losing its field labels. */
+function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
+  const parts = Children.toArray(children);
+  const headerRow = elementChildren(parts[0])[0];
+  const labels = elementChildren(headerRow).map(textContent);
+  const stacked = labels.length > 2;
+  const sections = stacked
+    ? parts.map((part, index) => {
+        if (!isValidElement<{ children?: ReactNode }>(part) || index === 0) return part;
+        return cloneElement(part, {
+          children: elementChildren(part).map((row) => {
+            if (!isValidElement<{ children?: ReactNode }>(row)) return row;
+            return cloneElement(row, {
+              children: elementChildren(row).map((cell, column) => {
+                if (!isValidElement<{ children?: ReactNode; "data-column-label"?: string }>(cell))
+                  return cell;
+                return cloneElement(cell, {
+                  "data-column-label": labels[column] ?? "",
+                  children: <span className="min-w-0">{cell.props.children}</span>,
+                });
+              }),
+            });
+          }),
+        });
+      })
+    : children;
+  return (
+    <Table
+      {...props}
+      role="table"
+      className={cn("docs-table", stacked && "docs-table-stacked", className)}
+    >
+      {sections}
+    </Table>
+  );
+}
+
+export function getMDXComponents(components?: MDXComponents) {
+  return {
+    h1: heading("h1", "mt-8 mb-4 text-3xl"),
+    h2: heading("h2", "mt-8 mb-3 text-2xl"),
+    h3: heading("h3", "mt-6 mb-2 text-xl"),
+    h4: heading("h4", "mt-5 mb-2 text-lg"),
+    h5: heading("h5", "mt-4 mb-2 text-base"),
+    h6: heading("h6", "mt-4 mb-2 text-sm"),
+    p: ({ className, ...props }: ComponentProps<"p">) => (
+      <p className={cn("my-4 text-base leading-relaxed text-foreground", className)} {...props} />
+    ),
+    a: MdxLink,
+    ul: ({ className, ...props }: ComponentProps<"ul">) => (
+      <ul className={cn("my-4 ms-6 list-disc space-y-1", className)} {...props} />
+    ),
+    ol: ({ className, ...props }: ComponentProps<"ol">) => (
+      <ol className={cn("my-4 ms-6 list-decimal space-y-1", className)} {...props} />
+    ),
+    li: ({ className, ...props }: ComponentProps<"li">) => (
+      <li className={cn("ps-1 leading-relaxed", className)} {...props} />
+    ),
+    blockquote: ({ className, ...props }: ComponentProps<"blockquote">) => (
+      <blockquote
+        className={cn("my-5 border-s-2 ps-4 text-muted-foreground", className)}
+        {...props}
+      />
+    ),
+    hr: (props: ComponentProps<"hr">) => <hr className="my-8 border-border" {...props} />,
+    code: ({ className, ...props }: ComponentProps<"code">) => (
+      <code
+        className={cn("rounded border bg-secondary px-1.5 py-0.5 font-mono text-sm", className)}
+        {...props}
+      />
+    ),
+    pre: CodeViewer,
+    table: DocsTable,
+    thead: ({ className, ...props }: ComponentProps<"thead">) => (
+      <TableHeader
+        role="rowgroup"
+        className={cn("bg-secondary text-secondary-foreground", className)}
+        {...props}
+      />
+    ),
+    tbody: (props: ComponentProps<"tbody">) => <TableBody role="rowgroup" {...props} />,
+    tr: (props: ComponentProps<"tr">) => <TableRow role="row" {...props} />,
+    th: ({ className, ...props }: ComponentProps<"th">) => (
+      <TableHead
+        role="columnheader"
+        scope="col"
+        className={cn("whitespace-normal border-e border-border p-3 last:border-e-0", className)}
+        {...props}
+      />
+    ),
+    td: ({ className, ...props }: ComponentProps<"td">) => (
+      <TableCell
+        role="cell"
+        className={cn(
+          "whitespace-normal break-words border-e border-border p-3 align-top last:border-e-0",
+          className,
+        )}
+        {...props}
+      />
+    ),
+    img: ({ className, alt = "", ...props }: ComponentProps<"img">) => {
+      return (
+        // biome-ignore lint/performance/noImgElement: Authored MDX images may not supply intrinsic dimensions.
+        <img alt={alt} className={cn("my-5 max-w-full rounded-md border", className)} {...props} />
+      );
+    },
+    DocsCallout,
+    DocsLinkCard,
+    DocsLinkCards,
+    Step,
+    Steps,
+    InstallPanel,
+    DocsPreview,
+    RegistryCards,
+    BasicFieldPreview,
+    FieldGroupPreview,
+    FormKitPreview,
+    FormRecoveryPreview,
+    ...components,
+  } satisfies MDXComponents;
+}
+export const useMDXComponents = getMDXComponents;
+declare global {
+  type MDXProvidedComponents = ReturnType<typeof getMDXComponents>;
+}

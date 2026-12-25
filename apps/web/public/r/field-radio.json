@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-radio",
+  "title": "Radio field",
+  "description": "Single-choice group with labels and descriptions.",
+  "registryDependencies": [
+    "@feature-kit/field-kit-core",
+    "radio-group"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-radio.tsx",
+      "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { FieldLabel } from \"@/components/ui/field\";\nimport { RadioGroup, RadioGroupItem } from \"@/components/ui/radio-group\";\nimport type { FieldBaseProps, FieldOption, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type RadioFieldProps = FieldBaseProps &\n  FieldValueProps<string | null> & {\n    options: readonly FieldOption[];\n    ref?: Ref<HTMLElement> | undefined;\n  };\n\nexport function RadioField({\n  options,\n  value,\n  defaultValue,\n  onValueChange,\n  ref,\n  ...field\n}: RadioFieldProps) {\n  const firstEnabled = options.findIndex((option) => !option.disabled);\n  return (\n    <FieldShell {...field} group>\n      {({ disabled, ...control }) => (\n        <RadioGroup\n          {...control}\n          name={field.name}\n          value={value}\n          defaultValue={defaultValue}\n          onValueChange={(next) => {\n            if (typeof next === \"string\") onValueChange?.(next);\n          }}\n          onBlur={field.onBlur}\n          disabled={disabled}\n          readOnly={field.readOnly}\n          required={field.required}\n        >\n          {options.map((option, index) => (\n            <div className=\"flex items-start gap-2\" key={option.value}>\n              <RadioGroupItem\n                ref={index === firstEnabled ? ref : undefined}\n                id={`${control.id}-${index}`}\n                value={option.value}\n                disabled={option.disabled}\n              />\n              <FieldLabel htmlFor={`${control.id}-${index}`} className=\"flex flex-col gap-1\">\n                {option.label}\n                {option.description ? (\n                  <span className=\"text-muted-foreground\">{option.description}</span>\n                ) : null}\n              </FieldLabel>\n            </div>\n          ))}\n        </RadioGroup>\n      )}\n    </FieldShell>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/features/field-kit/fields/field-radio.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "single"
+    }
+  },
+  "type": "registry:block"
+}

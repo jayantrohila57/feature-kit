@@ -1,0 +1,38 @@
+---
+title: Changelog
+description: Track verified development milestones and changes to Feature Kit.
+icon: ListChecks
+---
+
+This changelog records completed development milestones. It does not imply that every change has been released to production. See the [repository history](https://github.com/jayantrohila57/feature-kit/commits/dev) for exact commits.
+
+## December 25, 2026
+
+### Registry and installation foundation
+
+- Added native shadcn registry composition, validation and generated payloads.
+- Enabled separate standalone and monorepo registry entries referencing the same canonical source.
+- Introduced an Import Builder with project layout, package manager, capability selection, and command previews.
+
+### Documentation and navigation
+
+- Organized general documentation and kit-specific sections with a section switcher.
+- Improved the documentation sidebar, nested table of contents, secondary header, breadcrumbs and responsive layouts.
+- Consolidated the general setup and usage documentation into the Installation guide, with Contributing and Changelog under Extra.
+
+### Website and design
+
+- Refined the website layout and architectural illustrations with consistent spacing, hairline strokes and responsive sizing.
+- Preserved the shared Base UI-compatible Mira design system.
+
+### Kit documentation and reliability
+
+- Expanded both kits with public API contracts, typed examples, controlled-state guidance, validation, recovery and production integration patterns.
+- Documented all seven basic controls, their specific props, empty values, boundaries and edge cases.
+- Added shallow multi-field updates for Field Kit and protected form reset during an in-flight submission.
+
+### Native CLI consumer verification
+
+- Scaffolding with the official default standalone and monorepo templates, individual field installs, and full kit installs verified using the native CLI.
+- Corrected component registry types so shadcn rewrites the installed UI imports for package-qualified monorepo aliases without changing target files.
+- Verified both real consumer builds and interactive workflows; documented actual default alias paths and monorepo source-package setup.

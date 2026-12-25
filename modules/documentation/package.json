@@ -1,0 +1,41 @@
+{
+  "name": "@modules/documentation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "node --test src/markdown/*.test.ts"
+  },
+  "dependencies": {
+    "@packages/ui": "workspace:*",
+    "@packages/fumadocs": "workspace:*",
+    "@modules/website": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "lucide-react": "catalog:",
+    "sonner": "catalog:",
+    "fumadocs-mdx": "catalog:",
+    "fumadocs-core": "catalog:",
+    "@modules/registry": "workspace:*",
+    "@features/field-kit": "workspace:*",
+    "@features/form-kit": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@types/node": "catalog:",
+    "@types/mdx": "2.0.14",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:"
+  },
+  "exports": {
+    "./page": "./src/page/index.ts",
+    "./layout": "./src/layout/index.ts",
+    "./server": "./src/server/index.ts",
+    "./search/client": "./src/search/client/index.ts",
+    "./kit": "./src/kit/index.ts",
+    "./install": "./src/install/install.page.tsx"
+  }
+}

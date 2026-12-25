@@ -1,0 +1,76 @@
+---
+title: Radio group
+description: Single choice among visible labelled options.
+icon: TextCursorInput
+---
+
+Pass labelled options with unique string values and optional descriptions or disabled states. Use the radio group for a small, visible set of mutually exclusive choices.
+
+## Preview
+
+<BasicFieldPreview kind="radio" />
+
+## Installation
+
+<RegistryCards names={["field-radio"]} />
+
+Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
+
+## When to use
+
+Use for a small, mutually exclusive set whose labels should be visible at once. Prefer SelectField if the option list is long.
+
+## Controlled example
+
+In a client component, import the installed control directly. The following example assumes React state is owned by the parent.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { RadioField } from "@/src/features/field-kit/fields/field-radio";
+
+export function Example() {
+  const [visibility, setVisibility] = useState<string | null>("team");
+  return (
+    <RadioField
+      label="Project visibility"
+      name="visibility"
+      value={visibility}
+      onValueChange={setVisibility}
+      options={[
+        { value: "team", label: "Team", description: "Current project members" },
+        { value: "private", label: "Private", description: "Only you" },
+      ]}
+      required
+    />
+  );
+}
+```
+
+For an uncontrolled field, pass defaultValue instead of value. The initial value is not a reactive reset. See [value ownership](/docs/kits/field-kit/concepts#value-ownership).
+
+## API reference
+
+The editable value is **string or null**. The underlying shadcn primitive is RadioGroup, RadioGroupItem. Shared state and accessibility props are documented in the [common field contract](/docs/kits/field-kit/concepts#shared-field-contract).
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `options` | `readonly FieldOption[]` | Required | Stable, unique choices with label, description and optional disabled flag. |
+| `value` | `string or null` | Uncontrolled when omitted | Selected option ID. |
+| `defaultValue` | `string or null` | Primitive default | Initial choice. |
+| `ref` | `Ref<HTMLElement>` | None | Points to the first enabled radio for focus recovery. |
+| `onValueChange` | `(value: string or null) => void` | None | Reports the next editable value. |
+
+## Behavior and validation
+
+- The group label describes the decision; each option label identifies one choice.
+- The controlled value can be null before selection. User selection emits a string. To clear, set the controlled value to null.
+- Use disabled to mark unavailable choices, but explain eligibility outside the group when needed.
+- A visibility option does not implement permissions. Validate the requested access change on the server.
+
+## Edge cases
+
+Check Tab and arrow-key navigation, option descriptions, the case where every option is disabled, and focus after validation fails. Avoid a required group that has no eligible choices.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).

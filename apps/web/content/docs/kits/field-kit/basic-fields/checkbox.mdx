@@ -1,0 +1,71 @@
+---
+title: Checkbox
+description: Boolean selection for small choices and consent.
+icon: TextCursorInput
+---
+
+Use a boolean value for an explicit choice. `required` marks a necessary selection and `readOnly` prevents changes without changing the displayed value.
+
+## Preview
+
+<BasicFieldPreview kind="checkbox" />
+
+## Installation
+
+<RegistryCards names={["field-checkbox"]} />
+
+Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
+
+## When to use
+
+Use for explicit selections, checklist items and independent opt-in actions. Use SwitchField for a reversible on/off preference.
+
+## Controlled example
+
+In a client component, import the installed control directly. The following example assumes React state is owned by the parent.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { CheckboxField } from "@/src/features/field-kit/fields/field-checkbox";
+
+export function Example() {
+  const [accepted, setAccepted] = useState(false);
+  return (
+    <CheckboxField
+      label="I accept the project terms"
+      name="accepted"
+      value={accepted}
+      onValueChange={setAccepted}
+      required
+    />
+  );
+}
+```
+
+For an uncontrolled field, pass defaultValue instead of value. The initial value is not a reactive reset. See [value ownership](/docs/kits/field-kit/concepts#value-ownership).
+
+## API reference
+
+The editable value is **boolean**. The underlying shadcn primitive is Checkbox. Shared state and accessibility props are documented in the [common field contract](/docs/kits/field-kit/concepts#shared-field-contract).
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | `boolean` | Uncontrolled when omitted | Checked state. |
+| `defaultValue` | `boolean` | Primitive default | Initial uncontrolled checked state. |
+| `onValueChange` | `(checked: boolean) => void` | None | Reports changed checked state. |
+| `ref` | `Ref<HTMLElement>` | None | Focusable checkbox primitive. |
+
+## Behavior and validation
+
+- Represent unchecked as false. A native form may omit an unchecked checkbox; map it intentionally if using FormData.
+- Required is a native semantic; use a schema literal true or refinement when acceptance is mandatory.
+- For consent, keep the wording specific and retain the relevant version and timestamp at the application boundary. Do not pre-check optional consent.
+- The current contract is boolean only. An indeterminate bulk selection requires a dedicated adapter.
+
+## Edge cases
+
+Test label clicks, Space key, required acceptance, disabled and read-only controls. A checkbox state by itself is not an authorization decision.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).

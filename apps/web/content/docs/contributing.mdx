@@ -1,0 +1,109 @@
+---
+title: Contributing
+description: Understand the architecture and author reusable, independently installable capabilities.
+icon: CodeXml
+---
+
+A feature should solve a reusable problem across projects, with a clear responsibility, an explicit dependency contract and no product-specific rules.
+
+## Architecture
+
+Feature Kit is organized into four pillars.
+
+| Layer | Role |
+| --- | --- |
+| Packages | Shared UI primitives, SDK adapters and configuration |
+| Features | Reusable, business-independent, installable capabilities |
+| Modules | Product-specific site, catalog, registry and documentation logic |
+| Apps | Routes, content and application composition |
+
+### Dependency direction
+
+Apps consume modules, features and packages. Modules may use other modules, features and packages. Features may use packages or other reusable features. Packages never depend upward.
+
+<DocsCallout variant="important" title="Keep dependencies directional">
+
+Use public workspace exports between layers and keep implementation details inside their owner. Avoid dependency cycles and cross-app imports.
+
+</DocsCallout>
+
+### Source conventions
+
+Use concern-based folders and dot-prefixed filenames where applicable.
+
+```text
+features/
+  <kit>/
+    package.json
+    registry.json
+    src/
+      field/
+        field.tsx
+        field.types.ts
+      index.ts
+```
+
+Use a public entry point and keep private implementation in that concern. Required Next.js route conventions and shadcn's generated file names are exceptions.
+
+## Authoring a feature
+
+Each kit owns its source and public exports, with a feature-specific registry manifest. Required libraries, UI primitives, source files and other registry dependencies must be explicit. Optional capabilities remain separate installable items; the full kit is a composition of these entries.
+
+Register the manifest once in the root registry's `include` array. Source file paths are relative to the kit manifest. The native shadcn build flattens all includes, so the catalog, installer and served payloads use the same entries.
+
+### Same implementation, different targets
+
+When file destinations differ between standalone and monorepo projects, define two entries referencing the same source files. Use a standalone target such as `~/src/features/<kit>/...` and a workspace target such as `~/src/...`. Mark each entry with `meta.featureKit.kit` and `meta.featureKit.layout` (`single`, `monorepo`, or `both` only if the same targets work for both). Dependencies must select compatible variants. Use `registry:component` for TSX files that import shadcn primitives, even with explicit targets. The CLI transforms aliases for component files; `registry:file` is copied verbatim and should be reserved for source that does not require alias rewriting (such as type-only files and relative-import barrel exports).
+
+For monorepo validation, use a self-contained feature workspace with local `components` and `ui` aliases, plus local CSS and utility paths. The native shadcn CLI uses those aliases to decide where files and dependencies belong. A consuming project can connect a shared UI package manually after installation; do not assume a shared UI alias preserves feature-local placement.
+
+Website documentation and examples explain the API and expected behavior. They should not be copied into a consuming project as installation files.
+
+### Installation validation
+
+<Steps>
+  <Step title="Validate both layouts">
+
+  Verify that the same source works in a standalone application and a feature workspace in a monorepo.
+
+  </Step>
+  <Step title="Confirm the installation contract">
+
+  Check correct file placement, dependency ownership, UI imports and build compatibility.
+
+  </Step>
+  <Step title="Check real usage">
+
+  Validate working examples and actual installation workflows. Feature test suites are deferred for now.
+
+  </Step>
+</Steps>
+
+The [Installation guide](/docs/installation) explains the consumer's side of that process.
+
+### Document real behavior
+
+Use interactive previews and code views to explain a behavior without rebuilding the documentation UI for each feature. The preview renders the same implementation that the documentation describes. This example demonstrates the documentation callout itself, not an installable kit.
+
+<DocsPreview title="Documentation callout" filename="guide.mdx" language="mdx" code={'<DocsCallout variant="tip" title="Installation note">\n  Review the generated files before applying a change.\n</DocsCallout>'}>
+  <DocsCallout variant="tip" title="Installation note">Review the generated files before applying a change.</DocsCallout>
+</DocsPreview>
+
+## Local development
+
+Work on short-lived branches from `dev`, then merge validated changes into `dev`. Keep `main` stable for production releases.
+
+```bash
+pnpm install
+pnpm dev
+pnpm registry:validate
+pnpm registry:build
+pnpm registry:check
+pnpm check
+pnpm check-types
+pnpm build
+```
+
+Use `pnpm registry:validate` to check composition and dependencies without writing files, `pnpm registry:build` to generate the catalog and payloads, and `pnpm registry:check` to confirm the generated artifacts match the source. Commit the manifest and generated artifacts together.
+
+The repository is available on [GitHub](https://github.com/jayantrohila57/feature-kit).

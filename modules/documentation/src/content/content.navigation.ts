@@ -1,0 +1,168 @@
+import { getRegisteredItems } from "@modules/registry";
+import type { ReactNode } from "react";
+import { getDocumentationSpace } from "./content.selection";
+import { source } from "./content.source";
+
+type TreeNode = (typeof source.pageTree.children)[number];
+type Folder = Extract<TreeNode, { type: "folder" }>;
+
+export type DocumentationLink = { title: string; url: string };
+export type DocumentationItem = {
+  title: string;
+  icon?: ReactNode;
+  url?: string;
+  children: DocumentationItem[];
+};
+export type DocumentationSection = {
+  title: string;
+  icon?: ReactNode;
+  items: DocumentationItem[];
+  links: DocumentationLink[];
+};
+export type DocumentationSpace = {
+  title: string;
+  description: string;
+  href: string;
+  icon?: ReactNode;
+  sections: DocumentationSection[];
+};
+
+function label(name: ReactNode, fallback: string) {
+  return typeof name === "string" ? name : fallback;
+}
+
+function flatten(items: DocumentationItem[]): DocumentationLink[] {
+  return items.flatMap((item) => [
+    ...(item.url ? [{ title: item.title, url: item.url }] : []),
+    ...flatten(item.children),
+  ]);
+}
+
+export function getDocumentationSpaces(): DocumentationSpace[] {
+  const pages = new Map(source.getPages().map((page) => [page.url, page.data.title]));
+  function toItem(node: TreeNode): DocumentationItem | undefined {
+    if (node.type === "page") {
+      const title = pages.get(node.url);
+      return title ? { title, url: node.url, icon: node.icon, children: [] } : undefined;
+    }
+    if (node.type !== "folder" || node.root) return undefined;
+    const children = node.children.flatMap((child) => {
+      const item = toItem(child);
+      return item ? [item] : [];
+    });
+    const url = node.index?.url;
+    if (!url && !children.length) return undefined;
+    return {
+      title: label(node.name, "Documentation"),
+      icon: node.icon,
+      ...(url ? { url } : {}),
+      children,
+    };
+  }
+
+  function sections(nodes: TreeNode[], initialTitle: string): DocumentationSection[] {
+    const result: DocumentationSection[] = [];
+    let title = initialTitle;
+    let items: DocumentationItem[] = [];
+    function flush() {
+      if (items.length) result.push({ title, items, links: flatten(items) });
+      items = [];
+    }
+    for (const node of nodes) {
+      if (node.type === "separator") {
+        flush();
+        title = label(node.name, "Documentation");
+        continue;
+      }
+      const item = toItem(node);
+      if (!item) continue;
+      if (node.type === "folder" && !item.url) {
+        flush();
+        result.push({
+          title: item.title,
+          icon: item.icon,
+          items: item.children,
+          links: flatten(item.children),
+        });
+        title = initialTitle;
+      } else {
+        items.push(item);
+      }
+    }
+    flush();
+    return result;
+  }
+
+  const spaces: DocumentationSpace[] = [
+    {
+      title: "Documentation",
+      description: "Getting started and guides",
+      href: "/docs",
+      sections: sections(source.pageTree.children, "Overview"),
+    },
+  ];
+
+  const registry = getRegisteredItems();
+  const canonical = registry.filter(
+    (item) =>
+      item.meta?.featureKit?.layout !== "monorepo" ||
+      !registry.some((other) => other.name === item.name.replace(/-workspace$/, "")),
+  );
+  const groups = new Map<string, DocumentationItem[]>();
+  for (const item of canonical) {
+    const kit = item.meta?.featureKit?.kit ?? item.name;
+    const items = groups.get(kit) ?? [];
+    items.push({ title: item.title ?? item.name, url: `/kits/${item.name}`, children: [] });
+    groups.set(kit, items);
+  }
+  const catalogOverview: DocumentationItem[] = [{ title: "All kits", url: "/kits", children: [] }];
+  spaces.push({
+    title: "Kit catalog",
+    description: "Installable capabilities",
+    href: "/kits",
+    sections: [
+      { title: "Overview", items: catalogOverview, links: flatten(catalogOverview) },
+      ...Array.from(groups, ([kit, items]) => {
+        const full = items.find((item) => item.url === `/kits/${kit}`);
+        const children = items.filter((item) => item !== full);
+        const tree = full
+          ? [
+              { ...full, title: "Full kit" },
+              ...(children.length ? [{ title: "Subcomponents", children }] : []),
+            ]
+          : items;
+        return { title: full?.title ?? kit, items: tree, links: flatten(tree) };
+      }),
+    ],
+  });
+
+  function discover(nodes: TreeNode[]) {
+    for (const node of nodes) {
+      if (node.type !== "folder") continue;
+      if (node.root) {
+        const folder: Folder = node;
+        const groups = sections(
+          [...(folder.index ? [folder.index] : []), ...folder.children],
+          "Basics",
+        );
+        const href = groups[0]?.links[0]?.url;
+        if (href) {
+          spaces.push({
+            title: label(folder.name, "Kit"),
+            description: label(folder.description, "Kit documentation"),
+            icon: folder.icon,
+            href,
+            sections: groups,
+          });
+        }
+      }
+      discover(node.children);
+    }
+  }
+  discover(source.pageTree.children);
+  return spaces;
+}
+
+export function getDocumentationSections(pathname = "/docs"): DocumentationSection[] {
+  return getDocumentationSpace(getDocumentationSpaces(), pathname)?.sections ?? [];
+}

@@ -1,0 +1,403 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-field-kit",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "field-kit-core",
+      "type": "registry:block",
+      "title": "Field Kit core",
+      "description": "Shared field shell, types, group and optional state hook.",
+      "registryDependencies": ["field", "skeleton"],
+      "files": [
+        {
+          "path": "src/field-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/field-kit.tsx"
+        },
+        {
+          "path": "src/field-shell.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/field-shell.tsx"
+        },
+        {
+          "path": "src/field.types.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/field.types.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "field-text",
+      "type": "registry:block",
+      "title": "Text field",
+      "description": "Native text, email, password, search, phone and URL inputs.",
+      "registryDependencies": ["@feature-kit/field-kit-core", "input"],
+      "files": [
+        {
+          "path": "src/fields/field-text.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-text.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "field-number",
+      "type": "registry:block",
+      "title": "Number field",
+      "description": "Nullable numeric input, min/max and step.",
+      "registryDependencies": ["@feature-kit/field-kit-core", "input"],
+      "files": [
+        {
+          "path": "src/fields/field-number.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-number.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "field-textarea",
+      "type": "registry:block",
+      "title": "Textarea field",
+      "description": "Multiline text with configurable rows and length.",
+      "registryDependencies": ["@feature-kit/field-kit-core", "textarea"],
+      "files": [
+        {
+          "path": "src/fields/field-textarea.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-textarea.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "field-checkbox",
+      "type": "registry:block",
+      "title": "Checkbox field",
+      "description": "Boolean selection with accessible field state.",
+      "registryDependencies": ["@feature-kit/field-kit-core", "checkbox"],
+      "files": [
+        {
+          "path": "src/fields/field-checkbox.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-checkbox.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "field-switch",
+      "type": "registry:block",
+      "title": "Switch field",
+      "description": "Boolean setting with accessible field state.",
+      "registryDependencies": ["@feature-kit/field-kit-core", "switch"],
+      "files": [
+        {
+          "path": "src/fields/field-switch.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-switch.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "field-select",
+      "type": "registry:block",
+      "title": "Select field",
+      "description": "Single-value selection with options, descriptions and loading errors.",
+      "registryDependencies": ["@feature-kit/field-kit-core", "select"],
+      "files": [
+        {
+          "path": "src/fields/field-select.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-select.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "field-radio",
+      "type": "registry:block",
+      "title": "Radio field",
+      "description": "Single-choice group with labels and descriptions.",
+      "registryDependencies": ["@feature-kit/field-kit-core", "radio-group"],
+      "files": [
+        {
+          "path": "src/fields/field-radio.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-radio.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "field-kit",
+      "type": "registry:block",
+      "title": "Field Kit",
+      "description": "All basic fields and shared field utilities.",
+      "registryDependencies": [
+        "@feature-kit/field-text",
+        "@feature-kit/field-number",
+        "@feature-kit/field-textarea",
+        "@feature-kit/field-checkbox",
+        "@feature-kit/field-switch",
+        "@feature-kit/field-select",
+        "@feature-kit/field-radio"
+      ],
+      "files": [
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      }
+    },
+    {
+      "name": "field-kit-core-workspace",
+      "type": "registry:block",
+      "title": "Field Kit core",
+      "description": "Shared field shell, types, group and optional state hook.",
+      "registryDependencies": ["field", "skeleton"],
+      "files": [
+        {
+          "path": "src/field-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/field-kit.tsx"
+        },
+        {
+          "path": "src/field-shell.tsx",
+          "type": "registry:component",
+          "target": "~/src/field-shell.tsx"
+        },
+        {
+          "path": "src/field.types.ts",
+          "type": "registry:file",
+          "target": "~/src/field.types.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      }
+    },
+    {
+      "name": "field-text-workspace",
+      "type": "registry:block",
+      "title": "Text field",
+      "description": "Native text, email, password, search, phone and URL inputs.",
+      "registryDependencies": ["@feature-kit/field-kit-core-workspace", "input"],
+      "files": [
+        {
+          "path": "src/fields/field-text.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-text.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      }
+    },
+    {
+      "name": "field-number-workspace",
+      "type": "registry:block",
+      "title": "Number field",
+      "description": "Nullable numeric input, min/max and step.",
+      "registryDependencies": ["@feature-kit/field-kit-core-workspace", "input"],
+      "files": [
+        {
+          "path": "src/fields/field-number.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-number.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      }
+    },
+    {
+      "name": "field-textarea-workspace",
+      "type": "registry:block",
+      "title": "Textarea field",
+      "description": "Multiline text with configurable rows and length.",
+      "registryDependencies": ["@feature-kit/field-kit-core-workspace", "textarea"],
+      "files": [
+        {
+          "path": "src/fields/field-textarea.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-textarea.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      }
+    },
+    {
+      "name": "field-checkbox-workspace",
+      "type": "registry:block",
+      "title": "Checkbox field",
+      "description": "Boolean selection with accessible field state.",
+      "registryDependencies": ["@feature-kit/field-kit-core-workspace", "checkbox"],
+      "files": [
+        {
+          "path": "src/fields/field-checkbox.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-checkbox.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      }
+    },
+    {
+      "name": "field-switch-workspace",
+      "type": "registry:block",
+      "title": "Switch field",
+      "description": "Boolean setting with accessible field state.",
+      "registryDependencies": ["@feature-kit/field-kit-core-workspace", "switch"],
+      "files": [
+        {
+          "path": "src/fields/field-switch.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-switch.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      }
+    },
+    {
+      "name": "field-select-workspace",
+      "type": "registry:block",
+      "title": "Select field",
+      "description": "Single-value selection with options, descriptions and loading errors.",
+      "registryDependencies": ["@feature-kit/field-kit-core-workspace", "select"],
+      "files": [
+        {
+          "path": "src/fields/field-select.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-select.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      }
+    },
+    {
+      "name": "field-radio-workspace",
+      "type": "registry:block",
+      "title": "Radio field",
+      "description": "Single-choice group with labels and descriptions.",
+      "registryDependencies": ["@feature-kit/field-kit-core-workspace", "radio-group"],
+      "files": [
+        {
+          "path": "src/fields/field-radio.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-radio.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      }
+    },
+    {
+      "name": "field-kit-workspace",
+      "type": "registry:block",
+      "title": "Field Kit",
+      "description": "All basic fields and shared field utilities.",
+      "registryDependencies": [
+        "@feature-kit/field-text-workspace",
+        "@feature-kit/field-number-workspace",
+        "@feature-kit/field-textarea-workspace",
+        "@feature-kit/field-checkbox-workspace",
+        "@feature-kit/field-switch-workspace",
+        "@feature-kit/field-select-workspace",
+        "@feature-kit/field-radio-workspace"
+      ],
+      "files": [
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      }
+    }
+  ]
+}

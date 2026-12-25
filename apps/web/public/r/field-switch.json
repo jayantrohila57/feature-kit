@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-switch",
+  "title": "Switch field",
+  "description": "Boolean setting with accessible field state.",
+  "registryDependencies": [
+    "@feature-kit/field-kit-core",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-switch.tsx",
+      "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { Switch } from \"@/components/ui/switch\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type SwitchFieldProps = FieldBaseProps &\n  FieldValueProps<boolean> & { ref?: Ref<HTMLElement> | undefined };\n\nexport function SwitchField({\n  value,\n  defaultValue,\n  onValueChange,\n  ref,\n  ...field\n}: SwitchFieldProps) {\n  return (\n    <FieldShell {...field} horizontal>\n      {(control) => (\n        <Switch\n          {...control}\n          ref={ref}\n          name={field.name}\n          checked={value}\n          defaultChecked={defaultValue}\n          onCheckedChange={(checked) => onValueChange?.(checked)}\n          onBlur={field.onBlur}\n          readOnly={field.readOnly}\n          required={field.required}\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/features/field-kit/fields/field-switch.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "single"
+    }
+  },
+  "type": "registry:block"
+}

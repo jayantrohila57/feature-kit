@@ -1,0 +1,78 @@
+---
+title: Text
+description: Native text, email, password, search, telephone and URL variants.
+icon: TextCursorInput
+---
+
+Use `type` to select `text`, `email`, `password`, `search`, `tel` or `url`. Values stay as strings, including phone numbers and leading zeroes. Pass `autoComplete`, `inputMode` and `maxLength` where appropriate.
+
+## Preview
+
+<BasicFieldPreview kind="text" />
+
+## Installation
+
+<RegistryCards names={["field-text"]} />
+
+Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
+
+## When to use
+
+Use for names, identifiers, email, phone, URLs, and short free text. Use TextareaField for multiline content. Never use NumberField for telephone numbers, postal codes or identifiers with significant leading zeros.
+
+## Controlled example
+
+In a client component, import the installed control directly. The following example assumes React state is owned by the parent.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
+
+export function Example() {
+  const [email, setEmail] = useState("");
+  return (
+    <TextField
+      label="Work email"
+      name="email"
+      type="email"
+      autoComplete="email"
+      value={email}
+      onValueChange={setEmail}
+      required
+    />
+  );
+}
+```
+
+For an uncontrolled field, pass defaultValue instead of value. The initial value is not a reactive reset. See [value ownership](/docs/kits/field-kit/concepts#value-ownership).
+
+## API reference
+
+The editable value is **string**. The underlying shadcn primitive is Input. Shared state and accessibility props are documented in the [common field contract](/docs/kits/field-kit/concepts#shared-field-contract).
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `type` | `text, email, password, search, tel, url` | text | Native input behavior. |
+| `placeholder` | `string` | None | Optional hint, not a label. |
+| `autoComplete` | `string` | Browser default | Native autocomplete token. |
+| `maxLength` | `number` | None | Native character limit. |
+| `inputMode` | `inputMode attribute` | Browser default | Hints at the mobile keyboard. |
+| `ref` | `Ref<HTMLInputElement>` | None | Focus, selection or form registration. |
+| `value` | `string` | Uncontrolled when omitted | Controlled value. |
+| `defaultValue` | `string` | Primitive default | Initial uncontrolled value. |
+| `onValueChange` | `(value: string) => void` | None | Reports the next editable value. |
+
+## Behavior and validation
+
+- Use type="password" and a suitable autocomplete token for credentials. Do not log or persist the typed value outside the intended secure flow.
+- Native email and URL validation are convenience checks, not proof of identity or ownership. Validate again on the server.
+- Use an empty string for a cleared controlled value; enforce normalization, trimming and domain constraints with a schema or adapter.
+- For search, debounce network requests in the caller. Keep typing responsive.
+
+## Edge cases
+
+Long labels, international input and empty strings should be exercised. Do not add artificial restrictions to names or email domains unless required by business policy.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).

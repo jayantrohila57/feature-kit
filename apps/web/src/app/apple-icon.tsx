@@ -1,7 +1,5 @@
+import { BRAND_PRIMARY, LAMBDA_ICON_PATHS } from "@modules/website/brand";
 import { ImageResponse } from "next/og";
-
-import { LAMBDA_ICON_PATHS } from "@/components/icons/lambda-icon";
-import { BRAND_PRIMARY } from "@/lib/brand/lambda-mark";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";

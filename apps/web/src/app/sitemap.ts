@@ -1,18 +1,21 @@
+import { getDocumentationPages } from "@modules/documentation/server";
+import { siteRoutes } from "@modules/website/navigation";
+import { getSiteOrigin } from "@modules/website/origin";
 import type { MetadataRoute } from "next";
-import { getSiteOrigin } from "@/lib/site-url";
-import { source } from "@/lib/source";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getSiteOrigin();
 
-  const docsEntries: MetadataRoute.Sitemap = source.getPages().map((page) => ({
+  const docsEntries: MetadataRoute.Sitemap = getDocumentationPages().map((page) => ({
     url: `${origin}${page.url}`,
   }));
 
   return [
     {
-      url: `${origin}/`,
+      url: `${origin}${siteRoutes.home.href}`,
     },
+    { url: `${origin}${siteRoutes.kits.href}` },
+    { url: `${origin}${siteRoutes.importer.href}` },
     ...docsEntries,
   ];
 }

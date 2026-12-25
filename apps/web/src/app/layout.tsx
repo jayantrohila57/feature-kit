@@ -1,9 +1,32 @@
+import { DocsHeaderSearch } from "@modules/documentation/search/client";
+import {
+  FeatureKitHeader,
+  GitHubNavLink,
+  HeaderActionCell,
+  LandingFooter,
+  ThemeToggle,
+} from "@modules/website/chrome";
 import type { Metadata } from "next";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/brand/lambda-mark";
-import { getMetadataBase } from "@/lib/site-url";
-import { Providers } from "./providers";
+import { SITE_DESCRIPTION, SITE_NAME } from "@modules/website/brand";
+import { getMetadataBase } from "@modules/website/origin";
+import { Providers } from "@modules/website/providers";
+
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--site-font-sans",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--site-font-serif",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
@@ -34,9 +57,36 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${instrumentSans.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
-        <Providers>{children}</Providers>
+        <Providers>
+          <div
+            data-site-shell
+            className="mx-auto flex min-h-screen w-full max-w-[var(--site-max-width)] flex-1 flex-col border-x border-border bg-background"
+          >
+            <FeatureKitHeader
+              actions={
+                <>
+                  <HeaderActionCell kind="search">
+                    <DocsHeaderSearch />
+                  </HeaderActionCell>
+                  <HeaderActionCell>
+                    <ThemeToggle />
+                  </HeaderActionCell>
+                  <HeaderActionCell>
+                    <GitHubNavLink iconOnly />
+                  </HeaderActionCell>
+                </>
+              }
+            />
+            <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+            <LandingFooter />
+          </div>
+        </Providers>
       </body>
     </html>
   );

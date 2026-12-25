@@ -1,0 +1,76 @@
+---
+title: Textarea
+description: Multiline text with configurable rows and maximum length.
+icon: TextCursorInput
+---
+
+Set `rows` to choose the initial height and `maxLength` for an input limit. The value remains a string, including line breaks.
+
+## Preview
+
+<BasicFieldPreview kind="textarea" />
+
+## Installation
+
+<RegistryCards names={["field-textarea"]} />
+
+Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
+
+## When to use
+
+Use for plain multiline comments, descriptions and notes. This is not a rich text or Markdown editor; do not render user text as raw HTML.
+
+## Controlled example
+
+In a client component, import the installed control directly. The following example assumes React state is owned by the parent.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { TextareaField } from "@/src/features/field-kit/fields/field-textarea";
+
+export function Example() {
+  const [notes, setNotes] = useState("");
+  return (
+    <TextareaField
+      label="Project notes"
+      name="notes"
+      rows={5}
+      maxLength={500}
+      value={notes}
+      onValueChange={setNotes}
+      description={`${notes.length}/500 characters`}
+    />
+  );
+}
+```
+
+For an uncontrolled field, pass defaultValue instead of value. The initial value is not a reactive reset. See [value ownership](/docs/kits/field-kit/concepts#value-ownership).
+
+## API reference
+
+The editable value is **string**. The underlying shadcn primitive is Textarea. Shared state and accessibility props are documented in the [common field contract](/docs/kits/field-kit/concepts#shared-field-contract).
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `rows` | `number` | 3 | Initial number of visible text rows. |
+| `maxLength` | `number` | None | Native character limit. |
+| `placeholder` | `string` | None | Optional hint. |
+| `ref` | `Ref<HTMLTextAreaElement>` | None | Focus or integration reference. |
+| `value` | `string` | Uncontrolled when omitted | Controlled value. |
+| `defaultValue` | `string` | Primitive default | Initial uncontrolled value. |
+| `onValueChange` | `(value: string) => void` | None | Reports the next editable value. |
+
+## Behavior and validation
+
+- Use an explicit maxLength and mirrored schema limit where storage has a bound.
+- Preserve line breaks and whitespace unless business rules say otherwise.
+- If a counter is important, render it from controlled state in the description or alongside the field.
+- When showing saved notes, use ordinary escaped text or a reviewed sanitizer for supported markup.
+
+## Edge cases
+
+Check pasted long text, line breaks, keyboard resize behavior and empty values. Character length follows JavaScript/browser conventions, not necessarily the number of visually perceived characters.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).

@@ -1,0 +1,81 @@
+---
+title: Select
+description: Single choice from provided options with optional loading and errors.
+icon: TextCursorInput
+---
+
+Pass options containing `value`, `label`, and optional `description` or `disabled`. Handle remote fetching outside the field; pass `loading`, `optionsError` and `emptyMessage` as needed.
+
+## Preview
+
+<BasicFieldPreview kind="select" />
+
+## Installation
+
+<RegistryCards names={["field-select"]} />
+
+Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
+
+## When to use
+
+Use for one choice from a moderately sized set. For a small set of visible options, prefer RadioField. For large searchable data, use an application-owned combobox rather than pretending a select is remote search.
+
+## Controlled example
+
+In a client component, import the installed control directly. The following example assumes React state is owned by the parent.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { SelectField } from "@/src/features/field-kit/fields/field-select";
+
+export function Example() {
+  const [department, setDepartment] = useState<string | null>(null);
+  return (
+    <SelectField
+      label="Department"
+      name="department"
+      value={department}
+      onValueChange={setDepartment}
+      options={[
+        { value: "eng", label: "Engineering" },
+        { value: "design", label: "Design", description: "Product design" },
+        { value: "legacy", label: "Legacy team", disabled: true },
+      ]}
+      placeholder="Choose a department"
+      required
+    />
+  );
+}
+```
+
+For an uncontrolled field, pass defaultValue instead of value. The initial value is not a reactive reset. See [value ownership](/docs/kits/field-kit/concepts#value-ownership).
+
+## API reference
+
+The editable value is **string or null**. The underlying shadcn primitive is Select. Shared state and accessibility props are documented in the [common field contract](/docs/kits/field-kit/concepts#shared-field-contract).
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `options` | `readonly FieldOption[]` | Required | Resolved options, with stable unique value and label. |
+| `placeholder` | `string` | Select… | Displayed when no value is selected. |
+| `emptyMessage` | `string` | No options available. | Message when option list is empty. |
+| `optionsError` | `string` | None | Option-load failure, used as a field error unless an explicit field error takes precedence. |
+| `ref` | `Ref<HTMLButtonElement>` | None | Focuses the trigger. |
+| `value` | `string or null` | Uncontrolled when omitted | Controlled value. |
+| `defaultValue` | `string or null` | Primitive default | Initial uncontrolled value. |
+| `onValueChange` | `(value: string or null) => void` | None | Reports the next editable value. |
+
+## Behavior and validation
+
+- Use stable identifiers rather than labels. Options can include description and disabled. Duplicate option values are invalid.
+- A null value means no selection. The current UI has no dedicated clear action; if clearing is allowed, offer a controlled reset outside the select.
+- For remote collections, independently manage loading, errors, stale requests and retry. Keep current selection aligned with the eligible options.
+- Validate selected IDs and access on the server, even if only permitted options were shown.
+
+## Edge cases
+
+Check no options, null selection, disabled items, long labels, changed option sets, and keyboard navigation. See [remote option pattern](/docs/kits/field-kit/integration#remote-options).
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).

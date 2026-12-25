@@ -1,0 +1,47 @@
+---
+title: Introduction
+description: Independently installable field behavior for small editors, filters and larger forms.
+icon: BookOpen
+---
+
+Field Kit adds reusable behavior to the shadcn controls already in your project. It is not a form or styling framework.
+
+## Installation
+
+Install the full kit or pick individual fields from the [Import Builder](/import). Both project layouts use the same source.
+
+<RegistryCards names={["field-kit", "field-kit-core"]} />
+
+Complete the [installation setup](/docs/installation) before installing. Examples use the default shadcn Next.js project root alias: `@/src/features/field-kit`. If `@/*` points to `src/*`, use `@/features/field-kit`. For feature workspaces, use your package's public exports.
+
+## Try a field group
+
+Use `FieldKit` to group controls and `useFieldKit` for optional typed state. No submit cycle, resolver or server mutation is required.
+
+<FieldGroupPreview />
+
+Use each field alone or [compose it with Form Kit](/docs/kits/form-kit). See [basic fields](/docs/kits/field-kit/basic-fields) for individual controls and their installation links.
+
+## Choose the right entry
+
+| Need | Install |
+| --- | --- |
+| One input or setting | The individual field entry. |
+| Shared shell and a small typed filter group | Field Kit core. |
+| A reusable library of basic controls | Full Field Kit. |
+| Schema validation and submit lifecycle | Form Kit separately, with any selected fields. |
+
+The registry automatically includes declared dependencies. Inspect the proposed targets with the dry-run command before installing, especially in a monorepo.
+
+## What is included
+
+<DocsLinkCards>
+  <DocsLinkCard icon="kit" title="Core concepts" description="Shared props, value ownership, accessible state and boundaries." href="/docs/kits/field-kit/concepts" />
+  <DocsLinkCard icon="kit" title="Integration patterns" description="Remote options, filter groups and typed form controllers." href="/docs/kits/field-kit/integration" />
+  <DocsLinkCard icon="kit" title="Basic fields" description="Seven individually installable controls with examples and API references." href="/docs/kits/field-kit/basic-fields" />
+  <DocsLinkCard icon="kit" title="Form Kit" description="Add schema validation and a submission lifecycle to these controls." href="/docs/kits/form-kit" />
+</DocsLinkCards>
+
+## Design principles
+
+Field Kit uses your existing Base UI shadcn controls and exposes their common field behavior without making API, validation or storage decisions. It is suitable for standalone filters, settings panels and forms. Its ownership model is deliberately small; complex form state belongs in Form Kit or your application.
