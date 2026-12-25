@@ -31,10 +31,12 @@ const principles = [
 
 function SectionLabel({ number, children }: { number: string; children: string }) {
   return (
-    <p className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-wider text-link">
-      <span className="text-muted-foreground">{number} /</span>
-      {children}
-    </p>
+    <div className="lg:absolute lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)]">
+      <p className="flex items-start gap-3 font-mono text-xs font-medium uppercase tracking-wider text-link lg:sticky lg:top-[var(--site-header-height)] lg:px-3 lg:py-[var(--content-y)]">
+        <span className="shrink-0 text-muted-foreground">{number} /</span>
+        <span className="min-w-0">{children}</span>
+      </p>
+    </div>
   );
 }
 
