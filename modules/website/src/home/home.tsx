@@ -54,8 +54,11 @@ function SectionNotes({ entries }: { entries: readonly { label: string; text: st
 export default function HomePage() {
   return (
     <main id="main-content" className="flex-1">
-      <section className="relative isolate border-b" aria-labelledby="hero-title">
-        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+      <section className="relative isolate border-b border-border" aria-labelledby="hero-title">
+        <div
+          data-home-hero-grid
+          className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:ms-[var(--docs-sidebar-width)] lg:w-auto lg:gap-8 lg:border-s lg:border-border xl:gap-12"
+        >
           <div className="min-w-0 max-w-2xl space-y-6">
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
             <h1
