@@ -7,9 +7,11 @@ import {
   ChevronDown,
   Code2,
   Folder,
+  History,
   Layers3,
   ListChecks,
   Package,
+  Scale,
   Terminal,
   Workflow,
 } from "lucide-react";
@@ -118,7 +120,7 @@ function TechnologyIcon({ technology }: { technology: Technology }) {
   return (
     <span
       aria-hidden
-      className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border"
+      className="flex size-[var(--chrome-row-height)] shrink-0 self-start items-center justify-center border-e border-b border-border"
     >
       {logo ? (
         <>
@@ -154,7 +156,7 @@ function InlineLink({ href, children }: { href: string; children: ReactNode }) {
     <Link
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="cursor-pointer font-medium text-link underline decoration-link/40 underline-offset-4 hover:decoration-link"
+      className="cursor-pointer font-medium text-link underline decoration-link/40 underline-offset-4 hover:bg-hover-surface hover:decoration-link"
     >
       {children}
     </Link>
@@ -163,31 +165,37 @@ function InlineLink({ href, children }: { href: string; children: ReactNode }) {
 
 const faq = [
   {
+    icon: Package,
     question: "What is a Feature Kit?",
     answer:
       "A kit is reusable application behavior distributed as source code. It composes your existing UI primitives instead of replacing your design system.",
   },
   {
+    icon: Layers3,
     question: "Do I need to replace my shadcn components?",
     answer:
       "No. Feature Kit targets Base UI-compatible shadcn components and imports them through the configured aliases in your project.",
   },
   {
+    icon: ListChecks,
     question: "Can I install only one field or capability?",
     answer:
       "Yes. Install an individual published registry entry or a full kit. Its declared dependencies are included by the shadcn CLI.",
   },
   {
+    icon: Folder,
     question: "Does it work in a monorepo?",
     answer:
       "Yes. Choose the monorepo variant and prepare the intended feature workspace with its own aliases and local UI components before installation.",
   },
   {
+    icon: History,
     question: "How do I update installed source?",
     answer:
       "You own the installed files. Review the changelog and incoming changes, preserve your customizations, and merge updates deliberately.",
   },
   {
+    icon: Scale,
     question: "Is Feature Kit free and open source?",
     answer:
       "Yes. The project uses the MIT license, and contributions are welcome through the GitHub repository.",
@@ -223,8 +231,8 @@ function SectionAction({
       className={cn(
         "flex h-[var(--chrome-row-height)] min-w-0 cursor-pointer items-center text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
         primary
-          ? "bg-primary text-primary-foreground hover:bg-primary/90"
-          : "bg-background text-foreground hover:bg-secondary/40",
+          ? "bg-primary text-primary-foreground hover:bg-primary-hover"
+          : "bg-background text-foreground hover:bg-hover-surface",
       )}
     >
       <span className="min-w-0 flex-1 px-[var(--site-gutter)]">{children}</span>
@@ -371,7 +379,7 @@ export default function HomePage() {
                   <Link
                     key={item.name}
                     href={`/docs/kits/${item.name}`}
-                    className="group flex min-w-0 cursor-pointer flex-col transition-colors hover:bg-secondary/35 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                    className="group flex min-w-0 cursor-pointer flex-col transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                   >
                     <div className="flex h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/25">
                       <span className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border text-link">
@@ -447,7 +455,7 @@ export default function HomePage() {
                 <Link
                   key={href}
                   href={href}
-                  className="group flex min-w-0 cursor-pointer flex-col transition-colors hover:bg-secondary/35 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                  className="group flex min-w-0 cursor-pointer flex-col transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                 >
                   <div className="flex h-[var(--chrome-row-height)] items-center gap-2 border-b border-border px-4">
                     <Icon aria-hidden className="size-4 shrink-0 text-link" />
@@ -639,10 +647,16 @@ export default function HomePage() {
             </p>
           </div>
           <div className="divide-y divide-border border-t border-border md:border-s md:border-t-0">
-            {faq.map(({ question, answer }) => (
-              <details key={question} className="group">
-                <summary className="flex min-h-[var(--chrome-row-height)] cursor-pointer list-none items-stretch font-medium transition-colors hover:bg-secondary/35 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                  <span className="flex min-w-0 flex-1 items-center px-[var(--site-gutter)] py-3 text-sm">
+            {faq.map(({ icon: Icon, question, answer }, index) => (
+              <details key={question} className="group" open={index === 0}>
+                <summary className="flex min-h-[var(--chrome-row-height)] cursor-pointer list-none items-stretch font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                  <span
+                    aria-hidden
+                    className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border text-link"
+                  >
+                    <Icon className="size-4" />
+                  </span>
+                  <span className="flex min-w-0 flex-1 items-center px-3 py-3 text-sm">
                     {question}
                   </span>
                   <span
@@ -652,7 +666,7 @@ export default function HomePage() {
                     <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
                   </span>
                 </summary>
-                <p className="site-container border-t border-border bg-secondary/20 py-4 text-sm leading-relaxed text-muted-foreground">
+                <p className="border-t border-border bg-secondary/20 py-4 ps-[calc(var(--chrome-row-height)+0.75rem)] pe-3 text-sm leading-relaxed text-muted-foreground">
                   {answer}
                 </p>
               </details>

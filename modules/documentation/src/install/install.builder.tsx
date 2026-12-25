@@ -94,7 +94,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
         htmlFor={`entry-${entry.name}`}
         className={cn(
           "flex items-start gap-3 p-3",
-          disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:bg-muted/20",
+          disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:bg-hover-surface",
         )}
       >
         <Checkbox
@@ -162,7 +162,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                   aria-pressed={layout === option}
                   onClick={() => chooseLayout(option)}
                   className={cn(
-                    "flex min-w-0 items-start gap-3 rounded-lg border bg-secondary/65 p-3 text-left transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring",
+                    "flex min-w-0 items-start gap-3 rounded-lg border bg-secondary/65 p-3 text-left transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring",
                     layout === option && "border-primary bg-secondary",
                   )}
                 >
@@ -315,7 +315,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                 </p>
                 <Link
                   href="/kits"
-                  className="mt-2 inline-flex items-center gap-1 text-xs text-link hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 text-xs text-link hover:bg-hover-surface hover:underline"
                 >
                   Explore the registry <ArrowRight className="size-3" aria-hidden />
                 </Link>

@@ -36,6 +36,8 @@
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
+  --color-hover-surface: color-mix(in oklch, var(--secondary), var(--foreground) 12%);
+  --color-primary-hover: color-mix(in oklch, var(--primary), black 14%);
   --color-selection-foreground: var(--selection-foreground);
   --color-selection: var(--selection);
   --color-primary-foreground: var(--primary-foreground);
@@ -198,8 +200,17 @@
   pre {
     font-family: var(--font-mono);
   }
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
+  a[href],
+  summary,
+  button:not(:disabled):not([aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="menuitem"]:not([aria-disabled="true"]),
+  [role="option"]:not([aria-disabled="true"]) {
     cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 }

@@ -25,7 +25,7 @@ export function SiteNavigationLinks() {
           href={link.href}
           aria-current={isActive(link.href) ? "page" : undefined}
           className={cn(
-            "inline-flex h-full shrink-0 items-center border-e border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:px-[var(--site-gutter)]",
+            "inline-flex h-full shrink-0 items-center border-e border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:px-[var(--site-gutter)]",
             isActive(link.href) && "bg-secondary/70 text-link",
           )}
         >

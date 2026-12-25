@@ -87,7 +87,7 @@ export default async function KitPage({ params }: KitPageProps) {
           />
           <Link
             href="/kits"
-            className="inline-flex items-center gap-1.5 text-sm text-link hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm text-link hover:bg-hover-surface hover:underline"
           >
             <ArrowLeft aria-hidden className="size-4" /> Back to catalog
           </Link>

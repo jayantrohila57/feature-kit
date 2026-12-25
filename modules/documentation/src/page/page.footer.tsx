@@ -18,7 +18,7 @@ export function DocsPageFooter({
       {previous && (
         <Link
           href={previous.url}
-          className="flex items-center gap-2 rounded-lg border bg-secondary/65 p-3 transition-colors hover:bg-secondary"
+          className="flex items-center gap-2 rounded-lg border bg-secondary/65 p-3 transition-colors hover:bg-hover-surface"
         >
           <ChevronLeft className="size-4" aria-hidden />
           <span>{previous.name}</span>
@@ -27,7 +27,7 @@ export function DocsPageFooter({
       {next && (
         <Link
           href={next.url}
-          className="flex items-center justify-end gap-2 rounded-lg border bg-secondary/65 p-3 transition-colors hover:bg-secondary"
+          className="flex items-center justify-end gap-2 rounded-lg border bg-secondary/65 p-3 transition-colors hover:bg-hover-surface"
         >
           <span>{next.name}</span>
           <ChevronRight className="size-4" aria-hidden />

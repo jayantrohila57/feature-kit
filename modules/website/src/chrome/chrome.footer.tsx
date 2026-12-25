@@ -51,7 +51,7 @@ const footerGroups = [
 
 const row = "flex h-[var(--chrome-row-height)] min-w-0 items-center border-b border-border text-sm";
 const linkStyle =
-  "transition-colors hover:bg-secondary/40 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+  "transition-colors hover:bg-hover-surface hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 function FooterGroupIcon({ children }: { children: ReactNode }) {
   return (

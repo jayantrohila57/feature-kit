@@ -161,7 +161,7 @@ function SpaceSwitcher({
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
         aria-label="Switch documentation section"
-        className="flex h-full w-full min-w-0 items-center gap-2.5 bg-background px-3 text-start text-foreground transition-colors hover:bg-secondary/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="flex h-full w-full min-w-0 items-center gap-2.5 bg-background px-3 text-start text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         <SpaceIcon space={selected} />
         <span className="min-w-0 flex-1 truncate text-sm font-medium">{selected.title}</span>
