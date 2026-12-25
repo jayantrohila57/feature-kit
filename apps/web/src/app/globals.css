@@ -27,16 +27,17 @@ html {
 }
 
 html:has([data-docs-layout]) {
-  scroll-padding-top: calc(var(--site-header-height) + var(--docs-bar-height) + 0.75rem);
+  scroll-padding-top: var(
+    --docs-anchor-clearance,
+    calc(var(--site-header-height) + var(--docs-bar-height) + 0.75rem)
+  );
 }
 
 @media (max-width: 1279px) {
   html:has([data-mobile-toc]) {
-    scroll-padding-top: calc(
-      var(--site-header-height) +
-      var(--docs-bar-height) +
-      var(--docs-bar-height) +
-      0.75rem
+    scroll-padding-top: var(
+      --docs-anchor-clearance,
+      calc(var(--site-header-height) + var(--docs-bar-height) + var(--docs-bar-height) + 0.75rem)
     );
   }
 }

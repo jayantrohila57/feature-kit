@@ -76,27 +76,61 @@ export function MdxLink({ href, className, children, target, rel, ...props }: Co
   );
 }
 
-function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6", classes: string) {
+type HeadingAliases = Readonly<Record<string, readonly string[]>>;
+
+function heading(
+  Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6",
+  classes: string,
+  aliases?: HeadingAliases,
+) {
   return function Heading({ className, id, children, ...props }: ComponentProps<"h2">) {
     return (
-      <Tag
-        id={id}
-        className={cn("group scroll-mt-2 font-semibold tracking-tight", classes, className)}
-        {...props}
-      >
-        {children}
-        {id && (
-          <a
-            href={`#${id}`}
-            aria-label="Link to heading"
-            className="ms-2 text-muted-foreground opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-          >
-            #
-          </a>
-        )}
-      </Tag>
+      <>
+        {id
+          ? aliases?.[id]?.map((alias) => (
+              <span
+                key={alias}
+                id={alias}
+                data-doc-anchor-target={id}
+                aria-hidden
+                className="block h-0 w-0"
+              />
+            ))
+          : null}
+        <Tag
+          id={id}
+          tabIndex={id ? -1 : undefined}
+          className={cn("group font-semibold tracking-tight", classes, className)}
+          {...props}
+        >
+          {children}
+          {id && (
+            <a
+              href={`#${id}`}
+              aria-label="Link to heading"
+              className="ms-2 text-muted-foreground opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+            >
+              #
+            </a>
+          )}
+        </Tag>
+      </>
     );
   };
+}
+
+/** Existing inbound links are kept as invisible aliases, never as duplicate TOC headings. */
+export function getDocHeadingAliases(pathname: string): HeadingAliases | undefined {
+  if (
+    pathname === "/docs/kits/form-kit/fields/searchable-select" ||
+    pathname === "/docs/kits/form-kit/fields/toggle-group"
+  ) {
+    return {
+      "single-value-contract": ["value-contract"],
+      "multiple-value-contract": ["value-contract-1"],
+    };
+  }
+  return undefined;
 }
 
 function elementChildren(node: ReactNode): ReactNode[] {
@@ -148,14 +182,14 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
   );
 }
 
-export function getMDXComponents(components?: MDXComponents) {
+export function getMDXComponents(components?: MDXComponents, headingAliases?: HeadingAliases) {
   return {
-    h1: heading("h1", "mt-8 mb-4 text-3xl"),
-    h2: heading("h2", "mt-8 mb-3 text-2xl"),
-    h3: heading("h3", "mt-6 mb-2 text-xl"),
-    h4: heading("h4", "mt-5 mb-2 text-lg"),
-    h5: heading("h5", "mt-4 mb-2 text-base"),
-    h6: heading("h6", "mt-4 mb-2 text-sm"),
+    h1: heading("h1", "mt-8 mb-4 text-3xl", headingAliases),
+    h2: heading("h2", "mt-8 mb-3 text-2xl", headingAliases),
+    h3: heading("h3", "mt-6 mb-2 text-xl", headingAliases),
+    h4: heading("h4", "mt-5 mb-2 text-lg", headingAliases),
+    h5: heading("h5", "mt-4 mb-2 text-base", headingAliases),
+    h6: heading("h6", "mt-4 mb-2 text-sm", headingAliases),
     p: ({ className, ...props }: ComponentProps<"p">) => (
       <p className={cn("my-4 text-base leading-relaxed text-foreground", className)} {...props} />
     ),

@@ -39,7 +39,11 @@ export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: st
   );
 }
 
-type Crumb = { title: string; href?: string };
+export type Crumb = { title: string; href?: string };
+
+function dedupeCrumbs(crumbs: Crumb[]): Crumb[] {
+  return crumbs.filter((crumb, index) => crumb.title !== crumbs[index + 1]?.title);
+}
 
 function findTrail(items: DocumentationItem[], pathname: string): DocumentationItem[] {
   for (const item of items) {
@@ -68,7 +72,12 @@ export function getDocumentationBreadcrumbs(
     section.links.some((link) => link.url === pathname),
   );
   if (!group) return crumbs;
-  if (space.href === "/docs" && group.title !== "Overview") crumbs.push({ title: group.title });
+  if (space.href === "/docs" && group.title !== "Overview") {
+    crumbs.push({
+      title: group.title,
+      ...(group.url && group.url !== pathname ? { href: group.url } : {}),
+    });
+  }
   const trail = findTrail(group.items, pathname);
   if (space.href === "/kits" && group.title !== "Overview") {
     const fullKit = group.items.find((item) => item.title === "Full kit");
@@ -88,7 +97,8 @@ export function getDocumentationBreadcrumbs(
     trail[0]?.title !== group.title
   ) {
     const parent = group.items.find((item) => item.title === group.title);
-    crumbs.push({ title: group.title, ...(parent?.url ? { href: parent.url } : {}) });
+    const href = group.url ?? parent?.url;
+    crumbs.push({ title: group.title, ...(href && href !== pathname ? { href } : {}) });
   }
   for (const [index, item] of trail.entries()) {
     crumbs.push({
@@ -96,5 +106,30 @@ export function getDocumentationBreadcrumbs(
       ...(index < trail.length - 1 && item.url ? { href: item.url } : {}),
     });
   }
-  return crumbs;
+  return dedupeCrumbs(crumbs);
+}
+
+/** Use the nearest meaningful capability owner rather than hiding all middle crumbs. */
+export function getCompactDocumentationBreadcrumbs(
+  spaces: DocumentationSpace[],
+  pathname: string,
+): Crumb[] {
+  const crumbs = getDocumentationBreadcrumbs(spaces, pathname);
+  const leaf = crumbs.at(-1);
+  const [first] = crumbs;
+  if (!first || !leaf || crumbs.length < 2) return crumbs;
+  const ownerLabel = pathname.startsWith("/docs/kits/form-kit")
+    ? "Form Kit"
+    : pathname.startsWith("/docs/kits/field-kit")
+      ? "Field Kit"
+      : pathname.startsWith("/docs/components")
+        ? "Components"
+        : pathname.startsWith("/docs/blocks")
+          ? "Block integration"
+          : pathname.startsWith("/kits/")
+            ? crumbs[2]?.title
+            : undefined;
+  const owner = crumbs.slice(0, -1).find((crumb) => crumb.title === ownerLabel);
+  if (ownerLabel === leaf.title) return [leaf];
+  return [owner ?? first, leaf];
 }

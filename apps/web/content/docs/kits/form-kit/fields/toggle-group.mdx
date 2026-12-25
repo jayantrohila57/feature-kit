@@ -6,6 +6,8 @@ icon: PanelTop
 
 Use the existing [Field Kit segmented and toggle groups](/docs/kits/field-kit/basic-fields/toggle-group) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
 
+**Choose the right layer:** [Native Toggle Group provides pressed options](/docs/components/toggle-group); [SegmentedField and ToggleGroupField model single or multiple choices](/docs/kits/field-kit/basic-fields/toggle-group) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare radio](/docs/kits/field-kit/basic-fields/radio).
+
 **Install:** [Form Kit + field-toggle-group](#installation) · [Project setup](/docs/installation)
 
 ## Segmented choice preview
@@ -16,7 +18,7 @@ Submit the unselected state, pick a density and submit. Reset returns null. All 
 
 <FormFieldPreview family="segmented" />
 
-### Value contract
+### Single-value contract
 
 Editable string ID or null; schema rejects incomplete selection. Segmented item buttons do not submit the form.
 
@@ -52,7 +54,7 @@ Submit without choices, choose one or more decorations and submit. Reset restore
 
 <FormFieldPreview family="toggle-group" />
 
-### Value contract
+### Multiple-value contract
 
 Editable and submitted array of string IDs. Use the group controller ref for focus recovery. Wrap and keyboard behavior are provided by the existing Field Kit control.
 

@@ -271,7 +271,7 @@
   },
   {
     "url": "/docs/blocks",
-    "title": "Blocks",
+    "title": "Block integration",
     "description": "Ready-to-use forms that compose Field Kit and Form Kit.",
     "context": "Documentation",
     "sections": [
@@ -279,7 +279,8 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Blocks are complete, source-owned compositions built from reusable Feature Kit controls. Each block has an interactive JSX preview, a second object-based ConfiguredForm example, validation, submission states, and an installable JSX block registry entry. The object-based version is reference code that uses the optional configuration adapter; see Form configuration. Keep your application's provider, session, access control, and persistence logic separate."
+          "Blocks are complete, source-owned compositions built from reusable Feature Kit controls. Each block has an interactive JSX preview, a second object-based ConfiguredForm example, validation, submission states, and an installable JSX block registry entry. The object-based version is reference code that uses the optional configuration adapter; see Form configuration. Keep your application's provider, session, access control, and persistence logic separate.",
+          "Browse the block gallery to select an example visually. Use this guide for integration, workspace dependencies, and the installable JSX registry entry."
         ]
       },
       {
@@ -460,6 +461,7 @@
         "anchor": "",
         "paragraphs": [
           "A sign-in form that collects credentials and delegates authentication to your application. It never creates a session by itself.",
+          "Choose the right layer: Use native Input for raw password masking, TextField for shared field state and PasswordField when users need reveal. This block adds the complete form interaction; it does not implement authentication.",
           "Install: block-sign-in (JSX) · Project setup"
         ]
       },
@@ -1026,7 +1028,8 @@
         "anchor": "",
         "paragraphs": [
           "Availability: Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.",
-          "Use a checkbox for an independent selection. A set of checkboxes may share the same name but requires application-level array state and minimum/maximum validation. CheckboxGroupField provides this composition. The stock checkbox's indeterminate presentation is not a third data value unless the application models it explicitly."
+          "Use a checkbox for an independent selection. A set of checkboxes may share the same name but requires application-level array state and minimum/maximum validation. CheckboxGroupField provides this composition. The stock checkbox's indeterminate presentation is not a third data value unless the application models it explicitly.",
+          "Choose the right layer: Use this primitive for raw UI behavior; choose CheckboxField exposes a boolean and shared feedback (form binding); CheckboxGroupField coordinates a set of selected IDs (form binding) when you need a reusable value contract or form lifecycle."
         ]
       },
       {
@@ -1082,7 +1085,8 @@
         "anchor": "",
         "paragraphs": [
           "Availability: Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.",
-          "Combobox provides type-to-search interaction and selection semantics. It does not supply domain-specific loading, remote query cancellation, keyword search, grouping conventions or selected-ID recovery. Field Kit's search adapter handles common option behavior and lets the owner supply data. Use the native installed component, not an unrelated Command or Popover substitute."
+          "Combobox provides type-to-search interaction and selection semantics. It does not supply domain-specific loading, remote query cancellation, keyword search, grouping conventions or selected-ID recovery. Field Kit's search adapter handles common option behavior and lets the owner supply data. Use the native installed component, not an unrelated Command or Popover substitute.",
+          "Choose the right layer: Use this primitive for raw UI behavior; choose Searchable selection plugins keep stable single or multiple IDs (form binding) when you need a reusable value contract or form lifecycle."
         ]
       },
       {
@@ -1257,7 +1261,8 @@
         "anchor": "",
         "paragraphs": [
           "Availability: Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.",
-          "Input wraps the native input contract. It does not parse currency, normalize dates or decide how empty numeric values are represented. Field Kit adapters retain native behavior while exposing consistent value and state contracts. Use readOnly when the current value should remain inspectable and disabled when interaction is unavailable."
+          "Input wraps the native input contract. It does not parse currency, normalize dates or decide how empty numeric values are represented. Field Kit adapters retain native behavior while exposing consistent value and state contracts. Use readOnly when the current value should remain inspectable and disabled when interaction is unavailable.",
+          "Choose the right layer: Use this primitive for raw UI behavior; choose TextField adds shared value and feedback contracts (form binding); NumberField keeps an editable number or null (form binding); DateTimeField preserves local calendar strings (form binding); PasswordField adds a local accessible reveal action (form binding) when you need a reusable value contract or form lifecycle. Use the Sign in block for a complete credential form."
         ]
       },
       {
@@ -1315,7 +1320,8 @@
         "anchor": "",
         "paragraphs": [
           "Availability: Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.",
-          "A radio group exposes mutually exclusive options and supports movement within the group by keyboard. Keep group and individual labels, don't reuse display text as a database identifier, and forward focus to an enabled option in form error recovery. QuarterField uses the same primitive for its calendar quarter choices."
+          "A radio group exposes mutually exclusive options and supports movement within the group by keyboard. Keep group and individual labels, don't reuse display text as a database identifier, and forward focus to an enabled option in form error recovery. QuarterField uses the same primitive for its calendar quarter choices.",
+          "Choose the right layer: Use this primitive for raw UI behavior; choose RadioField exposes a nullable selected ID (form binding) when you need a reusable value contract or form lifecycle."
         ]
       },
       {
@@ -1372,7 +1378,8 @@
         "anchor": "",
         "paragraphs": [
           "Availability: Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.",
-          "Select is best when the option set is manageable without a search input. It does not fetch remote data or provide Field Kit error/empty state conventions. Pass consistent items and values, preserve keyboard interaction, and use a labelled trigger."
+          "Select is best when the option set is manageable without a search input. It does not fetch remote data or provide Field Kit error/empty state conventions. Pass consistent items and values, preserve keyboard interaction, and use a labelled trigger.",
+          "Choose the right layer: Use this primitive for raw UI behavior; choose SelectField owns one stable selected ID (form binding) when you need a reusable value contract or form lifecycle."
         ]
       },
       {
@@ -1491,7 +1498,8 @@
         "anchor": "",
         "paragraphs": [
           "Availability: Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.",
-          "A switch changes a persistent preference or mode; it does not perform the persistence itself. Keep the setting's label unchanged when toggled. Use a checkbox for selections that are part of a later submit operation if that meaning is clearer."
+          "A switch changes a persistent preference or mode; it does not perform the persistence itself. Keep the setting's label unchanged when toggled. Use a checkbox for selections that are part of a later submit operation if that meaning is clearer.",
+          "Choose the right layer: Use this primitive for raw UI behavior; choose SwitchField exposes a boolean preference (form binding) when you need a reusable value contract or form lifecycle."
         ]
       },
       {
@@ -1546,7 +1554,8 @@
         "anchor": "",
         "paragraphs": [
           "Availability: Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.",
-          "Textarea is a plain text control, not a rich text editor. The caller owns state, validation and persistence. The preview shows an explicit character limit and count; validate the accepted length separately at the application boundary."
+          "Textarea is a plain text control, not a rich text editor. The caller owns state, validation and persistence. The preview shows an explicit character limit and count; validate the accepted length separately at the application boundary.",
+          "Choose the right layer: Use this primitive for raw UI behavior; choose TextareaField coordinates text and shared field feedback (form binding) when you need a reusable value contract or form lifecycle."
         ]
       },
       {
@@ -1603,7 +1612,8 @@
         "anchor": "",
         "paragraphs": [
           "Availability: Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.",
-          "ToggleGroup is intended for pressed command or mode choices. It does not supply required-selection validation or a native form payload by itself. Field Kit's SegmentedField and ToggleGroupField adapt the primitive to nullable single values or array values and add the field state contract."
+          "ToggleGroup is intended for pressed command or mode choices. It does not supply required-selection validation or a native form payload by itself. Field Kit's SegmentedField and ToggleGroupField adapt the primitive to nullable single values or array values and add the field state contract.",
+          "Choose the right layer: Use this primitive for raw UI behavior; choose SegmentedField and ToggleGroupField model single or multiple choices (form binding) when you need a reusable value contract or form lifecycle."
         ]
       },
       {
@@ -1972,6 +1982,7 @@
         "anchor": "",
         "paragraphs": [
           "Use a checkbox group when more than one option can be selected and the choices should remain visible. It emits an array of stable option values. An empty selection is an empty array, not null.",
+          "Choose the right layer: Native Checkbox provides each binary interaction. CheckboxGroupField coordinates a set of selected IDs; Form Kit binding owns schema validation, submission and reset. Compare checkbox.",
           "Install: field-checkbox-group · Project setup"
         ]
       },
@@ -2054,6 +2065,7 @@
         "anchor": "",
         "paragraphs": [
           "Use a boolean value for an explicit choice. required marks a necessary selection and readOnly prevents changes without changing the displayed value.",
+          "Choose the right layer: Native Checkbox provides the binary interaction. CheckboxField exposes a boolean and shared feedback; Form Kit binding owns schema validation, submission and reset. Compare checkbox group.",
           "Install: field-checkbox · Project setup"
         ]
       },
@@ -2130,6 +2142,7 @@
         "anchor": "",
         "paragraphs": [
           "Use CodeField for a fixed-length digit sequence such as a short reference or verification code. It is intentionally a single native text input, so keyboard navigation, screen readers, paste and browser autofill don't need to coordinate separate digit boxes.",
+          "Choose the right layer: Native Input edits strings. CodeField preserves leading zeroes and constrained characters; Form Kit binding owns schema validation, submission and reset. Compare text.",
           "Install: field-code · Project setup"
         ]
       },
@@ -2197,6 +2210,7 @@
         "anchor": "",
         "paragraphs": [
           "ColorPaletteField selects one of a set of application-defined color tokens. It uses RadioField for selection, focus, keyboard interaction, labels and errors. The color swatch is decorative; every option has a readable text name.",
+          "Choose the right layer: Native Radio Group supplies exclusive choices. ColorPaletteField presents named application tokens; Form Kit binding owns schema validation, submission and reset. Compare radio.",
           "Install: field-color-palette · Project setup"
         ]
       },
@@ -2264,6 +2278,7 @@
         "anchor": "",
         "paragraphs": [
           "CurrencyField extends DecimalField when a draft also needs a clearly labeled monetary display. The input remains editable text; the formatted amount is shown separately and is never submitted as the field value.",
+          "Choose the right layer: Native Input edits a number-like string. CurrencyField preserves exact decimal values and localized currency display; Form Kit binding owns schema validation, submission and reset. Compare decimal.",
           "Install: field-currency · Project setup"
         ]
       },
@@ -2336,6 +2351,7 @@
         "anchor": "",
         "paragraphs": [
           "A date range is a pair of editable calendar dates. Use it when start and end belong to the same interval, while allowing the user to choose their own order of entry.",
+          "Choose the right layer: Native Input supplies each calendar date. DateRangeField combines two editable dates; Form Kit binding owns schema validation, submission and reset. Compare date time.",
           "Install: field-date-range · Project setup"
         ]
       },
@@ -2400,6 +2416,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the browser's date and time controls for a calendar date, a reporting month, a wall-clock time or an appointment in local time. Clearing the input yields null. The component never constructs a Date or converts the value to UTC.",
+          "Choose the right layer: Native Input supplies date and time editing. DateTimeField preserves local calendar strings; Form Kit binding owns schema validation, submission and reset. Compare date range.",
           "Install: field-date-time · Project setup"
         ]
       },
@@ -2500,6 +2517,7 @@
         "anchor": "",
         "paragraphs": [
           "Use DecimalField for a value that needs to keep its original editable text, including an unfinished decimal, negative sign, or trailing zero. This is a text input with a decimal keyboard hint, not a native number or a monetary calculator.",
+          "Choose the right layer: Native Input edits text. DecimalField preserves an exact decimal draft; Form Kit binding owns schema validation, submission and reset. Compare currency.",
           "Install: field-decimal · Project setup"
         ]
       },
@@ -2592,6 +2610,7 @@
         "anchor": "",
         "paragraphs": [
           "Use min, max and step to constrain the native numeric input. The empty value is null, not zero. Supply stricter business or financial validation in your consuming schema.",
+          "Choose the right layer: Native Input exposes number-input browser events. NumberField keeps an editable number or null; Form Kit binding owns schema validation, submission and reset. Compare decimal.",
           "Install: field-number · Project setup"
         ]
       },
@@ -2668,6 +2687,7 @@
         "anchor": "",
         "paragraphs": [
           "PasswordField is a small plugin built on TextField. The underlying input remains the same while the local visibility button changes its type. The value contract is still an editable string. It is not an authentication or validation service.",
+          "Choose the right layer: Native Input with type password masks a string; TextField password variant when masking alone is enough; use this plugin for reveal; Form Kit binding owns schema validation, submission and reset. For the complete credential form, Sign in block.",
           "Install: field-password · Project setup"
         ]
       },
@@ -2732,6 +2752,7 @@
         "anchor": "",
         "paragraphs": [
           "Use a quarter field when the selected period is one of the four calendar quarters of a year. The year and quarter are separately editable and reported as a single typed object.",
+          "Choose the right layer: Native Input supplies year entry and Radio Group supplies quarter selection. QuarterField models a year and Gregorian quarter; Form Kit binding owns schema validation, submission and reset. Compare date time.",
           "Install: field-quarter · Project setup"
         ]
       },
@@ -2797,6 +2818,7 @@
         "anchor": "",
         "paragraphs": [
           "Pass labelled options with unique string values and optional descriptions or disabled states. Use the radio group for a small, visible set of mutually exclusive choices.",
+          "Choose the right layer: Native Radio Group supplies exclusive choices. RadioField exposes a nullable selected ID; Form Kit binding owns schema validation, submission and reset. Compare toggle group.",
           "Install: field-radio · Project setup"
         ]
       },
@@ -2886,6 +2908,7 @@
         "anchor": "",
         "paragraphs": [
           "Use RangeField for a bounded, single numeric preference such as an intensity, percentage or level. It uses a native range control, with no extra slider dependency or custom keyboard handling.",
+          "Choose the right layer: Native Input exposes browser range behavior. RangeField provides a bounded numeric value; Form Kit binding owns schema validation, submission and reset. Compare number.",
           "Install: field-range · Project setup"
         ]
       },
@@ -2952,6 +2975,7 @@
         "anchor": "",
         "paragraphs": [
           "Use searchable selection when a list is too large for an ordinary select, labels need context, or users should discover choices by typing. SearchableSelectField stores a single stable identifier or null; SearchableMultiSelectField stores an array of identifiers. Neither depends on Form Kit.",
+          "Choose the right layer: Native Combobox owns search and popup interaction. Searchable selection plugins keep stable single or multiple IDs; Form Kit binding owns schema validation, submission and reset. Compare select.",
           "Install: field-searchable-select · Project setup"
         ]
       },
@@ -3057,6 +3081,7 @@
         "anchor": "",
         "paragraphs": [
           "Pass options containing value, label, and optional description or disabled. Handle remote fetching outside the field; pass loading, optionsError and emptyMessage as needed.",
+          "Choose the right layer: Native Select provides the choice trigger. SelectField owns one stable selected ID; Form Kit binding owns schema validation, submission and reset. Compare searchable select.",
           "Install: field-select · Project setup"
         ]
       },
@@ -3137,6 +3162,7 @@
         "anchor": "",
         "paragraphs": [
           "SlugField builds on TextField and retains its string value contract. It does not generate routes, guarantee uniqueness or change a draft automatically while typing. Turn on blur normalization only for an application that deliberately uses ASCII path segments.",
+          "Choose the right layer: Native Input edits a string. SlugField optionally normalizes an editable path segment; Form Kit binding owns schema validation, submission and reset. Compare text.",
           "Install: field-slug · Project setup"
         ]
       },
@@ -3209,6 +3235,7 @@
         "anchor": "",
         "paragraphs": [
           "Use this for immediate on/off preferences. The component reports a boolean change; the consuming application decides whether to save it immediately.",
+          "Choose the right layer: Native Switch provides the toggle interaction. SwitchField exposes a boolean preference; Form Kit binding owns schema validation, submission and reset. Compare checkbox.",
           "Install: field-switch · Project setup"
         ]
       },
@@ -3286,6 +3313,7 @@
         "anchor": "",
         "paragraphs": [
           "Use type to select text, email, password, search, tel or url. Values stay as strings, including phone numbers and leading zeroes. Pass autoComplete, inputMode and maxLength where appropriate.",
+          "Choose the right layer: Native Input controls browser text/keyboard behavior; use TextField for shared field state; Form Kit binding owns schema validation, submission and reset. For an accessible reveal toggle, PasswordField; for authentication, Sign in block.",
           "Install: field-text · Project setup"
         ]
       },
@@ -3398,6 +3426,7 @@
         "anchor": "",
         "paragraphs": [
           "Set rows to choose the initial height and maxLength for an input limit. The value remains a string, including line breaks.",
+          "Choose the right layer: Native Textarea owns ordinary multiline input. TextareaField coordinates text and shared field feedback; Form Kit binding owns schema validation, submission and reset.",
           "Install: field-textarea · Project setup"
         ]
       },
@@ -3475,6 +3504,7 @@
         "anchor": "",
         "paragraphs": [
           "A segmented control is useful when a small set of alternatives should remain visible. Use a toggle group when independent options can be combined. Both controls share the same local shadcn Toggle Group primitive and are installed together.",
+          "Choose the right layer: Native Toggle Group provides pressed options. SegmentedField and ToggleGroupField model single or multiple choices; Form Kit binding owns schema validation, submission and reset. Compare radio.",
           "Install: field-toggle-group · Project setup"
         ]
       },
@@ -3735,7 +3765,8 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Field Kit adds reusable behavior to the shadcn controls already in your project. A field manages one editable value, accessible states, labels and feedback. It is not a form engine or styling framework."
+          "Field Kit adds reusable behavior to the shadcn controls already in your project. A field manages one editable value, accessible states, labels and feedback. It is not a form engine or styling framework.",
+          "Jump to: Installation · Field contract · Field plugins · Configuration · Localization · Integration"
         ]
       },
       {
@@ -4868,6 +4899,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit checkbox group control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Checkbox provides each binary interaction; CheckboxGroupField coordinates a set of selected IDs if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare checkbox.",
           "Install: Form Kit + field-checkbox-group · Project setup"
         ]
       },
@@ -4938,7 +4970,7 @@
   },
   {
     "url": "/docs/kits/form-kit/fields/checkbox",
-    "title": "Checkbox",
+    "title": "Checkbox binding",
     "description": "Bind checkbox to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
     "sections": [
@@ -4947,6 +4979,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit checkbox control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Checkbox provides the binary interaction; CheckboxField exposes a boolean and shared feedback if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare checkbox group.",
           "Install: Form Kit + field-checkbox · Project setup"
         ]
       },
@@ -5023,6 +5056,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit code control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Input edits strings; CodeField preserves leading zeroes and constrained characters if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare text.",
           "Install: Form Kit + field-code · Project setup"
         ]
       },
@@ -5100,6 +5134,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit date range control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Input supplies each calendar date; DateRangeField combines two editable dates if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare date time.",
           "Install: Form Kit + field-date-range · Project setup"
         ]
       },
@@ -5181,6 +5216,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit date and time control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Input supplies date and time editing; DateTimeField preserves local calendar strings if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare date range.",
           "Install: Form Kit + field-date-time · Project setup"
         ]
       },
@@ -5257,6 +5293,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit decimal control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Input edits text; DecimalField preserves an exact decimal draft if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare currency.",
           "Install: Form Kit + field-decimal · Project setup"
         ]
       },
@@ -5386,6 +5423,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit number control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Input exposes number-input browser events; NumberField keeps an editable number or null if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare decimal.",
           "Install: Form Kit + field-number · Project setup"
         ]
       },
@@ -5464,6 +5502,7 @@
         "anchor": "",
         "paragraphs": [
           "Each of these optional controls builds on an existing field family. The Form Kit lifecycle and Controller bindings stay the same. Install only the plugins you actually use; these can also be used in standalone fields.",
+          "Choose the right layer: Password with reveal, slug normalization, exact currency and named color palette are separately installed plugins. Use their standalone guides for value ownership without a form; use this binding for submission and reset. The Sign in block is a complete credential form.",
           "Install: Form Kit + the optional plugins · Project setup"
         ]
       },
@@ -5557,6 +5596,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit quarter control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Input supplies year entry and Radio Group supplies quarter selection; QuarterField models a year and Gregorian quarter if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare date time.",
           "Install: Form Kit + field-quarter · Project setup"
         ]
       },
@@ -5638,6 +5678,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit radio group control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Radio Group supplies exclusive choices; RadioField exposes a nullable selected ID if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare toggle group.",
           "Install: Form Kit + field-radio · Project setup"
         ]
       },
@@ -5717,6 +5758,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit range control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Input exposes browser range behavior; RangeField provides a bounded numeric value if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare number.",
           "Install: Form Kit + field-range · Project setup"
         ]
       },
@@ -5794,6 +5836,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit searchable selections control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Combobox owns search and popup interaction; Searchable selection plugins keep stable single or multiple IDs if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare select.",
           "Install: Form Kit + field-searchable-select · Project setup"
         ]
       },
@@ -5806,8 +5849,8 @@
         ]
       },
       {
-        "title": "Value contract",
-        "anchor": "value-contract",
+        "title": "Single-value contract",
+        "anchor": "single-value-contract",
         "paragraphs": [
           "Editable option ID or null; search text is internal to the control. The schema is independent of local or remote filtering.",
           "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
@@ -5838,8 +5881,8 @@
         ]
       },
       {
-        "title": "Value contract",
-        "anchor": "value-contract-1",
+        "title": "Multiple-value contract",
+        "anchor": "multiple-value-contract",
         "paragraphs": [
           "Editable and submitted array of option IDs. Only selected IDs enter form state; query and popup state belong to the shared Field Kit control.",
           "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
@@ -5893,6 +5936,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit select control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Select provides the choice trigger; SelectField owns one stable selected ID if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare searchable select.",
           "Install: Form Kit + field-select · Project setup"
         ]
       },
@@ -5971,6 +6015,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit switch control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Switch provides the toggle interaction; SwitchField exposes a boolean preference if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare checkbox.",
           "Install: Form Kit + field-switch · Project setup"
         ]
       },
@@ -6047,6 +6092,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit text control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Input controls browser text/keyboard behavior; TextField adds shared value and feedback contracts if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare password.",
           "Install: Form Kit + field-text · Project setup"
         ]
       },
@@ -6124,6 +6170,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit textarea control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Textarea owns ordinary multiline input; TextareaField coordinates text and shared field feedback if you only need an editable standalone control; use this binding for schema validation, submission and reset.",
           "Install: Form Kit + field-textarea · Project setup"
         ]
       },
@@ -6203,6 +6250,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit segmented and toggle groups control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Choose the right layer: Native Toggle Group provides pressed options; SegmentedField and ToggleGroupField model single or multiple choices if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare radio.",
           "Install: Form Kit + field-toggle-group · Project setup"
         ]
       },
@@ -6215,8 +6263,8 @@
         ]
       },
       {
-        "title": "Value contract",
-        "anchor": "value-contract",
+        "title": "Single-value contract",
+        "anchor": "single-value-contract",
         "paragraphs": [
           "Editable string ID or null; schema rejects incomplete selection. Segmented item buttons do not submit the form.",
           "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
@@ -6247,8 +6295,8 @@
         ]
       },
       {
-        "title": "Value contract",
-        "anchor": "value-contract-1",
+        "title": "Multiple-value contract",
+        "anchor": "multiple-value-contract",
         "paragraphs": [
           "Editable and submitted array of string IDs. Use the group controller ref for focus recovery. Wrap and keyboard behavior are provided by the existing Field Kit control.",
           "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
@@ -6301,7 +6349,8 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Form Kit coordinates validation and submission with React Hook Form and Zod. It works with ordinary shadcn inputs, custom controls and optional Field Kit controls. The same lifecycle supports a small profile editor, a settings form or a multi-step workflow."
+          "Form Kit coordinates validation and submission with React Hook Form and Zod. It works with ordinary shadcn inputs, custom controls and optional Field Kit controls. The same lifecycle supports a small profile editor, a settings form or a multi-step workflow.",
+          "Jump to: Installation · Field bindings · Layout · Configuration · Localization · Workflow examples · API"
         ]
       },
       {
