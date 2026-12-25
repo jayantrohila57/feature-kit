@@ -14,8 +14,8 @@ Define a schema, defaults and one mutation. Return only after the real mutation 
 "use client";
 
 import { z } from "zod";
-import { FormKit } from "@/features/form-kit";
-import { TextField } from "@/features/field-kit/fields/field-text";
+import { FormKit } from "@/src/features/form-kit";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Enter a project name."),
@@ -75,7 +75,7 @@ The example accepts an injected async mutation and leaves navigation, notificati
 Use an adapter to translate structured application error codes into safe field or form messages. Do not display raw exceptions, headers, internal database errors, tokens or stack traces.
 
 ```tsx
-import type { FormKitServerErrors } from "@/features/form-kit";
+import type { FormKitServerErrors } from "@/src/features/form-kit";
 
 class ProjectConflict extends Error {}
 

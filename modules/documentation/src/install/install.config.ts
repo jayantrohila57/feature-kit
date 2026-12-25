@@ -23,7 +23,7 @@ export const installLayouts = {
     label: "Monorepo",
     source: "features/<kit>/src/",
     dependencies: "features/<kit>/package.json",
-    ui: "Feature-local UI aliases (self-contained workspace)",
+    ui: "Package-qualified feature-local UI aliases",
     context: "Prepare the feature workspace, then run its commands from that workspace.",
   },
 } satisfies Record<
@@ -53,8 +53,8 @@ export function getAgentGuidance(
     `Intended source location: ${selected.source} (adapt it to the actual project aliases and folders).`,
     `Declare dependencies in ${selected.dependencies}. Use the existing Base UI-compatible shadcn components; do not overwrite UI customizations.`,
     layout === "monorepo"
-      ? "Confirm each feature's components.json resolves its own local components and UI aliases before running the CLI."
-      : "Keep the app's existing components.json and source directory.",
+      ? "Configure package-qualified aliases in each feature's components.json, use TypeScript Bundler resolution and expose its source exports. Run the CLI from that feature, then add it as an app workspace dependency and ensure Tailwind scans it."
+      : "Keep the app's existing components.json and source directory. Default root aliases import from @/src/features; source-root aliases import from @/features.",
     `Register the namespace using: ${getRegistryCommand(manager)}`,
     itemName
       ? `Install only the requested registry item: ${getInstallCommand(manager, itemName)}. Review its declared dependencies and files before applying.`
@@ -112,9 +112,11 @@ export function getBuilderOutput({
     "Confirm it has a Base UI-compatible shadcn components.json and valid aliases. Preserve its theme and UI components. Do not initialize or replace a working design system.",
     ...(layout === "monorepo"
       ? [
-          "Ensure the feature workspace is declared in the workspace configuration and has its own package.json and components.json. Resolve both components and UI aliases locally so the shadcn CLI places source and dependencies in that workspace. Install different kits separately.",
+          "Ensure the feature workspace is declared in the workspace configuration and has its own package.json and components.json. Use package-qualified feature-local components and UI aliases, Bundler resolution, local CSS and utility paths. Install different kits separately, expose their source exports, register workspace dependencies, and configure the consuming app's Tailwind source scan and transpilePackages as needed.",
         ]
-      : ["Keep the installed source and dependencies inside the selected application."]),
+      : [
+          "Keep source and dependencies inside the selected application. Use @/src/features for a root alias or @/features for a source-root alias.",
+        ]),
     `Register the Feature Kit namespace: ${setup}`,
     ...(preview && install
       ? [

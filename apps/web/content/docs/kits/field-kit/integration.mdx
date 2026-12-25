@@ -13,9 +13,9 @@ A filter bar is usually not a submit form. Use a controlled group for immediate 
 ```tsx
 "use client";
 
-import { FieldKit, useFieldKit } from "@/features/field-kit/field-kit";
-import { TextField } from "@/features/field-kit/fields/field-text";
-import { SwitchField } from "@/features/field-kit/fields/field-switch";
+import { FieldKit, useFieldKit } from "@/src/features/field-kit/field-kit";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
+import { SwitchField } from "@/src/features/field-kit/fields/field-switch";
 
 export function ProjectFilters() {
   const filters = useFieldKit({ defaultValues: { query: "", active: false } });

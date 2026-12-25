@@ -110,8 +110,21 @@ export async function buildRegistry({ root = ROOT, mode = "build" } = {}) {
     const names = registry.items.map((item) => `${item.name}.json`);
     const outputs = new Map([["registry.json", catalogJson]]);
     for (const name of names) {
-      const payload = await fs.readFile(path.join(staging, name), "utf8");
-      outputs.set(name, `${JSON.stringify(JSON.parse(payload), null, 2)}\n`);
+      const payload = JSON.parse(await fs.readFile(path.join(staging, name), "utf8"));
+      // Native shadcn deliberately copies registry:file and registry:item without
+      // alias transformation. Reject raw payloads containing canonical UI imports.
+      for (const file of payload.files ?? []) {
+        if (
+          (file.type === "registry:file" || file.type === "registry:item") &&
+          typeof file.content === "string" &&
+          /from\s+["']@\/components\/ui\//.test(file.content)
+        ) {
+          throw new Error(
+            `Alias-dependent source must use a transformable registry type: ${name}:${file.path}`,
+          );
+        }
+      }
+      outputs.set(name, `${JSON.stringify(payload, null, 2)}\n`);
     }
 
     if (mode !== "validate") {

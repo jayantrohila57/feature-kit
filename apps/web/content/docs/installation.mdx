@@ -33,92 +33,145 @@ Each registry entry declares the dependencies and runtime constraints for that c
 
 ## Single application
 
-A standalone project owns both its UI primitives and its installed features. Install from the application root using its existing shadcn aliases.
+A standalone project owns both its UI primitives and installed features. Run the CLI from the application root, using its existing Base UI shadcn aliases.
+
+The official default Next.js template uses a root-level app and components directory. To create a fresh consumer for development:
+
+```bash
+pnpm dlx shadcn@latest init --defaults --no-monorepo --name my-app --yes
+```
+
+The current target structure is:
 
 ```text
-src/
-  components/
-    ui/          # Existing shadcn primitives
-  features/
-    <kit>/       # Installed reusable source
-  app/           # Next.js routes, if applicable
+app/                 # Default Next.js routes
+components/ui/       # Existing shadcn primitives
+src/features/
+  field-kit/
+  form-kit/
 package.json
 components.json
 ```
 
-Use the existing project configuration. Review the registry's file targets before installation; if your source layout differs from the target layout, resolve that difference rather than silently moving files or replacing UI components.
+The registry installs kit source beneath src/features regardless of the UI directory. With the default root alias (`@/*` maps to `./*`), import a full kit from `@/src/features/field-kit`. If the project already uses a source-directory alias (`@/*` maps to `./src/*`), the import is `@/features/field-kit`. Partial installs do not create the full kit barrel; import the selected file directly.
+
+Do not change the application's existing UI aliases to fit a documentation example. The CLI rewrites the kit's component imports to match its configured UI alias.
 
 ## Monorepo
 
-Keep reusable features separate from application routes and business modules. For the native CLI installation, prepare a self-contained feature workspace with local UI, component, utility and CSS paths. This keeps the installed source and npm dependencies in the intended feature.
+Create an official Base UI monorepo for a fresh consumer (or use an existing workspace):
+
+```bash
+pnpm dlx shadcn@latest init --template next --base base --preset nova --monorepo --name my-monorepo --yes
+```
+
+Keep reusable features separate from app routes and the shared UI workspace. Install each kit from its own feature workspace, with its own manifest, local primitives and public exports.
 
 ```text
-apps/
-  web/
-packages/
-  ui/
+apps/web/
+packages/ui/
 features/
-  <kit>/
+  field-kit/
     package.json
     components.json
+    tsconfig.json
     src/
-      components/
-        ui/
-      lib/
-        utils.ts
-      styles/
-        globals.css
+      components/ui/
+      lib/utils.ts
+      styles/globals.css
       index.ts
-modules/
+  form-kit/
+    # Same package structure, separate dependencies and UI
 pnpm-workspace.yaml
 ```
 
 <Steps>
-  <Step title="Register the workspace">
+  <Step title="Register the feature workspaces">
 
-  Confirm the workspace configuration includes the feature directory.
+  Add `features/*` to the existing package manager workspace configuration, alongside apps and packages. Each feature must have its own package.json, React dependencies and TypeScript configuration.
 
   </Step>
-  <Step title="Prepare the feature package">
+  <Step title="Configure the feature's own aliases">
 
-  Create its package manifest and shadcn configuration with local aliases in the feature workspace. Configure TypeScript so `@/*` resolves to its own `src/*`.
-
-  In its `components.json`, ensure the relevant paths resolve locally:
+  Use package-qualified aliases that point to files in the feature's own source directory. Unlike a generic @ alias, these also work when the app compiles the feature's TypeScript source. A Field Kit example:
 
   ```json
   {
     "aliases": {
-      "components": "@/components",
-      "ui": "@/components/ui",
-      "utils": "@/lib/utils",
-      "lib": "@/lib",
-      "hooks": "@/hooks"
+      "components": "@workspace/field-kit/components",
+      "ui": "@workspace/field-kit/components/ui",
+      "utils": "@workspace/field-kit/lib/utils",
+      "lib": "@workspace/field-kit/lib",
+      "hooks": "@workspace/field-kit/hooks"
     }
   }
   ```
 
-  Keep the configured Tailwind CSS path local to the workspace, too. These are the relevant alias settings; preserve the rest of the shadcn configuration.
+  For Form Kit, use the corresponding package name. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset.
 
   </Step>
-  <Step title="Select the monorepo variant">
+  <Step title="Configure TypeScript and source exports">
 
-  Run the installation command from the intended feature workspace.
+  For unbuilt source consumed by a bundler, use moduleResolution Bundler and module ESNext (the default shadcn React-library base config may use NodeNext). Resolve the package-qualified paths within the feature:
+
+  ```json
+  {
+    "compilerOptions": {
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
+      "noEmit": true,
+      "paths": {
+        "@workspace/field-kit/*": ["./src/*"]
+      }
+    }
+  }
+  ```
+
+  Declare the package exports in its package.json. This example assumes the full Field Kit is installed and owns its shadcn primitives:
+
+  ```json
+  {
+    "name": "@workspace/field-kit",
+    "private": true,
+    "type": "module",
+    "exports": {
+      ".": "./src/index.ts",
+      "./components/*": "./src/components/*.tsx",
+      "./lib/*": "./src/lib/*.ts",
+      "./hooks/*": "./src/hooks/*.ts"
+    }
+  }
+  ```
 
   </Step>
-  <Step title="Review the changes">
+  <Step title="Register and install from the feature workspace">
 
-  Inspect the generated source, feature package manifest, local UI files and lockfile before committing.
+  Register the Feature Kit namespace in each selected package, not only in apps/web. Choose the workspace entry, preview, then install it separately in the appropriate workspace. The CLI resolves dependencies and rewrites component imports without moving the package's source out of its explicit target.
+
+  </Step>
+  <Step title="Consume the feature from your web application">
+
+  Add the installed feature package as an application workspace dependency (for pnpm, workspace:*). Import its public API using the package name, for example:
+
+  ```tsx
+  import { TextField } from "@workspace/field-kit";
+  import { FormKit } from "@workspace/form-kit";
+  ```
+
+  Configure Next.js transpilePackages for the feature packages when consuming source. Ensure Tailwind scans `features/**/*.{ts,tsx}` from the actual stylesheet location (for the default shared stylesheet `packages/ui/src/styles/globals.css`, use `@source "../../../../features/**/*.{ts,tsx}";`). Keep the shared theme in the app; there is no need to import multiple global themes.
+
+  Run typecheck in the features and in the consuming app, then build the app itself.
 
   </Step>
 </Steps>
 
-<DocsCallout variant="important" title="Use local aliases during installation">
+<DocsCallout variant="important" title="Use feature-qualified local aliases">
 
-The native shadcn CLI resolves file placement and package dependencies using the selected workspace's aliases. Pointing `components` or `ui` at a shared UI package can send installation changes there instead. Install with self-contained local aliases first. If you want to share UI afterward, connect the shared design system manually and verify the imports.
+The native shadcn CLI uses the selected workspace's aliases to determine file and dependency placement. Running the workspace variant from apps/web in the official monorepo would put feature source in the app and primitives in packages/ui. Instead install from features/field-kit or features/form-kit. Keep package-qualified aliases and validate the actual app build; a feature-only typecheck does not prove cross-package import resolution.
 
 </DocsCallout>
 
-The application imports the feature's public exports through its workspace dependency. For more on the underlying setup, see the [shadcn monorepo guide](https://ui.shadcn.com/docs/monorepo).
+The [shadcn monorepo guide](https://ui.shadcn.com/docs/monorepo) explains the underlying workspace behavior.
 
 ## Registry
 

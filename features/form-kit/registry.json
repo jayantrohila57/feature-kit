@@ -26,7 +26,7 @@
         },
         {
           "path": "src/form-kit.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/form-kit/form-kit.tsx"
         }
       ],
@@ -62,7 +62,7 @@
         },
         {
           "path": "src/form-kit.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/form-kit.tsx"
         }
       ],

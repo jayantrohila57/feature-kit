@@ -25,4 +25,4 @@ Field Kit core and the seven current basic fields, plus Form Kit's schema, conte
 
 ## Next release gate
 
-Use a real product integration in both installation layouts and verify the application's own schema, permissions, API errors, keyboard workflows, responsiveness, update review and rollback. Do not claim enterprise certification merely because the reusable source builds successfully.
+A fresh official shadcn standalone and monorepo consumer now pass CLI installation, typechecks, app production builds and real browser validation, local conflict/retry, populated submission and reset. The monorepo test exposed raw registry:file component aliases and was corrected through transformable component payloads. Package-qualified aliases and Bundler resolution are required when an application consumes source packages. A real domain integration still needs to verify its own schema, permissions, API errors, keyboard workflows, responsiveness, update review and rollback. Do not claim enterprise certification merely because the reusable source builds successfully.
