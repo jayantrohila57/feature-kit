@@ -104,7 +104,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="site-container content-space flex min-w-0 items-start justify-center border-t border-border md:border-s md:border-t-0">
+          <div className="site-container content-space plotter-grid flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
             <FeatureCompositionIllustration />
           </div>
         </div>
@@ -120,14 +120,14 @@ export default function HomePage() {
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="principles-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
-          <div className="site-container content-space order-2 flex min-w-0 items-start justify-center border-t border-border md:order-1 md:border-t-0">
+          <div className="site-container content-space plotter-grid order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <OwnershipIllustration />
           </div>
           <div className="site-container content-space order-1 min-w-0 space-y-5 md:order-2 md:border-s md:border-border">
             <SectionLabel number="02">The principle</SectionLabel>
             <h2
               id="principles-title"
-              className="font-serif text-3xl font-normal leading-tight tracking-normal sm:text-4xl lg:text-5xl"
+              className="font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Reusable by design.
               <br />
@@ -164,7 +164,7 @@ export default function HomePage() {
             <SectionLabel number="03">Installation model</SectionLabel>
             <h2
               id="setup-title"
-              className="font-serif text-3xl font-normal leading-tight tracking-normal sm:text-4xl lg:text-5xl"
+              className="font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               One feature.
               <br />
@@ -212,7 +212,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="site-container content-space flex min-w-0 items-start justify-center border-t border-border md:border-s md:border-t-0">
+          <div className="site-container content-space plotter-grid flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
             <InstallationIllustration />
           </div>
         </div>
@@ -220,14 +220,14 @@ export default function HomePage() {
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="registry-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
-          <div className="site-container content-space order-2 flex min-w-0 items-start justify-center border-t border-border md:order-1 md:border-t-0">
+          <div className="site-container content-space plotter-grid order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <RegistryIllustration />
           </div>
           <div className="site-container content-space order-1 min-w-0 space-y-6 md:order-2 md:border-s md:border-border">
             <SectionLabel number="04">Developer workflow</SectionLabel>
             <h2
               id="registry-title"
-              className="font-serif text-3xl font-normal leading-tight tracking-normal sm:text-4xl lg:text-5xl"
+              className="font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               From documentation
               <br />
