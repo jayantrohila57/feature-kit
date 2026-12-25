@@ -1,0 +1,71 @@
+---
+title: Decimal and currency
+description: Editable decimal strings, explicit locale separators, optional currency labels and exact parsing without floating-point conversion.
+icon: CircleDollarSign
+---
+
+Use DecimalField for a value that needs to keep its original editable text, including an unfinished decimal, negative sign, or trailing zero. This is a text input with a decimal keyboard hint, not a native number or a monetary calculator.
+
+## Preview
+
+<DecimalFieldPreview />
+
+## Installation
+
+<RegistryCards names={["field-decimal"]} />
+
+Install the field individually or as part of Field Kit; the core and shadcn Input are included automatically.
+
+## Value and parsing
+
+The editable value remains a string. It is never rounded, grouped, reformatted on blur, or converted into a JavaScript number. The parser uses the locale's decimal separator and ASCII digits; it deliberately rejects grouping separators, currency symbols and exponent notation to avoid ambiguous amounts. An explicit locale defaults to en-US rather than browser locale. A consuming app can localize numeral scripts or financial formatting separately.
+
+Use the pure parser at the domain or schema boundary:
+
+```ts
+import { parseDecimalInput } from "@/src/features/field-kit/fields/field-decimal";
+
+// { status: "valid", decimal: "12.50" }
+const parsed = parseDecimalInput("12,50", {
+  locale: "de-DE",
+  maxFractionDigits: 2,
+  allowNegative: false,
+});
+```
+
+| Draft (de-DE) | Result | Meaning |
+| --- | --- | --- |
+| "" | empty | No amount, distinct from zero. |
+| "12," | incomplete | Editing in progress; don't silently discard it. |
+| "00012,50" | valid: 12.50 | Canonical decimal string with significant fractional zeros. |
+| ",5" | valid: 0.5 | Leading decimal separator accepted. |
+| "12.50" | invalid: syntax | Wrong separator for this locale. |
+| "12,345" | invalid: fraction | Exceeds the example two-digit fraction policy. |
+| "-1,50" | invalid: negative | Negative values disallowed by the example policy. |
+
+<DocsCallout variant="warning" title="Money is not a float">
+  The parser never imposes currency precision or exchange rates. Set fraction limits through an explicit domain schema, validate again on the server, and use an exact decimal or minor-unit representation for financial arithmetic.
+</DocsCallout>
+
+## API reference
+
+All common [field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| locale | string | en-US | Explicit locale for the decimal separator and placeholder. |
+| currency | string | None | Displayed currency code in the field label; no currency conversion. |
+| placeholder | string | Locale-aware suggestion | Optional empty-state hint. |
+| value | string | Uncontrolled | Current raw draft. |
+| defaultValue | string | Empty | Initial uncontrolled draft. |
+| onValueChange | (value: string) => void | None | Reports raw edits, including incomplete and invalid strings. |
+| ref | Ref of HTMLInputElement | None | Native input focus and selection. |
+
+The exported parseDecimalInput function accepts a draft and optional DecimalParseOptions. It returns a discriminated result: empty, incomplete, invalid with reason, or valid with the canonical decimal string. getDecimalSeparator(locale) gives the display separator when another part of the UI needs it.
+
+## Edge cases
+
+- Preserve empty, incomplete and invalid states until the user's next edit; only submit accepted canonical values.
+- Keep the configured locale stable as the user types. If a user explicitly changes locale, decide how to convert the accepted value instead of reinterpreting the same draft.
+- Validate magnitude, allowed sign, fraction precision and server-side domain rules outside Field Kit.
+- Use [NumberField](/docs/kits/field-kit/basic-fields/number) when native numeric semantics are sufficient.

@@ -1,0 +1,67 @@
+---
+title: Numeric code
+description: Single accessible text input for fixed-length digits, including leading zeros and typed or pasted sample codes.
+icon: Hash
+---
+
+Use CodeField for a fixed-length digit sequence such as a short reference or verification code. It is intentionally a single native text input, so keyboard navigation, screen readers, paste and browser autofill don't need to coordinate separate digit boxes.
+
+## Preview
+
+<CodeFieldPreview />
+
+## Installation
+
+<RegistryCards names={["field-code"]} />
+
+Install independently or as part of Field Kit. The shared core and shadcn Input are included automatically.
+
+## Behavior and validation
+
+- A code is a string, never a number. Leading zeroes are significant.
+- User edits keep only ASCII digits and truncate to the configured length; pasted whitespace or hyphens are discarded.
+- The component does not submit on completion, check code validity, generate one-time codes, send messages, or communicate with any service.
+- A native pattern describes the exact length; validate the final value in the consuming schema and on the server.
+- If you use it for a genuine verification flow, use autoComplete="one-time-code" intentionally and do not display, log, or persist the entered value outside that flow.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { CodeField } from "@/src/features/field-kit/fields/field-code";
+
+export function Example() {
+  const [reference, setReference] = useState("");
+
+  return (
+    <CodeField
+      label="Six-digit reference"
+      length={6}
+      value={reference}
+      onValueChange={setReference}
+      autoComplete="off"
+      required
+    />
+  );
+}
+```
+
+## API reference
+
+All common [field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| length | Integer from 1 to 32 | 6 | Maximum emitted digits and exact native pattern length. |
+| autoComplete | off or one-time-code | off | Opt in to platform one-time-code autofill where appropriate. |
+| placeholder | string | Repeated zeros | Optional input hint. |
+| value | string | Uncontrolled | Controlled digit sequence. |
+| defaultValue | string | Empty | Initial uncontrolled draft. |
+| onValueChange | (value: string) => void | None | Reports the edited digits. |
+| ref | Ref of HTMLInputElement | None | Native input focus. |
+
+## Edge cases
+
+Use dummy data in documentation and development previews. Test leading zeroes, a deleted digit, too many pasted digits, incomplete values and disabled/read-only behavior. A controlled value must come from trusted, validated state; the component normalizes user edits but does not replace application-level validation.

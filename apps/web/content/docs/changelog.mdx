@@ -36,3 +36,18 @@ This changelog records completed development milestones. It does not imply that 
 - Scaffolding with the official default standalone and monorepo templates, individual field installs, and full kit installs verified using the native CLI.
 - Corrected component registry types so shadcn rewrites the installed UI imports for package-qualified monorepo aliases without changing target files.
 - Verified both real consumer builds and interactive workflows; documented actual default alias paths and monorepo source-package setup.
+
+### Expanded field and form cases
+
+- Added independently installable date/time and checkbox-group fields, with both registry layouts, for nine Field Kit controls and 24 registry entries overall.
+- Added text-input variants and a cross-kit example that validates a local date and multiple selected identifiers without timezone conversion.
+- Added live Form Kit examples for conditional fields, repeatable rows, duplicate validation, edit-record dirty state, explicit refresh and version-conflict recovery.
+- Kept the form lifecycle generic: these examples compose existing contracts rather than introducing business logic into Form Kit.
+
+
+### Generic field capabilities and AI-first examples
+
+- Expanded Field Kit to sixteen installable field families, including date intervals, quarters, localized decimal drafts, codes, range sliders, searchable selections and segmented/toggle groups; native month and shared choice-card presentation extend existing controls.
+- Added Form Kit examples for dependency-safe async options, retry, multi-step validation and asynchronous cross-field validation. Existing conditional, repeatable and edit-record examples remain.
+- Introduced per-example agent installation prompts, three optional agent skills, a generated machine-readable documentation index and an AI agents guide using the existing registry and native CLI.
+- Added a generic behavior coverage matrix and architecture boundaries without reusing business-specific code or separate bypass fields.

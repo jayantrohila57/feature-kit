@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-code-workspace",
+  "title": "Code field",
+  "description": "Accessible single-input code entry preserving leading zeros.",
+  "registryDependencies": [
+    "@feature-kit/field-kit-core-workspace",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-code.tsx",
+      "content": "\"use client\";\n\nimport { type Ref, useState } from \"react\";\nimport { Input } from \"@/components/ui/input\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type CodeFieldProps = FieldBaseProps &\n  FieldValueProps<string> & {\n    length?: number;\n    autoComplete?: \"off\" | \"one-time-code\";\n    placeholder?: string;\n    ref?: Ref<HTMLInputElement> | undefined;\n  };\n\nexport function CodeField({\n  length = 6,\n  autoComplete = \"off\",\n  placeholder,\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  ref,\n  ...field\n}: CodeFieldProps) {\n  if (!Number.isSafeInteger(length) || length < 1 || length > 32) {\n    throw new RangeError(\"Code length must be an integer from 1 to 32\");\n  }\n  const normalize = (input: string) => input.replace(/[^0-9]/g, \"\").slice(0, length);\n  const [internal, setInternal] = useState(() => normalize(defaultValue));\n  return (\n    <FieldShell {...field}>\n      {(control) => (\n        <Input\n          {...control}\n          ref={ref}\n          name={field.name}\n          type=\"text\"\n          inputMode=\"numeric\"\n          autoComplete={autoComplete}\n          pattern={`[0-9]{${length}}`}\n          placeholder={placeholder ?? \"0\".repeat(length)}\n          value={value === undefined ? normalize(internal) : value}\n          readOnly={field.readOnly}\n          required={field.required}\n          onChange={(event) => {\n            if (field.readOnly || control.disabled) return;\n            const next = normalize(event.currentTarget.value);\n            if (value === undefined) setInternal(next);\n            onValueChange?.(next);\n          }}\n          onBlur={field.onBlur}\n          className=\"font-mono tracking-widest\"\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/fields/field-code.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "monorepo"
+    }
+  },
+  "type": "registry:block"
+}

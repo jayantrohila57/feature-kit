@@ -1,0 +1,53 @@
+---
+title: Dependent options
+description: Load options asynchronously, clear incompatible choices and recover from failed or stale requests.
+icon: GitBranch
+---
+
+A field whose options depend on another field needs an explicit loading and selection policy. Keep the dependency itself in Form Kit and the option source in the consuming component.
+
+## Palette groups and colors
+
+Choose a palette group to load its colors. Switch quickly from Warm to Cool: the slower warm request cannot replace the cool result. High contrast deliberately fails on the first request, then succeeds on retry. Change groups after choosing a color to see the dependent value clear. Everything is simulated locally.
+
+<RegistryCards names={["form-kit", "field-select"]} />
+
+<FormDependentOptionsPreview />
+
+## Model the loading states
+
+| State | Dependent field |
+| --- | --- |
+| No group selected | Disabled; no request is started. |
+| Loading | Skeleton and disabled submission. |
+| Ready | Show only options for the active group. |
+| Failed | Show an error and an explicit retry action. |
+| Group changed | Clear the selected color and its stale validation error. |
+
+Use a narrow useWatch subscription to the dependency. The example records group and attempt with each completed result so a response cannot be mistaken for another selection.
+
+## Ignore superseded requests
+
+An effect should clean up when a selection changes or the component unmounts. The simulated loader may complete out of order, but the active guard prevents an older Promise from replacing the current result.
+
+```tsx
+useEffect(() => {
+  if (!group) return;
+  let active = true;
+  void loadOptions(group, attempt).then(
+    (options) => {
+      if (active) setResult({ group, attempt, status: "ready", options });
+    },
+    () => {
+      if (active) setResult({ group, attempt, status: "error", message: "Retry." });
+    },
+  );
+  return () => { active = false; };
+}, [group, attempt]);
+```
+
+The full example applies the guard to failures too. For real cancellable requests, use AbortController or the query library's cancellation mechanism, and still guard against stale results when cancellation is not guaranteed.
+
+The schema validates that the color belongs to the selected group. Disabled controls and filtering alone are not a validation boundary.
+
+Next: [multi-step forms](/docs/kits/form-kit/multi-step).

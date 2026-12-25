@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-range-workspace",
+  "title": "Range field",
+  "description": "Bounded accessible numeric slider with integer steps and formatted values.",
+  "registryDependencies": [
+    "@feature-kit/field-kit-core-workspace"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-range.tsx",
+      "content": "\"use client\";\n\nimport { type Ref, useState } from \"react\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type RangeFieldProps = Omit<FieldBaseProps, \"required\"> &\n  FieldValueProps<number> & {\n    min?: number;\n    max?: number;\n    step?: number;\n    formatValue?: (value: number) => string;\n    ref?: Ref<HTMLInputElement> | undefined;\n  };\n\nfunction normalizeRange(value: number, min: number, max: number, step: number) {\n  if (\n    !Number.isSafeInteger(min) ||\n    !Number.isSafeInteger(max) ||\n    max <= min ||\n    !Number.isSafeInteger(max - min) ||\n    !Number.isSafeInteger(step) ||\n    step < 1 ||\n    step > max - min\n  ) {\n    throw new RangeError(\n      \"Range requires safe integer bounds and a positive integer step within the range\",\n    );\n  }\n  const bounded = Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : min;\n  const ticks = Math.min(Math.round((bounded - min) / step), Math.floor((max - min) / step));\n  return min + ticks * step;\n}\n\nexport function RangeField({\n  min = 0,\n  max = 100,\n  step = 1,\n  value,\n  defaultValue,\n  onValueChange,\n  formatValue,\n  ref,\n  ...field\n}: RangeFieldProps) {\n  const [internal, setInternal] = useState(() => defaultValue ?? min);\n  const current = normalizeRange(value ?? internal, min, max, step);\n  const display = formatValue?.(current) ?? String(current);\n\n  return (\n    <FieldShell {...field}>\n      {(control) => (\n        <div className=\"flex min-w-0 items-center gap-3\">\n          <input\n            {...control}\n            ref={ref}\n            type=\"range\"\n            name={field.name}\n            min={min}\n            max={max}\n            step={step}\n            value={current}\n            disabled={control.disabled || field.readOnly}\n            aria-valuetext={formatValue ? display : undefined}\n            aria-readonly={field.readOnly || undefined}\n            onChange={(event) => {\n              if (control.disabled || field.readOnly) return;\n              const next = normalizeRange(event.currentTarget.valueAsNumber, min, max, step);\n              if (value === undefined) setInternal(next);\n              onValueChange?.(next);\n            }}\n            onBlur={field.onBlur}\n            className=\"h-7 min-w-0 flex-1 cursor-pointer accent-primary disabled:cursor-not-allowed disabled:opacity-50\"\n          />\n          {field.readOnly && !control.disabled && field.name ? (\n            <input type=\"hidden\" name={field.name} value={current} />\n          ) : null}\n          <span aria-hidden=\"true\" className=\"shrink-0 text-sm font-medium tabular-nums\">\n            {display}\n          </span>\n        </div>\n      )}\n    </FieldShell>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/fields/field-range.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "monorepo"
+    }
+  },
+  "type": "registry:block"
+}
