@@ -22,23 +22,37 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
     <DocsTocProvider toc={toc}>
       <div
         className={cn(
-          "content-space grid min-w-0 flex-1 items-start gap-6",
-          toc.length && "xl:grid-cols-[minmax(0,1fr)_var(--docs-toc-width)]",
+          "-mx-[var(--site-gutter)] grid min-w-0 flex-1 items-stretch bg-secondary/40 lg:ps-[var(--chrome-row-height)]",
+          toc.length &&
+            "xl:grid-cols-[minmax(0,1fr)_calc(var(--docs-toc-width)+var(--site-gutter))] xl:gap-x-[var(--chrome-row-height)]",
         )}
       >
-        <article className="min-w-0">
-          {section && (
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">
-              {section.title}
-            </p>
+        <article
+          className={cn(
+            "min-w-0 bg-background lg:border-s lg:border-border",
+            toc.length && "xl:border-e xl:border-border",
           )}
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <h1 className="text-3xl font-semibold tracking-tight">{page.data.title}</h1>
-            <DocsPageActions markdownUrl={docsMarkdownApiPath(slug)} pagePath={page.url} />
-          </div>
-          <p className="mt-2 text-base text-muted-foreground">{page.data.description}</p>
+        >
+          <div
+            aria-hidden
+            className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/45"
+          />
+          <header className="border-b border-border">
+            <div className="flex flex-wrap items-stretch border-b border-border bg-secondary/25">
+              <p className="flex min-h-[var(--chrome-row-height)] min-w-0 flex-1 items-center px-[var(--site-gutter)] text-xs font-semibold uppercase tracking-wide text-link">
+                {section?.title ?? "Documentation"}
+              </p>
+              <DocsPageActions markdownUrl={docsMarkdownApiPath(slug)} pagePath={page.url} />
+            </div>
+            <h1 className="site-container content-space border-b border-border text-3xl font-semibold tracking-tight sm:text-4xl">
+              {page.data.title}
+            </h1>
+            <p className="site-container py-4 text-base text-muted-foreground">
+              {page.data.description}
+            </p>
+          </header>
           <DocsToc toc={toc} mobile />
-          <div className="mdx-content mt-7 border-t pt-4">
+          <div className="mdx-content">
             <MDX
               components={getMDXComponents({
                 a: ({ href, ...props }) => (

@@ -272,11 +272,14 @@ export function DocsNavigation({
     <>
       <aside
         id="desktop-docs-sidebar"
-        className={cn("hidden min-w-0 border-e border-border", desktopOpen && "lg:block")}
+        className={cn(
+          "hidden min-w-0 border-e border-border bg-secondary/40",
+          desktopOpen && "lg:block",
+        )}
       >
         <nav
           aria-label="Documentation navigation"
-          className="sticky top-[var(--site-header-height)] flex max-h-[calc(100dvh-var(--site-header-height))] flex-col"
+          className="sticky top-[var(--site-header-height)] flex max-h-[calc(100dvh-var(--site-header-height))] flex-col bg-background"
         >
           <div
             data-docs-switcher

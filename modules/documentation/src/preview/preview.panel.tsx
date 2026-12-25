@@ -20,13 +20,14 @@ function PreviewViewport({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b bg-background p-3 sm:px-4">
-        <fieldset className="flex min-w-0 flex-wrap items-center gap-1">
+      <div className="grid border-b border-border bg-background xl:grid-cols-[minmax(0,1fr)_auto]">
+        <fieldset className="grid min-w-0 grid-cols-4 divide-x divide-border border-b border-border xl:border-b-0 xl:border-e">
           <legend className="sr-only">Preview container width</legend>
           <Button
             type="button"
             size="sm"
-            variant={width === null ? "secondary" : "ghost"}
+            variant="ghost"
+            className={`h-[var(--chrome-row-height)] min-w-0 rounded-none px-1 ${width === null ? "bg-primary/10 text-link" : ""}`}
             aria-pressed={width === null}
             onClick={() => setWidth(null)}
           >
@@ -37,7 +38,8 @@ function PreviewViewport({ children }: { children: ReactNode }) {
               key={name}
               type="button"
               size="sm"
-              variant={width === preset ? "secondary" : "ghost"}
+              variant="ghost"
+              className={`h-[var(--chrome-row-height)] min-w-0 rounded-none px-1 ${width === preset ? "bg-primary/10 text-link" : ""}`}
               aria-pressed={width === preset}
               title={`${name} · ${preset}px`}
               onClick={() => setWidth(preset)}
@@ -46,7 +48,7 @@ function PreviewViewport({ children }: { children: ReactNode }) {
             </Button>
           ))}
         </fieldset>
-        <label className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <label className="flex min-h-[var(--chrome-row-height)] min-w-0 flex-wrap items-center gap-3 px-3 text-xs text-muted-foreground">
           <span>Width</span>
           <input
             type="range"
@@ -57,17 +59,17 @@ function PreviewViewport({ children }: { children: ReactNode }) {
             aria-label="Adjust preview container width"
             aria-valuetext={width === null ? "Fit available width" : `${width} pixels`}
             onChange={(event) => setWidth(Number(event.currentTarget.value))}
-            className="w-24 max-w-full accent-primary sm:w-32"
+            className="w-24 max-w-full cursor-pointer accent-primary sm:w-32"
           />
           <output className="min-w-16 text-right font-mono tabular-nums">
             {width === null ? "Auto" : `${width}px`}
           </output>
         </label>
       </div>
-      <div className="flex min-w-0 overflow-x-auto bg-muted/50 p-3 sm:p-5" data-lenis-prevent>
+      <div className="flex min-w-0 overflow-x-auto bg-secondary/25 p-3 sm:p-5" data-lenis-prevent>
         <div
           data-preview-viewport
-          className="@container/preview relative mx-auto min-w-0 shrink-0 rounded-md bg-background ring-1 ring-border"
+          className="@container/preview relative mx-auto min-w-0 shrink-0 border border-border bg-background"
           style={{ width: width ?? "100%" }}
         >
           <div className="min-w-0 p-4 @sm/preview:p-6 @lg/preview:p-8 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
@@ -98,17 +100,33 @@ export function DocsPreview({
 }) {
   return (
     <section
-      className="my-6 min-w-0 overflow-hidden rounded-lg border bg-secondary/50"
+      className="my-6 min-w-0 overflow-hidden border-y border-border bg-background"
       aria-label={title}
     >
       <Tabs defaultValue="preview" className="gap-0">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-secondary px-4 py-2.5">
-          <span className="text-sm font-medium">{title}</span>
-          <TabsList aria-label="Example view">
-            <TabsTrigger value="preview">
+        <div className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch border-b border-border bg-secondary/35">
+          <div className="flex min-w-0 flex-1 items-stretch">
+            <span className="chrome-icon-cell border-e border-border" aria-hidden>
+              <Eye className="size-4 text-link" />
+            </span>
+            <span className="flex min-w-0 flex-1 items-center px-3 text-sm font-medium">
+              {title}
+            </span>
+          </div>
+          <TabsList
+            aria-label="Example view"
+            className="h-[var(--chrome-row-height)] group-data-horizontal/tabs:h-[var(--chrome-row-height)] shrink-0 divide-x divide-border rounded-none border-s border-border bg-transparent p-0"
+          >
+            <TabsTrigger
+              value="preview"
+              className="h-full cursor-pointer rounded-none border-0 px-3 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+            >
               <Eye aria-hidden /> Preview
             </TabsTrigger>
-            <TabsTrigger value="code">
+            <TabsTrigger
+              value="code"
+              className="h-full cursor-pointer rounded-none border-0 px-3 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+            >
               <Code2 aria-hidden /> Code
             </TabsTrigger>
           </TabsList>
@@ -116,8 +134,8 @@ export function DocsPreview({
         <TabsContent value="preview" className="min-w-0 bg-background">
           <PreviewViewport>{children}</PreviewViewport>
         </TabsContent>
-        <TabsContent value="code" className="min-w-0 p-3 sm:p-4">
-          <div className="[&>figure]:my-0">
+        <TabsContent value="code" className="min-w-0">
+          <div className="[&>figure]:my-0 [&>figure]:border-t-0">
             <CodeViewer {...(filename ? { title: filename } : {})} data-language={language}>
               <code>{code}</code>
             </CodeViewer>
