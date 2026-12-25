@@ -51,23 +51,19 @@ function SectionNotes({ entries }: { entries: readonly { label: string; text: st
   );
 }
 
+function SectionSeparator() {
+  return (
+    <div
+      aria-hidden
+      className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/20"
+    />
+  );
+}
+
 export default function HomePage() {
   return (
     <main id="main-content" className="flex-1">
-      <section aria-label="Feature Kit foundations" className="border-b border-border">
-        <dl className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {[
-            { label: "Distribution", text: "Source files instead of an opaque runtime." },
-            { label: "Compatibility", text: "React, Next.js and Base UI-compatible shadcn." },
-            { label: "License", text: "Open source, MIT licensed." },
-          ].map(({ label, text }) => (
-            <div key={label} className="site-container py-4">
-              <dt className="font-mono text-xs uppercase tracking-wide text-link">{label}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <SectionSeparator />
       <section className="relative isolate border-b border-border" aria-labelledby="hero-title">
         <div
           data-home-hero-grid
@@ -77,7 +73,7 @@ export default function HomePage() {
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
             <h1
               id="hero-title"
-              className="font-serif text-4xl font-normal leading-[1.05] tracking-normal sm:text-5xl lg:text-6xl xl:text-7xl"
+              className="font-sans text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-5xl xl:text-6xl"
             >
               Build once.
               <br />
@@ -102,6 +98,22 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionSeparator />
+      <section aria-label="Feature Kit foundations" className="border-b border-border">
+        <dl className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {[
+            { label: "Distribution", text: "Source files instead of an opaque runtime." },
+            { label: "Compatibility", text: "React, Next.js and Base UI-compatible shadcn." },
+            { label: "License", text: "Open source, MIT licensed." },
+          ].map(({ label, text }) => (
+            <div key={label} className="site-container py-4">
+              <dt className="font-mono text-xs uppercase tracking-wide text-link">{label}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="principles-title">
         <div className="site-container section-space grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
           <OwnershipIllustration />
@@ -146,6 +158,7 @@ export default function HomePage() {
           />
         </div>
       </section>
+      <SectionSeparator />
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
         <div className="site-container section-space grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           <div className="min-w-0 max-w-2xl space-y-5">
@@ -210,6 +223,7 @@ export default function HomePage() {
           />
         </div>
       </section>
+      <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="registry-title">
         <div className="site-container section-space grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
           <RegistryIllustration />
