@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getDocumentationSections, source } from "../content/index";
 import { docsMarkdownApiPath } from "../markdown/index";
 import { getMDXComponents, MdxLink } from "../mdx/index";
+import { getDocHeadingAliases } from "../mdx/mdx.components";
 import { DocsPageActions } from "./page.actions";
 import { DocsPageFooter } from "./page.footer";
 import { getDocsFooterItems } from "./page.footer-items";
@@ -70,11 +71,14 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
           <DocsToc toc={toc} mobile />
           <div className="mdx-content">
             <MDX
-              components={getMDXComponents({
-                a: ({ href, ...props }) => (
-                  <MdxLink href={href ? source.resolveHref(href, page) : undefined} {...props} />
-                ),
-              })}
+              components={getMDXComponents(
+                {
+                  a: ({ href, ...props }) => (
+                    <MdxLink href={href ? source.resolveHref(href, page) : undefined} {...props} />
+                  ),
+                },
+                getDocHeadingAliases(page.url),
+              )}
             />
           </div>
           <DocsPageFooter {...(previous ? { previous } : {})} {...(next ? { next } : {})} />

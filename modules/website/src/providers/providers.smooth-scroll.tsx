@@ -30,7 +30,8 @@ export function SmoothScroll() {
       lenis = new Lenis({
         autoRaf: true,
         lerp: 0.11,
-        anchors: isDocumentation || isBuilder,
+        // Documentation uses browser fragment scrolling/history with measured CSS scroll-padding.
+        anchors: isBuilder,
         stopInertiaOnNavigate: true,
         allowNestedScroll: true,
         prevent: (element) =>

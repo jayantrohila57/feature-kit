@@ -6,6 +6,8 @@ icon: Search
 
 Use the existing [Field Kit searchable selections](/docs/kits/field-kit/basic-fields/searchable-select) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
 
+**Choose the right layer:** [Native Combobox owns search and popup interaction](/docs/components/combobox); [Searchable selection plugins keep stable single or multiple IDs](/docs/kits/field-kit/basic-fields/searchable-select) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare select](/docs/kits/field-kit/basic-fields/select).
+
 **Install:** [Form Kit + field-searchable-select](#installation) · [Project setup](/docs/installation)
 
 ## Searchable select preview
@@ -16,7 +18,7 @@ Search for a shape, choose one, submit, then clear the selection and validate ag
 
 <FormFieldPreview family="searchable-select" />
 
-### Value contract
+### Single-value contract
 
 Editable option ID or null; search text is internal to the control. The schema is independent of local or remote filtering.
 
@@ -52,7 +54,7 @@ Choose all three to show a max-selection error, remove one and submit. Reset res
 
 <FormFieldPreview family="searchable-multiple" />
 
-### Value contract
+### Multiple-value contract
 
 Editable and submitted array of option IDs. Only selected IDs enter form state; query and popup state belong to the shared Field Kit control.
 

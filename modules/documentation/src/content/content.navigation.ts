@@ -20,6 +20,8 @@ export type DocumentationItem = {
 };
 export type DocumentationSection = {
   title: string;
+  /** Group index promoted from an identically named folder. */
+  url?: string;
   /** Owner for registry catalog sections; used to surface the matching docs sidebar. */
   kit?: string;
   icon?: ReactNode;
@@ -72,7 +74,21 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
     let title = initialTitle;
     let items: DocumentationItem[] = [];
     function flush() {
-      if (items.length) result.push({ title, items, links: flatten(items) });
+      if (items.length) {
+        const [only] = items;
+        // A separator and its identically named indexed folder describe one destination.
+        if (items.length === 1 && only?.title === title && only.url && only.children.length) {
+          result.push({
+            title,
+            url: only.url,
+            icon: only.icon,
+            items: only.children,
+            links: flatten(items),
+          });
+        } else {
+          result.push({ title, items, links: flatten(items) });
+        }
+      }
       items = [];
     }
     for (const node of nodes) {

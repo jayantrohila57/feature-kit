@@ -7,6 +7,13 @@ const namedAliases: Record<string, string[]> = {
   "/docs/blocks/sign-in": ["login", "log in", "signin"],
   "/docs/blocks/sign-up": ["signup", "register account", "registration"],
   "/docs/installation": installationAliases,
+  "/docs/kits/form-kit/fields/checkbox": [
+    "checkbox",
+    "form kit checkbox",
+    "form checkbox",
+    "checkbox binding",
+  ],
+  "/docs/blocks": ["blocks", "block integration"],
 };
 
 function normalize(value: string) {

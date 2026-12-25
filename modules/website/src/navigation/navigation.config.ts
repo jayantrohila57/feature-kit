@@ -9,7 +9,7 @@ export const siteRoutes = {
   changelog: { title: "Changelog", href: "/docs/changelog" },
   kits: { title: "Kits", href: "/kits" },
   components: { title: "Components", href: "/docs/components" },
-  blocks: { title: "Blocks", href: "/blocks" },
+  blocks: { title: "Browse blocks", href: "/blocks" },
   importer: { title: "Import Builder", href: "/import" },
 } as const;
 

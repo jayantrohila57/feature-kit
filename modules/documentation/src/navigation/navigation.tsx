@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@packages/ui/components/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,11 +17,23 @@ import {
   SheetTitle,
 } from "@packages/ui/components/sheet";
 import { cn } from "@packages/ui/lib/utils";
-import { BookOpen, Box, Check, ChevronsUpDown, FileText, FolderOpen } from "lucide-react";
+import {
+  BookOpen,
+  Box,
+  Check,
+  ChevronDown,
+  ChevronsUpDown,
+  FileText,
+  FolderOpen,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
-import { getDocumentationSpace, normalizeDocumentationPath } from "../content/content.selection";
+import { type ReactNode, useEffect, useId, useState } from "react";
+import {
+  getDocumentationBreadcrumbs,
+  getDocumentationSpace,
+  normalizeDocumentationPath,
+} from "../content/content.selection";
 import type { DocumentationItem, DocumentationSpace } from "../content/index";
 import { GroupIcon, navChildren, navLabel, navLink, navRow } from "./navigation.cells";
 
@@ -51,63 +64,92 @@ function NavGroupHeading({
   );
 }
 
+type Expansion = { closed: readonly string[]; toggle: (key: string) => void };
+
 function NavItem({
   item,
   pathname,
   onNavigate,
+  expansion,
+  branchKey,
+  group = false,
 }: {
   item: DocumentationItem;
   pathname: string;
   onNavigate: () => void;
+  expansion: Expansion;
+  branchKey: string;
+  group?: boolean;
 }) {
+  const id = useId();
   const active = item.url === pathname;
   const within = containsPath(item, pathname);
   const isParent = item.children.length > 0;
+  const expanded = within || !expansion.closed.includes(branchKey);
   const row = cn(
     navRow,
     within ? "text-foreground" : "text-muted-foreground",
+    group && "bg-secondary/35 font-semibold",
     active && "bg-secondary/70 font-medium text-link",
-    item.url && navLink,
   );
-  const content = (
+  const content = isParent ? (
     <>
-      {isParent ? (
-        <>
-          <GroupIcon>{item.icon ?? <FolderOpen />}</GroupIcon>
-          <span className={navLabel}>{item.title}</span>
-        </>
-      ) : (
-        <span className="flex min-w-0 flex-1 items-center gap-2 px-3">
-          <span className="icon-box icon-box-ghost" aria-hidden>
-            {item.icon ?? <FileText />}
-          </span>
-          <span className="min-w-0 flex-1 truncate">{item.title}</span>
-        </span>
-      )}
+      <GroupIcon>{item.icon ?? <FolderOpen />}</GroupIcon>
+      <span className={navLabel}>{item.title}</span>
     </>
+  ) : (
+    <span className="flex min-w-0 flex-1 items-center gap-2 px-3">
+      <span className="icon-box icon-box-ghost" aria-hidden>
+        {item.icon ?? <FileText />}
+      </span>
+      <span className="min-w-0 flex-1 truncate">{item.title}</span>
+    </span>
   );
   return (
     <li>
-      {item.url ? (
-        <Link
-          href={item.url}
-          aria-current={active ? "page" : undefined}
-          onClick={onNavigate}
-          className={row}
-        >
-          {content}
-        </Link>
-      ) : (
-        <div className={row}>{content}</div>
-      )}
+      <div className={row}>
+        {item.url ? (
+          <Link
+            href={item.url}
+            aria-current={active ? "page" : undefined}
+            onClick={onNavigate}
+            className={cn("flex h-full min-w-0 flex-1 items-center", navLink)}
+          >
+            {content}
+          </Link>
+        ) : (
+          <div className="flex h-full min-w-0 flex-1 items-center">{content}</div>
+        )}
+        {isParent && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-full aspect-square shrink-0 rounded-none border-s border-border hover:bg-hover-surface"
+            aria-label={`${expanded ? "Collapse" : "Expand"} ${item.title}`}
+            aria-expanded={expanded}
+            aria-controls={id}
+            title={within ? "Current section stays open" : undefined}
+            disabled={within}
+            onClick={() => expansion.toggle(branchKey)}
+          >
+            <ChevronDown
+              className={cn("size-4 transition-transform", expanded && "rotate-180")}
+              aria-hidden
+            />
+          </Button>
+        )}
+      </div>
       {isParent && (
-        <ul className={navChildren}>
+        <ul id={id} hidden={!expanded} className={navChildren}>
           {item.children.map((child) => (
             <NavItem
               key={child.url ?? child.title}
               item={child}
               pathname={pathname}
               onNavigate={onNavigate}
+              expansion={expansion}
+              branchKey={`${branchKey}/${child.url ?? child.title}`}
             />
           ))}
         </ul>
@@ -197,9 +239,35 @@ export function DocsNavigation({
   desktopOpen: boolean;
   onNavigate: () => void;
 }) {
-  const pathname = normalizeDocumentationPath(usePathname());
+  const route = usePathname();
+  const pathname = normalizeDocumentationPath(route);
   const selected = getDocumentationSpace(spaces, pathname);
+  const [closed, setClosed] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      const saved: unknown = JSON.parse(
+        sessionStorage.getItem("feature-kit:docs-closed:v1") ?? "[]",
+      );
+      if (Array.isArray(saved))
+        setClosed(saved.filter((value): value is string => typeof value === "string"));
+    } catch {
+      /* Storage may be unavailable. */
+    }
+  }, []);
+  function toggle(key: string) {
+    const next = closed.includes(key) ? closed.filter((value) => value !== key) : [...closed, key];
+    setClosed(next);
+    try {
+      sessionStorage.setItem("feature-kit:docs-closed:v1", JSON.stringify(next));
+    } catch {
+      /* In-memory preference still works. */
+    }
+  }
+  const expansion = { closed, toggle };
   if (!selected) return null;
+  const fullTrail = getDocumentationBreadcrumbs(spaces, route)
+    .map((crumb) => crumb.title)
+    .join(" / ");
   const links = (
     <div>
       <div
@@ -208,6 +276,26 @@ export function DocsNavigation({
       />
       {selected.sections.map((section) => {
         const active = section.links.some((link) => link.url === pathname);
+        const branchKey = `${selected.href}:${section.title}`;
+        if (section.url) {
+          return (
+            <ul key={section.url}>
+              <NavItem
+                item={{
+                  title: section.title,
+                  url: section.url,
+                  icon: section.icon,
+                  children: section.items,
+                }}
+                pathname={pathname}
+                onNavigate={onNavigate}
+                expansion={expansion}
+                branchKey={branchKey}
+                group
+              />
+            </ul>
+          );
+        }
         return (
           <section key={section.title}>
             <NavGroupHeading
@@ -229,6 +317,8 @@ export function DocsNavigation({
                   item={item}
                   pathname={pathname}
                   onNavigate={onNavigate}
+                  expansion={expansion}
+                  branchKey={`${branchKey}/${item.url ?? item.title}`}
                 />
               ))}
             </ul>
@@ -298,9 +388,9 @@ export function DocsNavigation({
         data-lenis-prevent
       >
         <SheetHeader className="shrink-0 border-b px-4 py-4">
-          <SheetTitle>Documentation navigation</SheetTitle>
-          <SheetDescription className="sr-only">
-            Browse documentation and kit pages.
+          <SheetTitle>Browse docs</SheetTitle>
+          <SheetDescription className="pe-8 break-words">
+            {fullTrail || selected.title}
           </SheetDescription>
         </SheetHeader>
         <nav
