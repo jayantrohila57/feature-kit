@@ -19,7 +19,7 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
   );
   return (
     <DocsTocProvider toc={toc}>
-      <div className="content-space grid min-w-0 flex-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_15rem]">
+      <div className="content-space grid min-w-0 flex-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_14rem]">
         <article className="min-w-0">
           {section && (
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">

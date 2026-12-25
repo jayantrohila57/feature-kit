@@ -1,0 +1,49 @@
+import type { DocumentationItem, DocumentationSpace } from "./content.navigation";
+
+export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: string) {
+  return (
+    spaces.find((space) =>
+      space.sections.some((section) => section.links.some((link) => link.url === pathname)),
+    ) ??
+    spaces.find((space) => space.href !== "/docs" && pathname.startsWith(`${space.href}/`)) ??
+    spaces[0]
+  );
+}
+
+type Crumb = { title: string; href?: string };
+
+function findTrail(items: DocumentationItem[], pathname: string): DocumentationItem[] {
+  for (const item of items) {
+    if (item.url === pathname) return [item];
+    const children = findTrail(item.children, pathname);
+    if (children.length) return [item, ...children];
+  }
+  return [];
+}
+
+export function getDocumentationBreadcrumbs(
+  spaces: DocumentationSpace[],
+  pathname: string,
+): Crumb[] {
+  const space = getDocumentationSpace(spaces, pathname);
+  const crumbs: Crumb[] = [{ title: "Documentation", href: "/docs" }];
+  if (!space) return crumbs;
+  if (space.href !== "/docs") crumbs.push({ title: space.title, href: space.href });
+  if (pathname === space.href)
+    return crumbs.map((crumb, index) =>
+      index === crumbs.length - 1 ? { title: crumb.title } : crumb,
+    );
+  const group = space.sections.find((section) =>
+    section.links.some((link) => link.url === pathname),
+  );
+  if (!group) return crumbs;
+  if (space.href === "/docs" && group.title !== "Overview") crumbs.push({ title: group.title });
+  const trail = findTrail(group.items, pathname);
+  for (const [index, item] of trail.entries()) {
+    crumbs.push({
+      title: item.title,
+      ...(index < trail.length - 1 && item.url ? { href: item.url } : {}),
+    });
+  }
+  return crumbs;
+}

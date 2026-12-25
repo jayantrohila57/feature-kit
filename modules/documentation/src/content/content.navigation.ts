@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { getDocumentationSpace } from "./content.selection";
 import { source } from "./content.source";
 
 type TreeNode = (typeof source.pageTree.children)[number];
@@ -125,16 +126,6 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
   }
   discover(source.pageTree.children);
   return spaces;
-}
-
-export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: string) {
-  return (
-    spaces.find((space) =>
-      space.sections.some((section) => section.links.some((link) => link.url === pathname)),
-    ) ??
-    spaces.find((space) => space.href !== "/docs" && pathname.startsWith(`${space.href}/`)) ??
-    spaces[0]
-  );
 }
 
 export function getDocumentationSections(pathname = "/docs"): DocumentationSection[] {
