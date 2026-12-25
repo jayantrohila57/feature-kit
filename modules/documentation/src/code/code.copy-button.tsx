@@ -9,11 +9,13 @@ export function CopyButton({
   text,
   readText,
   label = "Copy code",
+  displayLabel = "Copy",
   className,
 }: {
   text?: string;
   readText?: () => string;
   label?: string;
+  displayLabel?: string;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -47,7 +49,7 @@ export function CopyButton({
       onClick={copy}
     >
       {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{copied ? "Copied" : displayLabel}</span>
     </Button>
   );
 }

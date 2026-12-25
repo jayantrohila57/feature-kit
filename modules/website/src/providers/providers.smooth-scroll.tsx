@@ -10,8 +10,10 @@ export function SmoothScroll() {
 
   useEffect(() => {
     const isDocumentation = pathname === "/docs" || pathname.startsWith("/docs/");
+    const isBuilder = pathname === "/import";
     if (
       !isDocumentation &&
+      !isBuilder &&
       pathname !== "/" &&
       pathname !== "/kits" &&
       !pathname.startsWith("/kits/")
@@ -28,7 +30,7 @@ export function SmoothScroll() {
       lenis = new Lenis({
         autoRaf: true,
         lerp: 0.11,
-        anchors: isDocumentation,
+        anchors: isDocumentation || isBuilder,
         stopInertiaOnNavigate: true,
         allowNestedScroll: true,
         prevent: (element) =>

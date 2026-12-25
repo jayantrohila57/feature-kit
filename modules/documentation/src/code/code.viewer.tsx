@@ -12,6 +12,7 @@ type CodeViewerProps = ComponentProps<"pre"> & {
   "data-language"?: string;
   "data-title"?: string;
   icon?: string;
+  defaultWrap?: boolean;
 };
 
 export function CodeViewer({
@@ -21,10 +22,11 @@ export function CodeViewer({
   "data-language": language,
   "data-title": dataTitle,
   icon: _compilerIcon,
+  defaultWrap = false,
   ...props
 }: CodeViewerProps) {
   const ref = useRef<HTMLPreElement>(null);
-  const [wrap, setWrap] = useState(false);
+  const [wrap, setWrap] = useState(defaultWrap);
   const name = dataTitle ?? title;
   const source = readPlainCode(children);
   const highlighted = useSyntaxHighlight(source, language);
