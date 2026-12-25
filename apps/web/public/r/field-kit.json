@@ -10,12 +10,14 @@
     "@feature-kit/field-checkbox",
     "@feature-kit/field-switch",
     "@feature-kit/field-select",
-    "@feature-kit/field-radio"
+    "@feature-kit/field-radio",
+    "@feature-kit/field-date-time",
+    "@feature-kit/field-checkbox-group"
   ],
   "files": [
     {
       "path": "features/field-kit/src/index.ts",
-      "content": "export type { FieldBaseProps, FieldOption, FieldValueProps } from \"./field.types\";\nexport { FieldKit, useFieldKit } from \"./field-kit\";\nexport { FieldShell } from \"./field-shell\";\nexport { CheckboxField, type CheckboxFieldProps } from \"./fields/field-checkbox\";\nexport { NumberField, type NumberFieldProps } from \"./fields/field-number\";\nexport { RadioField, type RadioFieldProps } from \"./fields/field-radio\";\nexport { SelectField, type SelectFieldProps } from \"./fields/field-select\";\nexport { SwitchField, type SwitchFieldProps } from \"./fields/field-switch\";\nexport { TextField, type TextFieldProps } from \"./fields/field-text\";\nexport { TextareaField, type TextareaFieldProps } from \"./fields/field-textarea\";\n",
+      "content": "export type { FieldBaseProps, FieldOption, FieldValueProps } from \"./field.types\";\nexport { FieldKit, useFieldKit } from \"./field-kit\";\nexport { FieldShell } from \"./field-shell\";\nexport { CheckboxField, type CheckboxFieldProps } from \"./fields/field-checkbox\";\nexport { CheckboxGroupField, type CheckboxGroupFieldProps } from \"./fields/field-checkbox-group\";\nexport { DateTimeField, type DateTimeFieldProps } from \"./fields/field-date-time\";\nexport { NumberField, type NumberFieldProps } from \"./fields/field-number\";\nexport { RadioField, type RadioFieldProps } from \"./fields/field-radio\";\nexport { SelectField, type SelectFieldProps } from \"./fields/field-select\";\nexport { SwitchField, type SwitchFieldProps } from \"./fields/field-switch\";\nexport { TextField, type TextFieldProps } from \"./fields/field-text\";\nexport { TextareaField, type TextareaFieldProps } from \"./fields/field-textarea\";\n",
       "type": "registry:file",
       "target": "~/src/features/field-kit/index.ts"
     }

@@ -198,6 +198,52 @@
       "type": "registry:block"
     },
     {
+      "name": "field-date-time",
+      "title": "Date and time field",
+      "description": "Native date, time and local datetime values without timezone conversion.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-date-time.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-date-time.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-checkbox-group",
+      "title": "Checkbox group field",
+      "description": "Multiple choices with accessible labels and array state.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-checkbox-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-checkbox-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
       "name": "field-kit",
       "title": "Field Kit",
       "description": "All basic fields and shared field utilities.",
@@ -208,7 +254,9 @@
         "@feature-kit/field-checkbox",
         "@feature-kit/field-switch",
         "@feature-kit/field-select",
-        "@feature-kit/field-radio"
+        "@feature-kit/field-radio",
+        "@feature-kit/field-date-time",
+        "@feature-kit/field-checkbox-group"
       ],
       "files": [
         {
@@ -420,6 +468,52 @@
       "type": "registry:block"
     },
     {
+      "name": "field-date-time-workspace",
+      "title": "Date and time field",
+      "description": "Native date, time and local datetime values without timezone conversion.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-date-time.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-date-time.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-checkbox-group-workspace",
+      "title": "Checkbox group field",
+      "description": "Multiple choices with accessible labels and array state.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-checkbox-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-checkbox-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
       "name": "field-kit-workspace",
       "title": "Field Kit",
       "description": "All basic fields and shared field utilities.",
@@ -430,7 +524,9 @@
         "@feature-kit/field-checkbox-workspace",
         "@feature-kit/field-switch-workspace",
         "@feature-kit/field-select-workspace",
-        "@feature-kit/field-radio-workspace"
+        "@feature-kit/field-radio-workspace",
+        "@feature-kit/field-date-time-workspace",
+        "@feature-kit/field-checkbox-group-workspace"
       ],
       "files": [
         {

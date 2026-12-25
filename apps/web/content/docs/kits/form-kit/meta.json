@@ -3,5 +3,13 @@
   "description": "Form orchestration and reusable form workflows.",
   "icon": "ListChecks",
   "root": true,
-  "pages": ["index", "concepts", "api", "patterns"]
+  "pages": [
+    "index",
+    "concepts",
+    "api",
+    "patterns",
+    "conditional-fields",
+    "repeatable-rows",
+    "edit-record"
+  ]
 }

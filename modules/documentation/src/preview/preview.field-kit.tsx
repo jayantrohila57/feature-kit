@@ -2,6 +2,8 @@
 
 import {
   CheckboxField,
+  CheckboxGroupField,
+  DateTimeField,
   type FieldBaseProps,
   FieldKit,
   NumberField,
@@ -131,6 +133,44 @@ const demos = {
     title: "Radio field",
     code: '<RadioField label="Department" options={[{ value: "design", label: "Design" }, { value: "engineering", label: "Engineering" }]} defaultValue="design" />',
     content: <RadioField label="Department" options={choices} defaultValue="design" />,
+  },
+  "date-time": {
+    title: "Date field",
+    code: '<DateTimeField label="Start date" type="date" min="2026-01-01" defaultValue="2026-06-15" />',
+    content: (
+      <DateTimeField label="Start date" type="date" min="2026-01-01" defaultValue="2026-06-15" />
+    ),
+  },
+  time: {
+    title: "Time field",
+    code: '<DateTimeField label="Opening time" type="time" step={900} defaultValue="09:00" />',
+    content: <DateTimeField label="Opening time" type="time" step={900} defaultValue="09:00" />,
+  },
+  "datetime-local": {
+    title: "Local date and time field",
+    code: '<DateTimeField label="Scheduled meeting" type="datetime-local" defaultValue="2026-06-15T09:30" />',
+    content: (
+      <DateTimeField
+        label="Scheduled meeting"
+        type="datetime-local"
+        defaultValue="2026-06-15T09:30"
+      />
+    ),
+  },
+  "checkbox-group": {
+    title: "Checkbox group field",
+    code: '<CheckboxGroupField label="Notification channels" options={[{ value: "email", label: "Email", description: "Activity summary" }, { value: "push", label: "Push notifications" }, { value: "sms", label: "SMS", disabled: true }]} defaultValue={["email"]} />',
+    content: (
+      <CheckboxGroupField
+        label="Notification channels"
+        options={[
+          { value: "email", label: "Email", description: "Activity summary" },
+          { value: "push", label: "Push notifications" },
+          { value: "sms", label: "SMS", disabled: true },
+        ]}
+        defaultValue={["email"]}
+      />
+    ),
   },
 } satisfies Record<string, { title: string; code: string; content: ReactElement<FieldBaseProps> }>;
 

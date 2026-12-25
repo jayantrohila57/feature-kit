@@ -1,5 +1,16 @@
 {
   "title": "Basic fields",
   "icon": "TextCursorInput",
-  "pages": ["index", "text", "number", "textarea", "checkbox", "switch", "select", "radio"]
+  "pages": [
+    "index",
+    "text",
+    "number",
+    "textarea",
+    "checkbox",
+    "switch",
+    "select",
+    "radio",
+    "date-time",
+    "checkbox-group"
+  ]
 }

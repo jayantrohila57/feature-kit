@@ -4,6 +4,7 @@ import {
   AlignLeft,
   ArrowRight,
   Box,
+  CalendarClock,
   CircleDot,
   Hash,
   Layers3,
@@ -110,6 +111,36 @@ export function RegistryIllustration({ name }: { name: string }) {
             <circle cx="37" cy="41" r="6" />
             <path d="M50 23h36M50 41h28" />
           </>
+        ) : type === "field-date-time" ? (
+          <>
+            <rect x="28" y="15" width="49" height="36" rx="3" />
+            <path d="M28 25h49M39 12v8M66 12v8M39 33h7M54 33h7M39 41h7" />
+            <circle cx="88" cy="39" r="13" className="fill-background stroke-primary" />
+            <path d="M88 31v8l5 3" className="stroke-primary" />
+          </>
+        ) : type === "field-checkbox-group" ? (
+          <>
+            <rect
+              x="30"
+              y="12"
+              width="10"
+              height="10"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="m32 17 2 2 4-4" className="stroke-primary" />
+            <rect x="30" y="27" width="10" height="10" rx="1" />
+            <rect
+              x="30"
+              y="42"
+              width="10"
+              height="10"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="m32 47 2 2 4-4" className="stroke-primary" />
+            <path d="M47 17h43M47 32h32M47 47h39" />
+          </>
         ) : type === "field-select" ? (
           <>
             <rect x="26" y="14" width="76" height="15" rx="3" />
@@ -160,6 +191,8 @@ const registryIcons = {
   "field-switch": ToggleRight,
   "field-select": List,
   "field-radio": CircleDot,
+  "field-date-time": CalendarClock,
+  "field-checkbox-group": ListChecks,
 } as const;
 
 export function RegistryCard({
@@ -194,9 +227,9 @@ export function RegistryCard({
         <span className="chrome-icon-cell border-e border-border text-link" aria-hidden>
           <Icon className="size-4" />
         </span>
-        <h3 className="flex min-w-0 flex-1 items-center px-3 text-sm font-semibold group-hover:text-link">
+        <span className="flex min-w-0 flex-1 items-center px-3 text-sm font-semibold group-hover:text-link">
           {item.title ?? item.name}
-        </h3>
+        </span>
         <span
           className="chrome-icon-cell border-s border-border text-muted-foreground group-hover:text-link"
           aria-hidden

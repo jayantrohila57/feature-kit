@@ -1,0 +1,43 @@
+---
+title: Conditional fields
+description: Render dependent fields, intentionally clear hidden data, and validate only active branches.
+icon: GitBranch
+---
+
+A field can belong to a conditional branch of a form. For example, a personal invoice does not need a company name, but a company invoice does. The form must define what happens to the value when the branch is no longer active.
+
+## Company billing
+
+Check “Invoice a company,” attempt to submit without a company name, then enter a name. Uncheck the option and submit again. The payload excludes the company name, and re-enabling the option starts with an empty field. This is a local simulation.
+
+<RegistryCards names={["form-kit", "field-checkbox", "field-text"]} />
+
+<FormConditionalPreview />
+
+## Define the data contract
+
+The editable value is a boolean and an optional company name. A cross-field rule adds an issue to the company path only when business billing is active. The schema's transform returns a discriminated output: personal billing carries no company property even if an old value somehow remains in input.
+
+```tsx
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+// Output = { business: false } | { business: true; company: string }
+```
+
+Validation and parsing belong to the schema, not to whether a DOM element happens to be visible.
+
+## Choose the inactive-field policy
+
+| Policy | Implementation | Typical use |
+| --- | --- | --- |
+| Forget | Unmount the Controller with shouldUnregister and provide a concrete default on remount. | Sensitive or irrelevant details that must not survive a branch change. |
+| Clear | Explicitly set the dependent value to its empty value with setValue and validate it. | A new selection invalidates the former choice, such as country → region. |
+| Preserve | Leave the field registered and retain its value intentionally. | A collapsed section where the user expects their unfinished work to return. |
+
+This example chooses forget. It uses useWatch for only the controlling field, shouldUnregister for the company controller, and a blank defaultValue on remount. The parsed output strips irrelevant company data as a backstop.
+
+## Production considerations
+
+Clear dependent values when their meaning changes, not just when the control is hidden. If a later field needs remote options, cancel or ignore stale responses and validate the final relationship on the server. Never treat a hidden field as a permission boundary.
+
+Next: [repeatable rows](/docs/kits/form-kit/repeatable-rows) for user-managed collections.

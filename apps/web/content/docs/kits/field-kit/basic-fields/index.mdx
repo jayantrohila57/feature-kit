@@ -1,6 +1,6 @@
 ---
 title: Basic fields
-description: Seven independently installable subcomponents of Field Kit.
+description: Nine independently installable subcomponents of Field Kit.
 icon: TextCursorInput
 ---
 
@@ -8,7 +8,7 @@ Each field is a subcomponent of Field Kit, and each can be installed individuall
 
 Choose a subcomponent to see its live preview, API and installation. Each preview includes default, disabled, read-only, loading, error and required states.
 
-<RegistryCards names={["field-text", "field-number", "field-textarea", "field-checkbox", "field-switch", "field-select", "field-radio"]} hrefByName={{"field-text": "/docs/kits/field-kit/basic-fields/text", "field-number": "/docs/kits/field-kit/basic-fields/number", "field-textarea": "/docs/kits/field-kit/basic-fields/textarea", "field-checkbox": "/docs/kits/field-kit/basic-fields/checkbox", "field-switch": "/docs/kits/field-kit/basic-fields/switch", "field-select": "/docs/kits/field-kit/basic-fields/select", "field-radio": "/docs/kits/field-kit/basic-fields/radio"}} />
+<RegistryCards names={["field-text", "field-number", "field-textarea", "field-checkbox", "field-switch", "field-select", "field-radio", "field-date-time", "field-checkbox-group"]} hrefByName={{"field-text": "/docs/kits/field-kit/basic-fields/text", "field-number": "/docs/kits/field-kit/basic-fields/number", "field-textarea": "/docs/kits/field-kit/basic-fields/textarea", "field-checkbox": "/docs/kits/field-kit/basic-fields/checkbox", "field-switch": "/docs/kits/field-kit/basic-fields/switch", "field-select": "/docs/kits/field-kit/basic-fields/select", "field-radio": "/docs/kits/field-kit/basic-fields/radio", "field-date-time": "/docs/kits/field-kit/basic-fields/date-time", "field-checkbox-group": "/docs/kits/field-kit/basic-fields/checkbox-group"}} />
 
 ## Compare the controls
 
@@ -21,5 +21,7 @@ Choose a subcomponent to see its live preview, API and installation. Each previe
 | Switch | boolean | The user changes a binary preference. |
 | Select | string or null | One option from a list is needed. |
 | Radio | string or null | A small set of mutually exclusive options should remain visible. |
+| Date and time | string or null | A local calendar date, wall-clock time or local appointment is needed. |
+| Checkbox group | string array | One or more choices can be combined. |
 
 Use stable IDs for choices, sensible default values, and shared error semantics. A standalone field never needs a form provider. Read [core concepts](/docs/kits/field-kit/concepts) for the exact common props and [integration patterns](/docs/kits/field-kit/integration) for larger workflows.

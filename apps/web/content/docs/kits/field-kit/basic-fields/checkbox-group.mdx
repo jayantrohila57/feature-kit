@@ -1,0 +1,87 @@
+---
+title: Checkbox group
+description: Multiple independent choices represented by a string array, with accessible labels, descriptions and option state.
+icon: ListChecks
+---
+
+Use a checkbox group when more than one option can be selected and the choices should remain visible. It emits an array of stable option values. An empty selection is an empty array, not null.
+
+## Preview
+
+<BasicFieldPreview kind="checkbox-group" />
+
+## Installation
+
+<RegistryCards names={["field-checkbox-group"]} />
+
+The core, local shadcn Checkbox and installed field source are included. For mutually exclusive options, use the [radio field](/docs/kits/field-kit/basic-fields/radio) instead.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { CheckboxGroupField } from "@/src/features/field-kit/fields/field-checkbox-group";
+
+const channels = [
+  { value: "email", label: "Email", description: "Weekly digest" },
+  { value: "push", label: "Push notifications" },
+  { value: "sms", label: "SMS", disabled: true },
+];
+
+export function ChannelsField() {
+  const [selected, setSelected] = useState<string[]>(["email"]);
+  return (
+    <CheckboxGroupField
+      name="channels"
+      label="Notification channels"
+      options={channels}
+      value={selected}
+      onValueChange={setSelected}
+      required
+    />
+  );
+}
+```
+
+An uncontrolled group accepts defaultValue as an initial array. To reset the selection on external changes, use controlled values or remount it intentionally rather than changing defaultValue.
+
+## API reference
+
+The editable type is string array, and the ref points to the first enabled checkbox. All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| options | readonly FieldOption array | Required | Stable string values, labels, descriptions and disabled states. |
+| value | string array | Uncontrolled | Current selected option values. |
+| defaultValue | string array | Empty array | Initial uncontrolled selection. |
+| onValueChange | (values: string array) => void | None | Next selection in selection order. |
+| ref | Ref of HTMLElement | None | Focus recovery for the first enabled checkbox. |
+
+## Behavior and validation
+
+- Each checkbox has its own accessible name. The surrounding fieldset is labelled by the group title and associated with the shared error and description.
+- The group emits a new array when a choice changes; adding a choice does not remove existing choices. Use unique stable values.
+- Disabled options are not editable, but they can remain selected in application state. The owner decides whether unavailable or obsolete options are removed from its data.
+- Blur is reported when focus leaves the group rather than moving between choices.
+- Native FormData contains checked, enabled values under the shared name. Use getAll(name) to collect them; controlled application state is authoritative for Form Kit.
+- Read-only displays the current selection without editing. Loading hides the controls behind the common skeleton and disables them.
+
+<DocsCallout variant="note" title="Required means at least one">
+  The required prop supplies the group indicator and accessible instruction. It does not make every option required. Validate the minimum or maximum number of selections in your application schema, and pass the resulting error to the group.
+</DocsCallout>
+
+For example, the Form Kit schema can require a nonempty list of allowed identifiers.
+
+```ts
+const schema = z.object({
+  channels: z.array(z.enum(["email", "push", "sms"])).min(1, "Choose at least one channel."),
+});
+```
+
+## Edge cases
+
+Check an empty selection, all selected, disabled choices, group focus transitions and externally replaced options. Use a controlled selection to reconcile choices if the option list changes. This component does not infer permissions, toggle all options or fetch remote choices.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).

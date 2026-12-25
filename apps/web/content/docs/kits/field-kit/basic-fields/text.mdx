@@ -10,6 +10,22 @@ Use `type` to select `text`, `email`, `password`, `search`, `tel` or `url`. Valu
 
 <BasicFieldPreview kind="text" />
 
+## Native variants
+
+<TextVariantsPreview />
+
+Each example uses the same TextField implementation. Install it once; choose a native type or keyboard hint per use instead of adding another dependency.
+
+| Case | Configuration | Value contract |
+| --- | --- | --- |
+| Name | text, autoComplete=name | Preserve user-entered spelling. |
+| Email | email, autoComplete=email | Validate and normalize with application rules. |
+| Phone | tel, autoComplete=tel | Preserve country prefixes and leading zeros. |
+| Website | url, autoComplete=url | Validate allowed schemes in the application. |
+| Search | search | Debounce requests outside the field. |
+| Password | password, autoComplete=new-password | Masked input; never echo or log the value. |
+| Postal code | text, inputMode=numeric when appropriate | Preserve leading zeros; inputMode is only a keyboard hint. |
+
 ## Installation
 
 <RegistryCards names={["field-text"]} />

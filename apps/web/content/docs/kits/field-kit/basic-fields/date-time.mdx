@@ -1,0 +1,94 @@
+---
+title: Date and time
+description: Native date, time and local date-time inputs that retain editable strings rather than converting timezones.
+icon: Calendar
+---
+
+Use the browser's date and time controls for a calendar date, a wall-clock time or an appointment in local time. Clearing the input yields null. The component never constructs a Date or converts the value to UTC.
+
+## Preview
+
+### Date
+
+<BasicFieldPreview kind="date-time" />
+
+### Time
+
+<BasicFieldPreview kind="time" />
+
+### Local date and time
+
+<BasicFieldPreview kind="datetime-local" />
+
+## Installation
+
+<RegistryCards names={["field-date-time"]} />
+
+Install this control by itself or as part of Field Kit. It depends on the core and the local shadcn Input.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { DateTimeField } from "@/src/features/field-kit/fields/field-date-time";
+
+export function AppointmentField() {
+  const [appointment, setAppointment] = useState<string | null>(null);
+  return (
+    <DateTimeField
+      name="appointment"
+      label="Appointment time"
+      type="datetime-local"
+      min="2026-01-01T08:00"
+      step={900}
+      value={appointment}
+      onValueChange={setAppointment}
+      description="Choose the local date and time."
+      required
+    />
+  );
+}
+```
+
+Use defaultValue rather than value for an uncontrolled initial value. To reset between appointments, use controlled state or remount the uncontrolled component with a new key.
+
+## API reference
+
+The editable type is string or null, and the ref points to the native input. All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| type | date, time or datetime-local | date | Native input mode. |
+| min | string | None | Earliest accepted native value in the selected format. |
+| max | string | None | Latest accepted native value in the selected format. |
+| step | number or any | Browser default | Days for date; seconds for time and datetime-local. |
+| value | string or null | Uncontrolled | Current editable value. |
+| defaultValue | string or null | Empty | Initial uncontrolled value. |
+| onValueChange | (value: string or null) => void | None | Observes edits; null when cleared. |
+| ref | Ref of HTMLInputElement | None | Focus recovery. |
+
+## Value and timezone behavior
+
+| Mode | Example input value | Meaning |
+| --- | --- | --- |
+| date | 2026-06-15 | Calendar date, independent of timezone. |
+| time | 09:30 | Wall-clock time, independent of date. |
+| datetime-local | 2026-06-15T09:30 | Local date and time; no timezone offset. |
+
+The input may include seconds or milliseconds when the native step supports them. The browser normalizes valid values; displayed controls and formatting vary by platform and locale. The native min, max and step constrain validity, not emitted values through application state.
+
+<DocsCallout variant="warning" title="Timezone is a domain decision">
+  If the value represents an instant rather than a local schedule, ask for the relevant timezone separately and validate or convert on the trusted domain boundary. Do not append Z to a datetime-local string or assume the browser's timezone is the intended timezone. Handle ambiguous and nonexistent daylight-saving transitions deliberately.
+</DocsCallout>
+
+## Edge cases
+
+- Preserve null for an empty controlled field. Do not map it to today's date or midnight.
+- Keep initial values, min and max in the corresponding native string format.
+- Browser date and time pickers vary in appearance and keyboard behavior; check the browsers your product supports.
+- A schema must independently validate range, business-day rules and timezone-dependent scheduling.
+- For custom calendar ranges or unavailable dates, use a dedicated date picker rather than hiding those rules inside this basic input.
+
+Use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit) for schema-controlled submission.

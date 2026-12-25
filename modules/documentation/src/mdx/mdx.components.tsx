@@ -14,8 +14,13 @@ import { Children, type ComponentProps, cloneElement, isValidElement, type React
 import { CodeViewer } from "../code/index";
 import { InstallPanel } from "../install/index";
 import { DocsPreview } from "../preview/index";
+import { FieldFormPreview } from "../preview/preview.field-form";
 import { BasicFieldPreview, FieldGroupPreview } from "../preview/preview.field-kit";
+import { FormConditionalPreview } from "../preview/preview.form-conditional";
+import { FormEditPreview } from "../preview/preview.form-edit";
 import { FormKitPreview, FormRecoveryPreview } from "../preview/preview.form-kit";
+import { FormRepeatablePreview } from "../preview/preview.form-repeatable";
+import { TextVariantsPreview } from "../preview/preview.text-variants";
 import { DocsCallout } from "./mdx.callout";
 import { DocsLinkCard, DocsLinkCards } from "./mdx.cards";
 import { Step, Steps } from "./mdx.steps";
@@ -195,9 +200,14 @@ export function getMDXComponents(components?: MDXComponents) {
     DocsPreview,
     RegistryCards,
     BasicFieldPreview,
+    TextVariantsPreview,
     FieldGroupPreview,
+    FieldFormPreview,
     FormKitPreview,
     FormRecoveryPreview,
+    FormConditionalPreview,
+    FormEditPreview,
+    FormRepeatablePreview,
     ...components,
   } satisfies MDXComponents;
 }

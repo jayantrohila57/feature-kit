@@ -16,7 +16,7 @@ Field Kit imports your local shadcn components. It does not install a second the
 
 ## Shared field contract
 
-All seven basic controls support the following props, in addition to their own value and options.
+All nine basic controls support the following props, in addition to their own value and options.
 
 | Prop | Type | Behavior |
 | --- | --- | --- |
@@ -45,7 +45,8 @@ Use one ownership model per mounted control.
 | Text, Textarea | string | Empty string |
 | Number | number or null | null |
 | Checkbox, Switch | boolean | false |
-| Select, Radio | string or null | null |
+| Select, Radio, Date and time | string or null | null |
+| Checkbox group | string array | Empty array |
 
 ### Controlled fields
 
@@ -112,13 +113,13 @@ For controlled groups, the parent owns the authoritative snapshot; use one setVa
 
 ## Form integration
 
-Fields accept a control ref, blur callback and error message. Forward all of these when connecting a controller. Checkbox and switch refs refer to the focusable primitive. Radio forwards its ref to the first enabled radio for error focus.
+Fields accept a control ref, blur callback and error message. Forward all of these when connecting a controller. Checkbox and switch refs refer to the focusable primitive. Radio and checkbox group forward their ref to the first enabled option for error focus.
 
 Field Kit does not import React Hook Form or Zod. It can be used with either your own validation or [Form Kit](/docs/kits/form-kit). See [integration patterns](/docs/kits/field-kit/integration) for a controller example and remote choices.
 
 ## Installation granularity
 
-The core contains the shell, group and types. Individual fields install the core and their UI primitive. The full kit installs seven fields and its public entry point. A partial install does not include the full barrel file: import the installed field directly.
+The core contains the shell, group and types. Individual fields install the core and their UI primitive. The full kit installs nine fields and its public entry point. A partial install does not include the full barrel file: import the installed field directly.
 
 | Installation | Single app | Feature workspace |
 | --- | --- | --- |
@@ -132,4 +133,4 @@ See the [dependency model](/docs/installation#dependencies) and use the [Import 
 
 ## Known boundaries
 
-Field Kit does not supply date pickers, rich text, multi-select, masked inputs, currency formatting, file uploads, search requests, persistence or access control. These are separate capabilities rather than hidden behavior in basic fields. Add a domain-specific adapter or additional kit when your project genuinely needs one.
+Field Kit does not supply custom calendar pickers, rich text, dropdown multi-select, masked inputs, currency formatting, file uploads, search requests, persistence or access control. These are separate capabilities rather than hidden behavior in basic fields. Add a domain-specific adapter or additional kit when your project genuinely needs one.

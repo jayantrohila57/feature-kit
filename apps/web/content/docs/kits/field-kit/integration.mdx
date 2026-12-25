@@ -92,6 +92,16 @@ Field Kit controls use value/onValueChange rather than native change events. For
 
 Use boolean schema defaults for checkbox and switch; string or nullable string defaults for choices; number or null for NumberField. Validation transforms belong to the schema, not to the field. Do not register the same input through both register and Controller.
 
+## Compose date and multiple-choice fields
+
+The form controller can own a nullable local date and a string-array selection without any extra field adapter. The schema requires a valid date and at least one allowed channel. Try submitting with both empty, then select a date and one or both channels.
+
+<FieldFormPreview />
+
+The preview returns the literal calendar date, not a UTC timestamp. The application can add a timezone or convert it to an instant if the business rule requires that. The selection is an array of stable identifiers, including when it is empty.
+
+<RegistryCards names={["field-date-time", "field-checkbox-group", "form-kit"]} />
+
 ## Conditional sections and recovery
 
 If a field is hidden, the DOM control disappears but its parent value can remain. Make the intended behavior explicit: retain an optional draft, clear the value, or exclude it from the submitted payload. In a form, align the schema with the active step and use React Hook Form's reset, unregister or conditional validation where appropriate.
