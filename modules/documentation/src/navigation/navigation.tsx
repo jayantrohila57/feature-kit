@@ -202,6 +202,10 @@ export function DocsNavigation({
   if (!selected) return null;
   const links = (
     <div>
+      <div
+        aria-hidden
+        className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/20"
+      />
       {selected.sections.map((section) => {
         const active = section.links.some((link) => link.url === pathname);
         return (
