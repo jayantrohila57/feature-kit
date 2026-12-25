@@ -1771,6 +1771,7 @@ export function FormFieldPreview({ family }: { family: FormFieldFamily }) {
   const { title, item, code, Example } = examples[family];
   return (
     <DocsPreview
+      mobileFirst
       title={title}
       filename={`${family}.tsx`}
       code={code}

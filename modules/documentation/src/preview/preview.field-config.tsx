@@ -157,6 +157,7 @@ function JsonConfiguration() {
 export function FieldConfigPreview({ kind = "typed" }: { kind?: "typed" | "json" }) {
   return (
     <DocsPreview
+      mobileFirst
       title={kind === "json" ? "Validate JSON configuration" : "Typed field configuration"}
       code={
         kind === "json"

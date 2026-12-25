@@ -32,6 +32,7 @@ const example = `const card = "rounded-md border p-3 has-[[data-checked]]:border
 export function ChoiceCardsPreview() {
   return (
     <DocsPreview
+      mobileFirst
       title="Choice cards using existing controls"
       registryItems={["field-kit"]}
       code={example}

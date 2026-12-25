@@ -12,6 +12,17 @@ The local preview only reports submission success after validation. It never cal
 
 <BlockPreview kind="workspace-setup" />
 
+## Object-based rendering
+
+Render the same fields with the optional Form Kit configuration adapter. The code view contains a complete typed definition, the local Zod schema, a mock submission callback, and a JSON round-trip validated against the approved field descriptors. The trusted schema enforces the lowercase workspace slug and description limits. The configured form retains values after save; Reset restores the initial defaults. Slug uniqueness and workspace creation belong on the server.
+
+<BlockPreview kind="workspace-setup" mode="object" />
+
+For a single app, install the `form-kit-config` registry entry. It brings its core and field configuration dependencies. For a monorepo, install `field-kit-config-workspace` in Field Kit first, expose its config export and declare the dependency on Field Kit in Form Kit; then install `form-kit-config-workspace` and expose its config export. The configured sample is reference code, not another block registry entry. See [Form configuration](/docs/kits/form-kit/configuration) for typed descriptors, JSON validation, and integration instructions.
+
+<RegistryCards names={["form-kit-config"]} />
+
+
 ## Install
 
 Choose your workspace layout. Register the namespace first using the [Installation guide](/docs/installation).

@@ -14,15 +14,11 @@ import {
   useFieldKitLocalization,
 } from "@features/field-kit";
 import { FormKit, FormKitProvider } from "@features/form-kit";
-import { Button } from "@packages/ui/components/button";
 import { Input } from "@packages/ui/components/input";
 import { useId, useState } from "react";
 import { z } from "zod";
 import { useDocsLocalization } from "../localization/docs-localization";
 import { DocsPreview } from "./preview.panel";
-
-type Language = "en-US" | "ar-EG";
-type Direction = "ltr" | "rtl";
 
 const dictionary: Readonly<Record<string, string>> = {
   "demo.choice": "الخيار",
@@ -61,73 +57,15 @@ const dictionary: Readonly<Record<string, string>> = {
 const translateArabic: FieldKitTranslator = (key) => dictionary[key];
 
 function usePreviewLocalization() {
-  const { settings, update } = useDocsLocalization();
+  const { settings } = useDocsLocalization();
   const locale = settings.enabled ? settings.locale : "en-US";
   const dir =
     settings.direction === "inherit" ? (locale === "ar-EG" ? "rtl" : "ltr") : settings.direction;
-  function selectLocale(value: Language) {
-    update({ locale: value, enabled: true });
-  }
-  function setDir(value: Direction) {
-    update({ direction: value });
-  }
   return {
     locale,
     dir,
-    selectLocale,
-    setDir,
     translate: locale === "ar-EG" ? translateArabic : (_key: string, fallback: string) => fallback,
   };
-}
-
-function LanguageControls({
-  locale,
-  dir,
-  selectLocale,
-  setDir,
-}: ReturnType<typeof usePreviewLocalization>) {
-  return (
-    <div className="mb-4 space-y-2" dir="ltr" lang="en">
-      <fieldset className="flex flex-wrap gap-2">
-        <legend className="mb-1 text-xs font-medium">Language</legend>
-        <Button
-          type="button"
-          variant={locale === "en-US" ? "secondary" : "outline"}
-          aria-pressed={locale === "en-US"}
-          onClick={() => selectLocale("en-US")}
-        >
-          English
-        </Button>
-        <Button
-          type="button"
-          variant={locale === "ar-EG" ? "secondary" : "outline"}
-          aria-pressed={locale === "ar-EG"}
-          onClick={() => selectLocale("ar-EG")}
-        >
-          Arabic
-        </Button>
-      </fieldset>
-      <fieldset className="flex flex-wrap gap-2">
-        <legend className="mb-1 text-xs font-medium">Direction</legend>
-        <Button
-          type="button"
-          variant={dir === "ltr" ? "secondary" : "outline"}
-          aria-pressed={dir === "ltr"}
-          onClick={() => setDir("ltr")}
-        >
-          LTR
-        </Button>
-        <Button
-          type="button"
-          variant={dir === "rtl" ? "secondary" : "outline"}
-          aria-pressed={dir === "rtl"}
-          onClick={() => setDir("rtl")}
-        >
-          RTL
-        </Button>
-      </fieldset>
-    </div>
-  );
 }
 
 function LocalizedFields() {
@@ -199,12 +137,12 @@ export function FieldLocalizationPreview() {
   const settings = usePreviewLocalization();
   return (
     <DocsPreview
+      mobileFirst
       title="Switch Field Kit language and direction"
       code={fieldExample}
       registryItems={["field-kit"]}
       sourceHref="/examples/localization.tsx.txt"
     >
-      <LanguageControls {...settings} />
       <FieldKitProvider locale={settings.locale} dir={settings.dir} translate={settings.translate}>
         <LocalizedFields />
       </FieldKitProvider>
@@ -286,7 +224,6 @@ export function FormLocalizationPreview() {
       registryItems={["form-kit"]}
       sourceHref="/examples/localization.tsx.txt"
     >
-      <LanguageControls {...settings} />
       <p className="mb-3 text-xs text-muted-foreground">
         Submitting deliberately fails in this local example. Switch language during or after the
         error to see translated fallback text; no service is contacted.

@@ -1,3 +1,4 @@
+import { RegistryIllustration } from "@modules/website/catalog";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,6 +17,8 @@ const icons = {
   contributing: CodeXml,
   changelog: History,
   kit: BookOpen,
+  source: CodeXml,
+  component: PackagePlus,
 } as const;
 
 export function DocsLinkCards({ children }: { children: ReactNode }) {
@@ -34,11 +37,15 @@ export function DocsLinkCard({
   title,
   description,
   icon,
+  illustration,
+  meta,
 }: {
   href: string;
   title: string;
   description: string;
   icon: keyof typeof icons;
+  illustration?: string;
+  meta?: string;
 }) {
   const Icon = icons[icon];
   const external = /^https?:\/\//i.test(href);
@@ -46,7 +53,7 @@ export function DocsLinkCard({
     <Link
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="group relative flex min-w-0 flex-col bg-background transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      className="group relative flex min-w-0 cursor-pointer flex-col bg-background transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
     >
       <span className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/20">
         <span className="chrome-icon-cell border-e border-border text-link">
@@ -63,9 +70,26 @@ export function DocsLinkCard({
           )}
         </span>
       </span>
-      <span className="flex-1 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-        {description}
-      </span>
+      {illustration ? (
+        <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7.5rem]">
+          <span className="flex min-w-0 flex-col gap-2 px-3 py-3">
+            {meta && (
+              <span className="break-words font-mono text-[11px] font-medium text-link">
+                {meta}
+              </span>
+            )}
+            <span className="text-xs leading-relaxed text-muted-foreground">{description}</span>
+          </span>
+          <div className="grid min-w-0 border-s border-border">
+            <RegistryIllustration name={illustration} />
+          </div>
+        </div>
+      ) : (
+        <span className="flex-1 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
+          {description}
+        </span>
+      )}
+      {external && <span className="sr-only"> (opens in a new tab)</span>}
     </Link>
   );
 }

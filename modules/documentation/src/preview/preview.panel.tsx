@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Code2,
   Eye,
+  FileCode,
   Maximize2,
   Monitor,
   Smartphone,
@@ -19,7 +20,10 @@ import {
 import { usePathname } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { CodeViewer, CopyButton } from "../code/index";
-import { DocsPreviewLocalization } from "../localization/docs-localization";
+import {
+  DocsLocalizationControls,
+  DocsPreviewLocalization,
+} from "../localization/docs-localization";
 import { getExampleAgentPrompt } from "./preview.agent-prompt";
 
 const devices = [
@@ -38,8 +42,15 @@ type PreviewMetrics = {
   canScrollRight: boolean;
 };
 
-function PreviewViewport({ children }: { children: ReactNode }) {
-  const [width, setWidth] = useState<number | null>(null);
+function PreviewViewport({
+  children,
+  mobileFirst = false,
+}: {
+  children: ReactNode;
+  mobileFirst?: boolean;
+}) {
+  const mobileWidth = devices[0].width;
+  const [width, setWidth] = useState<number | null>(mobileFirst ? mobileWidth : null);
   const canvasRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const [metrics, setMetrics] = useState<PreviewMetrics>({
@@ -104,7 +115,9 @@ function PreviewViewport({ children }: { children: ReactNode }) {
   }
 
   const hasOverflow = metrics.canScrollLeft || metrics.canScrollRight;
-  const exceedsCanvas = width !== null && metrics.available > 0 && width > metrics.available;
+  const mobilePreset = width === mobileWidth;
+  const exceedsCanvas =
+    width !== null && !mobilePreset && metrics.available > 0 && width > metrics.available;
   const sliderWidth =
     width ?? Math.min(maxWidth, Math.max(minWidth, metrics.rendered || devices[2].width));
 
@@ -144,27 +157,32 @@ function PreviewViewport({ children }: { children: ReactNode }) {
             </Button>
           ))}
         </fieldset>
-        <label className="flex min-h-[var(--chrome-row-height)] min-w-0 flex-wrap items-center gap-2 px-3 text-xs text-muted-foreground sm:gap-3">
-          <span>Width</span>
-          <input
-            type="range"
-            min={minWidth}
-            max={maxWidth}
-            step={1}
-            value={sliderWidth}
-            aria-label="Adjust preview container width"
-            aria-valuetext={width === null ? "Fit available width" : `${width} pixels`}
-            onChange={(event) => chooseWidth(Number(event.currentTarget.value))}
-            className="min-w-0 flex-1 cursor-pointer accent-primary sm:w-32"
-          />
-          <output className="shrink-0 text-right font-mono tabular-nums">
-            {width === null
-              ? metrics.rendered
-                ? `Auto · ${metrics.rendered}px`
-                : "Auto"
-              : `${width}px`}
-          </output>
-        </label>
+        <div className="flex min-w-0 items-stretch">
+          <label className="flex min-h-[var(--chrome-row-height)] min-w-0 flex-1 flex-wrap items-center gap-2 px-3 text-xs text-muted-foreground sm:gap-3">
+            <span>Width</span>
+            <input
+              type="range"
+              min={minWidth}
+              max={maxWidth}
+              step={1}
+              value={sliderWidth}
+              aria-label="Adjust preview container width"
+              aria-valuetext={width === null ? "Fit available width" : `${width} pixels`}
+              onChange={(event) => chooseWidth(Number(event.currentTarget.value))}
+              className="min-w-0 flex-1 cursor-pointer accent-primary sm:w-32"
+            />
+            <output className="shrink-0 text-right font-mono tabular-nums">
+              {width === null
+                ? metrics.rendered
+                  ? `Auto · ${metrics.rendered}px`
+                  : "Auto"
+                : mobilePreset && metrics.rendered > 0 && metrics.rendered < mobileWidth
+                  ? `Mobile · ${metrics.rendered}px`
+                  : `${width}px`}
+            </output>
+          </label>
+          <DocsLocalizationControls />
+        </div>
       </div>
       {(hasOverflow || exceedsCanvas) && (
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/40 px-3 py-2">
@@ -216,23 +234,31 @@ function PreviewViewport({ children }: { children: ReactNode }) {
         }
         tabIndex={hasOverflow ? 0 : undefined}
         onScroll={measure}
-        className="flex min-w-0 overflow-x-auto overscroll-x-contain bg-secondary/25 p-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-4"
+        className={cn(
+          "flex min-w-0 overflow-x-auto overscroll-x-contain bg-secondary/25 p-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-4",
+          mobileFirst && "px-2 py-4 sm:p-6",
+        )}
         data-lenis-prevent
       >
         <div
           ref={viewportRef}
           data-preview-viewport
           className="@container/preview relative mx-auto min-w-0 shrink-0 border border-border bg-background"
-          style={{ width: width ?? "100%" }}
+          style={{ width: mobilePreset ? `min(${mobileWidth}px, 100%)` : (width ?? "100%") }}
         >
-          <div className="min-w-0 px-3 py-6 @sm/preview:px-6 @sm/preview:py-10 @lg/preview:px-10 @lg/preview:py-12 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+          <div
+            className={cn(
+              "min-w-0 px-3 py-6 @sm/preview:px-6 @sm/preview:py-10 @lg/preview:px-10 @lg/preview:py-12 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+              mobileFirst && "px-4 py-10 @min-[20rem]/preview:px-6 @min-[20rem]/preview:py-12",
+            )}
+          >
             {children}
           </div>
         </div>
       </section>
       <p className="border-t bg-background px-4 py-2 text-xs text-muted-foreground">
         Fit matches the space available on your screen. The size controls change the component
-        container, not the page viewport.
+        container, not the page viewport. Mobile adapts to fit narrower screens.
       </p>
     </>
   );
@@ -248,6 +274,7 @@ export function DocsPreview({
   agentPrompt,
   sourceHref,
   sourceLabel,
+  mobileFirst = false,
 }: {
   title: string;
   code: string;
@@ -260,6 +287,8 @@ export function DocsPreview({
   /** Optional exact example/implementation link. Otherwise use registered payloads. */
   sourceHref?: string;
   sourceLabel?: string;
+  /** Field examples start at the compact device width; larger presets remain available. */
+  mobileFirst?: boolean;
 }) {
   const pathname = usePathname();
   const prompt =
@@ -317,29 +346,38 @@ export function DocsPreview({
           </TabsList>
         </div>
         <TabsContent value="preview" className="min-w-0 bg-background">
-          <PreviewViewport>
+          <PreviewViewport mobileFirst={mobileFirst}>
             <DocsPreviewLocalization>{children}</DocsPreviewLocalization>
           </PreviewViewport>
         </TabsContent>
         <TabsContent value="code" className="min-w-0">
           {sources.length > 0 ? (
-            <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-secondary/20 px-3 py-2 text-xs">
+            <div className="grid min-w-0 gap-2 border-b border-border bg-secondary/20 p-3 text-xs">
               <span className="text-muted-foreground">
                 {sourceHref ? "Source" : "Registry source and dependencies"}
               </span>
-              {sources.map(({ href, label }) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-w-0 items-center gap-1 font-medium text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  <span className="min-w-0 break-words">{label}</span>
-                  <ArrowUpRight aria-hidden className="size-3 shrink-0" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ))}
+              <div className="grid min-w-0 gap-px border border-border bg-border sm:grid-cols-2">
+                {sources.map(({ href, label }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex min-w-0 cursor-pointer items-stretch bg-background font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                  >
+                    <span className="chrome-icon-cell shrink-0 border-e border-border text-link">
+                      <FileCode aria-hidden className="size-4" />
+                    </span>
+                    <span className="flex min-w-0 flex-1 items-center break-words px-3 py-2 group-hover:text-link">
+                      {label}
+                    </span>
+                    <span className="chrome-icon-cell shrink-0 border-s border-border text-muted-foreground group-hover:text-link">
+                      <ArrowUpRight aria-hidden className="size-3.5" />
+                    </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ))}
+              </div>
             </div>
           ) : null}
           <div className="[&>figure]:my-0 [&>figure]:border-t-0">

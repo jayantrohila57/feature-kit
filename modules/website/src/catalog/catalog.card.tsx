@@ -62,6 +62,161 @@ export function RegistryIllustration({ name }: { name: string }) {
               className="fill-primary/15 stroke-primary"
             />
           </>
+        ) : type === "block-account-settings" ? (
+          <>
+            <rect x="24" y="10" width="80" height="44" rx="3" />
+            <path d="M45 10v44M31 18h8M31 24h8M52 17h30M52 32h18" />
+            <rect x="52" y="21" width="44" height="7" rx="1" />
+            <rect x="52" y="35" width="44" height="7" rx="1" />
+            <rect
+              x="78"
+              y="46"
+              width="18"
+              height="4"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+          </>
+        ) : type === "block-sign-in" ? (
+          <>
+            <rect x="33" y="8" width="62" height="48" rx="3" />
+            <circle cx="64" cy="17" r="4" className="stroke-primary" />
+            <rect x="40" y="25" width="48" height="8" rx="1.5" />
+            <rect x="40" y="36" width="48" height="8" rx="1.5" />
+            <path d="M44 40h3m3 0h3m3 0h3" />
+            <rect
+              x="40"
+              y="47"
+              width="48"
+              height="5"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+          </>
+        ) : type === "block-sign-up" ? (
+          <>
+            <rect x="31" y="7" width="66" height="50" rx="3" />
+            <path d="M38 13h22m9 0h18m-9-4v8" className="stroke-primary" />
+            <rect x="38" y="19" width="52" height="7" rx="1" />
+            <rect x="38" y="29" width="52" height="7" rx="1" />
+            <rect x="38" y="39" width="52" height="7" rx="1" />
+            <rect
+              x="68"
+              y="50"
+              width="22"
+              height="4"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+          </>
+        ) : type === "block-password-reset" ? (
+          <>
+            <rect x="29" y="12" width="70" height="40" rx="3" />
+            <rect x="55" y="18" width="18" height="10" rx="2" className="stroke-primary" />
+            <path d="m55 19 9 6 9-6" className="stroke-primary" />
+            <rect x="38" y="32" width="52" height="7" rx="1.5" />
+            <rect
+              x="38"
+              y="43"
+              width="52"
+              height="5"
+              rx="1.5"
+              className="fill-primary/15 stroke-primary"
+            />
+          </>
+        ) : type === "block-workspace-setup" ? (
+          <>
+            <rect x="24" y="8" width="80" height="48" rx="3" />
+            <path d="M24 18h80m-59 0v38M31 24h7m-7 7h7m-7 7h7M52 24h22M52 38h15" />
+            <rect x="52" y="28" width="44" height="7" rx="1" />
+            <rect
+              x="52"
+              y="41"
+              width="19"
+              height="6"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+            <rect x="76" y="41" width="20" height="6" rx="1" />
+            <path d="M84 51h12" className="stroke-primary" />
+          </>
+        ) : type === "component-button" ? (
+          <>
+            <rect
+              x="27"
+              y="20"
+              width="74"
+              height="25"
+              rx="3"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="M38 32h35m9-4 5 4-5 4" className="stroke-primary" />
+          </>
+        ) : type === "component-skeleton" ? (
+          <>
+            <circle cx="35" cy="24" r="9" className="fill-current opacity-20" />
+            <rect x="51" y="16" width="43" height="6" rx="3" className="fill-current opacity-20" />
+            <rect
+              x="51"
+              y="27"
+              width="29"
+              height="5"
+              rx="2.5"
+              className="fill-current opacity-15"
+            />
+            <rect
+              x="26"
+              y="40"
+              width="68"
+              height="7"
+              rx="3.5"
+              className="fill-current opacity-20"
+            />
+          </>
+        ) : type === "form-kit-layout" ? (
+          <>
+            <rect x="28" y="8" width="72" height="48" rx="3" />
+            <path d="M28 20h72M28 44h72M51 20v24M35 14h24" />
+            <rect x="58" y="25" width="34" height="7" rx="1.5" />
+            <rect x="58" y="35" width="34" height="5" rx="1.5" />
+            <rect
+              x="75"
+              y="48"
+              width="17"
+              height="5"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+          </>
+        ) : type === "field-kit-config" || type === "form-kit-config" ? (
+          <>
+            <rect x="20" y="12" width="37" height="40" rx="3" />
+            <path d="m32 23-5 4 5 4m12-8 5 4-5 4M37 22l-3 12" className="stroke-primary" />
+            <path d="M60 32h8m-3-3 3 3-3 3" />
+            <rect x="73" y="16" width="35" height="13" rx="2" />
+            <rect
+              x="73"
+              y="35"
+              width="35"
+              height="13"
+              rx="2"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="M80 22h14M80 41h20" />
+          </>
+        ) : type === "component-provider" ? (
+          <>
+            <rect x="25" y="12" width="78" height="40" rx="3" strokeDasharray="3 3" />
+            <rect
+              x="33"
+              y="20"
+              width="62"
+              height="24"
+              rx="3"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="M43 29h18m-18 6h11m20-6h10m-10 6h14" />
+          </>
         ) : type === "field-kit-core" ? (
           <>
             <rect x="23" y="14" width="82" height="36" rx="2" opacity=".65" />
