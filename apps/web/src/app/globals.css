@@ -51,49 +51,53 @@ html {
   mask-image: radial-gradient(ellipse at center, black 12%, rgb(0 0 0 / 70%) 42%, transparent 78%);
 }
 
-/* Neutral structure; the primary accent is reserved for moving signals. */
+/* Stable neutral structure and one moving primary signal. */
+.hairline-frame {
+  --art-outline: color-mix(in oklab, var(--foreground) 59%, var(--background));
+  --art-detail: color-mix(in oklab, var(--foreground) 39%, var(--background));
+  --art-surface: color-mix(in oklab, var(--secondary) 65%, var(--background));
+  --art-selected: color-mix(in oklab, var(--foreground) 12%, var(--secondary));
+}
+.hairline-art {
+  color: var(--art-outline);
+  pointer-events: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hairline-art :is(path, rect, circle, ellipse) {
+  vector-effect: non-scaling-stroke;
+}
 .hairline-art .hairline-surface {
-  fill: color-mix(in oklab, var(--secondary) 55%, var(--background));
-  stroke: var(--muted-foreground);
+  fill: var(--art-surface);
+  stroke: var(--art-outline);
 }
 .hairline-art .hairline-label {
   color: var(--secondary-foreground);
 }
-.hairline-art .hairline-reference {
-  stroke: var(--muted-foreground);
-  opacity: 0.25;
-}
 .hairline-art .hairline-signal {
-  stroke: var(--muted-foreground);
-  opacity: 0.6;
+  stroke: var(--art-detail);
 }
-/* Selected shapes respond to the pointer without treating them as navigation. */
 .hairline-art .hairline-fill {
-  fill: color-mix(in oklab, var(--muted-foreground) 22%, var(--secondary));
-  stroke: var(--muted-foreground);
-  transition:
-    fill 180ms ease,
-    stroke 180ms ease;
+  fill: var(--art-selected);
+  stroke: var(--art-outline);
+  transition: fill 320ms ease;
 }
-.hairline-art .hairline-fill:hover,
-.hairline-art .hairline-surface:hover {
-  fill: color-mix(in oklab, var(--muted-foreground) 34%, var(--secondary));
-  stroke: var(--secondary-foreground);
+/* Use the stable figure as the hover target. Never change geometry or hit testing. */
+@media (hover: hover) and (pointer: fine) {
+  .hairline-frame:hover .hairline-fill {
+    fill: color-mix(in oklab, var(--foreground) 17%, var(--secondary));
+  }
+}
+.hairline-art [stroke-dasharray] {
+  stroke: var(--art-detail);
+  stroke-dasharray: none;
 }
 .hairline-art .hairline-particle {
   display: none;
 }
 @keyframes hairline-particle {
   from {
-    stroke-dashoffset: 50;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes hairline-flow {
-  from {
-    stroke-dashoffset: 28;
+    stroke-dashoffset: 120;
   }
   to {
     stroke-dashoffset: 0;
@@ -102,13 +106,11 @@ html {
 @keyframes hairline-highlight {
   0%,
   100% {
-    stroke: var(--muted-foreground);
-    stroke-opacity: 0.5;
+    stroke: var(--art-detail);
   }
-  30%,
-  55% {
+  40%,
+  60% {
     stroke: var(--link);
-    stroke-opacity: 1;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -117,27 +119,20 @@ html {
     stroke: var(--link);
     stroke-width: 2;
     stroke-linecap: round;
-    stroke-dasharray: 1 24;
-    vector-effect: non-scaling-stroke;
-    animation: hairline-particle 2.4s linear infinite;
-    pointer-events: none;
+    stroke-dasharray: 6 114;
+    animation: hairline-particle 4.8s linear infinite;
   }
   .hairline-frame[data-paused="true"] .hairline-art * {
     animation-play-state: paused;
   }
-  .hairline-art [stroke-dasharray] {
-    stroke: var(--link);
-    animation: hairline-flow 2.8s linear infinite;
-  }
   .hairline-art .hairline-signal {
-    animation: hairline-highlight 4.2s ease-in-out infinite;
+    animation: hairline-highlight 6s ease-in-out infinite;
     animation-delay: var(--layer-delay, 0s);
   }
-  .hairline-art circle.hairline-surface {
-    animation: hairline-highlight 3s ease-in-out infinite alternate;
-  }
-  .hairline-art circle.hairline-surface:nth-of-type(2n) {
-    animation-delay: 1.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hairline-art .hairline-fill {
+    transition: none;
   }
 }
 

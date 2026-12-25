@@ -1,3 +1,20 @@
+import {
+  AppWindow,
+  Check,
+  ChevronDown,
+  Code2,
+  Database,
+  FileCode2,
+  FileText,
+  Folder,
+  Layers3,
+  ListFilter,
+  Package,
+  Plus,
+  SlidersHorizontal,
+  Terminal,
+  ToggleRight,
+} from "lucide-react";
 import { IllustrationFrame } from "./home.illustration-frame";
 
 const hairline = { vectorEffect: "non-scaling-stroke" } as const;
@@ -24,9 +41,9 @@ export function FeatureCompositionIllustration() {
           strokeDasharray="2 5"
           opacity=".35"
         >
-          <path d="M65 73V267M345 73V267M205 117V313" {...hairline} />
+          <path d="M345 73V269" {...hairline} />
         </g>
-        <path d="M65 267V73M345 269V73M205 313V117" className="hairline-particle" {...hairline} />
+        <path d="M345 269V73" className="hairline-particle" {...hairline} />
         {/* Shared UI: small visual atoms, drawn on an open isometric grid. */}
         <g
           className="hairline-layer [--layer-delay:0s]"
@@ -40,18 +57,8 @@ export function FeatureCompositionIllustration() {
             y="0"
             width="140"
             height="140"
-            rx="4"
+            rx="6"
             className="hairline-surface"
-            {...hairline}
-          />
-          <path
-            d="M70 8V132M8 70H132M6 6H134V134H6Z"
-            className="hairline-reference"
-            {...hairline}
-          />
-          <path
-            d="M12 11H58M84 11H128M12 77H58M84 77H128M12 130H58M84 130H128"
-            className="hairline-reference"
             {...hairline}
           />
           <rect
@@ -59,45 +66,32 @@ export function FeatureCompositionIllustration() {
             y="16"
             width="46"
             height="12"
-            rx="3"
+            rx="6"
             className="hairline-fill"
             {...hairline}
           />
           <path d="M18 22H44M12 39H40" opacity=".7" {...hairline} />
-          <rect x="12" y="46" width="46" height="13" rx="2" {...hairline} />
+          <rect x="12" y="46" width="46" height="13" rx="6" {...hairline} />
           <path d="M18 52H40" {...hairline} />
-          <rect x="84" y="16" width="11" height="11" rx="2" {...hairline} />
-          <path d="m87 21 2 2 4-4M102 21H125" {...hairline} />
+          <Check x={84} y={14} size={14} strokeWidth={1.3} aria-hidden />
+          <path d="M102 21H125" {...hairline} />
           <path d="M18 22H44M18 52H40M18 91H35" className="hairline-signal" {...hairline} />
-          <path
-            d="M87 31h27M87 65h41M12 105h22M113 112h15"
-            className="hairline-reference"
-            {...hairline}
-          />
-          <rect
-            x="84"
-            y="38"
-            width="31"
-            height="13"
-            rx="6.5"
-            className="hairline-fill"
-            {...hairline}
-          />
-          <circle cx="108" cy="44.5" r="3.5" {...hairline} />
+          <ToggleRight x={85} y={33} size={25} strokeWidth={1.3} aria-hidden />
           <path d="M84 58H125" opacity=".5" {...hairline} />
           <rect
             x="12"
             y="84"
             width="46"
             height="15"
-            rx="2"
+            rx="6"
             className="hairline-fill"
             {...hairline}
           />
-          <path d="M18 91H35M47 89l4 3-4 3M12 111H58M12 120H45" {...hairline} />
+          <path d="M18 91H35M12 111H58M12 120H45" {...hairline} />
+          <ChevronDown x={43} y={86} size={10} strokeWidth={1.4} aria-hidden />
           <circle cx="96" cy="97" r="11" {...hairline} />
-          <path d="M92 97h8M96 93v8" {...hairline} />
-          <rect x="113" y="86" width="15" height="22" rx="3" {...hairline} />
+          <Plus x={88} y={89} size={16} strokeWidth={1.3} aria-hidden />
+          <ListFilter x={113} y={89} size={16} strokeWidth={1.3} aria-hidden />
           <path d="M84 120H128" opacity=".6" {...hairline} />
         </g>
         {/* Features: atoms composed into generic forms and tabular controls. */}
@@ -113,7 +107,7 @@ export function FeatureCompositionIllustration() {
             y="0"
             width="140"
             height="140"
-            rx="4"
+            rx="6"
             className="hairline-surface"
             {...hairline}
           />
@@ -122,35 +116,30 @@ export function FeatureCompositionIllustration() {
             y="10"
             width="57"
             height="120"
-            rx="4"
+            rx="6"
             className="hairline-fill"
             {...hairline}
           />
           <path d="M15 24H50M15 37H43M15 68H44" {...hairline} />
           <path
-            d="M15 18H34M15 63H52M15 99H58M82 16H115M82 30H126M82 121H124"
-            className="hairline-reference"
-            {...hairline}
-          />
-          <path
             d="M20 51H45M20 82H38M88 65H96M106 84H119"
             className="hairline-signal"
             {...hairline}
           />
-          <rect x="15" y="43" width="43" height="16" rx="2" {...hairline} />
+          <rect x="15" y="43" width="43" height="16" rx="6" {...hairline} />
           <path d="M20 51H45" opacity=".7" {...hairline} />
-          <rect x="15" y="74" width="43" height="16" rx="2" {...hairline} />
+          <rect x="15" y="74" width="43" height="16" rx="6" {...hairline} />
           <path d="M20 82H38" opacity=".7" {...hairline} />
           <rect
             x="15"
             y="107"
             width="30"
             height="12"
-            rx="2"
+            rx="6"
             className="hairline-fill"
             {...hairline}
           />
-          <rect x="75" y="10" width="57" height="120" rx="4" {...hairline} />
+          <rect x="75" y="10" width="57" height="120" rx="6" {...hairline} />
           <path
             d="M82 24H108M82 37H125M82 56H125M82 75H125M82 94H125M82 113H125M82 37V113M101 37V113M125 37V113"
             {...hairline}
@@ -174,19 +163,14 @@ export function FeatureCompositionIllustration() {
             y="0"
             width="140"
             height="140"
-            rx="4"
+            rx="6"
             className="hairline-surface"
             {...hairline}
           />
-          <rect x="8" y="9" width="124" height="122" rx="3" {...hairline} />
+          <rect x="8" y="9" width="124" height="122" rx="6" {...hairline} />
           <path d="M8 25H132M38 25V131" {...hairline} />
-          <path
-            d="M15 102H30M15 115H30M45 61H125M51 115H74M94 115H118M78 35V53M104 35V53"
-            className="hairline-reference"
-            {...hairline}
-          />
           <path d="M51 42H82M94 84H119M51 96H75" className="hairline-signal" {...hairline} />
-          <circle cx="15" cy="17" r="2" fill="currentColor" stroke="none" />
+          <AppWindow x={12} y={12} size={10} strokeWidth={1.3} aria-hidden />
           <path d="M22 17H54M109 17H125" opacity=".7" {...hairline} />
           <path d="M15 38H30M15 51H30M15 64H30M15 77H30M15 90H30" opacity=".65" {...hairline} />
           <rect
@@ -194,7 +178,7 @@ export function FeatureCompositionIllustration() {
             y="33"
             width="80"
             height="24"
-            rx="3"
+            rx="6"
             className="hairline-fill"
             {...hairline}
           />
@@ -204,11 +188,11 @@ export function FeatureCompositionIllustration() {
             y="65"
             width="36"
             height="58"
-            rx="3"
+            rx="6"
             className="hairline-fill"
             {...hairline}
           />
-          <rect x="88" y="65" width="37" height="58" rx="3" {...hairline} />
+          <rect x="88" y="65" width="37" height="58" rx="6" {...hairline} />
           <path
             d="M51 75H72M51 84H75M51 96H75M51 107H65M94 75H116M94 84H119M94 95H119M94 107H112"
             opacity=".75"
@@ -217,7 +201,7 @@ export function FeatureCompositionIllustration() {
         </g>
         <g stroke="currentColor" strokeWidth=".8" opacity=".65">
           <path
-            d="M345 73H365L379 59H392M345 171H365L379 157H392M345 269H365L379 255H392"
+            d="M345 73H360Q367 73 372 68L379 61Q381 59 385 59H392M345 171H360Q367 171 372 166L379 159Q381 157 385 157H392M345 269H360Q367 269 372 264L379 257Q381 255 385 255H392"
             {...hairline}
           />
           <circle cx="345" cy="73" r="2.2" className="hairline-surface" />
@@ -272,8 +256,9 @@ export function OwnershipIllustration() {
           Reusable feature source connects to your existing UI, data, and product rules
         </title>
         <g stroke="currentColor" strokeWidth=".9" strokeLinejoin="round" strokeLinecap="round">
-          <rect x="161" y="111" width="158" height="108" rx="6" className="hairline-surface" />
-          <path d="M161 133h158M180 123h3m5 0h3m5 0h3M184 158l-10 9 10 9m20-18 10 9-10 9M194 153l-5 28M228 156h67M228 169h48M228 182h56M178 198h118" />
+          <rect x="161" y="111" width="158" height="108" rx="9" className="hairline-surface" />
+          <rect x="172" y="145" width="47" height="46" rx="6" className="hairline-fill" />
+          <path d="M161 133h158M180 123h3m5 0h3m5 0h3M228 156h67M228 169h48M228 182h56M178 198h118" />
           <path
             d="M240 111V63M240 219v54M161 166H88M319 166h73"
             strokeDasharray="3 5"
@@ -285,20 +270,15 @@ export function OwnershipIllustration() {
             {...hairline}
           />
           <circle cx="240" cy="52" r="20" className="hairline-surface" />
-          <path d="M230 51l10-6 10 6-10 6-10-6m0 6 10 6 10-6" />
-          <path
-            d="M169 138h142M169 188h142M171 204h83M171 210h120M198 143v40M220 147v35M305 141v42M132 52H211M269 52h79M132 52v74M348 52v74M112 213H155m170 0h43M113 219h42m170 0h43M240 80v12M240 237v16"
-            className="hairline-reference"
-          />
+          <Layers3 x={228} y={40} size={24} strokeWidth={1.4} aria-hidden />
+          <Code2 x={177} y={151} size={32} strokeWidth={1.3} aria-hidden />
           <path d="M228 156h67M228 169h48M228 182h56" className="hairline-signal" />
           <circle cx="240" cy="281" r="20" className="hairline-surface" />
-          <path d="M232 274h16v14h-16zm4-4v5m8-5v5m-8 13v4m8-4v4" />
+          <SlidersHorizontal x={228} y={269} size={24} strokeWidth={1.4} aria-hidden />
           <circle cx="68" cy="166" r="20" className="hairline-surface" />
-          <rect x="58" y="157" width="20" height="18" rx="2" className="hairline-fill" />
-          <path d="M58 163h20m-13 0v12" />
+          <AppWindow x={56} y={154} size={24} strokeWidth={1.4} aria-hidden />
           <circle cx="412" cy="166" r="20" className="hairline-surface" />
-          <ellipse cx="412" cy="160" rx="10" ry="4" className="hairline-fill" />
-          <path d="M402 160v12c0 5 20 5 20 0v-12m-20 6c0 5 20 5 20 0" />
+          <Database x={400} y={154} size={24} strokeWidth={1.4} aria-hidden />
         </g>
         <g
           fill="currentColor"
@@ -355,23 +335,34 @@ export function InstallationIllustration() {
         </title>
         <g stroke="currentColor" strokeWidth=".9" strokeLinejoin="round" strokeLinecap="round">
           <path
-            d="M217 25h46l13 13v43h-72V25zm46 0v13h13M217 50h46m-46 12h34"
+            d="M204 30Q204 25 209 25H271Q276 25 276 30V76Q276 81 271 81H209Q204 81 204 76Z"
             className="hairline-surface"
           />
-          <path d="M240 81v38H112v32m128-32h128v32" strokeDasharray="3 4" />
-          <path d="M240 81v38H112v32M240 119h128v32" className="hairline-particle" {...hairline} />
-          <path d="m106 146 6 6 6-6m244 0 6 6 6-6" />
-          <rect x="39" y="155" width="146" height="136" rx="5" className="hairline-surface" />
-          <rect x="295" y="155" width="146" height="136" rx="5" className="hairline-surface" />
-          <path d="M39 177h146M295 177h146M54 168h3m5 0h3m5 0h3M310 168h3m5 0h3m5 0h3M55 196h7l4 4h12v10H55zM311 196h7l4 4h12v10h-23zM65 218v48h10M65 232h10M65 249h10M321 218v48h10M321 232h10M321 249h10" />
-          <rect x="79" y="237" width="100" height="17" rx="2" className="hairline-fill" />
-          <rect x="335" y="254" width="100" height="17" rx="2" className="hairline-fill" />
-          <path d="M82 223h9v11h-9zm0 17h9v11h-9zm0 17h9v11h-9zm256-34h9v11h-9zm0 17h9v11h-9zm0 17h9v11h-9z" />
           <path
-            d="M45 184H179M301 184H435M45 278H179M301 278H435M52 286H65M308 286H321"
-            className="hairline-reference"
+            d="M240 81v30Q240 119 232 119H120Q112 119 112 127v24M240 111Q240 119 248 119H360Q368 119 368 127v24"
+            strokeDasharray="3 4"
           />
-          <path d="M65 249h10M321 266h10M217 50h46" className="hairline-signal" />
+          <path
+            d="M240 81v30Q240 119 232 119H120Q112 119 112 127v24M240 111Q240 119 248 119H360Q368 119 368 127v24"
+            className="hairline-particle"
+            {...hairline}
+          />
+          <path d="m106 146 6 6 6-6m244 0 6 6 6-6" />
+          <rect x="39" y="155" width="146" height="136" rx="9" className="hairline-surface" />
+          <rect x="295" y="155" width="146" height="136" rx="9" className="hairline-surface" />
+          <path d="M39 177h146M295 177h146M54 168h3m5 0h3m5 0h3M310 168h3m5 0h3m5 0h3M65 218v48h10M65 232h10M65 249h10M321 218v48h10M321 232h10M321 249h10" />
+          <rect x="79" y="237" width="100" height="17" rx="6" className="hairline-fill" />
+          <rect x="335" y="254" width="100" height="17" rx="6" className="hairline-fill" />
+          <Folder x={55} y={194} size={20} strokeWidth={1.4} aria-hidden />
+          <Folder x={311} y={194} size={20} strokeWidth={1.4} aria-hidden />
+          {[223, 240, 257].map((y) => (
+            <Folder key={`app-${y}`} x={81} y={y} size={12} strokeWidth={1.4} aria-hidden />
+          ))}
+          {[223, 240, 257].map((y) => (
+            <Folder key={`workspace-${y}`} x={337} y={y} size={12} strokeWidth={1.4} aria-hidden />
+          ))}
+          <path d="M65 249h10M321 266h10" className="hairline-signal" />
+          <FileCode2 x={227} y={34} size={26} strokeWidth={1.4} aria-hidden />
         </g>
         <g fill="currentColor" className="hairline-label font-mono" fontSize="10">
           <text x="240" y="17" textAnchor="middle">
@@ -437,23 +428,30 @@ export function RegistryIllustration() {
         </title>
         <g stroke="currentColor" strokeWidth=".9" strokeLinejoin="round" strokeLinecap="round">
           <path
-            d="M55 55h100l15 15v110H55zM155 55v15h15M72 84h68M72 98h80M72 112h64M72 126h80M72 140h53M72 154h75"
+            d="M55 63Q55 55 63 55H162Q170 55 170 63V172Q170 180 162 180H63Q55 180 55 172Z"
             className="hairline-surface"
           />
-          <path d="M171 117h43V65h73m-5-5 5 5-5 5" strokeDasharray="3 4" />
-          <path d="M171 117h43V65h73M336 94v70" className="hairline-particle" {...hairline} />
-          <rect x="247" y="168" width="178" height="95" rx="5" className="hairline-surface" />
-          <rect x="253" y="195" width="42" height="39" rx="3" className="hairline-fill" />
-          <rect x="300" y="203" width="113" height="22" rx="3" className="hairline-fill" />
-          <path d="M247 189h178M261 179h3m5 0h3m5 0h3m-17 29 8 7-8 7m15 0h13M304 208h98M304 219h57M261 242h141M336 94v70m-5-5 5 5 5-5" />
-          <rect x="292" y="36" width="88" height="58" rx="4" className="hairline-surface" />
-          <path d="m307 64 10-9 10 9-10 9-10-9m24-9h32m-32 10h23m-23 10h29" />
           <path
-            d="M65 76h90M65 167h90M257 197h157M257 250h104M305 226h90M305 233h73M297 43H374"
-            className="hairline-reference"
+            d="M171 117h35Q214 117 214 109V73Q214 65 222 65h65m-5-5 5 5-5 5"
+            strokeDasharray="3 4"
           />
           <path
-            d="M72 98h80M72 126h80M304 208h98M304 219h57M331 65h23"
+            d="M171 117h35Q214 117 214 109V73Q214 65 222 65h65M336 94v70"
+            className="hairline-particle"
+            {...hairline}
+          />
+          <rect x="247" y="168" width="178" height="95" rx="9" className="hairline-surface" />
+          <rect x="253" y="195" width="42" height="39" rx="6" className="hairline-fill" />
+          <rect x="300" y="203" width="113" height="22" rx="6" className="hairline-fill" />
+          <path d="M247 189h178M261 179h3m5 0h3m5 0h3M304 208h98M304 219h57M261 242h141M336 94v70m-5-5 5 5 5-5" />
+          <rect x="292" y="36" width="88" height="58" rx="9" className="hairline-surface" />
+          <Package x={307} y={50} size={24} strokeWidth={1.4} aria-hidden />
+          <path d="M337 56h27M337 66h21" />
+          <FileText x={99} y={65} size={26} strokeWidth={1.4} aria-hidden />
+          <path d="M72 107h80M72 120h64M72 133h80M72 146h53M72 159h75" />
+          <Terminal x={261} y={202} size={26} strokeWidth={1.4} aria-hidden />
+          <path
+            d="M72 107h80M72 133h80M304 208h98M304 219h57M337 66h21"
             className="hairline-signal"
           />
         </g>

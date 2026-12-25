@@ -55,7 +55,6 @@ export default function HomePage() {
   return (
     <main id="main-content" className="flex-1">
       <section className="relative isolate border-b" aria-labelledby="hero-title">
-        <div aria-hidden className="dot-grid-fade -z-10" />
         <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           <div className="min-w-0 max-w-2xl space-y-6">
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
@@ -136,7 +135,6 @@ export default function HomePage() {
         </div>
       </section>
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
-        <div aria-hidden className="dot-grid-fade -z-10" />
         <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           <div className="min-w-0 max-w-2xl space-y-5">
             <SectionLabel number="03">Installation model</SectionLabel>

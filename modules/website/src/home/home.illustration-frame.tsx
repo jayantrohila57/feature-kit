@@ -7,8 +7,11 @@ export function IllustrationFrame({ children, caption }: { children: ReactNode; 
   const [paused, setPaused] = useState(false);
   return (
     <figure className="hairline-frame mx-auto w-full min-w-0 max-w-3xl" data-paused={paused}>
-      {children}
-      <figcaption className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center font-mono text-xs text-muted-foreground">
+      <div className="relative isolate">
+        <div aria-hidden className="dot-grid-fade -z-10" />
+        {children}
+      </div>
+      <figcaption className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center font-mono text-xs text-muted-foreground">
         <span>{caption}</span>
         <button
           type="button"
