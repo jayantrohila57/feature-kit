@@ -2752,7 +2752,7 @@
         "anchor": "",
         "paragraphs": [
           "Use a quarter field when the selected period is one of the four calendar quarters of a year. The year and quarter are separately editable and reported as a single typed object.",
-          "Choose the right layer: Native Select supplies selection mechanics. QuarterField models a year and Gregorian quarter; Form Kit binding owns schema validation, submission and reset. Compare date time.",
+          "Choose the right layer: Native Input supplies year entry and Radio Group supplies quarter selection. QuarterField models a year and Gregorian quarter; Form Kit binding owns schema validation, submission and reset. Compare date time.",
           "Install: field-quarter · Project setup"
         ]
       },
@@ -5596,7 +5596,7 @@
         "anchor": "",
         "paragraphs": [
           "Use the existing Field Kit quarter control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
-          "Choose the right layer: Native Select supplies selection mechanics; QuarterField models a year and Gregorian quarter if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare date time.",
+          "Choose the right layer: Native Input supplies year entry and Radio Group supplies quarter selection; QuarterField models a year and Gregorian quarter if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare date time.",
           "Install: Form Kit + field-quarter · Project setup"
         ]
       },
