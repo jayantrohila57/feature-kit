@@ -9,8 +9,10 @@ import {
   useActiveAnchor,
 } from "@packages/fumadocs/toc";
 import { cn } from "@packages/ui/lib/utils";
-import { ChevronDown, ListTree } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { type ReactNode, useRef } from "react";
+
+import { navLink, navRow } from "../navigation/navigation.cells";
 
 type TocNode = TOCItemType & { children: TocNode[] };
 
@@ -40,33 +42,50 @@ export function DocsTocProvider({ toc, children }: { toc: TableOfContents; child
   );
 }
 
-function TocLinks({ nodes, onNavigate }: { nodes: TocNode[]; onNavigate?: () => void }) {
+function TocLinks({
+  nodes,
+  onNavigate,
+  depth = 0,
+}: {
+  nodes: TocNode[];
+  onNavigate?: () => void;
+  depth?: number;
+}) {
   const activeAnchor = useActiveAnchor();
   return (
-    <ul className="space-y-0.5 border-s border-border ps-2">
+    <ul>
       {nodes.map((node) => {
         const active = node.url === `#${activeAnchor}`;
         const within = containsAnchor(node, activeAnchor);
+        const hasChildren = node.children.length > 0;
         return (
-          <li key={node.url} className="relative">
+          <li key={node.url}>
             <TOCItem
               href={node.url}
               aria-current={active ? "location" : undefined}
               onClick={onNavigate}
               className={cn(
-                "relative block min-w-0 rounded-md px-2.5 py-1.5 text-[13px] leading-5 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
-                node.children.length > 0 && "font-medium",
+                navRow,
+                navLink,
+                "text-muted-foreground",
+                hasChildren && "font-medium",
                 within && "text-foreground",
-                active &&
-                  "bg-primary/10 font-medium text-link before:absolute before:-start-[9px] before:top-1 before:bottom-1 before:w-0.5 before:rounded-full before:bg-primary",
+                active && "bg-secondary/70 font-medium text-link",
               )}
             >
-              {node.title}
+              <span
+                className="min-w-0 flex-1 line-clamp-2 pe-3 leading-4"
+                style={{ paddingInlineStart: `${12 + depth * 12}px` }}
+              >
+                {node.title}
+              </span>
             </TOCItem>
-            {node.children.length > 0 && (
-              <div className="ms-3 mt-0.5">
-                <TocLinks nodes={node.children} {...(onNavigate ? { onNavigate } : {})} />
-              </div>
+            {hasChildren && (
+              <TocLinks
+                nodes={node.children}
+                depth={depth + 1}
+                {...(onNavigate ? { onNavigate } : {})}
+              />
             )}
           </li>
         );
@@ -81,23 +100,20 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
   if (toc.length === 0) return null;
   const nodes = getHeadingTree(toc);
   const title = (
-    <span className="inline-flex items-center gap-2 font-medium text-foreground">
-      <span className="icon-box icon-box-ghost text-muted-foreground" aria-hidden>
-        <ListTree />
-      </span>
-      On this page
-    </span>
+    <>
+      <span className="min-w-0 flex-1 truncate px-3 font-medium text-foreground">On this page</span>
+    </>
   );
   if (mobile) {
     return (
       <details ref={detailsRef} className="group mt-5 border border-border bg-background xl:hidden">
-        <summary className="flex h-[var(--docs-bar-height)] cursor-pointer list-none items-center justify-between gap-2 px-3 text-sm group-open:border-b group-open:border-border [&::-webkit-details-marker]:hidden">
+        <summary className="flex h-[var(--docs-bar-height)] cursor-pointer list-none items-center bg-secondary/35 text-sm group-open:border-b group-open:border-border [&::-webkit-details-marker]:hidden">
           {title}
-          <span className="icon-box icon-box-ghost text-muted-foreground" aria-hidden>
+          <span className="me-3 icon-box icon-box-ghost text-muted-foreground" aria-hidden>
             <ChevronDown className="transition-transform group-open:rotate-180" />
           </span>
         </summary>
-        <nav aria-label="Mobile table of contents" className="px-3 py-3">
+        <nav aria-label="Mobile table of contents">
           <TocLinks
             nodes={nodes}
             onNavigate={() => {
@@ -114,15 +130,15 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
         aria-label="On this page"
         className="sticky top-[calc(var(--site-header-height)+var(--docs-bar-height))] flex max-h-[calc(100dvh-var(--site-header-height)-var(--docs-bar-height))] min-h-0 flex-col bg-background text-sm"
       >
-        <div className="flex h-[var(--docs-bar-height)] shrink-0 items-center justify-between gap-2 border-b border-border bg-background px-4">
+        <div className={cn(navRow, "shrink-0 bg-secondary/35")}>
           {title}
-          <span className="rounded-sm border bg-background px-1.5 text-[10px] tabular-nums text-muted-foreground">
+          <span className="me-3 rounded-sm border bg-background px-1.5 text-[10px] tabular-nums text-muted-foreground">
             {toc.length}
           </span>
         </div>
         <div
           ref={scrollRef}
-          className="min-h-0 overflow-y-auto overscroll-contain px-4 py-4"
+          className="min-h-0 overflow-y-auto overscroll-contain"
           data-lenis-prevent
         >
           <ScrollProvider containerRef={scrollRef}>
