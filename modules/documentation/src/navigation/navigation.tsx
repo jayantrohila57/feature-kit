@@ -37,7 +37,7 @@ const navLabel = "min-w-0 flex-1 truncate px-3";
 
 // Continue the group icon cell divider through its child rows.
 const navChildren =
-  "relative ms-[var(--chrome-row-height)] before:pointer-events-none before:absolute before:inset-y-0 before:-start-px before:w-px before:bg-border";
+  "relative ms-[var(--chrome-row-height)] before:pointer-events-none before:absolute before:inset-y-0 before:-start-px before:w-px before:bg-border after:pointer-events-none after:absolute after:bottom-0 after:-start-[var(--chrome-row-height)] after:h-px after:w-[var(--chrome-row-height)] after:bg-border";
 
 function GroupIcon({ children }: { children: ReactNode }) {
   return (
