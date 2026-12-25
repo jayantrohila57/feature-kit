@@ -1,10 +1,10 @@
 "use client";
 
+import { Label } from "@packages/ui/components/label";
+import { Separator } from "@packages/ui/components/separator";
+import { cn } from "@packages/ui/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useMemo } from "react";
-import { Label } from "@/packages/ui/components/label";
-import { Separator } from "@/packages/ui/components/separator";
-import { cn } from "@/packages/ui/lib/utils";
 
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (

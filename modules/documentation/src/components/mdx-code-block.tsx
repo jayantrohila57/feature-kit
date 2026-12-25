@@ -1,10 +1,10 @@
 "use client";
 
+import { Button } from "@packages/ui/components/button";
+import { cn } from "@packages/ui/lib/utils";
 import { Check, Copy } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useRef, useState } from "react";
-import { Button } from "@/packages/ui/components/button";
-import { cn } from "@/packages/ui/lib/utils";
 
 export function MdxCodeBlock({ className, children, ...props }: ComponentProps<"pre">) {
   const ref = useRef<HTMLPreElement>(null);

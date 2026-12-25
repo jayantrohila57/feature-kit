@@ -9,23 +9,21 @@
     "lint": "biome lint --error-on-warnings .",
     "check-types": "next typegen && tsc --noEmit",
     "format": "biome format --write .",
-    "check": "biome check --error-on-warnings .",
-    "test": "node --test src/lib/*.test.ts"
+    "check": "biome check --error-on-warnings ."
   },
   "dependencies": {
-    "fumadocs-core": "17.0.6",
-    "fumadocs-mdx": "16.1.6",
-    "lucide-react": "catalog:",
+    "fumadocs-mdx": "catalog:",
     "next": "catalog:",
-    "next-themes": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sonner": "catalog:",
-    "ui": "workspace:*"
+    "@packages/ui": "workspace:*",
+    "@packages/fumadocs": "workspace:*",
+    "@modules/website": "workspace:*",
+    "@modules/documentation": "workspace:*",
+    "fumadocs-core": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "catalog:",
-    "@types/mdx": "2.0.14",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

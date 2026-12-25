@@ -1,9 +1,9 @@
 "use client";
 
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
+import { Button } from "@packages/ui/components/button";
+import { cn } from "@packages/ui/lib/utils";
 import type * as React from "react";
-import { Button } from "@/packages/ui/components/button";
-import { cn } from "@/packages/ui/lib/utils";
 
 function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;

@@ -1,4 +1,4 @@
-import { githubUrl } from "@/lib/site-nav";
+import { githubUrl } from "../site-nav";
 
 export function LandingFooter() {
   return (

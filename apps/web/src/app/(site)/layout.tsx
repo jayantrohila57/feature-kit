@@ -1,6 +1,5 @@
+import { FeatureKitHeader } from "@modules/website/chrome";
 import type { ReactNode } from "react";
-
-import { FeatureKitHeader } from "@/components/site/feature-kit-header";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (

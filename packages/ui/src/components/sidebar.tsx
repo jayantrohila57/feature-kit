@@ -2,23 +2,23 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
-import { PanelLeftIcon } from "lucide-react";
-import * as React from "react";
-import { Button } from "@/packages/ui/components/button";
-import { Input } from "@/packages/ui/components/input";
-import { Separator } from "@/packages/ui/components/separator";
+import { Button } from "@packages/ui/components/button";
+import { Input } from "@packages/ui/components/input";
+import { Separator } from "@packages/ui/components/separator";
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@/packages/ui/components/sheet";
-import { Skeleton } from "@/packages/ui/components/skeleton";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/packages/ui/components/tooltip";
-import { useIsMobile } from "@/packages/ui/hooks/use-mobile";
-import { cn } from "@/packages/ui/lib/utils";
+} from "@packages/ui/components/sheet";
+import { Skeleton } from "@packages/ui/components/skeleton";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@packages/ui/components/tooltip";
+import { useIsMobile } from "@packages/ui/hooks/use-mobile";
+import { cn } from "@packages/ui/lib/utils";
+import { cva, type VariantProps } from "class-variance-authority";
+import { PanelLeftIcon } from "lucide-react";
+import * as React from "react";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;

@@ -1,8 +1,8 @@
 "use client";
 
+import { Button } from "@packages/ui/components/button";
 import { Copy, Link2 } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/packages/ui/components/button";
 
 export function DocsPageActions({
   markdownUrl,

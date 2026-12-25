@@ -1,7 +1,8 @@
-@import "ui/globals.css";
+@import "@packages/ui/globals.css";
 
 @source "../**/*.{ts,tsx}";
 @source "../../content/**/*.{md,mdx}";
+@source "../../../../modules/**/*.{ts,tsx}";
 
 html {
   scrollbar-gutter: stable;

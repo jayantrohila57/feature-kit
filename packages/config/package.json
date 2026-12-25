@@ -1,5 +1,5 @@
 {
-  "name": "@feature-kit/tsconfig",
+  "name": "@packages/config",
   "version": "0.0.0",
   "private": true,
   "scripts": {

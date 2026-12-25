@@ -6,10 +6,10 @@ The registry is currently empty while the kits are being rebuilt from a clean fo
 
 ## Workspace
 
-- `apps/web` — Next.js documentation and playground (custom Base Mira UI, Fumadocs core and MDX)
-- `feature/` — future feature kits
-- `packages/ui` — shared UI primitives
-- `packages/config` — shared TypeScript configuration
+- `apps/web` — Next.js routes, content, and application composition
+- `features/` — independently installable reusable kits (currently empty)
+- `packages/` — shared UI, Fumadocs adapter and TypeScript configuration
+- `modules/` — website, documentation and registry product logic
 - `registry.json` — source of truth for installable registry items
 
 ## Development

@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const PUBLIC_R = path.join(ROOT, "apps/web/public/r");
 const manifestPath = path.join(ROOT, "registry.json");
 const registry = JSON.parse(await fs.readFile(manifestPath, "utf8"));
@@ -25,7 +25,18 @@ for (const name of await fs.readdir(PUBLIC_R)) {
 if (registry.items.length) {
   const result = spawnSync(
     "pnpm",
-    ["--filter", "ui", "exec", "shadcn", "build", manifestPath, "-o", PUBLIC_R, "-c", ROOT],
+    [
+      "--filter",
+      "@modules/registry",
+      "exec",
+      "shadcn",
+      "build",
+      manifestPath,
+      "-o",
+      PUBLIC_R,
+      "-c",
+      ROOT,
+    ],
     { cwd: ROOT, stdio: "inherit" },
   );
   if (result.status !== 0) process.exit(result.status ?? 1);

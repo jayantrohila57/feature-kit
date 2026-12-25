@@ -1,6 +1,5 @@
+import { cn } from "@packages/ui/lib/utils";
 import type { ReactNode } from "react";
-
-import { cn } from "@/packages/ui/lib/utils";
 
 type DocsCalloutProps = {
   title?: string;

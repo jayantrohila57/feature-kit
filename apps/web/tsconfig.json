@@ -11,9 +11,6 @@
       }
     ],
     "paths": {
-      "@/packages/ui/*": ["../../packages/ui/src/*"],
-      "@/packages/ui/postcss.config": ["../../packages/ui/postcss.config.mjs"],
-      "@/packages/ui/styles/globals.css": ["../../packages/ui/src/styles/globals.css"],
       "@/*": ["./src/*"]
     }
   },
