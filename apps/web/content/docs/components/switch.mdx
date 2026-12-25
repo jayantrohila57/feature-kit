@@ -25,7 +25,9 @@ pnpm dlx shadcn@latest add switch
 
 **Native registry item:** `switch`. **Example items:** switch. The local preview implementation uses @base-ui/react, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -33,6 +35,8 @@ pnpm dlx shadcn@latest add switch
 | onCheckedChange | (checked: boolean, details) => void | Receive the next state. |
 | disabled / readOnly | boolean | Control whether the setting can be modified. |
 | size | default or sm | Choose the local size variant. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

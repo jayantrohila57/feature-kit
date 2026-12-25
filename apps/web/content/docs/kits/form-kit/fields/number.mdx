@@ -4,7 +4,7 @@ description: Bind number to Form Kit with typed schema validation, native field 
 icon: Hash
 ---
 
-Use the existing [Field Kit number](/docs/kits/field-kit/basic-fields/number) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit number](/docs/kits/field-kit/basic-fields/number) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
 **Choose the right layer:** [Native Input exposes number-input browser events](/docs/components/input); [NumberField keeps an editable number or null](/docs/kits/field-kit/basic-fields/number) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare decimal](/docs/kits/field-kit/basic-fields/decimal).
 
@@ -20,7 +20,11 @@ Submit the empty value, enter 0 or a value above 10, then enter 3. Reset returns
 
 ### Value contract
 
-Editable number or null; validated number on submit. The field already reports numbers. Do not blindly coerce blanks to zero with Number or z.coerce.number.
+- **Editable type:** `number | null`; retain an empty numeric input as null.
+- **Empty/default:** `null` (not zero).
+- **Event adapter:** `onValueChange={field.onChange}` receives the finite number or `null` for empty/invalid input.
+- **Submitted type:** `number`: the transform rejects null and the schema accepts only integers from 1 to 10.
+- **Reset:** `null` and clears the displayed result; success leaves the number.
 
 ```tsx
 const schema = z.object({
@@ -36,18 +40,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
-
 ## Installation
 
 <RegistryCards names={["form-kit", "field-number"]} />
 
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+Do not blindly apply `Number` or `z.coerce.number` to a blank input: this plugin already distinguishes an absent value from numeric zero. Keep domain bounds and integer checks in the schema.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

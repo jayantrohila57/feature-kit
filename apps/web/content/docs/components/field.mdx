@@ -23,7 +23,9 @@ pnpm dlx shadcn@latest add field input
 
 **Native registry item:** `field`. **Example items:** field, input. The local preview implementation uses label, separator, class-variance-authority; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -31,6 +33,8 @@ pnpm dlx shadcn@latest add field input
 | FieldLabel htmlFor | string | Must match the actual control ID. |
 | FieldDescription / FieldError id | string | Reference the IDs from the control's aria-describedby. |
 | Field data-invalid | boolean-like state | Styles the group; use aria-invalid on the actual control as well. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

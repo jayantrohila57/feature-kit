@@ -6,7 +6,7 @@ icon: Blocks
 
 A small profile editor with editable defaults, email validation, a notification preference, and separate save and reset actions.
 
-**Install:** [block-account-settings (JSX)](#install) · [Project setup](/docs/installation)
+**Install:** [block-account-settings (JSX)](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
@@ -14,7 +14,7 @@ The local preview only reports submission success after validation. It never cal
 
 <BlockPreview kind="account-settings" />
 
-## Install
+## Installation
 
 Choose your workspace layout. Register the namespace first using the [Installation guide](/docs/installation).
 
@@ -102,7 +102,7 @@ The `onSubmit` callback receives validated output. It can return a promise. Add 
 
 Always verify identity, permissions and editable attributes on the server before saving.
 
-## API and behavior
+## API reference
 
 | Prop | Type / meaning |
 | --- | --- |
@@ -110,6 +110,9 @@ Always verify identity, permissions and editable attributes on the server before
 | isPending | Optional boolean controlled by the application, defaults to false. |
 | mapServerError | Optional mapping from unknown errors to safe field or form messages. |
 | Additional props | Optional partial initial values. |
+| heading | Optional heading level (`"h2"` through `"h6"`); defaults to `"h2"`. Set an appropriate level when embedding the block beneath another heading. |
+
+### Behavior
 
 AccountSettingsBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation.
 

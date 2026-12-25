@@ -6,7 +6,7 @@ icon: Blocks
 
 A registration form that validates a name, email and matching passwords. The confirmation is excluded from the submission payload.
 
-**Install:** [block-sign-up (JSX)](#install) · [Project setup](/docs/installation)
+**Install:** [block-sign-up (JSX)](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
@@ -14,7 +14,7 @@ The local preview only reports submission success after validation. It never cal
 
 <BlockPreview kind="sign-up" />
 
-## Install
+## Installation
 
 Choose your workspace layout. Register the namespace first using the [Installation guide](/docs/installation).
 
@@ -102,7 +102,7 @@ The `onSubmit` callback receives validated output. It can return a promise. Add 
 
 Client-side validation is a convenience, not authentication. Enforce all password, rate-limit, verification, authorization and session rules server-side. Never log raw credentials.
 
-## API and behavior
+## API reference
 
 | Prop | Type / meaning |
 | --- | --- |
@@ -110,6 +110,9 @@ Client-side validation is a convenience, not authentication. Enforce all passwor
 | isPending | Optional boolean controlled by the application, defaults to false. |
 | mapServerError | Optional mapping from unknown errors to safe field or form messages. |
 | Additional props | No additional initial-value or navigation props. |
+| heading | Optional heading level (`"h2"` through `"h6"`); defaults to `"h2"`. Set an appropriate level when embedding the block beneath another heading. |
+
+### Behavior
 
 SignUpBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation.
 

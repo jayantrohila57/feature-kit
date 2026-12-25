@@ -4,7 +4,7 @@ description: Bind date range to Form Kit with typed schema validation, native fi
 icon: CalendarRange
 ---
 
-Use the existing [Field Kit date range](/docs/kits/field-kit/basic-fields/date-range) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit date range](/docs/kits/field-kit/basic-fields/date-range) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
 **Choose the right layer:** [Native Input supplies each calendar date](/docs/components/input); [DateRangeField combines two editable dates](/docs/kits/field-kit/basic-fields/date-range) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare date time](/docs/kits/field-kit/basic-fields/date-time).
 
@@ -20,7 +20,11 @@ Submit the empty range, choose a reversed interval, then choose an ascending int
 
 ### Value contract
 
-Editable and submitted `{ start: string | null, end: string | null }`. Attach a composite-level error so the single controller can display it and focus the group's first input.
+- **Editable type:** `{ start: string | null, end: string | null }`; a partially edited range is one value.
+- **Empty/default:** `{ start: null, end: null }`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the whole object on either date edit. Clear one endpoint to `null`.
+- **Submitted type:** The same nullable-member object type; the schema rejects incomplete, invalid or reversed dates, so successful values contain two ascending ISO date strings.
+- **Reset:** `{ start: null, end: null }` and clears the displayed result; success leaves both dates.
 
 ```tsx
 const schema = z.object({
@@ -38,18 +42,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
-
 ## Installation
 
 <RegistryCards names={["form-kit", "field-date-range"]} />
 
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+Put composite-level ordering or completion errors on the single controller path so the plugin can show one error and focus its first input.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
