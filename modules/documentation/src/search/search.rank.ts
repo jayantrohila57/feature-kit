@@ -1,0 +1,147 @@
+import index from "./search.generated.json" with { type: "json" };
+import type { SearchPage, SearchResponse } from "./search.types.ts";
+
+type Document = (typeof index)[number];
+const installationAliases = ["install", "setup", "registry", "project setup", "getting started"];
+const namedAliases: Record<string, string[]> = {
+  "/docs/blocks/sign-in": ["login", "log in", "signin"],
+  "/docs/blocks/sign-up": ["signup", "register account", "registration"],
+  "/docs/installation": installationAliases,
+};
+
+function normalize(value: string) {
+  return value
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+function plain(value: string) {
+  return value
+    .replace(/<\/?([A-Za-z][\w.]*)[^>]*>/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function shorten(value: string) {
+  const text = plain(value);
+  if (text.length <= 160) return text;
+  const boundary = text.lastIndexOf(" ", 157);
+  return `${text.slice(0, boundary > 80 ? boundary : 157)}…`;
+}
+function aliases(document: Document) {
+  const title = normalize(document.title);
+  const context = document.context;
+  const owner = context.startsWith("Field Kit")
+    ? "field"
+    : context.startsWith("Form Kit")
+      ? "form"
+      : context === "Components"
+        ? "component"
+        : "";
+  return [
+    ...(namedAliases[document.url] ?? []),
+    ...(owner ? [`${owner} ${title}`, `${title} ${owner}`] : []),
+    ...(owner === "field" ? [`field kit ${title}`, `${title} plugin`, `${title} field`] : []),
+    ...(owner === "form" ? [`form kit ${title}`, `${title} binding`, `form ${title} field`] : []),
+    ...(owner === "component" ? [`${title} primitive`, `${title} ui`] : []),
+  ];
+}
+function ownerOrder(document: Document) {
+  if (document.context === "Components") return 0;
+  if (document.context.startsWith("Field Kit")) return 1;
+  if (document.context.startsWith("Form Kit")) return 2;
+  return 3;
+}
+function includesWords(value: string, words: string[]) {
+  const tokens = normalize(value).split(" ");
+  return words.every((word) =>
+    tokens.some((token) => token === word || (word.length >= 4 && token.startsWith(word))),
+  );
+}
+function rank(document: Document, query: string, words: string[], raw: string) {
+  const title = normalize(document.title);
+  if (title === query) return 1000;
+  if (aliases(document).includes(query)) return 950;
+  const code = document.symbols.some((symbol) => symbol.toLowerCase() === raw.toLowerCase());
+  if (code && (/[A-Z.]/.test(raw.slice(1)) || /field$/i.test(raw))) {
+    const base = normalize(raw.replace(/Field$/i, ""));
+    if (title === base && document.context.startsWith("Field Kit")) return 900;
+    if (title === base && document.context.startsWith("Form Kit")) return 875;
+    return 850;
+  }
+  if (title.startsWith(query)) return 800;
+  if (includesWords(title, words)) return 750;
+  if (includesWords(`${document.title} ${document.context}`, words)) return 700;
+  if (document.sections.some((section) => section.title && normalize(section.title) === query))
+    return 650;
+  if (document.sections.some((section) => section.title && includesWords(section.title, words)))
+    return 600;
+  if (code) return 550;
+  if (includesWords(document.description, words)) return 450;
+  if (
+    document.sections.some((section) =>
+      section.paragraphs.some((paragraph) => includesWords(paragraph, words)),
+    )
+  )
+    return 250;
+  return 0;
+}
+export function searchDocs(raw: string): SearchResponse {
+  const query = normalize(raw);
+  if (!query) return { query: raw, items: [] };
+  const words = query.split(" ");
+  const items: SearchPage[] = index
+    .map((document) => ({ document, score: rank(document, query, words, raw.trim()) }))
+    .filter(({ score }) => score > 0)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        ownerOrder(a.document) - ownerOrder(b.document) ||
+        a.document.url.localeCompare(b.document.url),
+    )
+    .slice(0, 12)
+    .map(({ document, score }) => {
+      const matching = document.sections
+        .filter(
+          (section) =>
+            section.anchor &&
+            (includesWords(section.title, words) ||
+              section.paragraphs.some((paragraph) => includesWords(paragraph, words))),
+        )
+        .sort(
+          (a, b) => Number(includesWords(b.title, words)) - Number(includesWords(a.title, words)),
+        );
+      const excerpt =
+        score >= 700
+          ? document.description
+          : (matching
+              .flatMap((section) => section.paragraphs)
+              .find((paragraph) => normalize(paragraph).includes(query)) ??
+            matching[0]?.paragraphs[0] ??
+            document.description);
+      return {
+        url: document.url,
+        title: document.title,
+        context:
+          normalize(document.context) === normalize(document.title) ? "Kits" : document.context,
+        excerpt: shorten(excerpt),
+        headings:
+          score >= 700
+            ? []
+            : matching.slice(0, 2).map((section) => ({
+                url: `${document.url}#${section.anchor}`,
+                title: plain(section.title),
+                ...(section.paragraphs.length
+                  ? {
+                      excerpt: shorten(
+                        section.paragraphs.find((paragraph) => includesWords(paragraph, words)) ??
+                          section.paragraphs[0] ??
+                          "",
+                      ),
+                    }
+                  : {}),
+              })),
+      };
+    });
+  return { query: raw, items };
+}

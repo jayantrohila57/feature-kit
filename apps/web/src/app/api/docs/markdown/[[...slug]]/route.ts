@@ -1,6 +1,6 @@
 import { getDocumentationMarkdown, getDocumentationParams } from "@modules/documentation/server";
 
-// Docs are versioned with the site. Emit the raw Markdown at build time,
+// Docs are versioned with the site. Emit the readable Markdown at build time,
 // rather than reading an authored file from a serverless runtime bundle.
 export const dynamic = "force-static";
 export const dynamicParams = false;
