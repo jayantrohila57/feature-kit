@@ -116,11 +116,14 @@ export function searchDocs(raw: string): SearchResponse {
           ? document.description
           : (matching
               .flatMap((section) => section.paragraphs)
-              .find((paragraph) => includesWords(paragraph, words)) ?? document.description);
+              .find((paragraph) => normalize(paragraph).includes(query)) ??
+            matching[0]?.paragraphs[0] ??
+            document.description);
       return {
         url: document.url,
         title: document.title,
-        context: document.context,
+        context:
+          normalize(document.context) === normalize(document.title) ? "Kits" : document.context,
         excerpt: shorten(excerpt),
         headings:
           score >= 700

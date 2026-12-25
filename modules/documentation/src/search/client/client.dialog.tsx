@@ -18,12 +18,13 @@ import {
 } from "@packages/ui/components/dialog";
 import { ArrowRight, FileText, Hash, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SearchResponse } from "../search.types";
 
 export function DocsHeaderSearch() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [search, onSearchChange] = useState("");
   const [result, setResult] = useState<SearchResponse>();
   const [failedQuery, setFailedQuery] = useState<string>();
@@ -83,6 +84,7 @@ export function DocsHeaderSearch() {
         <span className="hidden min-w-0 flex-1 truncate text-start lg:inline">Search</span>
       </DialogTrigger>
       <DialogContent
+        initialFocus={inputRef}
         className="top-[12%] max-h-[76dvh] translate-y-0 gap-0 overflow-hidden rounded-md border border-border p-0 sm:max-w-xl"
         showCloseButton={false}
       >
@@ -106,6 +108,7 @@ export function DocsHeaderSearch() {
           label="Search documentation"
         >
           <CommandInput
+            ref={inputRef}
             value={search}
             onValueChange={onSearchChange}
             placeholder="Search documentation..."

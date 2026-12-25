@@ -54,7 +54,7 @@ function commands(name, layout, version = "latest") {
       [
         getInfoCommand("pnpm", version) + suffix,
         getRegistryCommand("pnpm", version) + suffix,
-        getInstallCommand("pnpm", name, version) + suffix + " --dry-run",
+        `${getInstallCommand("pnpm", name, version)}${suffix} --dry-run`,
         getInstallCommand("pnpm", name, version) + suffix,
       ].join("\n"),
       "sh",
@@ -256,7 +256,7 @@ async function renderDocument(filename) {
     }
     parts.push(await render(node));
   }
-  markdown[slug] = [`# ${meta.title}`, meta.description, ...parts].join("\n\n") + "\n";
+  markdown[slug] = `${[`# ${meta.title}`, meta.description, ...parts].join("\n\n")}\n`;
   search.push({
     url,
     title: meta.title,
@@ -279,7 +279,7 @@ async function files(dir) {
 }
 async function sync(relative, value) {
   const target = path.join(root, relative);
-  const content = JSON.stringify(value, null, 2) + "\n";
+  const content = `${JSON.stringify(value, null, 2)}\n`;
   const previous = await fs.readFile(target, "utf8").catch((error) => {
     if (error.code !== "ENOENT") throw error;
     return "";
