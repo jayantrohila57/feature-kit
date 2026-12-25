@@ -1,4 +1,4 @@
-import { getSiteOrigin } from "@modules/website/brand";
+import { getSiteOrigin } from "@modules/website/origin";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {

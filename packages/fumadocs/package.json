@@ -19,8 +19,9 @@
     "@types/react-dom": "catalog:"
   },
   "exports": {
-    "./server": "./src/server.ts",
-    "./client": "./src/client.ts",
-    "./next": "./src/next.ts"
+    "./source": "./src/source/source.server.ts",
+    "./search/server": "./src/search/search.server.ts",
+    "./search/client": "./src/search/search.client.ts",
+    "./next": "./src/next/next.config.ts"
   }
 }

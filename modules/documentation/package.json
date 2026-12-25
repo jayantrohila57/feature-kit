@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "check-types": "tsc --noEmit",
-    "test": "node --test src/*.test.ts"
+    "test": "node --test src/markdown/*.test.ts"
   },
   "dependencies": {
     "@packages/ui": "workspace:*",
@@ -27,8 +27,8 @@
     "@types/react-dom": "catalog:"
   },
   "exports": {
-    "./page": "./src/docs-page.tsx",
-    "./layout": "./src/docs-layout.tsx",
-    "./server": "./src/server.ts"
+    "./page": "./src/page/index.ts",
+    "./layout": "./src/layout/index.ts",
+    "./server": "./src/server/index.ts"
   }
 }
