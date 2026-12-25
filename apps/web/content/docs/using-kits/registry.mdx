@@ -13,9 +13,13 @@ The [kit catalog](/kits) lists the published registry entries. Developers and to
 
 ## The source and published registry
 
-The repository's root registry manifest describes what is available. The registry build publishes installable JSON resources under the site's `/r/` path. Published entries will declare their source files, dependencies and placement rules.
+The root registry includes each kit's own manifest. The native shadcn build validates and flattens them into a generated catalog and installable JSON resources under the site's `/r/` path. Each published entry declares its source files, dependencies and placement rules.
 
-The planned authoring model is one canonical implementation per feature, separate registry entries for optional capabilities, and a complete kit preset composed of the required entries.
+The authoring model is one canonical implementation per feature, separate registry entries for optional capabilities, and a complete kit preset composed of the required entries.
+
+### Validate and publish
+
+Use `pnpm registry:validate` to validate composition and dependencies without writing files, `pnpm registry:build` to generate the catalog and payloads, and `pnpm registry:check` to confirm the generated artifacts match the source.
 
 ## Register the namespace
 

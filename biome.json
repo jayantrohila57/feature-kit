@@ -17,7 +17,8 @@
       "!!**/build",
       "!!**/coverage",
       "!!**/next-env.d.ts",
-      "!!apps/web/public/r"
+      "!!apps/web/public/r",
+      "!!modules/registry/src/catalog/catalog.generated.json"
     ]
   },
   "formatter": {

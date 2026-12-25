@@ -1,5 +1,6 @@
 "use client";
 
+import type { RegistryInstallLayout } from "@modules/registry";
 import { Button } from "@packages/ui/components/button";
 import { Checkbox } from "@packages/ui/components/checkbox";
 import { Input } from "@packages/ui/components/input";
@@ -19,7 +20,13 @@ import {
   packageManagers,
 } from "./install.config";
 
-type PublishedEntry = { name: string; title?: string; description?: string; type: string };
+type PublishedEntry = {
+  name: string;
+  title?: string;
+  description?: string;
+  type: string;
+  layout: RegistryInstallLayout;
+};
 
 export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] }) {
   const [layout, setLayout] = useState<InstallLayout>("single");
@@ -28,12 +35,15 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
   const [source, setSource] = useState("src/features");
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState("");
-  const filtered = entries.filter((entry) =>
+  const availableEntries = entries.filter(
+    (entry) => entry.layout === "both" || entry.layout === layout,
+  );
+  const filtered = availableEntries.filter((entry) =>
     `${entry.title ?? entry.name} ${entry.description ?? ""} ${entry.name}`
       .toLowerCase()
       .includes(query.toLowerCase()),
   );
-  const validSelection = entries
+  const validSelection = availableEntries
     .filter((entry) => selected.includes(entry.name))
     .map((entry) => entry.name);
   const output = getBuilderOutput({ manager, layout, workspace, source, selected: validSelection });
@@ -43,6 +53,13 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
   function chooseLayout(value: InstallLayout) {
     if (value === layout) return;
     setLayout(value);
+    setSelected((current) =>
+      current.filter((name) =>
+        entries.some(
+          (entry) => entry.name === name && (entry.layout === "both" || entry.layout === value),
+        ),
+      ),
+    );
     setWorkspace(value === "single" ? "." : "");
     setSource(value === "single" ? "src/features" : "src");
   }
@@ -219,7 +236,9 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                     </label>
                   ))
                 ) : (
-                  <p className="p-4 text-sm text-muted-foreground">No matching registry entries.</p>
+                  <p className="p-4 text-sm text-muted-foreground">
+                    No matching registry entries for this project layout.
+                  </p>
                 )}
               </div>
             </>

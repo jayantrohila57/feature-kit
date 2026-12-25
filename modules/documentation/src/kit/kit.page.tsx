@@ -26,6 +26,7 @@ export default async function KitPage({ params }: KitPageProps) {
   const { name } = await params;
   const item = getRegisteredItem(name);
   if (!item) notFound();
+  const layout = item.meta?.featureKit?.layout;
 
   return (
     <main id="main-content" className="site-container content-space flex-1">
@@ -69,7 +70,10 @@ export default async function KitPage({ params }: KitPageProps) {
       <div className="grid min-w-0 gap-8 py-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
           <h2 className="text-xl font-semibold">Installation</h2>
-          <InstallPanel itemName={item.name} />
+          <InstallPanel
+            itemName={item.name}
+            {...(layout && layout !== "both" ? { supportedLayout: layout } : {})}
+          />
           <Link
             href="/kits"
             className="inline-flex items-center gap-1.5 text-sm text-link hover:underline"

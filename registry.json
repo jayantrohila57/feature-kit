@@ -2,5 +2,6 @@
   "$schema": "./schemas/shadcn-registry.json",
   "name": "feature-kit",
   "homepage": "https://feature-kits.vercel.app",
-  "items": []
+  "items": [],
+  "include": []
 }

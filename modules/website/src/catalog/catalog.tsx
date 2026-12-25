@@ -43,6 +43,15 @@ export default function CatalogPage() {
                     >
                       {item.title ?? item.name}
                     </Link>
+                    {item.meta?.featureKit?.layout && (
+                      <span className="ms-2 rounded-sm border bg-secondary px-1.5 py-0.5 text-xs font-normal text-muted-foreground">
+                        {item.meta.featureKit.layout === "single"
+                          ? "Single app"
+                          : item.meta.featureKit.layout === "monorepo"
+                            ? "Monorepo"
+                            : "Both layouts"}
+                      </span>
+                    )}
                   </h3>
                   <p className="mt-1 break-all text-muted-foreground text-sm">
                     {item.description ?? item.name}
