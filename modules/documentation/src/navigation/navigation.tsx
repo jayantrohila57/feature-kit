@@ -222,6 +222,42 @@ export function DocsNavigation({ spaces }: { spaces: DocumentationSpace[] }) {
           </section>
         );
       })}
+      {spaces.some((space) => space.href !== "/docs") && (
+        <section aria-label="Kits">
+          <p className="mb-1.5 flex items-center gap-2 px-2.5 text-xs font-semibold text-muted-foreground">
+            <Box className="size-3.5" aria-hidden />
+            Kits
+          </p>
+          <ul className="ms-2 space-y-0.5 border-s border-border ps-1.5">
+            {spaces
+              .filter((space) => space.href !== "/docs")
+              .map((space) => (
+                <li key={space.href}>
+                  <Link
+                    href={space.href}
+                    onClick={closeMobile}
+                    aria-current={selected.href === space.href ? "location" : undefined}
+                    className={cn(
+                      "flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+                      selected.href === space.href && "bg-primary/10 font-medium text-link",
+                    )}
+                  >
+                    <span
+                      className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4"
+                      aria-hidden
+                    >
+                      {space.icon ?? <Box />}
+                    </span>
+                    <span className="min-w-0 flex-1">{space.title}</span>
+                    {selected.href === space.href && (
+                      <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                    )}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
   return (
