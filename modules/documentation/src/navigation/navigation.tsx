@@ -101,7 +101,7 @@ function NavItem({
 function SpaceIcon({ space }: { space: DocumentationSpace }) {
   return (
     <span
-      className="flex size-8 shrink-0 items-center justify-center rounded-md border bg-background text-link [&_svg]:size-4"
+      className="flex size-4 shrink-0 items-center justify-center text-link [&_svg]:size-4"
       aria-hidden
     >
       {space.icon ?? (space.href === "/docs" ? <BookOpen /> : <Box />)}
@@ -146,15 +146,10 @@ function SpaceSwitcher({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Switch documentation section"
-        className="flex w-full min-w-0 items-center gap-2.5 rounded-md border bg-secondary p-2 text-start text-secondary-foreground transition-colors hover:bg-secondary/75 focus-visible:outline-2 focus-visible:outline-ring"
+        className="flex h-full w-full min-w-0 items-center gap-2.5 bg-background text-start text-foreground transition-colors hover:bg-secondary/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         <SpaceIcon space={selected} />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-medium">{selected.title}</span>
-          <span className="block truncate text-xs text-muted-foreground">
-            {selected.href === "/docs" ? "General guides" : "Kit documentation"}
-          </span>
-        </span>
+        <span className="min-w-0 flex-1 truncate text-sm font-medium">{selected.title}</span>
         <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-52">
@@ -269,12 +264,20 @@ export function DocsNavigation({
       >
         <nav
           aria-label="Documentation navigation"
-          className="sticky top-[calc(4rem+1px)] max-h-[calc(100dvh-4rem-1px)] overflow-y-auto overscroll-contain pe-4 py-6"
+          className="sticky top-[var(--site-header-height)] flex max-h-[calc(100dvh-var(--site-header-height))] flex-col"
         >
-          <div className="mb-6">
+          <div
+            data-docs-switcher
+            className="h-[var(--docs-bar-height)] shrink-0 border-b border-border bg-background ps-[var(--site-gutter)] pe-4"
+          >
             <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
           </div>
-          {links}
+          <div
+            className="min-h-0 overflow-y-auto overscroll-contain py-5 ps-[var(--site-gutter)] pe-4"
+            data-lenis-prevent
+          >
+            {links}
+          </div>
         </nav>
       </aside>
       <SheetContent
@@ -290,13 +293,15 @@ export function DocsNavigation({
         </SheetHeader>
         <nav
           aria-label="Mobile documentation navigation"
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
+          className="flex min-h-0 flex-1 flex-col"
           data-lenis-prevent
         >
-          <div className="mb-5">
+          <div className="h-[var(--docs-bar-height)] shrink-0 border-b border-border bg-background px-4">
             <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
           </div>
-          {links}
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4" data-lenis-prevent>
+            {links}
+          </div>
         </nav>
       </SheetContent>
     </>

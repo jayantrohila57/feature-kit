@@ -81,14 +81,25 @@ export function FeatureKitHeader({
       </a>
       <nav
         aria-label="Main"
-        className="site-container flex h-16 items-center justify-between gap-3"
+        className="grid h-[var(--site-header-row-height)] w-full grid-cols-[auto_minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto] xl:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_calc(var(--docs-toc-width)+var(--site-gutter))]"
       >
-        <div className="flex min-w-0 items-center gap-3 sm:gap-7">
+        <div
+          data-header-brand
+          className="flex min-w-0 items-center gap-2 ps-[var(--site-gutter)] pe-2 sm:pe-4 lg:border-e lg:border-border"
+        >
           {leading}
-          <FeatureKitBrandLink />
+          <FeatureKitBrandLink className="gap-1.5 [&_svg]:size-5" />
+        </div>
+        <div
+          data-header-navigation
+          className="flex min-w-0 items-center justify-start px-1.5 md:px-3 lg:px-[var(--site-gutter)]"
+        >
           <SiteNavigationLinks />
         </div>
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div
+          data-header-actions
+          className="flex min-w-0 items-center justify-end gap-1 border-s border-border ps-2 pe-[var(--site-gutter)] sm:gap-1.5 xl:px-3"
+        >
           {actions ?? (
             <>
               <ThemeToggle />
