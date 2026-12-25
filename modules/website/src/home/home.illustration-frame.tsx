@@ -1,13 +1,42 @@
 "use client";
 
 import { Pause, Play, RotateCcw } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 export function IllustrationFrame({ children, caption }: { children: ReactNode; caption: string }) {
   const [paused, setPaused] = useState(false);
   const [replay, setReplay] = useState(0);
+  const frameRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const element = frameRef.current;
+    if (!element) return;
+    let intersecting = true;
+    function update() {
+      setVisible(intersecting && !document.hidden);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        intersecting = entry?.isIntersecting ?? false;
+        update();
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(element);
+    document.addEventListener("visibilitychange", update);
+    update();
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
   return (
-    <figure className="hairline-frame mx-auto w-full min-w-0 max-w-3xl" data-paused={paused}>
+    <figure
+      ref={frameRef}
+      className="hairline-frame mx-auto w-full min-w-0 max-w-3xl"
+      data-paused={paused}
+      data-visible={visible}
+    >
       <div className="relative isolate" key={replay}>
         <div aria-hidden className="dot-grid-fade -z-10" />
         {children}

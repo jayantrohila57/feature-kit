@@ -51,109 +51,118 @@ html {
   mask-image: radial-gradient(ellipse at center, black 12%, rgb(0 0 0 / 70%) 42%, transparent 78%);
 }
 
-/* Stable neutral structure and one moving primary signal. */
+/* Plotter-inspired drafting roles; theme ink is balanced independently. */
 .hairline-frame {
-  --art-outline: color-mix(in oklab, var(--foreground) 48%, var(--background));
-  --art-detail: color-mix(in oklab, var(--foreground) 34%, var(--background));
-  --art-surface: color-mix(in oklab, var(--secondary) 65%, var(--background));
-  --art-selected: color-mix(in oklab, var(--foreground) 12%, var(--secondary));
+  --plotter-ink: color-mix(in oklab, var(--foreground) 48%, var(--background));
+  --plotter-stroke: 1;
+  --plotter-opacity-secondary: 0.45;
+  --plotter-opacity-guide: 0.17;
+  --plotter-opacity-transfer: 0.55;
+  --plotter-opacity-highlight: 0.055;
 }
-/* Keep both themes balanced with medium-contrast neutral strokes. */
 .dark .hairline-frame {
-  --art-outline: color-mix(in oklab, var(--foreground) 71%, var(--background));
-  --art-detail: color-mix(in oklab, var(--foreground) 51%, var(--background));
+  --plotter-ink: color-mix(in oklab, var(--foreground) 71%, var(--background));
 }
-.hairline-art {
-  color: var(--art-outline);
+.plotter-drawing {
+  color: var(--plotter-ink);
   pointer-events: none;
+  font-optical-sizing: auto;
+  font-synthesis: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.hairline-art :is(path, rect, circle, ellipse) {
+.plotter-drawing :is(path, rect, circle, ellipse) {
+  stroke-width: var(--plotter-stroke);
   vector-effect: non-scaling-stroke;
 }
-.hairline-art .hairline-surface {
-  fill: var(--art-surface);
-  stroke: var(--art-outline);
+.plotter-drawing [data-plotter-role="primary"] {
+  opacity: 1;
+  fill: none;
 }
-/* Color roles are shared by icons, labels, and structural geometry. */
-.hairline-art .hairline-foreground {
+.plotter-drawing [data-plotter-role="secondary"] {
+  opacity: var(--plotter-opacity-secondary);
+}
+.plotter-drawing [data-plotter-role="guide"] {
+  opacity: var(--plotter-opacity-guide);
+}
+.plotter-drawing [data-plotter-role="transfer"] {
+  opacity: var(--plotter-opacity-transfer);
+}
+.plotter-drawing .plotter-label {
   color: var(--foreground);
 }
-.hairline-art .hairline-icon.hairline-foreground {
-  color: var(--art-outline);
+.plotter-drawing .plotter-note {
+  color: var(--foreground);
 }
-.hairline-art .hairline-muted {
-  color: var(--muted-foreground);
-}
-.hairline-art .hairline-accent {
+.plotter-drawing .plotter-accent {
   color: var(--link);
 }
-.hairline-art .hairline-detail {
-  stroke: var(--art-detail);
+.plotter-drawing .plotter-glyph {
+  color: var(--plotter-ink);
 }
-.hairline-art .hairline-flow-track {
-  stroke: var(--art-detail);
+.plotter-drawing .plotter-glyph.plotter-accent {
+  color: var(--link);
 }
-.hairline-art .hairline-signal {
-  stroke: var(--art-detail);
+.plotter-drawing .plotter-region {
+  color: var(--foreground);
+  fill-opacity: var(--plotter-opacity-highlight);
+  transition: fill-opacity 320ms ease;
 }
-.hairline-art .hairline-fill {
-  fill: var(--art-selected);
-  stroke: var(--art-outline);
-  transition: fill 320ms ease;
-}
-/* Use the stable figure as the hover target. Never change geometry or hit testing. */
 @media (hover: hover) and (pointer: fine) {
-  .hairline-frame:hover .hairline-fill {
-    fill: color-mix(in oklab, var(--foreground) 17%, var(--secondary));
+  .hairline-frame:hover .plotter-region {
+    fill-opacity: 0.1;
   }
 }
-.hairline-art [stroke-dasharray] {
-  stroke: var(--art-detail);
-  stroke-dasharray: none;
-}
-.hairline-art .hairline-particle {
+.plotter-drawing .hairline-particle {
   display: none;
 }
-@keyframes hairline-particle {
-  from {
-    stroke-dashoffset: 120;
+@keyframes plotter-transfer {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
   }
-  to {
+  8% {
+    opacity: 1;
+  }
+  55% {
     stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
   }
 }
-@keyframes hairline-highlight {
+@keyframes plotter-result {
   0%,
   100% {
-    stroke: var(--art-detail);
+    fill-opacity: 0.055;
   }
-  40%,
-  60% {
-    stroke: var(--link);
+  38%,
+  58% {
+    fill-opacity: 0.17;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hairline-art .hairline-particle {
+  .plotter-drawing .hairline-particle {
     display: inline;
     stroke: var(--link);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-dasharray: 6 114;
-    animation: hairline-particle 4.8s linear infinite;
+    stroke-dasharray: 8 92;
+    animation: plotter-transfer 7s ease-in-out infinite;
     animation-delay: var(--flow-delay, 0s);
   }
-  .hairline-frame[data-paused="true"] .hairline-art * {
-    animation-play-state: paused;
+  .plotter-drawing .plotter-region {
+    animation: plotter-result 7s ease-in-out infinite;
+    animation-delay: var(--beat-delay, 0s);
   }
-  .hairline-art .hairline-signal {
-    animation: hairline-highlight 6s ease-in-out infinite;
-    animation-delay: var(--layer-delay, 0s);
+  .hairline-frame[data-paused="true"] .plotter-drawing *,
+  .hairline-frame[data-visible="false"] .plotter-drawing * {
+    animation-play-state: paused;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hairline-art .hairline-fill {
+  .plotter-drawing .plotter-region {
     transition: none;
   }
 }
