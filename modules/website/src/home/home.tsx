@@ -78,7 +78,7 @@ export default function HomePage() {
       <section className="relative isolate border-b border-border" aria-labelledby="hero-title">
         <div
           data-home-hero-grid
-          className="grid items-stretch md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border"
+          className="grid items-stretch md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border"
         >
           <div className="site-container content-space flex min-w-0 flex-col gap-6">
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
@@ -119,7 +119,7 @@ export default function HomePage() {
       />
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="principles-title">
-        <div className="grid items-stretch md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
+        <div className="grid items-stretch md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="site-container content-space order-2 flex min-w-0 items-start justify-center border-t border-border md:order-1 md:border-t-0">
             <OwnershipIllustration />
           </div>
@@ -167,7 +167,7 @@ export default function HomePage() {
       />
       <SectionSeparator />
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
-        <div className="grid items-stretch md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
+        <div className="grid items-stretch md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="site-container content-space min-w-0 space-y-5">
             <SectionLabel number="03">Installation model</SectionLabel>
             <h2
@@ -235,7 +235,7 @@ export default function HomePage() {
       />
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="registry-title">
-        <div className="grid items-stretch md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
+        <div className="grid items-stretch md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="site-container content-space order-2 flex min-w-0 items-start justify-center border-t border-border md:order-1 md:border-t-0">
             <RegistryIllustration />
           </div>
