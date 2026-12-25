@@ -32,9 +32,11 @@ const principles = [
 function SectionLabel({ number, children }: { number: string; children: string }) {
   return (
     <div className="lg:absolute lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)]">
-      <p className="flex items-start gap-3 font-mono text-xs font-medium uppercase tracking-wider text-link lg:sticky lg:top-[var(--site-header-height)] lg:px-3 lg:py-[var(--content-y)]">
-        <span className="shrink-0 text-muted-foreground">{number} /</span>
-        <span className="min-w-0">{children}</span>
+      <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[var(--site-header-height)] lg:h-[var(--chrome-row-height)] lg:gap-0 lg:border-b lg:border-border lg:bg-secondary/35">
+        <span className="shrink-0 text-muted-foreground lg:flex lg:h-full lg:w-[var(--chrome-row-height)] lg:items-center lg:justify-center lg:border-e lg:border-border">
+          {number} /
+        </span>
+        <span className="min-w-0 lg:px-3">{children}</span>
       </p>
     </div>
   );
