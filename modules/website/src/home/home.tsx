@@ -64,7 +64,7 @@ export default function HomePage() {
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
             <h1
               id="hero-title"
-              className="font-sans text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-5xl xl:text-6xl"
+              className="font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[5rem]"
             >
               Build once.
               <br />
