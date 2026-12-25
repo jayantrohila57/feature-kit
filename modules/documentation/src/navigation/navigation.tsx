@@ -35,6 +35,10 @@ const navLink =
 
 const navLabel = "min-w-0 flex-1 truncate px-3";
 
+// Continue the group icon cell divider through its child rows.
+const navChildren =
+  "relative ms-[var(--chrome-row-height)] before:pointer-events-none before:absolute before:inset-y-0 before:-start-px before:w-px before:bg-border";
+
 function GroupIcon({ children }: { children: ReactNode }) {
   return (
     <span
@@ -119,7 +123,7 @@ function NavItem({
         <div className={row}>{content}</div>
       )}
       {isParent && (
-        <ul className="ms-[var(--chrome-row-height)]">
+        <ul className={navChildren}>
           {item.children.map((child) => (
             <NavItem
               key={child.url ?? child.title}
@@ -236,7 +240,7 @@ export function DocsNavigation({
               }
               active={active}
             />
-            <ul className="ms-[var(--chrome-row-height)]">
+            <ul className={navChildren}>
               {section.items.map((item) => (
                 <NavItem
                   key={item.url ?? item.title}
@@ -252,7 +256,7 @@ export function DocsNavigation({
       {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
         <section aria-label="Kits">
           <NavGroupHeading title="Kits" icon={<Box />} />
-          <ul className="ms-[var(--chrome-row-height)]">
+          <ul className={navChildren}>
             {spaces
               .filter((space) => space.href.startsWith("/docs/kits/"))
               .map((space) => (
