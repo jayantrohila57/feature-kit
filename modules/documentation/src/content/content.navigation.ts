@@ -101,10 +101,16 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
       if (!item) continue;
       if (node.type === "folder" && !item.url) {
         flush();
+        // Fumadocs may expose an explicitly listed index as a regular child
+        // rather than folder.index. Promote that exact destination as well.
+        const index = item.children.find(
+          (child) => child.title === item.title && child.url && !child.children.length,
+        );
         result.push({
           title: item.title,
+          ...(index?.url ? { url: index.url } : {}),
           icon: item.icon,
-          items: item.children,
+          items: index ? item.children.filter((child) => child !== index) : item.children,
           links: flatten(item.children),
         });
         title = initialTitle;
