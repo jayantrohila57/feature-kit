@@ -35,10 +35,10 @@ export function InstallPanel({ itemName }: { itemName?: string }) {
 
   return (
     <section
-      className="my-6 min-w-0 overflow-hidden rounded-xl border bg-background"
+      className="my-6 min-w-0 overflow-hidden rounded-lg border bg-background"
       aria-label="Installation setup"
     >
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-muted/30 p-4">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-secondary p-4">
         <div className="flex items-center gap-3">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-link">
             <Terminal aria-hidden className="size-4" />
@@ -74,7 +74,7 @@ export function InstallPanel({ itemName }: { itemName?: string }) {
               <TabsContent
                 value={value}
                 key={value}
-                className="rounded-lg border bg-muted/15 p-3 text-sm"
+                className="rounded-lg border bg-secondary/70 p-3 text-sm"
               >
                 <p className="mb-3 font-medium">{installLayouts[value].context}</p>
                 <div className="space-y-2.5 font-mono text-xs text-muted-foreground">
@@ -99,7 +99,7 @@ export function InstallPanel({ itemName }: { itemName?: string }) {
           <legend className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             02 · Package manager
           </legend>
-          <div className="flex flex-wrap gap-1 rounded-lg border bg-muted/25 p-1">
+          <div className="flex flex-wrap gap-1 rounded-lg border bg-secondary p-1">
             {packageManagers.map((option) => (
               <Button
                 key={option.id}
@@ -144,7 +144,7 @@ export function InstallPanel({ itemName }: { itemName?: string }) {
             </p>
           </div>
         ) : (
-          <div className="rounded-lg border border-dashed bg-muted/20 p-3 text-sm">
+          <div className="rounded-lg border border-dashed bg-secondary/65 p-3 text-sm">
             <p className="font-medium">No feature installation command yet</p>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
               The catalog is empty. This panel will include the actual install command when a
@@ -169,7 +169,7 @@ export function InstallPanel({ itemName }: { itemName?: string }) {
               </span>
               <CopyButton text={guidance} label="Copy agent guidance" />
             </div>
-            <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-muted/40 p-3 font-mono text-xs leading-relaxed">
+            <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-secondary p-3 font-mono text-xs leading-relaxed">
               {guidance}
             </pre>
             <p className="mt-2 text-xs text-muted-foreground">

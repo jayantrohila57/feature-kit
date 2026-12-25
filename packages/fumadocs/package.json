@@ -22,6 +22,7 @@
     "./source": "./src/source/source.server.ts",
     "./search/server": "./src/search/search.server.ts",
     "./search/client": "./src/search/search.client.ts",
-    "./next": "./src/next/next.config.ts"
+    "./next": "./src/next/next.config.ts",
+    "./toc": "./src/toc/toc.client.ts"
   }
 }

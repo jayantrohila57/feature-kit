@@ -59,7 +59,7 @@ export default function CatalogPage() {
           </ul>
         ) : (
           <section
-            className="rounded-xl border border-dashed bg-muted/20 px-6 py-14 text-center"
+            className="rounded-xl border border-dashed bg-secondary/65 px-6 py-14 text-center"
             aria-labelledby="empty-title"
           >
             <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-lg border bg-background text-link">

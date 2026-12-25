@@ -18,9 +18,13 @@ Feature Kit is organized into four pillars. Each has a distinct responsibility.
 
 Apps consume modules, features and packages. Modules may use other modules, features and packages. Features may use packages or other reusable features. Packages never depend upward.
 
+### Public interfaces
+
 Use public workspace exports between layers and keep private implementation inside its owner. Avoid dependency cycles and cross-app imports.
 
 ## Source conventions
+
+### Folder and file naming
 
 Use concern-based folders and dot-prefixed filenames where applicable. For example:
 
@@ -32,6 +36,8 @@ feature/
       field.types.ts
       index.ts
 ```
+
+### Entry points
 
 Use a public entry point and keep private implementation in that concern. Required Next.js route conventions and shadcn's generated file names are exceptions.
 

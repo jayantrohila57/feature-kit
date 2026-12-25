@@ -27,7 +27,7 @@ function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6", classes: string) 
     return (
       <Tag
         id={id}
-        className={cn("group scroll-mt-20 font-semibold tracking-tight", classes, className)}
+        className={cn("group scroll-mt-2 font-semibold tracking-tight", classes, className)}
         {...props}
       >
         {children}
@@ -75,13 +75,15 @@ export function getMDXComponents(components?: MDXComponents) {
     hr: (props: ComponentProps<"hr">) => <hr className="my-8 border-border" {...props} />,
     code: ({ className, ...props }: ComponentProps<"code">) => (
       <code
-        className={cn("rounded border bg-muted px-1.5 py-0.5 font-mono text-sm", className)}
+        className={cn("rounded border bg-secondary px-1.5 py-0.5 font-mono text-sm", className)}
         {...props}
       />
     ),
     pre: CodeViewer,
     table: Table,
-    thead: TableHeader,
+    thead: ({ className, ...props }: ComponentProps<"thead">) => (
+      <TableHeader className={cn("bg-secondary text-secondary-foreground", className)} {...props} />
+    ),
     tbody: TableBody,
     tr: TableRow,
     th: TableHead,

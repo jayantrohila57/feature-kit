@@ -7,7 +7,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="site-container grid flex-1 min-w-0 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
       <DocsNavigation spaces={spaces} />
-      <main id="main-content" className="min-w-0">
+      <main id="main-content" className="flex min-w-0 flex-col">
         {children}
       </main>
     </div>

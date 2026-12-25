@@ -20,11 +20,11 @@ export function DocsPreview({
 }) {
   return (
     <section
-      className="my-6 min-w-0 overflow-hidden rounded-xl border bg-background"
+      className="my-6 min-w-0 overflow-hidden rounded-lg border bg-secondary/50"
       aria-label={title}
     >
       <Tabs defaultValue="preview" className="gap-0">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-muted/20 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-secondary px-4 py-2.5">
           <span className="text-sm font-medium">{title}</span>
           <TabsList aria-label="Example view">
             <TabsTrigger value="preview">

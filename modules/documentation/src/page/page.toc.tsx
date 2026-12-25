@@ -1,45 +1,136 @@
-import { ChevronDown } from "lucide-react";
-import type { ReactNode } from "react";
+"use client";
 
-type TocItem = { title: ReactNode; url: string; depth: number };
+import {
+  AnchorProvider,
+  ScrollProvider,
+  type TableOfContents,
+  TOCItem,
+  type TOCItemType,
+  useActiveAnchor,
+} from "@packages/fumadocs/toc";
+import { cn } from "@packages/ui/lib/utils";
+import { ChevronDown, ListTree } from "lucide-react";
+import { type ReactNode, useRef } from "react";
 
-export function DocsToc({ toc, mobile = false }: { toc: TocItem[]; mobile?: boolean }) {
-  if (toc.length === 0) return null;
-  const links = (
-    <ul className="space-y-2 text-muted-foreground">
-      {toc.map((item) => (
-        <li key={item.url} style={{ paddingInlineStart: Math.max(0, item.depth - 2) * 12 }}>
-          <a
-            href={item.url}
-            className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            {item.title}
-          </a>
-        </li>
-      ))}
+type TocNode = TOCItemType & { children: TocNode[] };
+
+function getHeadingTree(toc: TableOfContents): TocNode[] {
+  const roots: TocNode[] = [];
+  const parents: TocNode[] = [];
+  for (const heading of toc) {
+    const node: TocNode = { ...heading, children: [] };
+    while (parents.length && (parents.at(-1)?.depth ?? 0) >= node.depth) parents.pop();
+    const parent = parents.at(-1);
+    if (parent) parent.children.push(node);
+    else roots.push(node);
+    parents.push(node);
+  }
+  return roots;
+}
+
+function containsAnchor(node: TocNode, anchor: string | undefined): boolean {
+  return node.url === `#${anchor}` || node.children.some((child) => containsAnchor(child, anchor));
+}
+
+export function DocsTocProvider({ toc, children }: { toc: TableOfContents; children: ReactNode }) {
+  return (
+    <AnchorProvider toc={toc} single>
+      {children}
+    </AnchorProvider>
+  );
+}
+
+function TocLinks({ nodes, onNavigate }: { nodes: TocNode[]; onNavigate?: () => void }) {
+  const activeAnchor = useActiveAnchor();
+  return (
+    <ul className="space-y-0.5 border-s border-border ps-2">
+      {nodes.map((node) => {
+        const active = node.url === `#${activeAnchor}`;
+        const within = containsAnchor(node, activeAnchor);
+        return (
+          <li key={node.url} className="relative">
+            <TOCItem
+              href={node.url}
+              aria-current={active ? "location" : undefined}
+              onClick={onNavigate}
+              className={cn(
+                "relative block min-w-0 rounded-md px-2.5 py-1.5 text-[13px] leading-5 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+                node.children.length > 0 && "font-medium",
+                within && "text-foreground",
+                active &&
+                  "bg-primary/10 font-medium text-link before:absolute before:-start-[9px] before:top-1 before:bottom-1 before:w-0.5 before:rounded-full before:bg-primary",
+              )}
+            >
+              {node.title}
+            </TOCItem>
+            {node.children.length > 0 && (
+              <div className="ms-3 mt-0.5">
+                <TocLinks nodes={node.children} {...(onNavigate ? { onNavigate } : {})} />
+              </div>
+            )}
+          </li>
+        );
+      })}
     </ul>
+  );
+}
+
+export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?: boolean }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+  if (toc.length === 0) return null;
+  const nodes = getHeadingTree(toc);
+  const title = (
+    <span className="inline-flex items-center gap-2 font-medium text-foreground">
+      <ListTree className="size-4 text-muted-foreground" aria-hidden />
+      On this page
+    </span>
   );
   if (mobile) {
     return (
-      <details className="group mt-5 rounded-md border px-4 py-3 xl:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium [&::-webkit-details-marker]:hidden">
-          On this page{" "}
-          <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+      <details
+        ref={detailsRef}
+        className="group mt-5 rounded-md border bg-secondary/70 px-3 py-2.5 xl:hidden"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm [&::-webkit-details-marker]:hidden">
+          {title}
+          <ChevronDown
+            aria-hidden
+            className="size-4 text-muted-foreground transition-transform group-open:rotate-180"
+          />
         </summary>
-        <nav aria-label="Mobile table of contents" className="mt-3 text-sm">
-          {links}
+        <nav aria-label="Mobile table of contents" className="mt-2 border-t pt-2">
+          <TocLinks
+            nodes={nodes}
+            onNavigate={() => {
+              if (detailsRef.current) detailsRef.current.open = false;
+            }}
+          />
         </nav>
       </details>
     );
   }
   return (
-    <aside className="hidden xl:block">
+    <aside className="relative hidden min-w-0 self-stretch ps-4 before:absolute before:-top-[var(--content-y)] before:-bottom-[var(--content-y)] before:start-0 before:w-px before:bg-border xl:block">
       <nav
         aria-label="On this page"
-        className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto border-s px-4 text-sm"
+        className="sticky top-[calc(4rem+1px+var(--content-y))] flex max-h-[calc(100dvh-4rem-1px-var(--content-y)-1.5rem)] min-h-0 flex-col rounded-lg border border-border bg-secondary/70 text-sm"
       >
-        <p className="mb-3 font-medium">On this page</p>
-        {links}
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b bg-secondary px-3 py-2.5 rounded-t-lg">
+          {title}
+          <span className="rounded-sm border bg-background px-1.5 text-[10px] tabular-nums text-muted-foreground">
+            {toc.length}
+          </span>
+        </div>
+        <div
+          ref={scrollRef}
+          className="min-h-0 overflow-y-auto overscroll-contain px-2.5 py-2"
+          data-lenis-prevent
+        >
+          <ScrollProvider containerRef={scrollRef}>
+            <TocLinks nodes={nodes} />
+          </ScrollProvider>
+        </div>
       </nav>
     </aside>
   );

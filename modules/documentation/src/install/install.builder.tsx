@@ -77,8 +77,8 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                   aria-pressed={layout === option}
                   onClick={() => chooseLayout(option)}
                   className={cn(
-                    "flex min-w-0 items-start gap-3 rounded-lg border p-3 text-left transition-colors hover:bg-muted/30 focus-visible:outline-2 focus-visible:outline-ring",
-                    layout === option && "border-primary bg-primary/5",
+                    "flex min-w-0 items-start gap-3 rounded-lg border bg-secondary/65 p-3 text-left transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring",
+                    layout === option && "border-primary bg-secondary",
                   )}
                 >
                   {option === "single" ? (
@@ -102,7 +102,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
           </fieldset>
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium">Package manager</legend>
-            <div className="flex flex-wrap gap-1 rounded-lg border bg-muted/15 p-1">
+            <div className="flex flex-wrap gap-1 rounded-lg border bg-secondary p-1">
               {packageManagers.map((option) => (
                 <Button
                   key={option.id}
@@ -260,7 +260,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
           builder never modifies your repository.
         </p>
         {!output ? (
-          <div role="status" className="rounded-lg border bg-muted/20 p-4 text-sm">
+          <div role="status" className="rounded-lg border bg-secondary/70 p-4 text-sm">
             Enter valid project and source directories to generate commands.
           </div>
         ) : (
@@ -323,7 +323,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                 <CopyButton text={output.agent} label="Copy installation prompt" />
               </div>
               <pre
-                className="mt-2 max-h-[32rem] overflow-auto whitespace-pre-wrap break-words rounded-lg border bg-muted/15 p-4 font-mono text-xs leading-relaxed"
+                className="mt-2 max-h-[32rem] overflow-auto whitespace-pre-wrap break-words rounded-lg border bg-secondary/70 p-4 font-mono text-xs leading-relaxed"
                 data-lenis-prevent
               >
                 {output.agent}
