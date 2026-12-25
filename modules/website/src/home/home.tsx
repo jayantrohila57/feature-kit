@@ -157,14 +157,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionNotes
-        label="Architecture layers"
-        entries={[
-          { label: "UI", text: "Your local components and design tokens." },
-          { label: "Feature", text: "Reusable logic, controls and integration points." },
-          { label: "Application", text: "Your routes, data and product decisions." },
-        ]}
-      />
       <SectionSeparator />
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
@@ -225,14 +217,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionNotes
-        label="Installation details"
-        entries={[
-          { label: "Dependencies", text: "Install the dependencies declared by each feature." },
-          { label: "Placement", text: "Choose the target app or workspace." },
-          { label: "Updates", text: "Review changes against your customized source." },
-        ]}
-      />
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="registry-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
@@ -283,20 +267,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionNotes
-        label="Developer workflow details"
-        entries={[
-          {
-            label: "Documentation",
-            text: "Read the requirements and implementation guidance.",
-          },
-          { label: "Registry", text: "Use source and dependency metadata for installation." },
-          {
-            label: "Your repository",
-            text: "Integrate, review and maintain the installed feature.",
-          },
-        ]}
-      />
     </main>
   );
 }
