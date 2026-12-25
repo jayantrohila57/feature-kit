@@ -51,14 +51,11 @@ const footerGroups = [
 
 const row = "flex h-[var(--chrome-row-height)] min-w-0 items-center border-b border-border text-sm";
 const linkStyle =
-  "transition-colors hover:bg-secondary/40 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+  "transition-colors hover:bg-hover-surface hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 function FooterGroupIcon({ children }: { children: ReactNode }) {
   return (
-    <span
-      className="flex h-full w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border"
-      aria-hidden
-    >
+    <span className="chrome-icon-cell border-e border-border" aria-hidden>
       <span className="icon-box icon-box-ghost">{children}</span>
     </span>
   );
@@ -158,7 +155,7 @@ export function LandingFooter() {
             <span className="icon-box icon-box-ghost" aria-hidden>
               <Scale />
             </span>
-            MIT License
+            MIT License <ArrowUpRight aria-hidden className="size-3 shrink-0" />
           </a>
           <HeaderActionCell className="border-e-0 border-border">
             <GitHubNavLink iconOnly />

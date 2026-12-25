@@ -49,7 +49,7 @@ export default function CatalogPage() {
                     <h3 className="text-xl font-semibold">{kit.title ?? kit.name}</h3>
                     <Link
                       href={`/docs/kits/${kit.name}`}
-                      className="text-sm font-medium text-link hover:underline"
+                      className="text-sm font-medium text-link hover:bg-hover-surface hover:underline"
                     >
                       Read documentation
                     </Link>

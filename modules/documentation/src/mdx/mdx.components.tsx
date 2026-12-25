@@ -8,6 +8,7 @@ import {
   TableRow,
 } from "@packages/ui/components/table";
 import { cn } from "@packages/ui/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 import type { MDXComponents } from "mdx/types";
 import type { ComponentProps } from "react";
 import { CodeViewer } from "../code/index";
@@ -19,12 +20,29 @@ import { DocsCallout } from "./mdx.callout";
 import { DocsLinkCard, DocsLinkCards } from "./mdx.cards";
 import { Step, Steps } from "./mdx.steps";
 
-export function MdxLink({ href, className, ...props }: ComponentProps<"a">) {
-  const styles = cn(
-    "font-medium text-link underline underline-offset-4 hover:no-underline",
-    className,
+export function MdxLink({ href, className, children, target, rel, ...props }: ComponentProps<"a">) {
+  const external = Boolean(href && /^https?:\/\//i.test(href));
+  const newTab = external || target === "_blank";
+  return (
+    <a
+      href={href}
+      className={cn(
+        "font-medium text-link underline underline-offset-4 hover:bg-hover-surface hover:decoration-link",
+        className,
+      )}
+      {...props}
+      target={newTab ? "_blank" : target}
+      rel={newTab ? "noreferrer" : rel}
+    >
+      {children}
+      {newTab && (
+        <>
+          <ArrowUpRight aria-hidden className="ms-0.5 inline-block size-3 align-baseline" />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </>
+      )}
+    </a>
   );
-  return <a href={href} className={styles} {...props} />;
 }
 
 function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6", classes: string) {

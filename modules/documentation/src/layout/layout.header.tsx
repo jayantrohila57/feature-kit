@@ -36,7 +36,7 @@ export function DocsLayoutHeader({
           type="button"
           variant="ghost"
           size="icon-lg"
-          className="aria-expanded:bg-transparent aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50"
+          className="aria-expanded:bg-transparent aria-expanded:hover:bg-hover-surface dark:aria-expanded:hover:bg-hover-surface"
           aria-label={
             desktopOpen ? "Collapse documentation sidebar" : "Expand documentation sidebar"
           }

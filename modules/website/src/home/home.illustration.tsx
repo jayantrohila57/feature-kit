@@ -551,3 +551,123 @@ export function RegistryIllustration() {
     </Drawing>
   );
 }
+
+export function KitsIllustration() {
+  return (
+    <Drawing
+      id="kit-composition"
+      title="Field Kit and Form Kit"
+      description="Independent field controls connect to a form lifecycle; both kits are installable separately."
+    >
+      <Text x={48} y={67}>
+        Field Kit
+      </Text>
+      <Text x={325} y={67}>
+        Form Kit
+      </Text>
+      <Rect x={48} y={82} w={205} h={276} r={4} />
+      <Rect x={325} y={82} w={187} h={276} r={4} />
+      <Text x={65} y={106} note>
+        Independent controls
+      </Text>
+      {[
+        { y: 128, label: "Text / number" },
+        { y: 186, label: "Checkbox / switch" },
+        { y: 244, label: "Select / radio" },
+      ].map(({ y, label }) => (
+        <g key={label}>
+          <Rect x={65} y={y} w={170} h={43} mark="secondary" />
+          <Text x={78} y={y + 26}>
+            {label}
+          </Text>
+        </g>
+      ))}
+      <Text x={65} y={333} note>
+        Field utilities and states
+      </Text>
+      <Text x={343} y={106} note>
+        Form lifecycle
+      </Text>
+      <Rect x={343} y={128} w={151} h={43} />
+      <Text x={355} y={154}>
+        Validation
+      </Text>
+      <Region x={343} y={186} w={151} h={43} delay={2} />
+      <Rect x={343} y={186} w={151} h={43} />
+      <Text x={355} y={212}>
+        Form state
+      </Text>
+      <Rect x={343} y={244} w={151} h={43} />
+      <Text x={355} y={270}>
+        Submission
+      </Text>
+      <Text x={343} y={333} note>
+        React Hook Form + Zod
+      </Text>
+      <Transfer d="M253 207H325" head="M321 203L325 207L321 211" />
+      <Text x={289} y={195} center note>
+        Compose
+      </Text>
+      <Text x={280} y={396} center note>
+        Install independently; compose when needed.
+      </Text>
+    </Drawing>
+  );
+}
+
+export function BuilderIllustration() {
+  return (
+    <Drawing
+      id="import-builder"
+      title="Import Builder configuration and output"
+      description="Select project layout, package manager and capabilities to generate a preview command, installation command and optional agent guidance."
+    >
+      <Text x={54} y={67}>
+        Configure
+      </Text>
+      <Text x={323} y={67}>
+        Generate
+      </Text>
+      <Rect x={54} y={83} w={206} h={274} r={4} />
+      <Rect x={323} y={83} w={183} h={274} r={4} />
+      {[
+        { y: 111, label: "Layout", value: "Single app / monorepo" },
+        { y: 184, label: "Package manager", value: "pnpm / npm / yarn / bun" },
+        { y: 257, label: "Capabilities", value: "Full kits or individual items" },
+      ].map(({ y, label, value }) => (
+        <g key={label}>
+          <Text x={70} y={y} note>
+            {label}
+          </Text>
+          <Rect x={70} y={y + 9} w={174} h={39} mark="secondary" />
+          <Text x={80} y={y + 34}>
+            {value}
+          </Text>
+        </g>
+      ))}
+      {[
+        { y: 115, label: "Preview CLI", note: "Review file targets" },
+        { y: 195, label: "Install CLI", note: "Install selected items" },
+        { y: 275, label: "Agent guidance", note: "Optional instructions" },
+      ].map(({ y, label, note }, index) => (
+        <g key={label}>
+          <Region x={338} y={y} w={153} h={58} delay={index} />
+          <Rect x={338} y={y} w={153} h={58} />
+          <Text x={350} y={y + 23}>
+            {label}
+          </Text>
+          <Text x={350} y={y + 42} note>
+            {note}
+          </Text>
+        </g>
+      ))}
+      <Transfer d="M260 220H323" head="M319 216L323 220L319 224" />
+      <Text x={291} y={209} center note>
+        Build
+      </Text>
+      <Text x={280} y={396} center note>
+        Review before installing source.
+      </Text>
+    </Drawing>
+  );
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, buttonVariants } from "@packages/ui/components/button";
-import { Copy, Link2 } from "lucide-react";
+import { Copy, ExternalLink, Link2 } from "lucide-react";
 import { toast } from "sonner";
 
 export function DocsPageActions({
@@ -46,7 +46,7 @@ export function DocsPageActions({
         rel="noreferrer"
         className={buttonVariants({ variant: "ghost" })}
       >
-        Markdown
+        Markdown <ExternalLink aria-hidden className="size-3.5" />
       </a>
     </div>
   );

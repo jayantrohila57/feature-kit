@@ -1,5 +1,5 @@
 import { getRegisteredItem, getRegisteredItems, type RegistryCatalogItem } from "@modules/registry";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export function RegistryIllustration({ name }: { name: string }) {
@@ -135,13 +135,13 @@ export function RegistryCard({
   return (
     <Link
       href={href ?? `/kits/${encodeURIComponent(item.name)}`}
-      className="group flex min-w-0 flex-col rounded-lg border bg-background p-2.5 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-ring"
+      className="group flex min-w-0 flex-col rounded-lg border bg-background p-2.5 transition-colors hover:border-primary/50 hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring"
     >
       <RegistryIllustration name={item.name} />
       <div className="flex flex-1 flex-col gap-1.5 px-1 pt-3 pb-1">
         <div className="flex items-center justify-between gap-2">
           <h3 className="min-w-0 text-sm font-medium">{item.title ?? item.name}</h3>
-          <ArrowUpRight
+          <ArrowRight
             aria-hidden
             className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-link"
           />

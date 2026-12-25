@@ -41,7 +41,6 @@ export function IllustrationFrame({ children, caption }: { children: ReactNode; 
       className="plotter-frame relative isolate mx-auto w-full min-w-0 max-w-3xl"
       data-visible={visible}
     >
-      <div aria-hidden className="plotter-grid" />
       {children}
       <figcaption className="sr-only">{caption}</figcaption>
     </figure>
