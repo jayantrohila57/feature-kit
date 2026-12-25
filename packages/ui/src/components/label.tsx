@@ -1,7 +1,7 @@
 "use client";
 
+import { cn } from "@packages/ui/lib/utils";
 import type * as React from "react";
-import { cn } from "@/packages/ui/lib/utils";
 
 function Label({ className, ...props }: React.ComponentProps<"label">) {
   return (

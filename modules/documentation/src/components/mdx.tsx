@@ -1,7 +1,3 @@
-import type { MDXComponents } from "mdx/types";
-import type { ComponentProps } from "react";
-import { DocsCallout } from "@/components/docs/docs-callout";
-import { MdxCodeBlock } from "@/components/docs/mdx-code-block";
 import {
   Table,
   TableBody,
@@ -9,8 +5,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/packages/ui/components/table";
-import { cn } from "@/packages/ui/lib/utils";
+} from "@packages/ui/components/table";
+import { cn } from "@packages/ui/lib/utils";
+import type { MDXComponents } from "mdx/types";
+import type { ComponentProps } from "react";
+import { DocsCallout } from "./docs-callout";
+import { MdxCodeBlock } from "./mdx-code-block";
 
 export function MdxLink({ href, className, ...props }: ComponentProps<"a">) {
   const styles = cn(

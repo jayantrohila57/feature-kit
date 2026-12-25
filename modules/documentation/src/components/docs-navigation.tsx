@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "@packages/ui/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/packages/ui/lib/utils";
 
 export type DocsNavigationItem = { title: string; url: string };
 

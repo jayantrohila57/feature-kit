@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import type { DocsFooterItem } from "@/lib/docs-footer";
+import type { DocsFooterItem } from "../docs-footer";
 
 export function DocsPageFooter({
   previous,

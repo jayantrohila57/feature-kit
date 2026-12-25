@@ -1,11 +1,11 @@
+import { Button } from "@packages/ui/components/button";
+import { cn } from "@packages/ui/lib/utils";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { LambdaIcon } from "@/components/icons/lambda-icon";
-import { GitHubIcon } from "@/components/site/github-icon";
-import { ThemeToggle } from "@/components/site/theme-toggle";
-import { githubUrl, siteLinks } from "@/lib/site-nav";
-import { Button } from "@/packages/ui/components/button";
-import { cn } from "@/packages/ui/lib/utils";
+import { githubUrl, siteLinks } from "../site-nav";
+import { GitHubIcon } from "./github-icon";
+import { LambdaIcon } from "./lambda-icon";
+import { ThemeToggle } from "./theme-toggle";
 
 export function FeatureKitBrandLink({
   className,

@@ -1,18 +1,18 @@
 "use client";
 
-import { useFetchSearch } from "fumadocs-core/search/client";
-import { Search } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Button } from "@/packages/ui/components/button";
-import { Command, CommandInput, CommandItem, CommandList } from "@/packages/ui/components/command";
+import { useFetchSearch } from "@packages/fumadocs/client";
+import { Button } from "@packages/ui/components/button";
+import { Command, CommandInput, CommandItem, CommandList } from "@packages/ui/components/command";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@/packages/ui/components/dialog";
+} from "@packages/ui/components/dialog";
+import { Search } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export function DocsHeaderSearch() {
   const [open, setOpen] = useState(false);

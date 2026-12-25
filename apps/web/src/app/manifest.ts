@@ -1,11 +1,10 @@
-import type { MetadataRoute } from "next";
-
 import {
   BRAND_PRIMARY,
   BRAND_SURFACE_LIGHT,
   SITE_DESCRIPTION,
   SITE_NAME,
-} from "@/lib/brand/lambda-mark";
+} from "@modules/website/brand";
+import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {

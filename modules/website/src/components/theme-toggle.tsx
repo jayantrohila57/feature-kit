@@ -1,9 +1,9 @@
 "use client";
 
+import { Button } from "@packages/ui/components/button";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import type { ComponentProps } from "react";
-import { Button } from "@/packages/ui/components/button";
 
 export function ThemeToggle({
   className,

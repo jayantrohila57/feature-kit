@@ -55,5 +55,75 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@features/*",
+                      "@features/**",
+                      "@modules/*",
+                      "@modules/**",
+                      "@apps/*",
+                      "@apps/**",
+                      "web"
+                    ],
+                    "message": "Import only from this layer or a lower layer; use public workspace exports."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["features/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@modules/*", "@modules/**", "@apps/*", "@apps/**", "web"],
+                    "message": "Import only from this layer or a lower layer; use public workspace exports."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["modules/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@apps/*", "@apps/**", "web"],
+                    "message": "Import only from this layer or a lower layer; use public workspace exports."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

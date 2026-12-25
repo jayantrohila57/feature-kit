@@ -11,17 +11,18 @@
   },
   "scripts": {
     "dev": "pnpm --filter web dev",
-    "registry:build": "node scripts/build-feature-kit-registry.mjs",
+    "registry:build": "node modules/registry/scripts/build.mjs",
     "build": "pnpm --filter web build",
     "check-types": "pnpm -r run check-types",
     "lint": "biome lint --error-on-warnings .",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "sort-imports": "biome check --formatter-enabled=false --linter-enabled=false --write .",
-    "check": "biome check --error-on-warnings .",
+    "check": "pnpm check:boundaries && biome check --error-on-warnings .",
     "check:fix": "biome check --write --error-on-warnings .",
     "validate": "pnpm check && pnpm check-types && pnpm test",
-    "test": "pnpm --filter web test"
+    "test": "pnpm --filter @modules/documentation test",
+    "check:boundaries": "node scripts/check-boundaries.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12"

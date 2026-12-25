@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/brand/lambda-mark";
-import { getMetadataBase } from "@/lib/site-url";
-import { Providers } from "./providers";
+import { getMetadataBase, SITE_DESCRIPTION, SITE_NAME } from "@modules/website/brand";
+import { Providers } from "@modules/website/providers";
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),

@@ -1,0 +1,34 @@
+{
+  "name": "@modules/documentation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "node --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@packages/ui": "workspace:*",
+    "@packages/fumadocs": "workspace:*",
+    "@modules/website": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "lucide-react": "catalog:",
+    "sonner": "catalog:",
+    "fumadocs-mdx": "catalog:",
+    "fumadocs-core": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@types/node": "catalog:",
+    "@types/mdx": "2.0.14",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:"
+  },
+  "exports": {
+    "./page": "./src/docs-page.tsx",
+    "./layout": "./src/docs-layout.tsx",
+    "./server": "./src/server.ts"
+  }
+}

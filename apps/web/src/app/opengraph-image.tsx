@@ -1,12 +1,11 @@
-import { ImageResponse } from "next/og";
-
-import { LAMBDA_ICON_PATHS } from "@/components/icons/lambda-icon";
 import {
   BRAND_PRIMARY,
   BRAND_SURFACE_DARK,
+  LAMBDA_ICON_PATHS,
   SITE_DESCRIPTION,
   SITE_NAME,
-} from "@/lib/brand/lambda-mark";
+} from "@modules/website/brand";
+import { ImageResponse } from "next/og";
 
 export const alt = SITE_NAME;
 export const size = { width: 1200, height: 630 };
