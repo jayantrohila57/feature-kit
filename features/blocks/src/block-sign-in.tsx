@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { z } from "zod";
 import { CheckboxField } from "./kit/checkbox";
 import { FormKit, type FormKitServerErrors, useFormKitLocalization } from "./kit/form";
@@ -25,6 +26,8 @@ export type SignInBlockProps = {
   isPending?: boolean;
   mapServerError?: (error: unknown) => FormKitServerErrors<SignInInput>;
   forgotPasswordHref?: string;
+  /** Choose a heading level appropriate to the parent section. The standalone default is h2. */
+  heading?: "h2" | "h3" | "h4" | "h5" | "h6";
 };
 
 export function SignInBlock({
@@ -32,17 +35,19 @@ export function SignInBlock({
   isPending = false,
   mapServerError,
   forgotPasswordHref,
+  heading: Heading = "h2",
 }: SignInBlockProps) {
   const localized = useFormKitLocalization();
+  const headingId = useId();
   return (
     <section
-      aria-label="Sign in"
+      aria-labelledby={headingId}
       className="@container/block mx-auto w-full max-w-sm rounded-lg border border-border bg-background p-4"
     >
       <div className="mb-5 space-y-1.5">
-        <h2 className="font-heading text-lg font-semibold tracking-tight">
+        <Heading id={headingId} className="font-heading text-lg font-semibold tracking-tight">
           {localized.text("Sign in")}
-        </h2>
+        </Heading>
         <p className="text-sm text-muted-foreground">
           {localized.text("Email and password credentials with validation and pending state.")}
         </p>

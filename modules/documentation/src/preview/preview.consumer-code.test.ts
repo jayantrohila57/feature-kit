@@ -267,8 +267,17 @@ test("five block guides use concrete quoted workspace dependencies and primary J
       ),
     );
     assert(!mdx.includes("<your-blocks-package>"));
-    assert(mdx.indexOf("](#install)") < mdx.indexOf(`<BlockPreview kind="${kind}" />`));
-    assert(mdx.indexOf("## Install") < mdx.indexOf("## Object-based rendering"));
+    const quickLink = mdx.indexOf("](#installation)");
+    const jsxPreview = mdx.indexOf(`<BlockPreview kind="${kind}" />`);
+    const fullInstall = mdx.search(/^## Installation$/m);
+    const objectExample = mdx.search(/^## Object-based rendering$/m);
+    assert(
+      quickLink >= 0 &&
+        quickLink < jsxPreview &&
+        jsxPreview < fullInstall &&
+        fullInstall < objectExample,
+      `blocks/${kind}: canonical install link, JSX preview, full installation, optional object example`,
+    );
     assert(mdx.indexOf(`block-${kind}-workspace --dry-run`) > 0);
     assert(mdx.includes(`"./${kind}": "./src/block-${kind}.tsx"`));
     assert(mdx.includes("pnpm --filter web add '@features/blocks@workspace:*'"));

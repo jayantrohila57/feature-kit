@@ -23,13 +23,17 @@ pnpm dlx shadcn@latest add skeleton button
 
 **Native registry item:** `skeleton`. **Example items:** skeleton, button. The local preview implementation uses shared cn utility only; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
 | className | string | Set dimensions to match the content being loaded. |
 | aria-hidden | boolean | Hide decorative placeholder shapes from assistive technology. |
 | aria-busy | boolean | Set on the owning content region while work remains pending. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

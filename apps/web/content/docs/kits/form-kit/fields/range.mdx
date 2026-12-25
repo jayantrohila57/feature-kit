@@ -4,7 +4,7 @@ description: Bind range to Form Kit with typed schema validation, native field f
 icon: SlidersHorizontal
 ---
 
-Use the existing [Field Kit range](/docs/kits/field-kit/basic-fields/range) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit range](/docs/kits/field-kit/basic-fields/range) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
 **Choose the right layer:** [Native Input exposes browser range behavior](/docs/components/input); [RangeField provides a bounded numeric value](/docs/kits/field-kit/basic-fields/range) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare number](/docs/kits/field-kit/basic-fields/number).
 
@@ -20,7 +20,11 @@ Submit the default 0 to show the rule; use the slider or arrow keys to set 30–
 
 ### Value contract
 
-Editable and submitted number. RangeField is never nullable and has no required prop; schema validation enforces the accepted bounds and step.
+- **Editable type:** `number`, never nullable; the field has no required prop.
+- **Empty/default:** `0` (a deliberate numeric starting value).
+- **Event adapter:** `onValueChange={field.onChange}` receives a number from the range control.
+- **Submitted type:** `number`: integer 30–100 in increments of 10.
+- **Reset:** `0` and clears the displayed result; success leaves the current range.
 
 ```tsx
 const schema = z.object({
@@ -30,18 +34,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
-
 ## Installation
 
 <RegistryCards names={["form-kit", "field-range"]} />
 
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+The UI bounds guide editing, while the schema independently enforces accepted range, integer and step. Zero is a real numeric value, not an empty sentinel.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

@@ -24,7 +24,8 @@ const schema = z.object({
 
 type Input = z.input<typeof schema>;
 
-export function ReadingViewForm() {
+export function ReadingViewForm({ heading = "h2" }: { heading?: "h2" | "h3" } = {}) {
+  const sectionHeading = heading === "h3" ? "h4" : "h3";
   const [submitted, setSubmitted] = useState<Input | null>(null);
 
   return (
@@ -37,11 +38,16 @@ export function ReadingViewForm() {
         {({ control }) => (
           <FormShell>
             <FormHeader
+              heading={heading}
               title="Reading view"
               description="Choose the label and display preferences."
             />
             <FormBody>
-              <FormSection title="Content" description="A name that describes this view.">
+              <FormSection
+                heading={sectionHeading}
+                title="Content"
+                description="A name that describes this view."
+              >
                 <FieldKit>
                   <FormKit.Field
                     control={control}
@@ -61,7 +67,11 @@ export function ReadingViewForm() {
                   />
                 </FieldKit>
               </FormSection>
-              <FormSection title="Display" description="How the view should feel.">
+              <FormSection
+                heading={sectionHeading}
+                title="Display"
+                description="How the view should feel."
+              >
                 <FieldKit>
                   <FormKit.Field
                     control={control}
@@ -145,7 +155,8 @@ const schema = z.object({
 
 type Input = z.input<typeof schema>;
 
-export function ReadingViewForm() {
+export function ReadingViewForm({ heading = "h2" }: { heading?: "h2" | "h3" } = {}) {
+  const sectionHeading = heading === "h3" ? "h4" : "h3";
   const [submitted, setSubmitted] = useState<Input | null>(null);
 
   return (
@@ -157,9 +168,9 @@ export function ReadingViewForm() {
       >
         {({ control }) => (
           <FormShell>
-            <FormHeader title="Reading view" description="Choose the label and display preferences." />
+            <FormHeader heading={heading} title="Reading view" description="Choose the label and display preferences." />
             <FormBody>
-              <FormSection title="Content" description="A name that describes this view.">
+              <FormSection heading={sectionHeading} title="Content" description="A name that describes this view.">
                 <FieldKit>
                   <FormKit.Field
                     control={control}
@@ -179,7 +190,7 @@ export function ReadingViewForm() {
                   />
                 </FieldKit>
               </FormSection>
-              <FormSection title="Display" description="How the view should feel.">
+              <FormSection heading={sectionHeading} title="Display" description="How the view should feel.">
                 <FieldKit>
                   <FormKit.Field
                     control={control}
@@ -233,7 +244,7 @@ export function ReadingViewForm() {
   );
 }`}
     >
-      <ReadingViewForm />
+      <ReadingViewForm heading="h3" />
     </DocsPreview>
   );
 }

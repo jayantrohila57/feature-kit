@@ -18,7 +18,7 @@ import {
   type FormFieldDefinition,
   parseFormConfig,
 } from "@features/form-kit/config";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { z } from "zod";
 import { blockSources } from "./preview.blocks.source.generated";
 import { DocsPreview } from "./preview.panel";
@@ -62,6 +62,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-account-settings"]}
         >
           <AccountSettingsBlock
+            heading="h3"
             defaultValues={{ displayName: "Demo User", email: "demo@example.com", updates: false }}
             onSubmit={() => {
               setFeedback("Changes received by the local preview.");
@@ -87,6 +88,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-sign-in"]}
         >
           <SignInBlock
+            heading="h3"
             onSubmit={() => {
               setFeedback(
                 "The local preview received a valid sign-in submission. No session was created.",
@@ -113,6 +115,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-sign-up"]}
         >
           <SignUpBlock
+            heading="h3"
             onSubmit={() => {
               setFeedback(
                 "The local preview received valid registration details. No account was created.",
@@ -139,6 +142,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-password-reset"]}
         >
           <PasswordResetBlock
+            heading="h3"
             onSubmit={() => {
               setFeedback(
                 "If an account exists, a reset link would be sent. This preview sends nothing.",
@@ -165,6 +169,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-workspace-setup"]}
         >
           <WorkspaceSetupBlock
+            heading="h3"
             defaultValues={{ name: "Design team", slug: "design-team", description: "" }}
             onSubmit={() => {
               setFeedback("Workspace details received by the local preview.");
@@ -429,7 +434,7 @@ function getConfiguredBlockCode<Input extends FieldValues, Output extends FieldV
 
 import { FormKit } from "@/src/features/form-kit";
 import { ConfiguredForm, type FormFieldDefinition, parseFormConfig } from "@/src/features/form-kit/config";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { z } from "zod";
 
 const schema = ${example.schemaCode};
@@ -450,13 +455,14 @@ const fields = parseFormConfig<Input>(
   definition.fields,
 );
 
-export function ConfiguredBlock() {
+export function ConfiguredBlock({ heading: Heading = "h2" }: { heading?: "h2" | "h3" | "h4" | "h5" | "h6" } = {}) {
+  const headingId = useId();
   const [feedback, setFeedback] = useState("");
 
   return (
-    <section className="mx-auto w-full ${example.resetButton ? "max-w-lg" : "max-w-sm"} rounded-lg border border-border bg-background p-4">
+    <section aria-labelledby={headingId} className="mx-auto w-full ${example.resetButton ? "max-w-lg" : "max-w-sm"} rounded-lg border border-border bg-background p-4">
       <div className="mb-5 space-y-1.5">
-        <h2 className="text-lg font-semibold">${example.title}</h2>
+        <Heading id={headingId} className="text-lg font-semibold">${example.title}</Heading>
         <p className="text-sm text-muted-foreground">${example.description}</p>
       </div>
       <ConfiguredForm
@@ -496,6 +502,7 @@ function ConfiguredBlockPanel<Input extends FieldValues, Output extends FieldVal
   definition: ConfigDefinition<Input, Output>;
 }) {
   const localized = useFormKitLocalization();
+  const headingId = useId();
   const [feedback, setFeedback] = useState("");
   const example = configMetadata[kind];
   const fields = parseFormConfig<Input>(
@@ -527,13 +534,13 @@ function ConfiguredBlockPanel<Input extends FieldValues, Output extends FieldVal
       }
     >
       <section
-        aria-label={`${localized.text(example.title)} (object configuration)`}
+        aria-labelledby={headingId}
         className={`@container/block mx-auto w-full ${example.resetButton ? "max-w-lg" : "max-w-sm"} rounded-lg border border-border bg-background p-4`}
       >
         <div className="mb-5 space-y-1.5">
-          <h2 className="font-heading text-lg font-semibold tracking-tight">
+          <h3 id={headingId} className="font-heading text-lg font-semibold tracking-tight">
             {localized.text(example.title)}
-          </h2>
+          </h3>
           <p className="text-sm text-muted-foreground">{localized.text(example.description)}</p>
         </div>
         <ConfiguredForm<Input, Output>

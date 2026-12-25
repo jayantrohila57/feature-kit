@@ -18,7 +18,7 @@ import {
   Tablet,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 import { CodeViewer, CopyButton } from "../code/index";
 import {
   DocsLocalizationControls,
@@ -299,6 +299,7 @@ export function DocsPreview({
   consumerAliases?: boolean;
 }) {
   const pathname = usePathname();
+  const titleId = useId();
   const [alias, setAlias] = useState<ConsumerAlias>("root");
   const selectedCode = consumerAliases ? getConsumerCode(code, alias) : code;
   const customPrompt =
@@ -330,7 +331,8 @@ export function DocsPreview({
   return (
     <section
       className="my-6 min-w-0 overflow-hidden border-y border-border bg-background"
-      aria-label={title}
+      data-docs-preview
+      aria-labelledby={titleId}
     >
       <Tabs defaultValue="preview" className="gap-0">
         <div className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch border-b border-border bg-secondary/35">
@@ -338,7 +340,10 @@ export function DocsPreview({
             <span className="chrome-icon-cell border-e border-border" aria-hidden>
               <Eye className="size-4 text-link" />
             </span>
-            <span className="flex min-w-0 flex-1 items-center px-3 text-sm font-medium">
+            <span
+              id={titleId}
+              className="flex min-w-0 flex-1 items-center px-3 text-sm font-medium"
+            >
               {title}
             </span>
           </div>

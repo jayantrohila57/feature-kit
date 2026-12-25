@@ -130,6 +130,23 @@ export function getDocHeadingAliases(pathname: string): HeadingAliases | undefin
       "multiple-value-contract": ["value-contract-1"],
     };
   }
+  if (
+    /^\/docs\/blocks\/(account-settings|password-reset|sign-in|sign-up|workspace-setup)$/.test(
+      pathname,
+    )
+  ) {
+    return { installation: ["install"], "api-reference": ["api-and-behavior"] };
+  }
+  if (/^\/docs\/kits\/field-kit\/basic-fields\/(password|slug)$/.test(pathname)) {
+    return { "api-reference": ["api"] };
+  }
+  if (
+    /^\/docs\/components\/(button|checkbox|combobox|field|input|radio-group|select|skeleton|switch|textarea|toggle-group)$/.test(
+      pathname,
+    )
+  ) {
+    return { "api-reference": ["api-and-integration"] };
+  }
   return undefined;
 }
 

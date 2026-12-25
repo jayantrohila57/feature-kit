@@ -4,7 +4,7 @@ description: Bind code to Form Kit with typed schema validation, native field fe
 icon: Binary
 ---
 
-Use the existing [Field Kit code](/docs/kits/field-kit/basic-fields/code) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit code](/docs/kits/field-kit/basic-fields/code) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
 **Choose the right layer:** [Native Input edits strings](/docs/components/input); [CodeField preserves leading zeroes and constrained characters](/docs/kits/field-kit/basic-fields/code) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare text](/docs/kits/field-kit/basic-fields/text).
 
@@ -20,7 +20,11 @@ Enter fewer than six digits and submit, then enter 001234 and submit. Reset clea
 
 ### Value contract
 
-Editable and submitted string. Do not coerce a code to a number. This sample is local; real verification belongs to the authenticated server and must never be logged.
+- **Editable type:** `string`, preserving leading zeroes.
+- **Empty/default:** `""`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the digit string normalized by CodeField, limited here to six characters.
+- **Submitted type:** `string`: exactly six digits (e.g. `001234`), never a number or a verified credential.
+- **Reset:** `""` and clears the displayed result; the local example leaves the synthetic code on success.
 
 ```tsx
 const schema = z.object({
@@ -30,18 +34,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
-
 ## Installation
 
 <RegistryCards names={["form-kit", "field-code"]} />
 
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+Do not cast codes to numbers. Keep a separate trusted verification path on the server; never log actual authentication codes.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

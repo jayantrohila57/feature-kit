@@ -6,7 +6,7 @@ icon: Blocks
 
 A workspace creation form for a display name, URL-friendly slug, and optional description. Your application owns uniqueness, permissions and persistence.
 
-**Install:** [block-workspace-setup (JSX)](#install) · [Project setup](/docs/installation)
+**Install:** [block-workspace-setup (JSX)](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
@@ -14,7 +14,7 @@ The local preview only reports submission success after validation. It never cal
 
 <BlockPreview kind="workspace-setup" />
 
-## Install
+## Installation
 
 Choose your workspace layout. Register the namespace first using the [Installation guide](/docs/installation).
 
@@ -102,7 +102,7 @@ The `onSubmit` callback receives validated output. It can return a promise. Add 
 
 Validate permissions and slug uniqueness on the server before creating the workspace.
 
-## API and behavior
+## API reference
 
 | Prop | Type / meaning |
 | --- | --- |
@@ -110,6 +110,9 @@ Validate permissions and slug uniqueness on the server before creating the works
 | isPending | Optional boolean controlled by the application, defaults to false. |
 | mapServerError | Optional mapping from unknown errors to safe field or form messages. |
 | Additional props | Optional partial initial values. |
+| heading | Optional heading level (`"h2"` through `"h6"`); defaults to `"h2"`. Set an appropriate level when embedding the block beneath another heading. |
+
+### Behavior
 
 WorkspaceSetupBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation.
 

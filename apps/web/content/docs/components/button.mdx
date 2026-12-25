@@ -23,7 +23,9 @@ pnpm dlx shadcn@latest add button
 
 **Native registry item:** `button`. **Example items:** button. The local preview implementation uses @base-ui/react, class-variance-authority, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -31,6 +33,8 @@ pnpm dlx shadcn@latest add button
 | variant | local style variant | Choose hierarchy such as default, outline or ghost. |
 | size | local size variant | Keep size appropriate for the interaction target. |
 | disabled | boolean | Disables the action; application state still needs its own guard. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

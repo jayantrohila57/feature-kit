@@ -8,7 +8,7 @@ A sign-in form that collects credentials and delegates authentication to your ap
 
 **Choose the right layer:** Use [native Input](/docs/components/input) for raw password masking, [TextField](/docs/kits/field-kit/basic-fields/text) for shared field state and [PasswordField](/docs/kits/field-kit/basic-fields/password) when users need reveal. This block adds the complete form interaction; it does not implement authentication.
 
-**Install:** [block-sign-in (JSX)](#install) · [Project setup](/docs/installation)
+**Install:** [block-sign-in (JSX)](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
@@ -16,7 +16,7 @@ The local preview only reports submission success after validation. It never cal
 
 <BlockPreview kind="sign-in" />
 
-## Install
+## Installation
 
 Choose your workspace layout. Register the namespace first using the [Installation guide](/docs/installation).
 
@@ -104,7 +104,7 @@ The `onSubmit` callback receives validated output. It can return a promise. Add 
 
 Client-side validation is a convenience, not authentication. Enforce all password, rate-limit, verification, authorization and session rules server-side. Never log raw credentials.
 
-## API and behavior
+## API reference
 
 | Prop | Type / meaning |
 | --- | --- |
@@ -112,6 +112,9 @@ Client-side validation is a convenience, not authentication. Enforce all passwor
 | isPending | Optional boolean controlled by the application, defaults to false. |
 | mapServerError | Optional mapping from unknown errors to safe field or form messages. |
 | Additional props | Optional forgotPasswordHref navigation URL. |
+| heading | Optional heading level (`"h2"` through `"h6"`); defaults to `"h2"`. Set an appropriate level when embedding the block beneath another heading. |
+
+### Behavior
 
 SignInBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation.
 

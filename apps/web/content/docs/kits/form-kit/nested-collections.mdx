@@ -39,6 +39,44 @@ Use the stable field.id for React keys and the current array index for field pat
 
 The simulated server returns safe, typed field-path messages and a form-level summary. Callers should validate transport errors and map id-based failures against the same submitted snapshot. While the request is pending, freeze editing and structural mutations so index-based paths cannot silently target a different item.
 
+### Remap a response by stable identity and revision
+
+The example above freezes edits while submitting, so the submitted index paths stay valid. A different application may permit concurrent edits during a save. In that case, capture an immutable copy of the submitted snapshot (not a reference to live mutable form values) and assign each parent and child an application-owned stable domain ID. Keep those IDs separate from React Hook Form’s generated `field.id` row keys.
+
+Suppose submitted revision `17` contains groups A and B, and B contains item Q with the label `reserved`. A rejected response identifies group B and item Q in that revision, not a retained array index.
+
+| Current state when revision 17 responds | Stable identity | Current field path | Decision |
+| --- | --- | --- | --- |
+| Submitted A then B | B / Q | `groups.1.items.0.label` | Apply to the matching value. |
+| A removed before response | B / Q | `groups.0.items.0.label` | Resolve again by IDs; apply to Q at its new path. |
+| Q (or its parent B) removed | No current target | None | Discard the stale field error. |
+| Q’s value changed after submission | B / Q | `groups.0.items.0.label` | Discard; the message describes the old value. |
+| A newer revision 18 was submitted | B / Q | Do not resolve | Ignore superseded revision 17. |
+
+For example, an application may map a validated server error using a local submitted snapshot and the current editable values:
+
+```ts
+type Group = { id: string; items: { id: string; label: string }[] };
+type Snapshot = { revision: number; groups: Group[] };
+type Issue = { revision: number; groupId: string; itemId: string; message: string };
+
+function remapLabelIssue(issue: Issue, submitted: Snapshot, current: Group[], latestSubmittedRevision: number) {
+  if (issue.revision !== submitted.revision || issue.revision !== latestSubmittedRevision) return;
+  const submittedItem = submitted.groups
+    .find((group) => group.id === issue.groupId)?.items.find((item) => item.id === issue.itemId);
+  const groupIndex = current.findIndex((group) => group.id === issue.groupId);
+  if (!submittedItem || groupIndex < 0) return;
+  const group = current[groupIndex];
+  if (!group) return;
+  const itemIndex = group.items.findIndex((item) => item.id === issue.itemId);
+  const item = group.items[itemIndex];
+  if (!item || item.label !== submittedItem.label) return;
+  return { path: `groups.${groupIndex}.items.${itemIndex}.label` as const, message: issue.message };
+}
+```
+
+The `latestSubmittedRevision` above tracks issued requests, not every structural draft edit. Validate the response shape and use authorized, unique domain IDs; safe message mapping is application policy, not a built-in Form Kit revision system. Never attach an obsolete error to whichever item now occupies the old index. The published preview continues to freeze all structural editing during its simulated request.
+
 Form Kit keeps user values on rejection and focuses the first registered invalid field after pending ends. The retryable global message belongs to Form Kit; the custom summary is for field-specific messages, so the form-level message is not announced twice.
 
 ## Accessible error summary

@@ -25,7 +25,9 @@ pnpm dlx shadcn@latest add combobox
 
 **Native registry item:** `combobox`. **Example items:** combobox. The local preview implementation uses @base-ui/react, lucide-react, input-group, button (and their input / textarea dependencies), shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -33,6 +35,8 @@ pnpm dlx shadcn@latest add combobox
 | value / onValueChange | selection and callback | Controls the selected item separately from search input text. |
 | ComboboxInput aria-label | string | Gives the search box a meaningful accessible name. |
 | ComboboxList | collection renderer | Renders matched choices rather than duplicating filter state. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

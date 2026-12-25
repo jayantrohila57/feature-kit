@@ -147,8 +147,8 @@
         ]
       },
       {
-        "title": "Install",
-        "anchor": "install",
+        "title": "Installation",
+        "anchor": "installation",
         "paragraphs": [
           "Choose your workspace layout. Register the namespace first using the Installation guide.",
           "For a single application, the registry entry includes the required fields and Form Kit. The installed block is exported from src/features/blocks/block-account-settings.tsx.",
@@ -177,10 +177,16 @@
         ]
       },
       {
-        "title": "API and behavior",
-        "anchor": "api-and-behavior",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (displayName: string, email: string, updates: boolean); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props Optional partial initial values.",
+          "Prop Type / meaning onSubmit Receives validated output (displayName: string, email: string, updates: boolean); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props Optional partial initial values. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Set an appropriate level when embedding the block beneath another heading."
+        ]
+      },
+      {
+        "title": "Behavior",
+        "anchor": "behavior",
+        "paragraphs": [
           "AccountSettingsBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation."
         ]
       },
@@ -210,6 +216,7 @@
       "AccountSettingsValues",
       "Changes",
       "CheckboxField",
+      "Choose",
       "ConfiguredBlock",
       "ConfiguredForm",
       "Connect",
@@ -225,6 +232,7 @@
       "FormKit.Reset",
       "FormKit.Submit",
       "FormKitServerErrors",
+      "Heading",
       "Input",
       "JSON",
       "JSON.parse",
@@ -243,6 +251,7 @@
       "Simulate",
       "Standalone",
       "TextField",
+      "The",
       "User",
       "autoComplete",
       "className",
@@ -252,6 +261,7 @@
       "fieldState.error",
       "formState",
       "formState.isSubmitting",
+      "headingId",
       "initialValues",
       "inputType",
       "isPending",
@@ -266,6 +276,7 @@
       "setFeedback",
       "setTimeout",
       "useFormKitLocalization",
+      "useId",
       "useState"
     ]
   },
@@ -337,8 +348,8 @@
         ]
       },
       {
-        "title": "Install",
-        "anchor": "install",
+        "title": "Installation",
+        "anchor": "installation",
         "paragraphs": [
           "Choose your workspace layout. Register the namespace first using the Installation guide.",
           "For a single application, the registry entry includes the required fields and Form Kit. The installed block is exported from src/features/blocks/block-password-reset.tsx.",
@@ -367,10 +378,16 @@
         ]
       },
       {
-        "title": "API and behavior",
-        "anchor": "api-and-behavior",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (email: string); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props No additional initial-value props.",
+          "Prop Type / meaning onSubmit Receives validated output (email: string); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props No additional initial-value props. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Set an appropriate level when embedding the block beneath another heading."
+        ]
+      },
+      {
+        "title": "Behavior",
+        "anchor": "behavior",
+        "paragraphs": [
           "PasswordResetBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation."
         ]
       },
@@ -393,6 +410,7 @@
       }
     ],
     "symbols": [
+      "Choose",
       "ConfiguredBlock",
       "ConfiguredForm",
       "Connect",
@@ -405,6 +423,7 @@
       "FormKit.Field",
       "FormKit.Submit",
       "FormKitServerErrors",
+      "Heading",
       "If",
       "Input",
       "JSON",
@@ -425,6 +444,7 @@
       "Simulate",
       "Standalone",
       "TextField",
+      "The",
       "This",
       "autoComplete",
       "className",
@@ -433,6 +453,7 @@
       "fieldState.error",
       "formState",
       "formState.isSubmitting",
+      "headingId",
       "initialValues",
       "inputType",
       "isPending",
@@ -447,6 +468,7 @@
       "setFeedback",
       "setTimeout",
       "useFormKitLocalization",
+      "useId",
       "useState"
     ]
   },
@@ -473,8 +495,8 @@
         ]
       },
       {
-        "title": "Install",
-        "anchor": "install",
+        "title": "Installation",
+        "anchor": "installation",
         "paragraphs": [
           "Choose your workspace layout. Register the namespace first using the Installation guide.",
           "For a single application, the registry entry includes the required fields and Form Kit. The installed block is exported from src/features/blocks/block-sign-in.tsx.",
@@ -503,10 +525,16 @@
         ]
       },
       {
-        "title": "API and behavior",
-        "anchor": "api-and-behavior",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (email: string, password: string, remember: boolean); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props Optional forgotPasswordHref navigation URL.",
+          "Prop Type / meaning onSubmit Receives validated output (email: string, password: string, remember: boolean); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props Optional forgotPasswordHref navigation URL. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Set an appropriate level when embedding the block beneath another heading."
+        ]
+      },
+      {
+        "title": "Behavior",
+        "anchor": "behavior",
+        "paragraphs": [
           "SignInBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation."
         ]
       },
@@ -530,6 +558,7 @@
     ],
     "symbols": [
       "CheckboxField",
+      "Choose",
       "ConfiguredBlock",
       "ConfiguredForm",
       "Connect",
@@ -543,6 +572,7 @@
       "FormKit.Field",
       "FormKit.Submit",
       "FormKitServerErrors",
+      "Heading",
       "Input",
       "JSON",
       "JSON.parse",
@@ -573,6 +603,7 @@
       "forgotPasswordHref",
       "formState",
       "formState.isSubmitting",
+      "headingId",
       "initialValues",
       "inputType",
       "isPending",
@@ -587,6 +618,7 @@
       "setFeedback",
       "setTimeout",
       "useFormKitLocalization",
+      "useId",
       "useState"
     ]
   },
@@ -612,8 +644,8 @@
         ]
       },
       {
-        "title": "Install",
-        "anchor": "install",
+        "title": "Installation",
+        "anchor": "installation",
         "paragraphs": [
           "Choose your workspace layout. Register the namespace first using the Installation guide.",
           "For a single application, the registry entry includes the required fields and Form Kit. The installed block is exported from src/features/blocks/block-sign-up.tsx.",
@@ -642,10 +674,16 @@
         ]
       },
       {
-        "title": "API and behavior",
-        "anchor": "api-and-behavior",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (name: string, email: string, password: string (confirmation excluded)); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props No additional initial-value or navigation props.",
+          "Prop Type / meaning onSubmit Receives validated output (name: string, email: string, password: string (confirmation excluded)); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props No additional initial-value or navigation props. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Set an appropriate level when embedding the block beneath another heading."
+        ]
+      },
+      {
+        "title": "Behavior",
+        "anchor": "behavior",
+        "paragraphs": [
           "SignUpBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation."
         ]
       },
@@ -668,6 +706,7 @@
       }
     ],
     "symbols": [
+      "Choose",
       "ConfiguredBlock",
       "ConfiguredForm",
       "Confirm",
@@ -683,6 +722,7 @@
       "FormKit.Field",
       "FormKit.Submit",
       "FormKitServerErrors",
+      "Heading",
       "Input",
       "JSON",
       "JSON.parse",
@@ -714,6 +754,7 @@
       "fieldState.error",
       "formState",
       "formState.isSubmitting",
+      "headingId",
       "initialValues",
       "inputType",
       "isPending",
@@ -728,6 +769,7 @@
       "setFeedback",
       "setTimeout",
       "useFormKitLocalization",
+      "useId",
       "useState"
     ]
   },
@@ -753,8 +795,8 @@
         ]
       },
       {
-        "title": "Install",
-        "anchor": "install",
+        "title": "Installation",
+        "anchor": "installation",
         "paragraphs": [
           "Choose your workspace layout. Register the namespace first using the Installation guide.",
           "For a single application, the registry entry includes the required fields and Form Kit. The installed block is exported from src/features/blocks/block-workspace-setup.tsx.",
@@ -783,10 +825,16 @@
         ]
       },
       {
-        "title": "API and behavior",
-        "anchor": "api-and-behavior",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (name: string, slug: string, description: string); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props Optional partial initial values.",
+          "Prop Type / meaning onSubmit Receives validated output (name: string, slug: string, description: string); optionally returns a Promise. isPending Optional boolean controlled by the application, defaults to false. mapServerError Optional mapping from unknown errors to safe field or form messages. Additional props Optional partial initial values. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Set an appropriate level when embedding the block beneath another heading."
+        ]
+      },
+      {
+        "title": "Behavior",
+        "anchor": "behavior",
+        "paragraphs": [
           "WorkspaceSetupBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation."
         ]
       },
@@ -810,6 +858,7 @@
     ],
     "symbols": [
       "An",
+      "Choose",
       "ConfiguredBlock",
       "ConfiguredForm",
       "Connect",
@@ -826,6 +875,7 @@
       "FormKit.Reset",
       "FormKit.Submit",
       "FormKitServerErrors",
+      "Heading",
       "Input",
       "JSON",
       "JSON.parse",
@@ -843,6 +893,7 @@
       "Standalone",
       "TextField",
       "TextareaField",
+      "The",
       "Use",
       "What",
       "Workspace",
@@ -857,6 +908,7 @@
       "fieldState.error",
       "formState",
       "formState.isSubmitting",
+      "headingId",
       "initialValues",
       "isPending",
       "mapServerError",
@@ -870,6 +922,7 @@
       "setFeedback",
       "setTimeout",
       "useFormKitLocalization",
+      "useId",
       "useState"
     ]
   },
@@ -990,10 +1043,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes type button, submit or reset Declare the intended native form behavior explicitly. variant local style variant Choose hierarchy such as default, outline or ghost. size local size variant Keep size appropriate for the interaction target. disabled boolean Disables the action; application state still needs its own guard.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes type button, submit or reset Declare the intended native form behavior explicitly. variant local style variant Choose hierarchy such as default, outline or ghost. size local size variant Keep size appropriate for the interaction target. disabled boolean Disables the action; application state still needs its own guard."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1046,10 +1106,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes checked / defaultChecked boolean Controlled or initial unchecked/checked state. onCheckedChange (checked: boolean, details) => void Receive the next checked state. readOnly / disabled boolean Prevent changes or make the choice unavailable. name / value string Native form submission uses the checked enabled values.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes checked / defaultChecked boolean Controlled or initial unchecked/checked state. onCheckedChange (checked: boolean, details) => void Receive the next checked state. readOnly / disabled boolean Prevent changes or make the choice unavailable. name / value string Native form submission uses the checked enabled values."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1103,10 +1170,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes items option collection Supplies the list to filter and render. value / onValueChange selection and callback Controls the selected item separately from search input text. ComboboxInput aria-label string Gives the search box a meaningful accessible name. ComboboxList collection renderer Renders matched choices rather than duplicating filter state.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes items option collection Supplies the list to filter and render. value / onValueChange selection and callback Controls the selected item separately from search input text. ComboboxInput aria-label string Gives the search box a meaningful accessible name. ComboboxList collection renderer Renders matched choices rather than duplicating filter state."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1167,10 +1241,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes Field orientation vertical, horizontal or responsive Controls composition layout; vertical is the default. FieldLabel htmlFor string Must match the actual control ID. FieldDescription / FieldError id string Reference the IDs from the control's aria-describedby. Field data-invalid boolean-like state Styles the group; use aria-invalid on the actual control as well.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes Field orientation vertical, horizontal or responsive Controls composition layout; vertical is the default. FieldLabel htmlFor string Must match the actual control ID. FieldDescription / FieldError id string Reference the IDs from the control's aria-describedby. Field data-invalid boolean-like state Styles the group; use aria-invalid on the actual control as well."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1279,10 +1360,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes type native input type Determines browser editing behavior; choose search, text, number or a temporal type. value / defaultValue native value Use controlled value or an initial uncontrolled value, not both. onChange native input change event Read currentTarget.value or valueAsNumber as appropriate. ref HTMLInputElement Connect focus recovery in a form.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes type native input type Determines browser editing behavior; choose search, text, number or a temporal type. value / defaultValue native value Use controlled value or an initial uncontrolled value, not both. onChange native input change event Read currentTarget.value or valueAsNumber as appropriate. ref HTMLInputElement Connect focus recovery in a form."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1338,10 +1426,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes RadioGroup value string or null in Field Kit's adapter Single selected option. onValueChange callback Reports the next selection. RadioGroupItem value string Use a stable unique value for each option. RadioGroupItem disabled boolean Disables an individual choice.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes RadioGroup value string or null in Field Kit's adapter Single selected option. onValueChange callback Reports the next selection. RadioGroupItem value string Use a stable unique value for each option. RadioGroupItem disabled boolean Disables an individual choice."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1396,10 +1491,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes items option collection Lets the primitive resolve selected labels and values. value / defaultValue string or null in this example Keep stable IDs separate from display labels. onValueChange (value, details) => void Receives the selected item value. SelectTrigger ref HTMLButtonElement Attach focus recovery to the focusable trigger.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes items option collection Lets the primitive resolve selected labels and values. value / defaultValue string or null in this example Keep stable IDs separate from display labels. onValueChange (value, details) => void Receives the selected item value. SelectTrigger ref HTMLButtonElement Attach focus recovery to the focusable trigger."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1457,10 +1559,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes className string Set dimensions to match the content being loaded. aria-hidden boolean Hide decorative placeholder shapes from assistive technology. aria-busy boolean Set on the owning content region while work remains pending.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes className string Set dimensions to match the content being loaded. aria-hidden boolean Hide decorative placeholder shapes from assistive technology. aria-busy boolean Set on the owning content region while work remains pending."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1516,10 +1625,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes checked / defaultChecked boolean Controlled or initial setting state. onCheckedChange (checked: boolean, details) => void Receive the next state. disabled / readOnly boolean Control whether the setting can be modified. size default or sm Choose the local size variant.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes checked / defaultChecked boolean Controlled or initial setting state. onCheckedChange (checked: boolean, details) => void Receive the next state. disabled / readOnly boolean Control whether the setting can be modified. size default or sm Choose the local size variant."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1572,10 +1688,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes rows number Sets the native initial row count. maxLength number Constrains the native editable text length. value / defaultValue string Choose controlled state or an initial value. onChange native textarea change event Use currentTarget.value to preserve text and newlines.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes rows number Sets the native initial row count. maxLength number Constrains the native editable text length. value / defaultValue string Choose controlled state or an initial value. onChange native textarea change event Use currentTarget.value to preserve text and newlines."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1630,10 +1753,17 @@
         ]
       },
       {
-        "title": "API and integration",
-        "anchor": "api-and-integration",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
-          "Prop or contract Type or value Notes multiple boolean Controls whether multiple pressed items are allowed. value / defaultValue string array Selection is an array even for single-choice mode. onValueChange callback Receives the next pressed values. orientation / spacing layout options Choose horizontal or vertical direction and item separation.",
+          "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
+          "Prop or contract Type or value Notes multiple boolean Controls whether multiple pressed items are allowed. value / defaultValue string array Selection is an array even for single-choice mode. onValueChange callback Receives the next pressed values. orientation / spacing layout options Choose horizontal or vertical direction and item separation."
+        ]
+      },
+      {
+        "title": "Integration",
+        "anchor": "integration",
+        "paragraphs": [
           "The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item."
         ]
       },
@@ -1830,7 +1960,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Feature Kit brings the source-code ownership model of shadcn to application features. Rather than rebuild the same form behaviors, table controls or other workflows in every project, install the generic implementation and connect it to your own domain."
+          "Feature Kit currently ships Field Kit, Form Kit and ready-to-use Blocks for React and Next.js. It brings shadcn’s source-code ownership model to application features: install the generic input and form behavior or a complete composition, then connect it to your own domain."
         ]
       },
       {
@@ -1846,7 +1976,8 @@
         "anchor": "how-it-fits-into-a-project",
         "paragraphs": [
           "UI primitives: your project's own shadcn components, theme and styling. Features: reusable application capabilities with explicit dependencies. Kits share core source, and optional plugins provide installable capabilities across kits. Modules: your product-specific rules, data access and workflows. Apps: the routes and composition that connect everything.",
-          "The installed source belongs to your project. You can read it, adapt it and review changes before updating."
+          "The installed source belongs to your project. You can read it, adapt it and review changes before updating.",
+          "The same architecture can support future features such as table controls, list filtering or other reusable workflows. These are design examples, not currently published Table or Listing Kits. Browse the registry catalog for the actual installable capabilities."
         ]
       },
       {
@@ -2710,8 +2841,8 @@
         ]
       },
       {
-        "title": "API",
-        "anchor": "api",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
           "All TextField props, except type, apply. Additional props:",
           "Prop Type Default Purpose showPasswordLabel string Show password Localized reveal action label. hidePasswordLabel string Hide password Localized mask action label.",
@@ -3186,8 +3317,8 @@
         ]
       },
       {
-        "title": "API",
-        "anchor": "api",
+        "title": "API reference",
+        "anchor": "api-reference",
         "paragraphs": [
           "All TextField props, except type, apply.",
           "Prop Type Default Purpose normalizeOnBlur boolean false Opt in to normalized ASCII path-segment value when focusing away."
@@ -4898,7 +5029,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit checkbox group control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit checkbox group control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Checkbox provides each binary interaction; CheckboxGroupField coordinates a set of selected IDs if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare checkbox.",
           "Install: Form Kit + field-checkbox-group · Project setup"
         ]
@@ -4915,24 +5046,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable and submitted string array. The schema validates both the known IDs and selection count; the controller binds the entire group, not each checkbox independently.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: An array of known string IDs (\"dots\" | \"lines\" | \"labels\"); the field accepts string[]. Empty/default: []. Event adapter: onValueChange={field.onChange} receives the complete selected ID array after each toggle. Submitted type: (\"dots\" | \"lines\" | \"labels\")[], with one or two members. Reset: [] and clears the displayed result; success leaves the group selections."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Use one Controller for the group instead of one registration per checkbox. Validate allowed IDs and count separately from UI presentation.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -4978,7 +5107,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit checkbox control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit checkbox control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Checkbox provides the binary interaction; CheckboxField exposes a boolean and shared feedback if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare checkbox group.",
           "Install: Form Kit + field-checkbox · Project setup"
         ]
@@ -4995,24 +5124,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable and submitted boolean. False is a legitimate value unless the consuming schema deliberately requires true; this example requires confirmation.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: boolean, even when unchecked. Empty/default: false. Event adapter: onValueChange={field.onChange} receives the checked boolean, not a native checkbox string. Submitted type: boolean; this confirmation schema accepts true only, not an omitted property. Reset: false and clears the displayed result; success leaves the checkbox checked."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Only use the true-only refinement for a deliberate confirmation rule. For ordinary booleans, an unchecked input is a valid value.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -5055,7 +5182,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit code control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit code control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Input edits strings; CodeField preserves leading zeroes and constrained characters if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare text.",
           "Install: Form Kit + field-code · Project setup"
         ]
@@ -5072,24 +5199,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable and submitted string. Do not coerce a code to a number. This sample is local; real verification belongs to the authenticated server and must never be logged.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: string, preserving leading zeroes. Empty/default: \"\". Event adapter: onValueChange={field.onChange} receives the digit string normalized by CodeField, limited here to six characters. Submitted type: string: exactly six digits (e.g. 001234), never a number or a verified credential. Reset: \"\" and clears the displayed result; the local example leaves the synthetic code on success."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Do not cast codes to numbers. Keep a separate trusted verification path on the server; never log actual authentication codes.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -5133,7 +5258,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit date range control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit date range control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Input supplies each calendar date; DateRangeField combines two editable dates if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare date time.",
           "Install: Form Kit + field-date-range · Project setup"
         ]
@@ -5150,24 +5275,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable and submitted { start: string | null, end: string | null }. Attach a composite-level error so the single controller can display it and focus the group's first input.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: { start: string | null, end: string | null }; a partially edited range is one value. Empty/default: { start: null, end: null }. Event adapter: onValueChange={field.onChange} receives the whole object on either date edit. Clear one endpoint to null. Submitted type: The same nullable-member object type; the schema rejects incomplete, invalid or reversed dates, so successful values contain two ascending ISO date strings. Reset: { start: null, end: null } and clears the displayed result; success leaves both dates."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Put composite-level ordering or completion errors on the single controller path so the plugin can show one error and focus its first input.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -5215,7 +5338,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit date and time control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit date and time control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Input supplies date and time editing; DateTimeField preserves local calendar strings if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare date range.",
           "Install: Form Kit + field-date-time · Project setup"
         ]
@@ -5232,24 +5355,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable local string or null. This example uses ISO calendar-date validation. Month, time and datetime-local modes require their own explicit format and timezone policy.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: string | null for a local native input. This binding uses date mode. Empty/default: null (empty date). Event adapter: onValueChange={field.onChange} receives the native local input string, or null when cleared. Submitted type: string validated in ISO calendar-date format (YYYY-MM-DD); no conversion to Date or timestamp. Reset: null and clears the displayed result; success leaves the date."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Date, month, time, and datetime-local need separate format and timezone policies. The native control returns local strings; the server must decide whether and how to derive a timestamp.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -5292,7 +5413,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit decimal control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit decimal control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Input edits text; DecimalField preserves an exact decimal draft if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare currency.",
           "Install: Form Kit + field-decimal · Project setup"
         ]
@@ -5309,24 +5430,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable locale-specific string; submitted canonical decimal string. No floating-point coercion or automatic rounding. Explicit locale is fixed to de-DE for these validation rules.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: string, a raw locale-specific decimal draft. This example fixes locale to de-DE. Empty/default: \"\"; incomplete drafts such as 12, can remain in the input. Event adapter: onValueChange={field.onChange} receives the raw localized string, not a parsed number. Submitted type: string: the parser returns an exact nonnegative canonical decimal (e.g. 12,50 → 12.50) with at most two fractional digits. Reset: \"\" and clears the displayed result; success leaves the localized draft."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Keep the localized raw input intact, parse at submission using the declared locale and precision, and never use floating-point coercion for exact decimals.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -5405,7 +5524,7 @@
         "title": "Shared integration contract",
         "anchor": "shared-integration-contract",
         "paragraphs": [
-          "Every example calls the same Form Kit root and Field Kit control. Controller supplies the editable value and the update handler; field state supplies accessible validation feedback. Use concrete input defaults (including null and [] where the field requires them), and keep the submitted schema separate from transport or persistence.",
+          "Register the namespace and install Form Kit core plus only the listed field entry (or explicitly choose the full Field Kit). Follow Installation for standalone alias choices or separate feature workspaces, public exports and dependencies. The Code and Agent prompt tabs on each preview provide the matching complete implementation and instructions. Declare editable defaults using z.input<typeof schema>, including null and [] where the field requires them. The submitted value is z.output<typeof schema>; a transform or narrowing refinement can deliberately change that type. Keep raw drafts separate from parsed output. In FormKit.Field, pass name={field.name}, value={field.value}, onValueChange={field.onChange}, onBlur={field.onBlur} and ref={field.ref} to the chosen Field Kit plugin. Its change callback emits the typed value, not a DOM event. A local custom or native control may instead adapt its own native event into the same form contract. Never register the same control twice. Pass error={fieldState.error?.message} and the pending/disabled state to the control. Field Kit associates labels and feedback with its input; Form Kit coordinates submission, focus recovery and reset. For a composite control, bind the complete value and use the documented focus target rather than registering parallel copies. Reset restores the original editable defaults. The standard binding previews also clear their displayed result; the four optional-plugin example additionally resets the drafts after success while retaining its non-secret result. In an application, reset local success feedback intentionally and repeat trusted validation, domain and authorization checks on the server. Native input attributes help editing but are not a substitute for the schema.",
           "For enhanced configuration-driven composition, see Form configuration. For shared semantic sections and actions, see Form layout."
         ]
       }
@@ -5422,7 +5541,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit number control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit number control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Input exposes number-input browser events; NumberField keeps an editable number or null if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare decimal.",
           "Install: Form Kit + field-number · Project setup"
         ]
@@ -5439,24 +5558,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable number or null; validated number on submit. The field already reports numbers. Do not blindly coerce blanks to zero with Number or z.coerce.number.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: number | null; retain an empty numeric input as null. Empty/default: null (not zero). Event adapter: onValueChange={field.onChange} receives the finite number or null for empty/invalid input. Submitted type: number: the transform rejects null and the schema accepts only integers from 1 to 10. Reset: null and clears the displayed result; success leaves the number."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Do not blindly apply Number or z.coerce.number to a blank input: this plugin already distinguishes an absent value from numeric zero. Keep domain bounds and integer checks in the schema.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -5525,7 +5642,8 @@
         "title": "Value contracts",
         "anchor": "value-contracts",
         "paragraphs": [
-          "Plugin Editable value Validated value Password string The example validates but omits the password from the output. Slug string Normalized ASCII path segment; uniqueness is outside the field. Currency Localized decimal string Canonical decimal string, with explicit precision and currency policy. Color palette Option ID or null One of the allowed named tokens, never a value taken from CSS.",
+          "Plugin Editable type Empty/default Event adapter Submitted type Reset Password string \"\" onValueChange={field.onChange} receives the string; reveal does not change it. Validated min-eight-character draft, then omitted from the output type. \"\" ; successful submission masks through pending state. Manual Reset clears the value, not the independent visibility state. Slug string \"\" onValueChange={field.onChange} receives a draft or normalized value; explicit normalization on blur emits before onBlur . string matching the ASCII slug policy; uniqueness is outside the field. \"\" . Currency string (localized raw decimal) \"\" onValueChange={field.onChange} receives the raw draft; the formatted currency label is not submitted. Exact canonical decimal string (EUR/de-DE, maximum two fractional digits, nonnegative). \"\" . Color palette \"blue\" | \"green\" | \"rose\" | null (a named option ID) null onValueChange={field.onChange} receives the chosen named ID. \"blue\" | \"green\" | \"rose\" , not arbitrary CSS; null is rejected. null .",
+          "The combined form uses resetOnSuccess to restore all four drafts while retaining the parsed non-secret result. Manual Reset clears the result too.",
           "Use typed schema refinements and transformations at the form boundary. Visibility does not change the password value. Normalization on blur is an explicit editing behavior, not a guarantee of uniqueness. For money, never round an arbitrary decimal implicitly; define allowed precision and currency in application policy. For color, validate the selected ID against the approved vocabulary.",
           "The Code tab includes the complete source and schema. This demonstration intentionally removes the password from parsed output before submission, logging and rendering. A real credential workflow should submit credentials only over its trusted authentication path, never to analytics or debug displays. Server-side validation and authorization remain application responsibilities.",
           "See Form fields for the shared Controller pattern and Field Kit plugins for isolated behavior."
@@ -5595,7 +5713,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit quarter control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit quarter control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Input supplies year entry and Radio Group supplies quarter selection; QuarterField models a year and Gregorian quarter if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare date time.",
           "Install: Form Kit + field-quarter · Project setup"
         ]
@@ -5612,24 +5730,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable and submitted { year: number | null, quarter: 1 | 2 | 3 | 4 | null }. The schema independently enforces year range and completion.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: { year: number | null, quarter: 1 | 2 | 3 | 4 | null }. Empty/default: { year: null, quarter: null }. Event adapter: onValueChange={field.onChange} receives the whole year/quarter object whenever either control changes. Submitted type: The same nullable-member object type; successful values have an integer year from 2020–2040 and a quarter from 1 to 4. Reset: { year: null, quarter: null } and clears the displayed result; success leaves the chosen period."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Retain partial year/quarter values without constructing dates. Validate year bounds and quarter membership at the form boundary.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -5677,7 +5793,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit radio group control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit radio group control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Radio Group supplies exclusive choices; RadioField exposes a nullable selected ID if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare toggle group.",
           "Install: Form Kit + field-radio · Project setup"
         ]
@@ -5694,24 +5810,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable and submitted option ID or null at the type level; the refinement rejects null submissions. RadioField forwards its first enabled option ref for focus recovery.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: \"start\" | \"center\" | \"end\" | null; the field accepts a string ID or null. Empty/default: null (no choice). Event adapter: onValueChange={field.onChange} receives the selected string ID; selection does not itself submit. Submitted type: \"start\" | \"center\" | \"end\"; the nullable edit schema rejects null and narrows the output. Reset: null and clears the displayed result; success leaves the selected radio."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Forward the group ref to support focusing the first enabled option on validation failure. Validate the selected ID, not several independent boolean fields.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -5757,7 +5871,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit range control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit range control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Input exposes browser range behavior; RangeField provides a bounded numeric value if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare number.",
           "Install: Form Kit + field-range · Project setup"
         ]
@@ -5774,24 +5888,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable and submitted number. RangeField is never nullable and has no required prop; schema validation enforces the accepted bounds and step.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: number, never nullable; the field has no required prop. Empty/default: 0 (a deliberate numeric starting value). Event adapter: onValueChange={field.onChange} receives a number from the range control. Submitted type: number: integer 30–100 in increments of 10. Reset: 0 and clears the displayed result; success leaves the current range."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "The UI bounds guide editing, while the schema independently enforces accepted range, integer and step. Zero is a real numeric value, not an empty sentinel.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -5835,7 +5947,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit searchable selections control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit searchable selections control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Combobox owns search and popup interaction; Searchable selection plugins keep stable single or multiple IDs if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare select.",
           "Install: Form Kit + field-searchable-select · Project setup"
         ]
@@ -5852,24 +5964,22 @@
         "title": "Single-value contract",
         "anchor": "single-value-contract",
         "paragraphs": [
-          "Editable option ID or null; search text is internal to the control. The schema is independent of local or remote filtering.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: \"circle\" | \"square\" | \"triangle\" | null; the plugin accepts a string ID or null. Empty/default: null. Event adapter: onValueChange={field.onChange} receives the selected ID or null on clear. Search query and popup state stay inside the plugin. Submitted type: \"circle\" | \"square\" | \"triangle\"; the schema rejects null and unknown IDs. Reset: null and clears the displayed result; success leaves the selection."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Use the correct single or multiple controller type. The option query can be local or remote, but the schema validates selected IDs independently of search results.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       },
       {
@@ -5884,8 +5994,7 @@
         "title": "Multiple-value contract",
         "anchor": "multiple-value-contract",
         "paragraphs": [
-          "Editable and submitted array of option IDs. Only selected IDs enter form state; query and popup state belong to the shared Field Kit control.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: An array of shape IDs (\"circle\" | \"square\" | \"triangle\"); the plugin accepts string[]. Empty/default: []. Event adapter: onValueChange={field.onChange} receives the complete selected ID array. Searching does not emit selected values. Submitted type: (\"circle\" | \"square\" | \"triangle\")[], containing one or two IDs. Reset: [] and clears the displayed result; success leaves the chips."
         ]
       }
     ],
@@ -5935,7 +6044,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit select control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit select control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Select provides the choice trigger; SelectField owns one stable selected ID if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare searchable select.",
           "Install: Form Kit + field-select · Project setup"
         ]
@@ -5952,24 +6061,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable string or null narrowed to the known IDs; the schema rejects missing/unknown values. The selected value remains an ID regardless of localization.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: \"warm\" | \"cool\" | null; the field itself accepts any string ID or null. Empty/default: null (no option selected). Event adapter: onValueChange={field.onChange} receives the selected string ID or null, never the display label. Submitted type: \"warm\" | \"cool\"; the nullable edit schema narrows to a known ID on successful validation. Reset: null and clears the displayed result; success leaves the choice."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Localize labels but store stable IDs. Match the option vocabulary in the trusted schema; do not validate labels or silently replace an unknown server value.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -6014,7 +6121,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit switch control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit switch control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Switch provides the toggle interaction; SwitchField exposes a boolean preference if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare checkbox.",
           "Install: Form Kit + field-switch · Project setup"
         ]
@@ -6031,24 +6138,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable and submitted boolean. Both states are valid for this preference; no fake required error is added. The schema rejects non-boolean input at the trusted boundary.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: boolean, preserving the off state. Empty/default: false. Event adapter: onValueChange={field.onChange} receives the new checked boolean. Submitted type: boolean; false and true are both valid explicit preference values. Reset: false and clears the displayed result; success leaves the selected state."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Store the preference as a boolean. Do not interpret an off switch as a missing value or attach a false required error.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -6091,7 +6196,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit text control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit text control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Input controls browser text/keyboard behavior; TextField adds shared value and feedback contracts if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare password.",
           "Install: Form Kit + field-text · Project setup"
         ]
@@ -6108,24 +6213,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable string; validated, trimmed string on submit. Use text, password, search, tel and URL variants by changing the native input type and schema, not by replacing the form controller.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: string, including untrimmed text while editing. Empty/default: \"\". Event adapter: onValueChange={field.onChange} receives the current string (not a DOM event). Submitted type: string: trim first, then validate an email address. Reset: \"\" and clears the displayed result; a successful submit leaves the draft."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Use native email, text, password, search, tel or URL modes without changing the Controller binding. Select the schema for the actual application rule; a browser input type alone is not trusted validation.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -6169,7 +6272,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit textarea control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit textarea control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Textarea owns ordinary multiline input; TextareaField coordinates text and shared field feedback if you only need an editable standalone control; use this binding for schema validation, submission and reset.",
           "Install: Form Kit + field-textarea · Project setup"
         ]
@@ -6186,24 +6289,22 @@
         "title": "Value contract",
         "anchor": "value-contract",
         "paragraphs": [
-          "Editable string; trimmed string on submit. Browser maxLength helps prevent overtyping but the schema independently validates it.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: string, preserving untrimmed multiline text. Empty/default: \"\". Event adapter: onValueChange={field.onChange} receives the textarea string. Submitted type: string: trim and validate 3–80 characters. Reset: \"\" and clears the displayed result; success leaves the draft."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "The display limit and multiline input are separate from schema validation. Validate the trimmed length independently; forward the textarea ref for error focus.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       }
     ],
@@ -6249,7 +6350,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use the existing Field Kit segmented and toggle groups control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.",
+          "Use the existing Field Kit segmented and toggle groups control with Form Kit's typed Controller. See the shared integration contract for the lifecycle and controller wiring.",
           "Choose the right layer: Native Toggle Group provides pressed options; SegmentedField and ToggleGroupField model single or multiple choices if you only need an editable standalone control; use this binding for schema validation, submission and reset. Compare radio.",
           "Install: Form Kit + field-toggle-group · Project setup"
         ]
@@ -6266,24 +6367,22 @@
         "title": "Single-value contract",
         "anchor": "single-value-contract",
         "paragraphs": [
-          "Editable string ID or null; schema rejects incomplete selection. Segmented item buttons do not submit the form.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: \"compact\" | \"comfortable\" | null; the field accepts a string ID or null. Empty/default: null. Event adapter: onValueChange={field.onChange} receives one selected ID or null when cleared. Choice buttons never submit the form. Submitted type: \"compact\" | \"comfortable\"; the schema rejects the empty state. Reset: null and clears the displayed result; success leaves the selected segment."
         ]
       },
       {
         "title": "Installation",
         "anchor": "installation",
         "paragraphs": [
-          "Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See installation for standalone or separate feature-workspace placement and imports."
+          "These are the exact entries for this example. Use the shared installation and controller workflow for either project layout."
         ]
       },
       {
         "title": "Controller behavior",
         "anchor": "controller-behavior",
         "paragraphs": [
-          "Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.",
-          "Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.",
-          "Read Form Kit API or explore other form fields."
+          "Choose the single segmented binding or the multiple toggle array. Keep the group ref, keyboard interactions and button semantics from the Field Kit control.",
+          "Read the shared integration contract and Form Kit API for common pending state, accessible errors, and submission recovery."
         ]
       },
       {
@@ -6298,8 +6397,7 @@
         "title": "Multiple-value contract",
         "anchor": "multiple-value-contract",
         "paragraphs": [
-          "Editable and submitted array of string IDs. Use the group controller ref for focus recovery. Wrap and keyboard behavior are provided by the existing Field Kit control.",
-          "The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example."
+          "Editable type: An array of decoration IDs (\"bold\" | \"italic\" | \"underline\"); the field accepts string[]. Empty/default: []. Event adapter: onValueChange={field.onChange} receives the new whole array after a toggle, not a per-toggle boolean. Submitted type: (\"bold\" | \"italic\" | \"underline\")[], with at least one ID. Reset: [] and clears the displayed result; success leaves the toggle choices."
         ]
       }
     ],
@@ -6544,6 +6642,7 @@
       "FormShell",
       "Group",
       "GroupRows",
+      "Heading",
       "High",
       "How",
       "Ignore",
@@ -6668,6 +6767,7 @@
       "pendingChildren",
       "preventDefault",
       "recoverySchema",
+      "sectionHeading",
       "setActiveFields",
       "setAttempt",
       "setBaseline",
@@ -6688,6 +6788,7 @@
       "shouldUnregister",
       "simulateUpdate",
       "stopPropagation",
+      "summaryHeading",
       "superRefine",
       "toLowerCase",
       "useEffect",
@@ -6786,6 +6887,7 @@
       "onClick",
       "onSubmit",
       "onValueChange",
+      "sectionHeading",
       "setSubmitted",
       "useState"
     ]
@@ -6971,7 +7073,18 @@
         "title": "Map complex errors at the boundary",
         "anchor": "map-complex-errors-at-the-boundary",
         "paragraphs": [
-          "The simulated server returns safe, typed field-path messages and a form-level summary. Callers should validate transport errors and map id-based failures against the same submitted snapshot. While the request is pending, freeze editing and structural mutations so index-based paths cannot silently target a different item.",
+          "The simulated server returns safe, typed field-path messages and a form-level summary. Callers should validate transport errors and map id-based failures against the same submitted snapshot. While the request is pending, freeze editing and structural mutations so index-based paths cannot silently target a different item."
+        ]
+      },
+      {
+        "title": "Remap a response by stable identity and revision",
+        "anchor": "remap-a-response-by-stable-identity-and-revision",
+        "paragraphs": [
+          "The example above freezes edits while submitting, so the submitted index paths stay valid. A different application may permit concurrent edits during a save. In that case, capture an immutable copy of the submitted snapshot (not a reference to live mutable form values) and assign each parent and child an application-owned stable domain ID. Keep those IDs separate from React Hook Form’s generated field.id row keys.",
+          "Suppose submitted revision 17 contains groups A and B, and B contains item Q with the label reserved. A rejected response identifies group B and item Q in that revision, not a retained array index.",
+          "Current state when revision 17 responds Stable identity Current field path Decision Submitted A then B B / Q groups.1.items.0.label Apply to the matching value. A removed before response B / Q groups.0.items.0.label Resolve again by IDs; apply to Q at its new path. Q (or its parent B) removed No current target None Discard the stale field error. Q’s value changed after submission B / Q groups.0.items.0.label Discard; the message describes the old value. A newer revision 18 was submitted B / Q Do not resolve Ignore superseded revision 17.",
+          "For example, an application may map a validated server error using a local submitted snapshot and the current editable values:",
+          "The latestSubmittedRevision above tracks issued requests, not every structural draft edit. Validate the response shape and use authorized, unique domain IDs; safe message mapping is application policy, not a built-in Form Kit revision system. Never attach an obsolete error to whichever item now occupies the old index. The published preview continues to freeze all structural editing during its simulated request.",
           "Form Kit keeps user values on rejection and focuses the first registered invalid field after pending ends. The retryable global message belongs to Form Kit; the custom summary is for field-specific messages, so the form-level message is not announced twice."
         ]
       },
@@ -7003,7 +7116,9 @@
       "FormKitServerErrors",
       "Group",
       "GroupRows",
+      "Heading",
       "Input",
+      "Issue",
       "Item",
       "ItemRows",
       "JSON.stringify",
@@ -7018,6 +7133,7 @@
       "Save",
       "Saving",
       "Simulate",
+      "Snapshot",
       "Some",
       "Temporary",
       "TextField",
@@ -7031,13 +7147,17 @@
       "failNext",
       "fieldState",
       "fieldState.error",
+      "findIndex",
       "flatMap",
       "forEach",
       "formState",
       "getFieldState",
+      "groupId",
       "groupIndex",
       "headingId",
+      "itemId",
       "itemIndex",
+      "latestSubmittedRevision",
       "mapServerError",
       "onBlur",
       "onChange",
@@ -7045,10 +7165,14 @@
       "onSubmit",
       "onValueChange",
       "pendingChildren",
+      "remapLabelIssue",
       "setFailNext",
       "setFocus",
       "setSaved",
       "setTimeout",
+      "submittedItem",
+      "submittedItem.label",
+      "summaryHeading",
       "toLowerCase",
       "useFieldArray",
       "useFormContext",

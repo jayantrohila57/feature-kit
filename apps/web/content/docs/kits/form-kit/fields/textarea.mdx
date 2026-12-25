@@ -4,7 +4,7 @@ description: Bind textarea to Form Kit with typed schema validation, native fiel
 icon: TextCursorInput
 ---
 
-Use the existing [Field Kit textarea](/docs/kits/field-kit/basic-fields/textarea) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit textarea](/docs/kits/field-kit/basic-fields/textarea) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
 **Choose the right layer:** [Native Textarea owns ordinary multiline input](/docs/components/textarea); [TextareaField coordinates text and shared field feedback](/docs/kits/field-kit/basic-fields/textarea) if you only need an editable standalone control; use this binding for schema validation, submission and reset.
 
@@ -20,7 +20,11 @@ Submit blank, type one character and submit, then write a short note. Reset clea
 
 ### Value contract
 
-Editable string; trimmed string on submit. Browser maxLength helps prevent overtyping but the schema independently validates it.
+- **Editable type:** `string`, preserving untrimmed multiline text.
+- **Empty/default:** `""`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the textarea string.
+- **Submitted type:** `string`: trim and validate 3–80 characters.
+- **Reset:** `""` and clears the displayed result; success leaves the draft.
 
 ```tsx
 const schema = z.object({
@@ -30,18 +34,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
-
 ## Installation
 
 <RegistryCards names={["form-kit", "field-textarea"]} />
 
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+The display limit and multiline input are separate from schema validation. Validate the trimmed length independently; forward the textarea ref for error focus.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

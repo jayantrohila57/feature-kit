@@ -30,12 +30,14 @@ Install Form Kit core and only these four optional field plugins for this combin
 
 ## Value contracts
 
-| Plugin | Editable value | Validated value |
-| --- | --- | --- |
-| [Password](/docs/kits/field-kit/basic-fields/password) | string | The example validates but omits the password from the output. |
-| [Slug](/docs/kits/field-kit/basic-fields/slug) | string | Normalized ASCII path segment; uniqueness is outside the field. |
-| [Currency](/docs/kits/field-kit/basic-fields/currency) | Localized decimal string | Canonical decimal string, with explicit precision and currency policy. |
-| [Color palette](/docs/kits/field-kit/basic-fields/color-palette) | Option ID or null | One of the allowed named tokens, never a value taken from CSS. |
+| Plugin | Editable type | Empty/default | Event adapter | Submitted type | Reset |
+| --- | --- | --- | --- | --- | --- |
+| [Password](/docs/kits/field-kit/basic-fields/password) | `string` | `""` | `onValueChange={field.onChange}` receives the string; reveal does not change it. | Validated min-eight-character draft, then **omitted** from the output type. | `""`; successful submission masks through pending state. Manual Reset clears the value, not the independent visibility state. |
+| [Slug](/docs/kits/field-kit/basic-fields/slug) | `string` | `""` | `onValueChange={field.onChange}` receives a draft or normalized value; explicit normalization on blur emits before `onBlur`. | `string` matching the ASCII slug policy; uniqueness is outside the field. | `""`. |
+| [Currency](/docs/kits/field-kit/basic-fields/currency) | `string` (localized raw decimal) | `""` | `onValueChange={field.onChange}` receives the raw draft; the formatted currency label is not submitted. | Exact canonical decimal `string` (EUR/de-DE, maximum two fractional digits, nonnegative). | `""`. |
+| [Color palette](/docs/kits/field-kit/basic-fields/color-palette) | `"blue" \| "green" \| "rose" \| null` (a named option ID) | `null` | `onValueChange={field.onChange}` receives the chosen named ID. | `"blue" \| "green" \| "rose"`, not arbitrary CSS; null is rejected. | `null`. |
+
+The combined form uses `resetOnSuccess` to restore all four drafts while retaining the parsed non-secret result. Manual Reset clears the result too.
 
 Use typed schema refinements and transformations at the form boundary. Visibility does not change the password value. Normalization on blur is an explicit editing behavior, not a guarantee of uniqueness. For money, never round an arbitrary decimal implicitly; define allowed precision and currency in application policy. For color, validate the selected ID against the approved vocabulary.
 
