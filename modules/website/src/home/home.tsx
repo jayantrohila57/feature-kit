@@ -2,7 +2,6 @@ import { getRegisteredKitCount } from "@modules/registry";
 import { buttonVariants } from "@packages/ui/components/button";
 import { ArrowRight, Blocks, Code2, Layers3, PackageOpen, Workflow } from "lucide-react";
 import Link from "next/link";
-import { LandingFooter } from "../chrome/index";
 
 const principles = [
   {
@@ -31,7 +30,7 @@ export default function HomePage() {
     <div className="flex flex-1 flex-col">
       <main id="main-content" className="flex-1">
         <section className="border-b">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 sm:py-24 md:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+          <div className="site-container hero-space grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div className="max-w-2xl space-y-5">
               <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-link">
                 <span className="size-2 rounded-full bg-primary" /> Open-source · React + Next.js
@@ -89,10 +88,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <section
-          className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
-          aria-labelledby="principles-title"
-        >
+        <section className="site-container section-space" aria-labelledby="principles-title">
           <div className="mb-8 max-w-xl">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-link">
               Designed for reuse
@@ -112,7 +108,7 @@ export default function HomePage() {
           </div>
         </section>
         <section className="border-y bg-muted/20" aria-labelledby="setup-title">
-          <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+          <div className="site-container section-space">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-link">
               Installation model
             </p>
@@ -157,7 +153,7 @@ export default function HomePage() {
           </div>
         </section>
         <section
-          className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-14 sm:py-20"
+          className="site-container section-space flex flex-wrap items-center justify-between gap-6"
           aria-labelledby="registry-title"
         >
           <div className="max-w-2xl">
@@ -178,7 +174,6 @@ export default function HomePage() {
           </Link>
         </section>
       </main>
-      <LandingFooter />
     </div>
   );
 }

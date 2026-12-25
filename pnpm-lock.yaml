@@ -297,6 +297,9 @@ importers:
 
   modules/documentation:
     dependencies:
+      '@modules/registry':
+        specifier: workspace:*
+        version: link:../registry
       '@modules/website':
         specifier: workspace:*
         version: link:../website

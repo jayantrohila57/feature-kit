@@ -40,10 +40,19 @@ export function DocsHeaderSearch() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
-        render={<Button variant="outline" aria-label="Search documentation" className="gap-2" />}
+        render={
+          <Button
+            variant="outline"
+            aria-label="Search documentation"
+            className="gap-2 sm:min-w-44 sm:justify-start"
+          />
+        }
       >
         <Search className="size-4" aria-hidden />
-        <span className="hidden sm:inline">Search</span>
+        <span className="hidden flex-1 text-start sm:inline">Search docs</span>
+        <kbd className="hidden rounded border px-1 font-mono text-[10px] text-muted-foreground lg:inline">
+          Ctrl/⌘ K
+        </kbd>
       </DialogTrigger>
       <DialogContent
         className="top-[20%] max-h-[75dvh] translate-y-0 overflow-y-auto p-2 sm:max-w-lg"

@@ -1,3 +1,10 @@
+import { DocsHeaderSearch } from "@modules/documentation/search/client";
+import {
+  FeatureKitHeader,
+  GitHubNavLink,
+  LandingFooter,
+  ThemeToggle,
+} from "@modules/website/chrome";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -36,7 +43,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
-        <Providers>{children}</Providers>
+        <Providers>
+          <FeatureKitHeader
+            actions={
+              <>
+                <DocsHeaderSearch />
+                <ThemeToggle />
+                <GitHubNavLink iconOnly />
+              </>
+            }
+          />
+          <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+          <LandingFooter />
+        </Providers>
       </body>
     </html>
   );
