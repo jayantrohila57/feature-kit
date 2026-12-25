@@ -1,4 +1,4 @@
-import { buttonVariants } from "@packages/ui/components/button";
+import { cn } from "@packages/ui/lib/utils";
 import { ArrowRight, ArrowUpRight, Code2, Layers3, Workflow } from "lucide-react";
 import Link from "next/link";
 import {
@@ -42,6 +42,39 @@ function SectionLabel({ number, children }: { number: string; children: string }
   );
 }
 
+function SectionAction({
+  href,
+  primary = false,
+  children,
+}: {
+  href: string;
+  primary?: boolean;
+  children: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "flex h-[var(--chrome-row-height)] min-w-0 items-center text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        primary
+          ? "bg-primary text-primary-foreground hover:bg-primary/90"
+          : "bg-background text-foreground hover:bg-secondary/40",
+      )}
+    >
+      <span className="min-w-0 flex-1 px-[var(--site-gutter)]">{children}</span>
+      <span
+        aria-hidden
+        className={cn(
+          "flex h-full w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-s",
+          primary ? "border-primary-foreground/25" : "border-border",
+        )}
+      >
+        <ArrowRight className="size-4" />
+      </span>
+    </Link>
+  );
+}
+
 function SectionSeparator() {
   return (
     <div
@@ -75,13 +108,12 @@ export default function HomePage() {
               shadcn's source-code ownership model beyond UI components, so you can install reusable
               capabilities and make them your own.
             </p>
-            <div className="site-container flex flex-wrap gap-3 py-4">
-              <Link href="/docs" className={buttonVariants({ size: "lg" })}>
-                Read documentation <ArrowRight aria-hidden className="size-4" />
-              </Link>
-              <Link href="/kits" className={buttonVariants({ size: "lg", variant: "outline" })}>
-                Explore registry
-              </Link>
+            <SectionSeparator />
+            <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              <SectionAction href="/docs" primary>
+                Read documentation
+              </SectionAction>
+              <SectionAction href="/kits">Explore registry</SectionAction>
             </div>
           </div>
           <div className="site-container content-space plotter-grid flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
@@ -210,7 +242,7 @@ export default function HomePage() {
               features become available. Each published kit has its own documentation and a clear
               installation path.
             </p>
-            <ol className="divide-y divide-border text-sm">
+            <ol className="divide-y divide-border border-b border-border text-sm">
               {[
                 "Prepare a React or Next.js project with Base UI shadcn components.",
                 "Choose your project structure and register the namespace.",
@@ -222,19 +254,12 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
-            <div className="site-container flex flex-wrap gap-3 border-t border-border py-4">
-              <Link
-                href="/docs/installation#requirements"
-                className={buttonVariants({ size: "lg" })}
-              >
-                Get started <ArrowRight aria-hidden className="size-4" />
-              </Link>
-              <Link
-                href="/docs/installation#registry"
-                className={buttonVariants({ size: "lg", variant: "outline" })}
-              >
-                Registry setup
-              </Link>
+            <SectionSeparator />
+            <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              <SectionAction href="/docs/installation#requirements" primary>
+                Get started
+              </SectionAction>
+              <SectionAction href="/docs/installation#registry">Registry setup</SectionAction>
             </div>
           </div>
         </div>
