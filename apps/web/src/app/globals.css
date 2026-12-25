@@ -33,6 +33,9 @@ html {
   padding-block: var(--section-y);
   @media (min-width: 768px) {
     min-height: calc(100svh - 65px);
+    grid-template-rows: 1fr auto;
+    row-gap: clamp(1.5rem, 3vh, 2.5rem);
+    padding-block: clamp(2rem, 5vh, 3.5rem);
   }
 }
 @utility dot-grid-fade {
@@ -47,6 +50,97 @@ html {
   background-position: center;
   mask-image: radial-gradient(ellipse at center, black 12%, rgb(0 0 0 / 70%) 42%, transparent 78%);
 }
+
+/* Neutral structure; the primary accent is reserved for moving signals. */
+.hairline-art .hairline-surface {
+  fill: color-mix(in oklab, var(--secondary) 55%, var(--background));
+  stroke: var(--muted-foreground);
+}
+.hairline-art .hairline-label {
+  color: var(--secondary-foreground);
+}
+.hairline-art .hairline-reference {
+  stroke: var(--muted-foreground);
+  opacity: 0.25;
+}
+.hairline-art .hairline-signal {
+  stroke: var(--muted-foreground);
+  opacity: 0.6;
+}
+/* Selected shapes respond to the pointer without treating them as navigation. */
+.hairline-art .hairline-fill {
+  fill: color-mix(in oklab, var(--muted-foreground) 22%, var(--secondary));
+  stroke: var(--muted-foreground);
+  transition:
+    fill 180ms ease,
+    stroke 180ms ease;
+}
+.hairline-art .hairline-fill:hover,
+.hairline-art .hairline-surface:hover {
+  fill: color-mix(in oklab, var(--muted-foreground) 34%, var(--secondary));
+  stroke: var(--secondary-foreground);
+}
+.hairline-art .hairline-particle {
+  display: none;
+}
+@keyframes hairline-particle {
+  from {
+    stroke-dashoffset: 50;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hairline-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hairline-highlight {
+  0%,
+  100% {
+    stroke: var(--muted-foreground);
+    stroke-opacity: 0.5;
+  }
+  30%,
+  55% {
+    stroke: var(--link);
+    stroke-opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hairline-art .hairline-particle {
+    display: inline;
+    stroke: var(--link);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1 24;
+    vector-effect: non-scaling-stroke;
+    animation: hairline-particle 2.4s linear infinite;
+    pointer-events: none;
+  }
+  .hairline-frame[data-paused="true"] .hairline-art * {
+    animation-play-state: paused;
+  }
+  .hairline-art [stroke-dasharray] {
+    stroke: var(--link);
+    animation: hairline-flow 2.8s linear infinite;
+  }
+  .hairline-art .hairline-signal {
+    animation: hairline-highlight 4.2s ease-in-out infinite;
+    animation-delay: var(--layer-delay, 0s);
+  }
+  .hairline-art circle.hairline-surface {
+    animation: hairline-highlight 3s ease-in-out infinite alternate;
+  }
+  .hairline-art circle.hairline-surface:nth-of-type(2n) {
+    animation-delay: 1.5s;
+  }
+}
+
 .mdx-content pre code {
   background: transparent;
   border: 0;

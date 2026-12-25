@@ -38,17 +38,30 @@ function SectionLabel({ number, children }: { number: string; children: string }
   );
 }
 
+function SectionNotes({ entries }: { entries: readonly { label: string; text: string }[] }) {
+  return (
+    <dl className="order-last grid gap-4 border-t pt-5 sm:grid-cols-3 sm:gap-6 md:col-span-2 md:self-end">
+      {entries.map(({ label, text }) => (
+        <div key={label} className="min-w-0">
+          <dt className="font-mono text-xs uppercase tracking-wide text-link">{label}</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function HomePage() {
   return (
     <main id="main-content" className="flex-1">
       <section className="relative isolate border-b" aria-labelledby="hero-title">
         <div aria-hidden className="dot-grid-fade -z-10" />
-        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div className="max-w-2xl space-y-6">
+        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+          <div className="min-w-0 max-w-2xl space-y-6">
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
             <h1
               id="hero-title"
-              className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-7xl"
+              className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl"
             >
               Build once.
               <br />
@@ -69,12 +82,19 @@ export default function HomePage() {
             </div>
           </div>
           <FeatureCompositionIllustration />
+          <SectionNotes
+            entries={[
+              { label: "Distribution", text: "Source files instead of an opaque runtime." },
+              { label: "Compatibility", text: "React, Next.js and Base UI-compatible shadcn." },
+              { label: "License", text: "Open source, MIT licensed." },
+            ]}
+          />
         </div>
       </section>
       <section className="relative isolate border-b" aria-labelledby="principles-title">
-        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
           <OwnershipIllustration />
-          <div className="max-w-2xl space-y-5 md:order-last -order-1">
+          <div className="min-w-0 max-w-2xl space-y-5 md:order-2 -order-1">
             <SectionLabel number="02">The principle</SectionLabel>
             <h2
               id="principles-title"
@@ -106,12 +126,19 @@ export default function HomePage() {
               ))}
             </dl>
           </div>
+          <SectionNotes
+            entries={[
+              { label: "UI", text: "Your local components and design tokens." },
+              { label: "Feature", text: "Reusable logic, controls and integration points." },
+              { label: "Application", text: "Your routes, data and product decisions." },
+            ]}
+          />
         </div>
       </section>
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
         <div aria-hidden className="dot-grid-fade -z-10" />
-        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div className="max-w-2xl space-y-5">
+        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+          <div className="min-w-0 max-w-2xl space-y-5">
             <SectionLabel number="03">Installation model</SectionLabel>
             <h2
               id="setup-title"
@@ -163,12 +190,19 @@ export default function HomePage() {
             </div>
           </div>
           <InstallationIllustration />
+          <SectionNotes
+            entries={[
+              { label: "Dependencies", text: "Install the dependencies declared by each feature." },
+              { label: "Placement", text: "Choose the target app or workspace." },
+              { label: "Updates", text: "Review changes against your customized source." },
+            ]}
+          />
         </div>
       </section>
       <section className="relative isolate border-b" aria-labelledby="registry-title">
-        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
           <RegistryIllustration />
-          <div className="max-w-2xl space-y-6 md:order-last -order-1">
+          <div className="min-w-0 max-w-2xl space-y-6 md:order-2 -order-1">
             <SectionLabel number="04">Developer workflow</SectionLabel>
             <h2
               id="registry-title"
@@ -210,6 +244,19 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+          <SectionNotes
+            entries={[
+              {
+                label: "Documentation",
+                text: "Read the requirements and implementation guidance.",
+              },
+              { label: "Registry", text: "Use source and dependency metadata for installation." },
+              {
+                label: "Your repository",
+                text: "Integrate, review and maintain the installed feature.",
+              },
+            ]}
+          />
         </div>
       </section>
     </main>

@@ -1,0 +1,29 @@
+"use client";
+
+import { Pause, Play } from "lucide-react";
+import { type ReactNode, useState } from "react";
+
+export function IllustrationFrame({ children, caption }: { children: ReactNode; caption: string }) {
+  const [paused, setPaused] = useState(false);
+  return (
+    <figure className="hairline-frame mx-auto w-full min-w-0 max-w-3xl" data-paused={paused}>
+      {children}
+      <figcaption className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center font-mono text-xs text-muted-foreground">
+        <span>{caption}</span>
+        <button
+          type="button"
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:hidden"
+          onClick={() => setPaused((previous) => !previous)}
+          aria-label={`${paused ? "Resume" : "Pause"} illustration animation`}
+        >
+          {paused ? (
+            <Play aria-hidden className="size-3" />
+          ) : (
+            <Pause aria-hidden className="size-3" />
+          )}
+          {paused ? "Resume" : "Pause"}
+        </button>
+      </figcaption>
+    </figure>
+  );
+}
