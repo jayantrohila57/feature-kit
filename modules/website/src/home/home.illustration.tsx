@@ -87,9 +87,64 @@ function Rect({
       width={w}
       height={h}
       rx={r}
+      data-plotter-radius={r === 2 ? "sm" : r === 4 ? "lg" : "md"}
       data-plotter-role={mark}
       strokeDasharray={mark === "proposed" ? "3 5" : undefined}
     />
+  );
+}
+/** Mask only the outline at actual connection ports, retaining the host radius. */
+function GappedRect({
+  id,
+  x,
+  y,
+  w,
+  h,
+  side,
+  gaps,
+  mark = "primary",
+  radius = "lg",
+}: {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  side: "left" | "right";
+  gaps: readonly { center: number; half: number }[];
+  mark?: "primary" | "secondary";
+  radius?: "md" | "lg";
+}) {
+  const edge = side === "left" ? x : x + w;
+  return (
+    <>
+      <defs>
+        <mask id={id} maskUnits="userSpaceOnUse" x={x - 2} y={y - 2} width={w + 4} height={h + 4}>
+          <rect x={x - 2} y={y - 2} width={w + 4} height={h + 4} fill="white" stroke="none" />
+          {gaps.map(({ center, half }) => (
+            <rect
+              key={center}
+              x={edge - 3}
+              y={center - half}
+              width={6}
+              height={half * 2}
+              fill="black"
+              stroke="none"
+            />
+          ))}
+        </mask>
+      </defs>
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={radius === "lg" ? 4 : 3}
+        data-plotter-radius={radius}
+        data-plotter-role={mark}
+        mask={`url(#${id})`}
+      />
+    </>
   );
 }
 function Transfer({ d, head, delay = 0 }: { d: string; head: string; delay?: number }) {
@@ -126,6 +181,7 @@ function Region({
       width={w}
       height={h}
       rx="3"
+      data-plotter-radius="md"
       fill="currentColor"
       stroke="none"
       fillOpacity=".055"
@@ -150,16 +206,36 @@ export function FeatureCompositionIllustration() {
       <Text x={312} y={61} note>
         Application
       </Text>
-      <path
-        d="M296 73H502Q506 73 506 77V357Q506 361 502 361H296Q292 361 292 357V286M292 274V234M292 222V182M292 170V77Q292 73 296 73"
-        data-plotter-role="primary"
+      <GappedRect
+        id="assembly-outer-ports"
+        x={292}
+        y={73}
+        w={214}
+        h={288}
+        side="left"
+        gaps={[
+          { center: 176, half: 6 },
+          { center: 228, half: 6 },
+          { center: 280, half: 6 },
+        ]}
       />
       <path d="M292 103H506" data-plotter-role="secondary" />
       <circle cx="305" cy="88" r="2" data-plotter-role="secondary" />
       <path d="M317 88H367" data-plotter-role="secondary" />
-      <path
-        d="M312 118H486Q489 118 489 121V317Q489 320 486 320H312Q309 320 309 317V286M309 274V234M309 222V182M309 170V121Q309 118 312 118"
-        data-plotter-role="secondary"
+      <GappedRect
+        id="assembly-inner-ports"
+        x={309}
+        y={118}
+        w={180}
+        h={202}
+        side="left"
+        gaps={[
+          { center: 176, half: 6 },
+          { center: 228, half: 6 },
+          { center: 280, half: 6 },
+        ]}
+        mark="secondary"
+        radius="md"
       />
       <Text x={324} y={139}>
         Reusable feature
@@ -241,13 +317,31 @@ export function OwnershipIllustration() {
       <Text x={330} y={83}>
         Your application
       </Text>
-      <path
-        d="M51 99H226Q230 99 230 103V138M230 146V214M230 222V290M230 298V339Q230 343 226 343H51Q47 343 47 339V103Q47 99 51 99"
-        data-plotter-role="primary"
+      <GappedRect
+        id="ownership-source-ports"
+        x={47}
+        y={99}
+        w={183}
+        h={244}
+        side="right"
+        gaps={[
+          { center: 142, half: 4 },
+          { center: 218, half: 4 },
+          { center: 294, half: 4 },
+        ]}
       />
-      <path
-        d="M334 99H509Q513 99 513 103V339Q513 343 509 343H334Q330 343 330 339V298M330 290V222M330 214V146M330 138V103Q330 99 334 99"
-        data-plotter-role="primary"
+      <GappedRect
+        id="ownership-app-ports"
+        x={330}
+        y={99}
+        w={183}
+        h={244}
+        side="left"
+        gaps={[
+          { center: 142, half: 4 },
+          { center: 218, half: 4 },
+          { center: 294, half: 4 },
+        ]}
       />
       {ports.map(({ y, left, right }, i) => (
         <g key={left}>
@@ -300,7 +394,7 @@ export function InstallationIllustration() {
       <Text x={305} y={151}>
         Monorepo
       </Text>
-      <Rect x={47} y={165} w={208} h={188} />
+      <Rect x={47} y={165} w={208} h={188} r={4} />
       <Text x={62} y={185}>
         App root
       </Text>
@@ -320,7 +414,7 @@ export function InstallationIllustration() {
       <Text x={151} y={307} center>
         features/
       </Text>
-      <Rect x={305} y={165} w={208} h={188} />
+      <Rect x={305} y={165} w={208} h={188} r={4} />
       <Text x={320} y={185}>
         Workspace root
       </Text>
@@ -374,13 +468,23 @@ export function RegistryIllustration() {
       <Text x={335} y={84}>
         Local codebase
       </Text>
-      <path
-        d="M59 100H221Q225 100 225 104V206M225 218V344Q225 348 221 348H59Q55 348 55 344V104Q55 100 59 100"
-        data-plotter-role="primary"
+      <GappedRect
+        id="registry-source-port"
+        x={55}
+        y={100}
+        w={170}
+        h={248}
+        side="right"
+        gaps={[{ center: 212, half: 6 }]}
       />
-      <path
-        d="M339 100H501Q505 100 505 104V344Q505 348 501 348H339Q335 348 335 344V218M335 206V104Q335 100 339 100"
-        data-plotter-role="primary"
+      <GappedRect
+        id="registry-destination-port"
+        x={335}
+        y={100}
+        w={170}
+        h={248}
+        side="left"
+        gaps={[{ center: 212, half: 6 }]}
       />
       <Text x={69} y={124} note>
         Metadata
