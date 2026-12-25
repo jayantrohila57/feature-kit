@@ -230,3 +230,52 @@ html:has([data-docs-layout]) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Full-width topic separators frame an inset, readable documentation column. */
+.mdx-content {
+  --docs-content-inset: clamp(1rem, 2.5vw, 2rem);
+}
+.mdx-content > :not(h2) {
+  margin-inline: var(--docs-content-inset);
+  min-inline-size: 0;
+  max-inline-size: calc(100% - 2 * var(--docs-content-inset));
+}
+.mdx-content > :is(ul, ol):not([data-slot="docs-steps"]) {
+  margin-inline-start: calc(var(--docs-content-inset) + 1.5rem);
+  max-inline-size: calc(100% - 2 * var(--docs-content-inset) - 1.5rem);
+}
+.mdx-content > h2 {
+  position: relative;
+  margin-block-start: var(--chrome-row-height);
+  margin-inline: 0;
+  border-block: 1px solid var(--border);
+  background: color-mix(in oklch, var(--secondary) 30%, transparent);
+  padding: 0.875rem var(--docs-content-inset);
+}
+.mdx-content > h2::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(-1 * var(--chrome-row-height));
+  block-size: var(--chrome-row-height);
+  border-block-start: 1px solid var(--border);
+  background: color-mix(in oklch, var(--secondary) 45%, transparent);
+  pointer-events: none;
+}
+.mdx-content > h3 {
+  margin-block-start: 1.5rem;
+  border-inline-start: 2px solid var(--link);
+  padding-inline-start: 0.75rem;
+  padding-block: 0.375rem;
+}
+.mdx-content > :is(h4, h5, h6) {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--border);
+}
+.mdx-content
+  > :is(figure, section, [data-slot="docs-steps"], [role="note"], [data-slot="docs-link-cards"]) {
+  border-inline-width: 1px;
+}
+.mdx-content > [data-slot="table-container"] {
+  border: 1px solid var(--border);
+}

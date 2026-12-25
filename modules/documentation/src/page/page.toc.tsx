@@ -102,7 +102,7 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
   );
   if (mobile) {
     return (
-      <details ref={detailsRef} className="group mt-5 border border-border bg-background xl:hidden">
+      <details ref={detailsRef} className="group border-b border-border bg-background xl:hidden">
         <summary className="flex h-[var(--docs-bar-height)] cursor-pointer list-none items-center bg-secondary/35 text-sm group-open:border-b group-open:border-border [&::-webkit-details-marker]:hidden">
           {title}
           <span className="me-3 icon-box icon-box-ghost text-muted-foreground" aria-hidden>
@@ -121,7 +121,7 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
     );
   }
   return (
-    <aside className="relative -my-[var(--content-y)] -me-[var(--site-gutter)] hidden min-w-0 self-stretch border-s border-border bg-background xl:block">
+    <aside className="relative hidden min-w-0 self-stretch border-s border-border bg-secondary/40 xl:block">
       <nav
         aria-label="On this page"
         className="sticky top-[calc(var(--site-header-height)+var(--docs-bar-height))] flex max-h-[calc(100dvh-var(--site-header-height)-var(--docs-bar-height))] min-h-0 flex-col bg-background text-sm"

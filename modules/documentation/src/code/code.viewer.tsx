@@ -32,37 +32,44 @@ export function CodeViewer({
   const highlighted = useSyntaxHighlight(source, language);
 
   return (
-    <figure className="my-5 min-w-0 overflow-hidden rounded-lg border bg-background">
-      <figcaption className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b bg-secondary px-3 py-1.5">
-        <div className="flex min-w-0 items-center gap-2 text-xs font-medium">
-          {name ? (
-            <FileCode className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-          ) : (
-            <Code2 className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-          )}
-          <span className="min-w-0 truncate">{name ?? language ?? "Code"}</span>
-          {name && language ? (
-            <span className="rounded border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-              {language}
-            </span>
-          ) : null}
+    <figure className="my-5 min-w-0 overflow-hidden border-y border-border bg-background">
+      <figcaption className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch border-b border-border bg-secondary/35">
+        <div className="flex min-w-0 flex-1 items-stretch">
+          <span className="chrome-icon-cell border-e border-border" aria-hidden>
+            {name ? (
+              <FileCode className="size-4 text-muted-foreground" />
+            ) : (
+              <Code2 className="size-4 text-muted-foreground" />
+            )}
+          </span>
+          <span className="flex min-w-0 flex-1 items-center gap-2 px-3 text-xs font-medium">
+            <span className="min-w-0 truncate">{name ?? language ?? "Code"}</span>
+            {name && language ? (
+              <span className="hidden shrink-0 border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline">
+                {language}
+              </span>
+            ) : null}
+          </span>
         </div>
-        <div className="flex shrink-0 items-center gap-1">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            aria-pressed={wrap}
-            aria-label="Wrap long lines"
-            title="Wrap long lines"
-            className={cn(wrap && "bg-muted text-foreground")}
-            onClick={() => setWrap((value) => !value)}
-          >
-            <WrapText aria-hidden />
-            <span className="hidden sm:inline">Wrap</span>
-          </Button>
-          <span className="h-4 w-px bg-border" aria-hidden />
-          <CopyButton readText={() => source ?? ref.current?.textContent ?? ""} />
+        <div className="flex h-[var(--chrome-row-height)] shrink-0 items-stretch divide-x divide-border border-s border-border">
+          <div className="flex items-center px-2">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              aria-pressed={wrap}
+              aria-label="Wrap long lines"
+              title="Wrap long lines"
+              className={cn(wrap && "bg-hover-surface text-foreground")}
+              onClick={() => setWrap((value) => !value)}
+            >
+              <WrapText aria-hidden />
+              <span className="hidden sm:inline">Wrap</span>
+            </Button>
+          </div>
+          <div className="flex items-center px-2">
+            <CopyButton readText={() => source ?? ref.current?.textContent ?? ""} />
+          </div>
         </div>
       </figcaption>
       <pre

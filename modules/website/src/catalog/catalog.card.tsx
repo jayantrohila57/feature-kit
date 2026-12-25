@@ -1,15 +1,28 @@
 import { getRegisteredItem, getRegisteredItems, type RegistryCatalogItem } from "@modules/registry";
-import { ArrowRight } from "lucide-react";
+import { cn } from "@packages/ui/lib/utils";
+import {
+  AlignLeft,
+  ArrowRight,
+  Box,
+  CircleDot,
+  Hash,
+  Layers3,
+  List,
+  ListChecks,
+  SquareCheck,
+  ToggleRight,
+  Type,
+} from "lucide-react";
 import Link from "next/link";
 
 export function RegistryIllustration({ name }: { name: string }) {
   const type = name.replace(/-workspace$/, "");
   return (
     <div
-      className="relative flex h-20 items-center justify-center overflow-hidden rounded-md bg-secondary/55 text-muted-foreground"
+      className="relative flex min-h-20 items-center justify-center overflow-hidden bg-secondary/40 text-muted-foreground"
       aria-hidden="true"
     >
-      <div className="absolute inset-0 [background-image:radial-gradient(currentColor_0.65px,transparent_0.65px)] [background-size:12px_12px] [mask-image:radial-gradient(ellipse,black,transparent_78%)] opacity-20" />
+      <div className="absolute inset-0 [background-image:radial-gradient(currentColor_0.65px,transparent_0.65px)] [background-size:12px_12px] opacity-20" />
       <svg
         aria-hidden="true"
         viewBox="0 0 128 64"
@@ -35,7 +48,21 @@ export function RegistryIllustration({ name }: { name: string }) {
               className="fill-primary/15 stroke-primary"
             />
           </>
-        ) : type === "field-kit" || type === "field-kit-core" ? (
+        ) : type === "field-kit-core" ? (
+          <>
+            <rect x="23" y="14" width="82" height="36" rx="2" opacity=".65" />
+            <path d="M23 23h82M23 41h82M40 23v18" />
+            <rect
+              x="47"
+              y="28"
+              width="45"
+              height="7"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="M29 32h5M47 46h38" opacity=".75" />
+          </>
+        ) : type === "field-kit" ? (
           <>
             <rect x="23" y="14" width="82" height="36" rx="4" opacity=".55" />
             <rect x="32" y="21" width="41" height="11" rx="2" />
@@ -122,40 +149,81 @@ export function RegistryIllustration({ name }: { name: string }) {
   );
 }
 
+const registryIcons = {
+  "form-kit": ListChecks,
+  "field-kit": Box,
+  "field-kit-core": Layers3,
+  "field-text": Type,
+  "field-number": Hash,
+  "field-textarea": AlignLeft,
+  "field-checkbox": SquareCheck,
+  "field-switch": ToggleRight,
+  "field-select": List,
+  "field-radio": CircleDot,
+} as const;
+
 export function RegistryCard({
   item,
   href,
+  connected = false,
 }: {
   item: RegistryCatalogItem;
   href?: string | undefined;
+  connected?: boolean;
 }) {
+  const canonical = item.name.replace(/-workspace$/, "");
+  const isFullKit = canonical === item.meta?.featureKit?.kit;
+  const kind = isFullKit
+    ? "Full kit"
+    : canonical.endsWith("-core")
+      ? "Shared core"
+      : "Subcomponent";
+  const Icon = registryIcons[canonical as keyof typeof registryIcons] ?? Box;
   const isBoth =
     item.meta?.featureKit?.layout === "both" ||
-    Boolean(getRegisteredItem(`${item.name}-workspace`));
+    Boolean(getRegisteredItem(`${canonical}-workspace`));
   return (
     <Link
       href={href ?? `/kits/${encodeURIComponent(item.name)}`}
-      className="group flex min-w-0 flex-col rounded-lg border bg-background p-2.5 transition-colors hover:border-primary/50 hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring"
+      className={cn(
+        "group flex min-w-0 cursor-pointer flex-col bg-background transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        !connected && "border border-border",
+      )}
     >
-      <RegistryIllustration name={item.name} />
-      <div className="flex flex-1 flex-col gap-1.5 px-1 pt-3 pb-1">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="min-w-0 text-sm font-medium">{item.title ?? item.name}</h3>
-          <ArrowRight
-            aria-hidden
-            className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-link"
-          />
-        </div>
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          {item.description ?? item.name}
-        </p>
-        <span className="mt-auto pt-2 text-[11px] font-medium text-link">
-          {isBoth
-            ? "Single app · Monorepo"
-            : item.meta?.featureKit?.layout === "monorepo"
-              ? "Monorepo"
-              : "Single app"}
+      <div className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/20">
+        <span className="chrome-icon-cell border-e border-border text-link" aria-hidden>
+          <Icon className="size-4" />
         </span>
+        <h3 className="flex min-w-0 flex-1 items-center px-3 text-sm font-semibold group-hover:text-link">
+          {item.title ?? item.name}
+        </h3>
+        <span
+          className="chrome-icon-cell border-s border-border text-muted-foreground group-hover:text-link"
+          aria-hidden
+        >
+          <ArrowRight className="size-4" />
+        </span>
+      </div>
+      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7.5rem]">
+        <div className="flex min-w-0 flex-col gap-2 px-3 py-3">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-wide text-link">
+            {kind}
+          </span>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {item.description ?? item.name}
+          </p>
+        </div>
+        <div className="grid min-w-0 border-s border-border">
+          <RegistryIllustration name={item.name} />
+        </div>
+      </div>
+      <div className="flex min-h-[var(--chrome-row-height)] items-center gap-2 border-t border-border px-3 text-xs text-muted-foreground">
+        <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+        {isBoth
+          ? "Single app · Monorepo"
+          : item.meta?.featureKit?.layout === "monorepo"
+            ? "Monorepo"
+            : "Single app"}
       </div>
     </Link>
   );
@@ -173,9 +241,15 @@ export function RegistryCards({
     return item ? [item] : [];
   });
   return (
-    <div className="my-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div
+      data-slot="registry-cards"
+      className={cn(
+        "my-4 grid min-w-0 gap-px border border-border bg-border",
+        items.length > 1 && "sm:grid-cols-2",
+      )}
+    >
       {items.map((item) => (
-        <RegistryCard key={item.name} item={item} href={hrefByName?.[item.name]} />
+        <RegistryCard connected key={item.name} item={item} href={hrefByName?.[item.name]} />
       ))}
     </div>
   );
