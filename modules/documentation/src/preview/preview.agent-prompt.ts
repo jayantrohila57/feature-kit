@@ -14,9 +14,12 @@ export function getExampleAgentPrompt({
   items: readonly string[];
 }) {
   const names = [...new Set(items)];
+  const guide = pathname.match(/^\/kits\/(field-kit|form-kit)(?:-workspace)?$/)?.[1];
   const markdownPath = pathname.startsWith("/docs")
     ? pathname.replace(/^\/docs(?=\/|$)/, "/api/docs/markdown")
-    : "/api/docs/markdown";
+    : guide
+      ? `/api/docs/markdown/kits/${guide}`
+      : "/api/docs/markdown";
   return [
     `Implement the Feature Kit example "${title}" in my existing React or Next.js project.`,
     "",

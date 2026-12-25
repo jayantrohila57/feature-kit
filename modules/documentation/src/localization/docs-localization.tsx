@@ -3,6 +3,16 @@
 import { FieldKitProvider, type FieldKitTranslator } from "@features/field-kit";
 import { FormKitProvider } from "@features/form-kit";
 import { Button } from "@packages/ui/components/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@packages/ui/components/popover";
+import { cn } from "@packages/ui/lib/utils";
+import { Languages, RotateCcw } from "lucide-react";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
 
 type DocsLocale = "en-US" | "ar-EG";
@@ -296,53 +306,95 @@ export function DocsPreviewLocalization({ children }: { children: ReactNode }) {
 
 export function DocsLocalizationControls() {
   const { settings, hydrated, update } = useDocsLocalization();
+  const configured = settings.enabled || settings.direction !== "inherit";
+  const language = settings.locale === "ar-EG" ? "Arabic" : "English";
+  const direction =
+    settings.direction === "inherit" ? "Auto direction" : settings.direction.toUpperCase();
   return (
-    <fieldset
-      aria-label="Example localization"
-      className="flex min-w-0 flex-wrap items-center gap-2"
-    >
-      <Button
-        type="button"
-        variant={settings.enabled ? "secondary" : "ghost"}
-        size="sm"
-        aria-pressed={settings.enabled}
-        disabled={!hydrated}
-        onClick={() => update({ enabled: !settings.enabled })}
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled={!hydrated}
+            className={cn(
+              "h-[var(--chrome-row-height)] shrink-0 rounded-none border-s border-border px-2 hover:bg-hover-surface sm:px-3",
+              configured && "bg-primary/10 text-link",
+            )}
+            aria-label="Example localization"
+            title={`Example localization · ${settings.enabled ? language : "Translation off"} · ${direction}`}
+          />
+        }
       >
-        Translate examples
-      </Button>
-      <label className="flex items-center gap-1 text-xs text-muted-foreground">
-        <span className="sr-only">Example language</span>
-        <select
-          className="rounded-md border border-input bg-background p-1 text-xs text-foreground"
-          value={settings.locale}
-          disabled={!hydrated}
-          onChange={(event) =>
-            update({ locale: event.currentTarget.value === "ar-EG" ? "ar-EG" : "en-US" })
-          }
-          aria-label="Example language"
-        >
-          <option value="en-US">English</option>
-          <option value="ar-EG">Arabic</option>
-        </select>
-      </label>
-      <label className="flex items-center gap-1 text-xs text-muted-foreground">
-        <span className="sr-only">Example direction</span>
-        <select
-          className="rounded-md border border-input bg-background p-1 text-xs text-foreground"
-          value={settings.direction}
-          disabled={!hydrated}
-          onChange={(event) => {
-            const next = event.currentTarget.value;
-            update({ direction: next === "ltr" || next === "rtl" ? next : "inherit" });
-          }}
-          aria-label="Example direction"
-        >
-          <option value="inherit">Auto direction</option>
-          <option value="ltr">LTR</option>
-          <option value="rtl">RTL</option>
-        </select>
-      </label>
-    </fieldset>
+        <Languages aria-hidden />
+        <span className="hidden sm:inline">
+          {settings.enabled
+            ? settings.locale === "ar-EG"
+              ? "AR"
+              : "EN"
+            : settings.direction === "inherit"
+              ? "Locale"
+              : direction}
+        </span>
+      </PopoverTrigger>
+      <PopoverContent
+        align="end"
+        className="w-[min(17rem,calc(100vw-1rem))] gap-3 border border-border p-3"
+        data-lenis-prevent
+      >
+        <PopoverHeader>
+          <PopoverTitle>Example localization</PopoverTitle>
+          <PopoverDescription>Applies to live examples throughout these docs.</PopoverDescription>
+        </PopoverHeader>
+        <fieldset aria-label="Example localization settings" className="grid gap-3">
+          <div className="flex min-w-0 items-center justify-between gap-2">
+            <span className="font-medium">Translate examples</span>
+            <Button
+              type="button"
+              variant={settings.enabled ? "secondary" : "outline"}
+              size="sm"
+              aria-label="Translate examples"
+              aria-pressed={settings.enabled}
+              onClick={() => update({ enabled: !settings.enabled })}
+            >
+              {settings.enabled ? "On" : "Off"}
+            </Button>
+          </div>
+          <label className="grid min-w-0 gap-1 font-medium">
+            Example language
+            <select
+              className="w-full min-w-0 rounded-md border border-input bg-background px-2 py-1.5 text-xs font-normal text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              value={settings.locale}
+              onChange={(event) =>
+                update({ locale: event.currentTarget.value === "ar-EG" ? "ar-EG" : "en-US" })
+              }
+            >
+              <option value="en-US">English</option>
+              <option value="ar-EG">Arabic</option>
+            </select>
+          </label>
+          <label className="grid min-w-0 gap-1 font-medium">
+            Example direction
+            <select
+              className="w-full min-w-0 rounded-md border border-input bg-background px-2 py-1.5 text-xs font-normal text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              value={settings.direction}
+              onChange={(event) => {
+                const next = event.currentTarget.value;
+                update({ direction: next === "ltr" || next === "rtl" ? next : "inherit" });
+              }}
+            >
+              <option value="inherit">Auto direction</option>
+              <option value="ltr">LTR</option>
+              <option value="rtl">RTL</option>
+            </select>
+          </label>
+        </fieldset>
+        <Button type="button" variant="outline" size="sm" onClick={() => update(defaults)}>
+          <RotateCcw aria-hidden /> Reset to defaults
+        </Button>
+      </PopoverContent>
+    </Popover>
   );
 }

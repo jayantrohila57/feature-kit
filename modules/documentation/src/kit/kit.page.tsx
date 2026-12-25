@@ -1,7 +1,6 @@
 import {
   getRegisteredItem,
   getRegisteredItems,
-  getRegistryDependencyNames,
   getRegistryItemRole,
   getRegistryItemRoleLabel,
   type RegistryCatalogItem,
@@ -11,7 +10,11 @@ import { ArrowLeft, BookOpen, ExternalLink, FileCode, Package, Puzzle } from "lu
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { source } from "../content/index";
 import { InstallPanel } from "../install/index";
+import { docsMarkdownApiPath } from "../markdown/index";
+import { getMDXComponents, MdxLink } from "../mdx/index";
+import { DocsToc, DocsTocProvider } from "../page/page.toc";
 
 type KitPageProps = { params: Promise<{ name: string }> };
 
@@ -26,6 +29,17 @@ export async function getKitMetadata({ params }: KitPageProps): Promise<Metadata
   return {
     title: item.title ?? item.name,
     ...(item.description ? { description: item.description } : {}),
+    ...(kitGuideSlug(item)
+      ? {
+          alternates: {
+            types: {
+              "text/plain": [
+                { url: docsMarkdownApiPath(kitGuideSlug(item)), title: "Markdown guide" },
+              ],
+            },
+          },
+        }
+      : {}),
   };
 }
 
@@ -42,165 +56,42 @@ function documentationHref(item: RegistryCatalogItem): string {
   return kit ? `/docs/kits/${kit}` : "/docs";
 }
 
-function KitOverview({ item }: { item: RegistryCatalogItem }) {
+/** Catalog and documentation share one authored overview. Other registry entries
+ * keep their own installation and dependency details without duplicating a kit guide. */
+function kitGuideSlug(item: RegistryCatalogItem): string[] | undefined {
   const kit = item.meta?.featureKit?.kit;
-  const layout = item.meta?.featureKit?.layout;
-  const related = getRegisteredItems().filter(
-    (entry) =>
-      entry.name !== item.name &&
-      entry.meta?.featureKit?.kit === kit &&
-      (entry.meta?.featureKit?.layout === layout || entry.meta?.featureKit?.layout === "both"),
-  );
-  const included = new Set(getRegistryDependencyNames(item));
-  const cores = related.filter((entry) => getRegistryItemRole(entry) === "core");
-  const bundled = related.filter(
-    (entry) => getRegistryItemRole(entry) === "plugin" && included.has(entry.name),
-  );
-  const optional = related.filter(
-    (entry) => getRegistryItemRole(entry) === "plugin" && !included.has(entry.name),
-  );
-  const guides =
-    kit === "field-kit"
-      ? [
-          {
-            title: "Field gallery",
-            href: "/docs/kits/field-kit/basic-fields",
-            description:
-              "Explore every independently installable field plugin and its interactive states.",
-          },
-          {
-            title: "Shared field contracts",
-            href: "/docs/kits/field-kit/concepts",
-            description: "Value ownership, state, errors and reusable group behavior.",
-          },
-          {
-            title: "Configuration",
-            href: "/docs/kits/field-kit/configuration",
-            description: "Optional config-driven rendering of the published controls.",
-          },
-          {
-            title: "Localization",
-            href: "/docs/kits/field-kit/localization",
-            description: "Adapt labels, locale and text direction.",
-          },
-          {
-            title: "Integration patterns",
-            href: "/docs/kits/field-kit/integration",
-            description: "Use the same fields in filters, small editors and forms.",
-          },
-        ]
-      : [
-          {
-            title: "Form fields gallery",
-            href: "/docs/kits/form-kit/fields",
-            description: "See every Field Kit control composed through the Form Kit lifecycle.",
-          },
-          {
-            title: "Workflow examples",
-            href: "/docs/examples",
-            description:
-              "Explore complete workflows, validations and reusable example compositions.",
-          },
-          {
-            title: "Core concepts",
-            href: "/docs/kits/form-kit/concepts",
-            description: "Schema validation, field controllers, state, errors and submission.",
-          },
-          {
-            title: "Configuration",
-            href: "/docs/kits/form-kit/configuration",
-            description: "Optional config-driven forms built from the shared Field Kit controls.",
-          },
-          {
-            title: "Layout",
-            href: "/docs/kits/form-kit/layout",
-            description: "Optional semantic shell, sections, body and actions.",
-          },
-          {
-            title: "Localization",
-            href: "/docs/kits/form-kit/localization",
-            description: "Adapt messages, labels and text direction.",
-          },
-          {
-            title: "API reference",
-            href: "/docs/kits/form-kit/api",
-            description: "Actual public contracts and lifecycle hooks.",
-          },
-        ];
-  const groups = [
-    { title: "Shared core", entries: cores },
-    { title: "Bundled plugins · included in this kit", entries: bundled },
-    { title: "Optional plugins · install separately", entries: optional },
-  ].filter((group) => group.entries.length > 0);
+  return getRegistryItemRole(item) === "kit" && (kit === "field-kit" || kit === "form-kit")
+    ? ["kits", kit]
+    : undefined;
+}
+
+async function KitOverview({ item }: { item: RegistryCatalogItem }) {
+  const slug = kitGuideSlug(item);
+  const guide = slug && source.getPage(slug);
+  if (!guide) notFound();
+  const { body: MDX, toc } = await guide.data.load();
   return (
-    <section
-      aria-labelledby="kit-overview-heading"
-      className="space-y-5 border-b border-border py-6"
-    >
-      <div className="space-y-2">
-        <h2 id="kit-overview-heading" className="text-xl font-semibold">
-          Explore this kit
-        </h2>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {kit === "field-kit"
-            ? "Install the full kit or only the field plugins you need. The shared core is included when a field depends on it; configuration is a separately installable plugin."
-            : "The base Form Kit contains the schema, controller, validation and submission lifecycle. Compose Field Kit controls through that lifecycle as needed; they remain independently installed. Configuration and layout are optional plugins."}
-        </p>
-      </div>
-      <nav
-        aria-label="Kit documentation guides"
-        className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {guides.map((guide) => (
-          <Link
-            key={guide.href}
-            href={guide.href}
-            className="min-w-0 space-y-2 bg-background p-3 hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <span className="flex items-center gap-2 text-sm font-semibold text-link">
-              <BookOpen aria-hidden className="size-4 shrink-0" />
-              {guide.title}
-            </span>
-            <p className="text-xs leading-relaxed text-muted-foreground">{guide.description}</p>
-          </Link>
-        ))}
-      </nav>
-      {groups.map((group) => (
-        <section key={group.title} className="space-y-2">
-          <h3 className="text-sm font-semibold">
-            {group.title} ({group.entries.length})
-          </h3>
-          <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {group.entries.map((entry) => (
-              <div key={entry.name} className="flex min-w-0 flex-col bg-background">
-                <div className="flex-1 space-y-2 p-3">
-                  <h4 className="text-sm font-medium">{entry.title ?? entry.name}</h4>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {entry.description ?? entry.name}
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center divide-x divide-border border-t border-border text-xs font-medium">
-                  <Link
-                    href={documentationHref(entry)}
-                    aria-label={`${entry.title ?? entry.name} documentation`}
-                    className="px-3 py-2 text-link hover:bg-hover-surface hover:underline"
-                  >
-                    Docs
-                  </Link>
-                  <Link
-                    href={`/kits/${encodeURIComponent(entry.name)}`}
-                    aria-label={`Install ${entry.title ?? entry.name}`}
-                    className="px-3 py-2 text-link hover:bg-hover-surface hover:underline"
-                  >
-                    Install
-                  </Link>
-                </div>
-              </div>
-            ))}
+    <DocsTocProvider toc={toc}>
+      <div className="grid min-w-0 items-start xl:grid-cols-[minmax(0,1fr)_var(--docs-toc-width)]">
+        <article className="min-w-0 bg-background xl:border-e xl:border-border">
+          <DocsToc toc={toc} mobile />
+          <div className="mdx-content">
+            <MDX
+              components={getMDXComponents({
+                a: ({ href, ...props }) => (
+                  <MdxLink href={href ? source.resolveHref(href, guide) : undefined} {...props} />
+                ),
+                // The selected catalog variant has its own exact command and targets.
+                // Canonical docs show the install cards instead.
+                // biome-ignore lint/correctness/noComponentHookFactories: This static MDX render is a Server Component, with a route-specific installation entry.
+                RegistryCards: () => <KitInstallation item={item} embedded />,
+              })}
+            />
           </div>
-        </section>
-      ))}
-    </section>
+        </article>
+        <DocsToc toc={toc} />
+      </div>
+    </DocsTocProvider>
   );
 }
 
@@ -208,11 +99,6 @@ export default async function KitPage({ params }: KitPageProps) {
   const { name } = await params;
   const item = getRegisteredItem(name);
   if (!item) notFound();
-  const layout = item.meta?.featureKit?.layout;
-  const baseName = name.replace(/-workspace$/, "");
-  const single = getRegisteredItem(baseName);
-  const workspace = getRegisteredItem(`${baseName}-workspace`);
-  const kit = item.meta?.featureKit?.kit;
   const docsHref = documentationHref(item);
 
   return (
@@ -247,105 +133,121 @@ export default async function KitPage({ params }: KitPageProps) {
           </a>
         </div>
       </header>
-      {getRegistryItemRole(item) === "kit" && (kit === "field-kit" || kit === "form-kit") ? (
-        <KitOverview item={item} />
-      ) : null}
-      <div className="grid min-w-0 gap-8 py-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0">
-          <h2 className="text-xl font-semibold">Installation</h2>
-          <InstallPanel
-            itemName={item.name}
-            {...(single && workspace
-              ? {
-                  layoutLinks: {
-                    single: `/kits/${single.name}`,
-                    monorepo: `/kits/${workspace.name}`,
-                  },
-                }
-              : {})}
-            {...(layout && layout !== "both" ? { supportedLayout: layout } : {})}
-          />
-          <Link
-            href="/kits"
-            className="inline-flex items-center gap-1.5 text-sm text-link hover:bg-hover-surface hover:underline"
-          >
-            <ArrowLeft aria-hidden className="size-4" /> Back to catalog
-          </Link>
-        </div>
-        <aside
-          className="min-w-0 space-y-[var(--chrome-row-height)]"
-          aria-label="Registry entry details"
+      {kitGuideSlug(item) ? <KitOverview item={item} /> : <KitInstallation item={item} />}
+    </div>
+  );
+}
+
+function KitInstallation({
+  item,
+  embedded = false,
+}: {
+  item: RegistryCatalogItem;
+  embedded?: boolean;
+}) {
+  const layout = item.meta?.featureKit?.layout;
+  const baseName = item.name.replace(/-workspace$/, "");
+  const single = getRegisteredItem(baseName);
+  const workspace = getRegisteredItem(`${baseName}-workspace`);
+  return (
+    <div
+      className={
+        embedded
+          ? "grid min-w-0 gap-8 py-6"
+          : "grid min-w-0 gap-8 py-6 xl:grid-cols-[minmax(0,1fr)_20rem]"
+      }
+    >
+      <div className="min-w-0">
+        {!embedded && <h2 className="text-xl font-semibold">Installation</h2>}
+        <InstallPanel
+          itemName={item.name}
+          {...(single && workspace
+            ? {
+                layoutLinks: {
+                  single: `/kits/${single.name}`,
+                  monorepo: `/kits/${workspace.name}`,
+                },
+              }
+            : {})}
+          {...(layout && layout !== "both" ? { supportedLayout: layout } : {})}
+        />
+        <Link
+          href="/kits"
+          className="inline-flex items-center gap-1.5 text-sm text-link hover:bg-hover-surface hover:underline"
         >
-          {item.meta?.workspacePrerequisites?.length ? (
-            <section className="border border-border p-3">
-              <h2 className="text-sm font-semibold">Workspace prerequisites</h2>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Install these in their own configured feature workspaces. Expose the documented
-                public exports and add workspace package dependencies before installing.
-              </p>
-              <ul className="mt-2 font-mono text-xs">
-                {item.meta.workspacePrerequisites.map((name) => (
-                  <li key={name}>{name}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-          {item.dependencies?.length || item.registryDependencies?.length ? (
-            <section className="border border-border">
-              <h2 className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/35 text-sm font-semibold">
-                <span className="chrome-icon-cell border-e border-border" aria-hidden>
-                  <Package className="size-4 text-link" />
-                </span>
-                <span className="flex items-center px-3">Dependencies</span>
-              </h2>
-              {item.dependencies?.length ? (
-                <div className="p-3">
-                  <p className="mb-2 text-xs font-medium text-muted-foreground">Packages</p>
-                  <ul className="space-y-1 font-mono text-xs">
-                    {item.dependencies.map((dep) => (
-                      <li key={dep} className="break-all">
-                        {dep}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              {item.registryDependencies?.length ? (
-                <div className="p-3">
-                  <p className="mb-2 text-xs font-medium text-muted-foreground">Registry entries</p>
-                  <ul className="space-y-1 font-mono text-xs">
-                    {item.registryDependencies.map((dep) => (
-                      <li key={dep} className="break-all">
-                        {dep}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-            </section>
-          ) : null}
-          {item.files?.length ? (
-            <section className="border border-border">
-              <h2 className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/35 text-sm font-semibold">
-                <span className="chrome-icon-cell border-e border-border" aria-hidden>
-                  <FileCode className="size-4 text-link" />
-                </span>
-                <span className="flex items-center px-3">Included files</span>
-              </h2>
-              <ul
-                className="max-h-80 divide-y overflow-y-auto font-mono text-xs"
-                data-lenis-prevent
-              >
-                {item.files.map((file) => (
-                  <li key={file.path} className="break-all p-3">
-                    {file.target ?? file.path}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-        </aside>
+          <ArrowLeft aria-hidden className="size-4" /> Back to catalog
+        </Link>
       </div>
+      <aside
+        className="min-w-0 space-y-[var(--chrome-row-height)]"
+        aria-label="Registry entry details"
+      >
+        {item.meta?.workspacePrerequisites?.length ? (
+          <section className="border border-border p-3">
+            <h2 className="text-sm font-semibold">Workspace prerequisites</h2>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Install these in their own configured feature workspaces. Expose the documented public
+              exports and add workspace package dependencies before installing.
+            </p>
+            <ul className="mt-2 font-mono text-xs">
+              {item.meta.workspacePrerequisites.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {item.dependencies?.length || item.registryDependencies?.length ? (
+          <section className="border border-border">
+            <h2 className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/35 text-sm font-semibold">
+              <span className="chrome-icon-cell border-e border-border" aria-hidden>
+                <Package className="size-4 text-link" />
+              </span>
+              <span className="flex items-center px-3">Dependencies</span>
+            </h2>
+            {item.dependencies?.length ? (
+              <div className="p-3">
+                <p className="mb-2 text-xs font-medium text-muted-foreground">Packages</p>
+                <ul className="space-y-1 font-mono text-xs">
+                  {item.dependencies.map((dep) => (
+                    <li key={dep} className="break-all">
+                      {dep}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {item.registryDependencies?.length ? (
+              <div className="p-3">
+                <p className="mb-2 text-xs font-medium text-muted-foreground">Registry entries</p>
+                <ul className="space-y-1 font-mono text-xs">
+                  {item.registryDependencies.map((dep) => (
+                    <li key={dep} className="break-all">
+                      {dep}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+        {item.files?.length ? (
+          <section className="border border-border">
+            <h2 className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/35 text-sm font-semibold">
+              <span className="chrome-icon-cell border-e border-border" aria-hidden>
+                <FileCode className="size-4 text-link" />
+              </span>
+              <span className="flex items-center px-3">Included files</span>
+            </h2>
+            <ul className="max-h-80 divide-y overflow-y-auto font-mono text-xs" data-lenis-prevent>
+              {item.files.map((file) => (
+                <li key={file.path} className="break-all p-3">
+                  {file.target ?? file.path}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </aside>
     </div>
   );
 }

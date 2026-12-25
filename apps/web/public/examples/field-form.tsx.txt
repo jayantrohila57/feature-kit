@@ -58,6 +58,7 @@ export function FieldFormPreview() {
   const [result, setResult] = useState("");
   return (
     <DocsPreview
+      mobileFirst
       registryItems={["field-kit", "form-kit"]}
       title="Date and multiple choices in a form"
       code={example}

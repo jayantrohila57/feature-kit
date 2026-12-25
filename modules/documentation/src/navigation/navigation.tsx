@@ -294,7 +294,7 @@ export function DocsNavigation({
       </aside>
       <SheetContent
         side="left"
-        className="w-[min(21rem,calc(100vw-2rem))] max-w-none gap-0"
+        className="z-[60] min-w-0 gap-0 bg-background data-[side=left]:h-dvh data-[side=left]:w-full data-[side=left]:sm:max-w-md rtl:data-[side=left]:right-0 rtl:data-[side=left]:left-auto"
         data-lenis-prevent
       >
         <SheetHeader className="shrink-0 border-b px-4 py-4">

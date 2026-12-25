@@ -157,6 +157,7 @@ export function SelectionFieldPreview({ kind }: { kind: SelectionKind }) {
       : examples[kind];
   return (
     <DocsPreview
+      mobileFirst
       registryItems={[
         kind === "segmented" || kind === "toggle-group"
           ? "field-toggle-group"

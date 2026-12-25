@@ -84,6 +84,7 @@ export function DecimalFieldPreview() {
   });
   return (
     <DocsPreview
+      mobileFirst
       registryItems={["field-decimal"]}
       title="Decimal draft with explicit EUR locale"
       code={decimalExample}
@@ -135,6 +136,7 @@ export function CodeFieldPreview() {
   const [active, setActive] = useState<StateName>("Default");
   return (
     <DocsPreview
+      mobileFirst
       registryItems={["field-code"]}
       title="Six-digit local practice code"
       code={codeExample}
@@ -181,6 +183,7 @@ export function RangeFieldPreview() {
   const [active, setActive] = useState<StateName>("Default");
   return (
     <DocsPreview
+      mobileFirst
       registryItems={["field-range"]}
       title="Integer slider with five-point steps"
       code={rangeExample}
@@ -227,6 +230,7 @@ export function TextTransformPreview() {
   const isValid = /^[A-Z][A-Z0-9-]{2,11}$/.test(identifier);
   return (
     <DocsPreview
+      mobileFirst
       registryItems={["field-text"]}
       title="Normalize a sample identifier on blur"
       code={textExample}

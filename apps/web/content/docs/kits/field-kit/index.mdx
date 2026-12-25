@@ -4,49 +4,128 @@ description: Independently installable field behavior for small editors, filters
 icon: BookOpen
 ---
 
-Field Kit adds reusable behavior to the shadcn controls already in your project. It is not a form or styling framework.
+Field Kit adds reusable behavior to the shadcn controls already in your project. A field manages one editable value, accessible states, labels and feedback. It is not a form engine or styling framework.
 
-## Find the right documentation
+## Live field group preview
 
-<DocsLinkCards>
-  <DocsLinkCard icon="kit" title="Field plugins" description="Browse 20 field plugins and their 22 controls: previews, props, value contracts and individual installation." href="/docs/kits/field-kit/basic-fields" />
-  <DocsLinkCard icon="kit" title="Core concepts" description="Learn value ownership, shared field states and accessibility." href="/docs/kits/field-kit/concepts" />
-  <DocsLinkCard icon="kit" title="Typed configuration" description="Render installed controls from typed or validated JSON descriptors." href="/docs/kits/field-kit/configuration" />
-  <DocsLinkCard icon="kit" title="Localization" description="Translate shared labels and support left-to-right and right-to-left layouts." href="/docs/kits/field-kit/localization" />
-  <DocsLinkCard icon="kit" title="Integration examples" description="Standalone filters, remote options and controller binding." href="/docs/kits/field-kit/integration" />
-  <DocsLinkCard icon="kit" title="Form fields" description="Compose the same controls with validation, submission and reset." href="/docs/kits/form-kit/fields" />
-  <DocsLinkCard icon="kit" title="Blocks" description="Install complete reusable compositions that combine fields and forms." href="/docs/blocks" />
-</DocsLinkCards>
-
-[Browse all examples](/docs/examples) · [Installation guide](/docs/installation)
-
-## Installation
-
-Install the full kit or pick individual field plugins from the [Import Builder](/import). Both project layouts use the same source.
-
-<RegistryCards names={["field-kit", "field-kit-core"]} />
-
-Complete the [installation setup](/docs/installation) before installing. Examples use the default shadcn Next.js project root alias: `@/src/features/field-kit`. If `@/*` points to `src/*`, use `@/features/field-kit`. For feature workspaces, use your package's public exports.
-
-## Try a field group
-
-Use `FieldKit` to group controls and `useFieldKit` for optional typed state. No submit cycle, resolver or server mutation is required.
+Use `FieldKit` to group controls and `useFieldKit` for optional typed state. Edit the search, select a status or toggle the switch below. No submit cycle, resolver or server mutation is required.
 
 <FieldGroupPreview />
 
-Use each field alone or [compose it with Form Kit](/docs/kits/form-kit). See [basic fields](/docs/kits/field-kit/basic-fields) for individual controls and their installation links.
+## Installation
 
-## Choose the right entry
+Install the full kit or individual field plugins from the [Import Builder](/import). Both project layouts use the same source.
+
+<RegistryCards names={["field-kit", "field-kit-core"]} />
+
+Complete the [installation setup](/docs/installation) and review the dry run. Examples use the default shadcn Next.js project root alias: `@/src/features/field-kit`. If `@/*` maps to `src/*`, use `@/features/field-kit`; feature workspaces use their public package exports.
 
 | Need | Install |
 | --- | --- |
-| One input or setting | The individual field plugin. |
-| Shared shell and a small typed filter group | Field Kit core. |
-| A reusable library of basic controls | Full Field Kit. |
-| Schema validation and submit lifecycle | Form Kit separately, with any selected fields. |
+| One input or setting | The individual field plugin below. |
+| Shared shell and a typed filter group | [Field Kit core](/kits/field-kit-core). |
+| A reusable library of basic controls | Full Field Kit, using the entry above. |
+| Descriptor-driven rendering | [Field Kit configuration](/kits/field-kit-config), installed separately. |
+| Validation and submission lifecycle | [Form Kit](/kits/form-kit), installed separately. |
 
-The shared core provides foundation behavior. Field plugins are independently installable and reusable across kits. The full kit bundles its actual dependency graph; additional specialist plugins and configuration are installed separately. The registry automatically includes declared dependencies. Inspect the proposed targets with the dry-run command before installing, especially in a monorepo.
+The full kit bundles its actual dependency graph, and additional specialist plugins are optional. Registry entries automatically include declared dependencies; existing local Base UI shadcn primitives are reused.
 
-## Design principles
+## Shared field contracts
 
-Field Kit uses your existing Base UI shadcn controls and exposes their common field behavior without making API, validation or storage decisions. It is suitable for standalone filters, settings panels and forms. Its ownership model is deliberately small; complex form state belongs in Form Kit or your application.
+Choose controlled `value` and `onValueChange`, or provide `defaultValue` for an uncontrolled field. Native focus and blur behavior remains available to the parent. A meaningful label, stable ID, description and accessible error association make standalone and form-integrated fields behave consistently.
+
+<BasicFieldPreview kind="text" />
+
+| Shared prop or hook | Behavior |
+| --- | --- |
+| label, id, name | Visible or hidden accessible label, stable control and integration identifiers. |
+| description, error | Help and error messages associated with the control. |
+| required, disabled, readOnly, loading | Explicit status with accessible semantics appropriate to the primitive. |
+| value, onValueChange, defaultValue | Choose controlled or uncontrolled ownership. |
+| ref, onBlur | Forward focus and blur to the parent for validation and error recovery. |
+| useFieldKit | Optional shallow typed state owner: values, bind, setValue and setValues. |
+
+Use the same components with your application's own state and domain constraints. `required`, `disabled` and `readOnly` are UI states, not authorization or server validation. [Full shared contract](/docs/kits/field-kit/concepts).
+
+## Field plugins
+
+Each of the 20 field plugins is independently installable. The 22 controls share the field shell and their exact editable-value contracts, so you can use the same component in a standalone filter, a form controller or a complex composition.
+
+| Plugin | Editable type | When to use it |
+| --- | --- | --- |
+| [Text](/docs/kits/field-kit/basic-fields/text) | String | Names, identifiers, queries, emails or URLs. |
+| [Number](/docs/kits/field-kit/basic-fields/number) | Number or null | Numeric drafts with native bounds. |
+| [Textarea](/docs/kits/field-kit/basic-fields/textarea) | String | Longer multi-line input. |
+| [Checkbox](/docs/kits/field-kit/basic-fields/checkbox) | Boolean | Independent acknowledgments or choices. |
+| [Switch](/docs/kits/field-kit/basic-fields/switch) | Boolean | Binary preferences. |
+| [Select](/docs/kits/field-kit/basic-fields/select) | String or null | A single ID from a list. |
+| [Radio](/docs/kits/field-kit/basic-fields/radio) | String or null | A small mutually exclusive set. |
+| [Date and time](/docs/kits/field-kit/basic-fields/date-time) | String or null | Local calendar days and wall-clock times. |
+| [Checkbox group](/docs/kits/field-kit/basic-fields/checkbox-group) | String array | Combine several option IDs. |
+| [Date range](/docs/kits/field-kit/basic-fields/date-range) | Object with nullable dates | An editable date interval. |
+| [Quarter](/docs/kits/field-kit/basic-fields/quarter) | Object with nullable year and quarter | A Gregorian calendar quarter. |
+| [Decimal](/docs/kits/field-kit/basic-fields/decimal) | String | Exact decimal drafts without rounding. |
+| [Code](/docs/kits/field-kit/basic-fields/code) | String | Leading zeroes and constrained characters. |
+| [Range](/docs/kits/field-kit/basic-fields/range) | Number | A bounded numeric choice. |
+| [Searchable select](/docs/kits/field-kit/basic-fields/searchable-select) | Nullable ID or ID array | Search, group or choose several options. |
+| [Toggle group](/docs/kits/field-kit/basic-fields/toggle-group) | Nullable ID or ID array | Compact visible choices. |
+| [Password](/docs/kits/field-kit/basic-fields/password) | String | Masked input with local visibility control. |
+| [Slug](/docs/kits/field-kit/basic-fields/slug) | String | Editable path segment with optional blur normalization. |
+| [Currency](/docs/kits/field-kit/basic-fields/currency) | String | Exact decimal draft with localized currency display. |
+| [Color palette](/docs/kits/field-kit/basic-fields/color-palette) | String or null | Named application-supplied color tokens. |
+
+### Searchable selection
+
+A selected value is an ID, not the search query or displayed option label. Supply resolved options and explicit loading or error states. Stable IDs make the same field reusable across filters and forms.
+
+<SelectionFieldPreview kind="searchable" />
+
+### Dates and periods
+
+Local date and time values remain calendar strings. A date-range control combines two editable dates; the consuming application owns business rules for their relationship.
+
+<PeriodFieldPreview kind="date-range" />
+
+### Optional specialist fields
+
+Install the password, slug, currency and named color palette plugins only as needed. Password values remain local to your app; exact currency values use string drafts, not floating-point conversion or implicit rounding.
+
+<PasswordFieldPreview />
+
+<CurrencyFieldPreview />
+
+Every individual plugin has its own [field reference](/docs/kits/field-kit/basic-fields), with installation entries, full props and supported states.
+
+## Typed configuration
+
+Render the same fields from typed descriptors when a group has repeated definitions. The descriptor describes the UI and serializable field settings; values, handlers, validation and permissions stay with the application. Use direct JSX for custom callbacks or arbitrary React content.
+
+<FieldConfigPreview kind="typed" />
+
+<FieldConfigPreview kind="json" />
+
+Install [Field Kit configuration](/kits/field-kit-config) separately. Validate untrusted descriptors and allowlist fields in your domain. [Full configuration contract](/docs/kits/field-kit/configuration).
+
+## Localization and direction
+
+Use optional locale, direction and translator configuration on `FieldKitProvider` or `FieldKit`. Explicit per-field overrides are supported. Changing language must not change option IDs, controlled values or decimal drafts. The application supplies its own labels and validation messages.
+
+<FieldLocalizationPreview />
+
+No translation library is installed. [Localization reference](/docs/kits/field-kit/localization) lists built-in message keys and the translator contract.
+
+## Integration patterns
+
+The same fields can be used in small filters, settings panels, remote option editors or forms. The surrounding module owns fetching, mutation, permission and persistence rules. Use existing field props to present choices as compact rows or descriptive cards without changing keyboard interaction.
+
+<ChoiceCardsPreview />
+
+For remote options, pass resolved items and loading or error feedback; ignore stale results, decide whether invalid selections must clear and preserve tenant permissions in the consuming query.
+
+### Integrate with Form Kit
+
+Use the form controller to supply `value`, `onValueChange`, `name`, `onBlur`, `ref` and field error feedback. Field Kit remains independent of Zod and React Hook Form; your application's form lifecycle decides when to validate and submit.
+
+<FieldFormPreview />
+
+[Integration patterns](/docs/kits/field-kit/integration) includes typed controller and URL filter examples. See [Form Kit](/docs/kits/form-kit) for the complete form lifecycle, [Blocks](/docs/blocks) for ready-to-install compositions and [all reference examples](/docs/examples) for more integrations.

@@ -55,6 +55,7 @@ export function PeriodFieldPreview({ kind }: { kind: keyof typeof example }) {
   const entry = example[kind];
   return (
     <DocsPreview
+      mobileFirst
       registryItems={[kind === "month" ? "field-date-time" : `field-${kind}`]}
       title={entry.title}
       code={entry.code.replace(/\s*\/>$/, `${selected.code} />`)}

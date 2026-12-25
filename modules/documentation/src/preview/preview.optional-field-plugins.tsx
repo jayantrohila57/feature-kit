@@ -80,6 +80,7 @@ export function CurrencyFieldPreview() {
   });
   return (
     <DocsPreview
+      mobileFirst
       title="Exact currency, including values above JavaScript's safe integer range"
       registryItems={["field-currency"]}
       code={currencyCode}
@@ -140,6 +141,7 @@ export function ColorPaletteFieldPreview() {
   const [active, setActive] = useState<StateName>("Default");
   return (
     <DocsPreview
+      mobileFirst
       title="Named color tokens with keyboard-selectable radio choices"
       registryItems={["field-color-palette"]}
       code={paletteCode}

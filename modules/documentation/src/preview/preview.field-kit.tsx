@@ -180,6 +180,7 @@ export function BasicFieldPreview({ kind }: { kind: keyof typeof demos }) {
   const selected = states.find((option) => option.key === state) ?? states[0];
   return (
     <DocsPreview
+      mobileFirst
       registryItems={[
         kind === "time" || kind === "datetime-local" ? "field-date-time" : `field-${kind}`,
       ]}
@@ -212,6 +213,7 @@ export function BasicFieldPreview({ kind }: { kind: keyof typeof demos }) {
 export function FieldGroupPreview() {
   return (
     <DocsPreview
+      mobileFirst
       registryItems={["field-kit"]}
       title="Interactive filter group"
       code={`const filters = useFieldKit({

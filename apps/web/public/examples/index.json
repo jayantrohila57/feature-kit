@@ -20,6 +20,7 @@
       ],
       "source": "/examples/choice-cards.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/integration"
       ]
     },
@@ -48,6 +49,7 @@
       ],
       "source": "/examples/field-config.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/configuration"
       ]
     },
@@ -57,6 +59,7 @@
       ],
       "source": "/examples/field-form.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/integration"
       ]
     },
@@ -85,6 +88,7 @@
       ],
       "source": "/examples/form-async-validation.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/async-validation"
       ]
     },
@@ -94,6 +98,7 @@
       ],
       "source": "/examples/form-conditional.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/conditional-fields"
       ]
     },
@@ -103,6 +108,7 @@
       ],
       "source": "/examples/form-config.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/configuration"
       ]
     },
@@ -112,6 +118,7 @@
       ],
       "source": "/examples/form-dependent-options.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/dependent-options"
       ]
     },
@@ -123,6 +130,7 @@
       ],
       "source": "/examples/form-edit.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/edit-record",
         "/api/docs/markdown/kits/form-kit/patterns"
       ]
@@ -133,6 +141,7 @@
       ],
       "source": "/examples/form-fields.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/fields/checkbox",
         "/api/docs/markdown/kits/form-kit/fields/checkbox-group",
         "/api/docs/markdown/kits/form-kit/fields/code",
@@ -168,6 +177,7 @@
       ],
       "source": "/examples/form-layout.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/layout"
       ]
     },
@@ -177,6 +187,7 @@
       ],
       "source": "/examples/form-nested-collections.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/nested-collections"
       ]
     },
@@ -195,6 +206,7 @@
       ],
       "source": "/examples/form-repeatable.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/repeatable-rows"
       ]
     },
@@ -204,6 +216,7 @@
       ],
       "source": "/examples/form-steps.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/multi-step"
       ]
     },
@@ -229,7 +242,9 @@
       ],
       "source": "/examples/localization.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/localization",
+        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/localization"
       ]
     },
@@ -240,6 +255,7 @@
       ],
       "source": "/examples/optional-field-plugins.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/basic-fields/color-palette",
         "/api/docs/markdown/kits/field-kit/basic-fields/currency"
       ]
@@ -251,6 +267,7 @@
       ],
       "source": "/examples/password-slug.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/basic-fields/password",
         "/api/docs/markdown/kits/field-kit/basic-fields/slug"
       ]
@@ -261,6 +278,7 @@
       ],
       "source": "/examples/period-fields.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/basic-fields/date-range",
         "/api/docs/markdown/kits/field-kit/basic-fields/date-time",
         "/api/docs/markdown/kits/field-kit/basic-fields/quarter"
@@ -272,6 +290,7 @@
       ],
       "source": "/examples/selection-fields.tsx.txt",
       "documentation": [
+        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/basic-fields/searchable-select",
         "/api/docs/markdown/kits/field-kit/basic-fields/toggle-group"
       ]
