@@ -1,3 +1,4 @@
+import { cn } from "@packages/ui/lib/utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDocumentationSections, source } from "../content/index";
@@ -19,7 +20,12 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
   );
   return (
     <DocsTocProvider toc={toc}>
-      <div className="content-space grid min-w-0 flex-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_var(--docs-toc-width)]">
+      <div
+        className={cn(
+          "content-space grid min-w-0 flex-1 items-start gap-6",
+          toc.length && "xl:grid-cols-[minmax(0,1fr)_var(--docs-toc-width)]",
+        )}
+      >
         <article className="min-w-0">
           {section && (
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">

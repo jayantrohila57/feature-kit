@@ -90,17 +90,14 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
   );
   if (mobile) {
     return (
-      <details
-        ref={detailsRef}
-        className="group mt-5 rounded-md border bg-secondary/70 px-3 py-2.5 xl:hidden"
-      >
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm [&::-webkit-details-marker]:hidden">
+      <details ref={detailsRef} className="group mt-5 border border-border bg-background xl:hidden">
+        <summary className="flex h-[var(--docs-bar-height)] cursor-pointer list-none items-center justify-between gap-2 px-3 text-sm group-open:border-b group-open:border-border [&::-webkit-details-marker]:hidden">
           {title}
           <span className="icon-box icon-box-ghost text-muted-foreground" aria-hidden>
             <ChevronDown className="transition-transform group-open:rotate-180" />
           </span>
         </summary>
-        <nav aria-label="Mobile table of contents" className="mt-2 border-t pt-2">
+        <nav aria-label="Mobile table of contents" className="px-3 py-3">
           <TocLinks
             nodes={nodes}
             onNavigate={() => {
@@ -112,12 +109,12 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
     );
   }
   return (
-    <aside className="relative hidden min-w-0 self-stretch ps-4 before:absolute before:-top-[var(--content-y)] before:-bottom-[var(--content-y)] before:start-0 before:w-px before:bg-border xl:block">
+    <aside className="relative -my-[var(--content-y)] -me-[var(--site-gutter)] hidden min-w-0 self-stretch border-s border-border bg-background xl:block">
       <nav
         aria-label="On this page"
-        className="sticky top-[calc(var(--site-header-height)+var(--docs-bar-height)+var(--content-y))] flex max-h-[calc(100dvh-var(--site-header-height)-var(--docs-bar-height)-var(--content-y)-1.5rem)] min-h-0 flex-col rounded-lg border border-border bg-secondary/70 text-sm"
+        className="sticky top-[calc(var(--site-header-height)+var(--docs-bar-height))] flex max-h-[calc(100dvh-var(--site-header-height)-var(--docs-bar-height))] min-h-0 flex-col bg-background text-sm"
       >
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b bg-secondary px-3 py-2.5 rounded-t-lg">
+        <div className="flex h-[var(--docs-bar-height)] shrink-0 items-center justify-between gap-2 border-b border-border bg-background px-4">
           {title}
           <span className="rounded-sm border bg-background px-1.5 text-[10px] tabular-nums text-muted-foreground">
             {toc.length}
@@ -125,7 +122,7 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
         </div>
         <div
           ref={scrollRef}
-          className="min-h-0 overflow-y-auto overscroll-contain px-2.5 py-2"
+          className="min-h-0 overflow-y-auto overscroll-contain px-4 py-4"
           data-lenis-prevent
         >
           <ScrollProvider containerRef={scrollRef}>
