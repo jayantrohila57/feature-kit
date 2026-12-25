@@ -54,12 +54,26 @@ function SectionNotes({ entries }: { entries: readonly { label: string; text: st
 export default function HomePage() {
   return (
     <main id="main-content" className="flex-1">
+      <section aria-label="Feature Kit foundations" className="border-b border-border">
+        <dl className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {[
+            { label: "Distribution", text: "Source files instead of an opaque runtime." },
+            { label: "Compatibility", text: "React, Next.js and Base UI-compatible shadcn." },
+            { label: "License", text: "Open source, MIT licensed." },
+          ].map(({ label, text }) => (
+            <div key={label} className="site-container py-4">
+              <dt className="font-mono text-xs uppercase tracking-wide text-link">{label}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       <section className="relative isolate border-b border-border" aria-labelledby="hero-title">
         <div
           data-home-hero-grid
-          className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:ms-[var(--docs-sidebar-width)] lg:w-auto lg:gap-8 lg:border-s lg:border-border xl:gap-12"
+          className="grid items-stretch md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border"
         >
-          <div className="min-w-0 max-w-2xl space-y-6">
+          <div className="site-container content-space flex min-w-0 flex-col gap-6">
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
             <h1
               id="hero-title"
@@ -83,18 +97,13 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <FeatureCompositionIllustration />
-          <SectionNotes
-            entries={[
-              { label: "Distribution", text: "Source files instead of an opaque runtime." },
-              { label: "Compatibility", text: "React, Next.js and Base UI-compatible shadcn." },
-              { label: "License", text: "Open source, MIT licensed." },
-            ]}
-          />
+          <div className="site-container content-space flex min-w-0 items-start justify-center border-t border-border md:border-s md:border-t-0">
+            <FeatureCompositionIllustration />
+          </div>
         </div>
       </section>
       <section className="relative isolate border-b" aria-labelledby="principles-title">
-        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
+        <div className="site-container section-space grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
           <OwnershipIllustration />
           <div className="min-w-0 max-w-2xl space-y-5 md:order-2 -order-1">
             <SectionLabel number="02">The principle</SectionLabel>
@@ -138,7 +147,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
-        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+        <div className="site-container section-space grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           <div className="min-w-0 max-w-2xl space-y-5">
             <SectionLabel number="03">Installation model</SectionLabel>
             <h2
@@ -202,7 +211,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="relative isolate border-b" aria-labelledby="registry-title">
-        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
+        <div className="site-container section-space grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
           <RegistryIllustration />
           <div className="min-w-0 max-w-2xl space-y-6 md:order-2 -order-1">
             <SectionLabel number="04">Developer workflow</SectionLabel>
