@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "pnpm registry:build && pnpm --filter web dev",
-    "registry:build": "node modules/registry/tooling/tooling.build-registry.mjs && node modules/documentation/tooling/tooling.build-examples.mjs",
+    "registry:build": "node features/blocks/scripts/generate-preview-source.mjs && node modules/registry/tooling/tooling.build-registry.mjs && node modules/documentation/tooling/tooling.build-examples.mjs",
     "build": "pnpm --filter web build",
     "check-types": "pnpm -r run check-types",
     "lint": "biome lint --error-on-warnings .",
@@ -23,7 +23,7 @@
     "validate": "pnpm check && pnpm check-types && pnpm test",
     "test": "pnpm --filter @modules/documentation test",
     "registry:validate": "node modules/registry/tooling/tooling.build-registry.mjs --validate",
-    "registry:check": "node modules/registry/tooling/tooling.build-registry.mjs --check && node modules/documentation/tooling/tooling.build-examples.mjs --check"
+    "registry:check": "node features/blocks/scripts/generate-preview-source.mjs --check && node modules/registry/tooling/tooling.build-registry.mjs --check && node modules/documentation/tooling/tooling.build-examples.mjs --check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12"

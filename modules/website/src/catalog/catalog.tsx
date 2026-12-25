@@ -1,3 +1,8 @@
+import {
+  getRegistryDependencyNames,
+  getRegistryItemRole,
+  type RegistryCatalogItem,
+} from "@modules/registry";
 import { buttonVariants } from "@packages/ui/components/button";
 import { cn } from "@packages/ui/lib/utils";
 import { ArrowDownToLine, BookOpen, PackageOpen } from "lucide-react";
@@ -6,9 +11,23 @@ import { getCatalogCards, RegistryCard } from "./catalog.card";
 
 export default function CatalogPage() {
   const items = getCatalogCards();
-  const kits = items.filter(
-    (item) => item.name === item.meta?.featureKit?.kit || !item.meta?.featureKit?.kit,
-  );
+  const kits = items.filter((item) => getRegistryItemRole(item) === "kit");
+  const plugins = items.filter((item) => getRegistryItemRole(item) === "plugin");
+  const cores = items.filter((item) => getRegistryItemRole(item) === "core");
+
+  function capabilityGroup(title: string, capabilities: RegistryCatalogItem[]) {
+    if (capabilities.length === 0) return null;
+    return (
+      <div className="space-y-3 border-s border-border ps-4 sm:ps-6">
+        <h4 className="text-sm font-semibold text-muted-foreground">{title}</h4>
+        <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
+          {capabilities.map((item) => (
+            <RegistryCard connected key={item.name} item={item} />
+          ))}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-1 flex-col">
       <div className="content-space flex-1 min-w-0">
@@ -17,7 +36,8 @@ export default function CatalogPage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">Registry</p>
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Feature catalog</h1>
             <p className="mt-3 text-base text-muted-foreground">
-              Explore the reusable capabilities available to install into your own projects.
+              Install the full kit, its shared core, or only the plugins you need. Optional plugins
+              remain separate.
             </p>
           </div>
           <a
@@ -28,17 +48,20 @@ export default function CatalogPage() {
           </a>
         </header>
         <div className="flex flex-wrap items-center justify-between gap-2 py-5">
-          <h2 className="text-sm font-semibold">Available kits and capabilities</h2>
+          <h2 className="text-sm font-semibold">Available kits and plugins</h2>
           <span className="font-mono text-sm text-muted-foreground">
-            {kits.length} kits · {items.length - kits.length} subcomponents
+            {kits.length} kits · {cores.length} shared cores · {plugins.length} plugins
           </span>
         </div>
         {items.length ? (
           <div className="space-y-8">
             {kits.map((kit) => {
-              const capabilities = items.filter(
-                (item) => item.meta?.featureKit?.kit === kit.name && item.name !== kit.name,
-              );
+              const owner = kit.meta?.featureKit?.kit ?? kit.name;
+              const included = new Set(getRegistryDependencyNames(kit));
+              const shared = cores.filter((item) => item.meta?.featureKit?.kit === owner);
+              const capabilities = plugins.filter((item) => item.meta?.featureKit?.kit === owner);
+              const bundled = capabilities.filter((item) => included.has(item.name));
+              const optional = capabilities.filter((item) => !included.has(item.name));
               return (
                 <section
                   key={kit.name}
@@ -47,26 +70,27 @@ export default function CatalogPage() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h3 className="text-xl font-semibold">{kit.title ?? kit.name}</h3>
-                    <Link
-                      href={`/docs/kits/${kit.name}`}
-                      className="text-sm font-medium text-link hover:bg-hover-surface hover:underline"
-                    >
-                      Read documentation
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Link
+                        href={`/docs/kits/${owner}`}
+                        className="text-sm font-medium text-link hover:bg-hover-surface hover:underline"
+                      >
+                        Read documentation
+                      </Link>
+                      <Link
+                        href={`/kits/${encodeURIComponent(kit.name)}`}
+                        className={buttonVariants({ variant: "outline" })}
+                      >
+                        Install full kit
+                      </Link>
+                    </div>
                   </div>
                   <div className="grid border border-border">
-                    <RegistryCard item={kit} connected />
+                    <RegistryCard item={kit} href={`/docs/kits/${owner}`} connected />
                   </div>
-                  {capabilities.length ? (
-                    <div className="space-y-3 border-s border-border ps-4 sm:ps-6">
-                      <h4 className="text-sm font-semibold text-muted-foreground">Subcomponents</h4>
-                      <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
-                        {capabilities.map((item) => (
-                          <RegistryCard connected key={item.name} item={item} />
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
+                  {capabilityGroup("Shared core", shared)}
+                  {capabilityGroup("Bundled plugins · included in full kit", bundled)}
+                  {capabilityGroup("Optional plugins · install separately", optional)}
                 </section>
               );
             })}

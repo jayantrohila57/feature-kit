@@ -1,0 +1,92 @@
+---
+title: Form configuration
+description: Render typed, JSON-serializable field descriptors optionally alongside direct JSX and a normal Zod schema.
+icon: SlidersHorizontal
+---
+
+Form Kit's default API is ordinary JSX. The optional configuration entry helps when a group contains many repeated field definitions. It does not generate business schemas, run arbitrary expressions, perform data fetching, or replace a form's lifecycle.
+
+<DocsCallout title="Optional configuration entry">
+  Form Kit core remains independent of Field Kit. This optional adapter composes Field Kit's configuration renderer and the existing React Hook Form controller.
+</DocsCallout>
+
+## Installation
+
+Use the configuration entry in an existing application with Field Kit. For a monorepo, install `field-kit-config-workspace` in its own field-kit workspace, expose `./config`, and declare that workspace dependency from form-kit before installing `form-kit-config-workspace`. Never copy a second field system into the form package.
+
+## Typed display preferences
+
+The example combines a typed list of three descriptors and a fourth direct JSX field. Submit empty labels to see schema errors. Apply the example JSON layout to reorder and relabel fields without losing your values. Try the unknown field to see the parser reject it. The complete payload is validated by the same local form schema.
+
+<RegistryCards names={["form-kit", "form-kit-config", "field-kit-config"]} />
+
+<FormConfigPreview />
+
+## Declare fields using their editable value types
+
+Define the domain-neutral form schema and infer the editable input type. Each descriptor must name a valid React Hook Form path and have a field kind compatible with the value at that path.
+
+```tsx
+const schema = z.object({
+  label: z.string(),
+  scale: z.number().nullable(),
+  hints: z.boolean(),
+});
+
+type Input = z.input<typeof schema>;
+
+const fields = [
+  { type: "text", name: "label", label: "Label" },
+  { type: "number", name: "scale", label: "Scale", min: 80, max: 120 },
+  { type: "checkbox", name: "hints", label: "Show hints" },
+] as const satisfies readonly FormFieldDefinition<Input>[];
+```
+
+For example, a checkbox descriptor cannot name the label string, and a misspelled field path is a compile-time error. Choose editable defaults that match the field control contract, such as null for optional numeric or selection values.
+
+## Choose the composition
+
+For a whole configurable group, use ConfiguredForm and supply the same local schema, defaultValues and onSubmit as FormKit.
+
+```tsx
+<ConfiguredForm fields={fields} schema={schema} defaultValues={defaults} onSubmit={save}>
+  <FormKit.Submit>Save</FormKit.Submit>
+</ConfiguredForm>
+```
+
+If configuration applies to only one part of a form, use ConfiguredFields and pass the typed control from the existing FormKit render function. Direct fields can surround the configured group.
+
+```tsx
+<FormKit schema={schema} defaultValues={defaults} onSubmit={save}>
+  {({ control }) => (
+    <>
+      <ConfiguredFields control={control} fields={fields} />
+      {/* Direct FormKit.Field controls, actions or custom sections */}
+      <FormKit.Submit>Save</FormKit.Submit>
+    </>
+  )}
+</FormKit>
+```
+
+Both approaches share one form state and validation lifecycle. Configuring a field does not require mirroring its value into React state.
+
+## Validate transported JSON before rendering
+
+TypeScript verifies local source only. Data received across a JSON boundary must be validated at runtime.
+
+```tsx
+const data: unknown = JSON.parse(responseText);
+const approved = parseFormConfig<Input>(data, locallyApprovedFields);
+```
+
+The parser validates descriptor shapes with Field Kit, rejects unknown or duplicate names, and checks each descriptor's interaction constraints against locally approved typed definitions. A transported configuration can select/reorder approved fields and supply label and description strings, but cannot replace their kinds, option sets, value-affecting configuration or other flags. An unknown path or changed constraints fail closed.
+
+Required fields remain required in the schema regardless of which descriptors are selected. Keep the schema and authorization in trusted application code, and validate the actual submitted payload on the server. Never evaluate arbitrary logic or treat JSON presentation configuration as executable source.
+
+## Keep exceptional logic explicit
+
+A plain config descriptor contains serializable data. Use direct JSX, the Form Kit render callback, and existing hooks for conditional registration, dependent requests, repeatable arrays, custom fields, and mutations.
+
+For example, derive a locally typed ConfiguredFields list from watched values when the visible group changes, or build row-specific descriptors at render time with useFieldArray. Explicitly choose whether hidden values are preserved, cleared or unregistered. A hidden or disabled descriptor changes presentation; it does not by itself unregister values or remove schema requirements.
+
+See [conditional fields](/docs/kits/form-kit/conditional-fields), [dependent options](/docs/kits/form-kit/dependent-options), and [repeatable rows](/docs/kits/form-kit/repeatable-rows) for these lifecycle patterns.

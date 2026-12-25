@@ -1,0 +1,379 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-blocks",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "block-account-settings",
+      "type": "registry:block",
+      "title": "Account settings",
+      "description": "A profile editor with notification preference, validation and reset.",
+      "dependencies": ["zod@4.6.7"],
+      "registryDependencies": [
+        "@feature-kit/form-kit",
+        "@feature-kit/field-text",
+        "@feature-kit/field-checkbox"
+      ],
+      "files": [
+        {
+          "path": "src/block-account-settings.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/blocks/block-account-settings.tsx"
+        },
+        {
+          "path": "registry/single/form.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/form.ts"
+        },
+        {
+          "path": "registry/single/text.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/text.ts"
+        },
+        {
+          "path": "registry/single/checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/checkbox.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "single",
+          "role": "block"
+        },
+        "blockCategory": "Account"
+      }
+    },
+    {
+      "name": "block-account-settings-workspace",
+      "type": "registry:block",
+      "title": "Account settings",
+      "description": "A profile editor with notification preference, validation and reset.",
+      "dependencies": ["zod@4.6.7"],
+      "files": [
+        {
+          "path": "src/block-account-settings.tsx",
+          "type": "registry:component",
+          "target": "~/src/block-account-settings.tsx"
+        },
+        {
+          "path": "src/kit/form.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/form.ts"
+        },
+        {
+          "path": "src/kit/text.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/text.ts"
+        },
+        {
+          "path": "src/kit/checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/checkbox.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "monorepo",
+          "role": "block"
+        },
+        "blockCategory": "Account",
+        "workspacePrerequisites": ["@features/field-kit", "@features/form-kit"]
+      }
+    },
+    {
+      "name": "block-sign-in",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "Email and password credentials with validation and pending state.",
+      "dependencies": ["zod@4.6.7"],
+      "registryDependencies": [
+        "@feature-kit/form-kit",
+        "@feature-kit/field-text",
+        "@feature-kit/field-checkbox"
+      ],
+      "files": [
+        {
+          "path": "src/block-sign-in.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/blocks/block-sign-in.tsx"
+        },
+        {
+          "path": "registry/single/form.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/form.ts"
+        },
+        {
+          "path": "registry/single/text.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/text.ts"
+        },
+        {
+          "path": "registry/single/checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/checkbox.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "single",
+          "role": "block"
+        },
+        "blockCategory": "Authentication"
+      }
+    },
+    {
+      "name": "block-sign-in-workspace",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "Email and password credentials with validation and pending state.",
+      "dependencies": ["zod@4.6.7"],
+      "files": [
+        {
+          "path": "src/block-sign-in.tsx",
+          "type": "registry:component",
+          "target": "~/src/block-sign-in.tsx"
+        },
+        {
+          "path": "src/kit/form.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/form.ts"
+        },
+        {
+          "path": "src/kit/text.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/text.ts"
+        },
+        {
+          "path": "src/kit/checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/checkbox.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "monorepo",
+          "role": "block"
+        },
+        "blockCategory": "Authentication",
+        "workspacePrerequisites": ["@features/field-kit", "@features/form-kit"]
+      }
+    },
+    {
+      "name": "block-sign-up",
+      "type": "registry:block",
+      "title": "Create account",
+      "description": "Registration with confirmed password and safe submission shape.",
+      "dependencies": ["zod@4.6.7"],
+      "registryDependencies": ["@feature-kit/form-kit", "@feature-kit/field-text"],
+      "files": [
+        {
+          "path": "src/block-sign-up.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/blocks/block-sign-up.tsx"
+        },
+        {
+          "path": "registry/single/form.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/form.ts"
+        },
+        {
+          "path": "registry/single/text.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/text.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "single",
+          "role": "block"
+        },
+        "blockCategory": "Authentication"
+      }
+    },
+    {
+      "name": "block-sign-up-workspace",
+      "type": "registry:block",
+      "title": "Create account",
+      "description": "Registration with confirmed password and safe submission shape.",
+      "dependencies": ["zod@4.6.7"],
+      "files": [
+        {
+          "path": "src/block-sign-up.tsx",
+          "type": "registry:component",
+          "target": "~/src/block-sign-up.tsx"
+        },
+        {
+          "path": "src/kit/form.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/form.ts"
+        },
+        {
+          "path": "src/kit/text.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/text.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "monorepo",
+          "role": "block"
+        },
+        "blockCategory": "Authentication",
+        "workspacePrerequisites": ["@features/field-kit", "@features/form-kit"]
+      }
+    },
+    {
+      "name": "block-password-reset",
+      "type": "registry:block",
+      "title": "Request password reset",
+      "description": "Email-based reset request with neutral acknowledgement.",
+      "dependencies": ["zod@4.6.7"],
+      "registryDependencies": ["@feature-kit/form-kit", "@feature-kit/field-text"],
+      "files": [
+        {
+          "path": "src/block-password-reset.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/blocks/block-password-reset.tsx"
+        },
+        {
+          "path": "registry/single/form.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/form.ts"
+        },
+        {
+          "path": "registry/single/text.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/text.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "single",
+          "role": "block"
+        },
+        "blockCategory": "Authentication"
+      }
+    },
+    {
+      "name": "block-password-reset-workspace",
+      "type": "registry:block",
+      "title": "Request password reset",
+      "description": "Email-based reset request with neutral acknowledgement.",
+      "dependencies": ["zod@4.6.7"],
+      "files": [
+        {
+          "path": "src/block-password-reset.tsx",
+          "type": "registry:component",
+          "target": "~/src/block-password-reset.tsx"
+        },
+        {
+          "path": "src/kit/form.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/form.ts"
+        },
+        {
+          "path": "src/kit/text.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/text.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "monorepo",
+          "role": "block"
+        },
+        "blockCategory": "Authentication",
+        "workspacePrerequisites": ["@features/field-kit", "@features/form-kit"]
+      }
+    },
+    {
+      "name": "block-workspace-setup",
+      "type": "registry:block",
+      "title": "Workspace setup",
+      "description": "An organization or workspace setup form with a validated slug.",
+      "dependencies": ["zod@4.6.7"],
+      "registryDependencies": [
+        "@feature-kit/form-kit",
+        "@feature-kit/field-text",
+        "@feature-kit/field-textarea"
+      ],
+      "files": [
+        {
+          "path": "src/block-workspace-setup.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/blocks/block-workspace-setup.tsx"
+        },
+        {
+          "path": "registry/single/form.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/form.ts"
+        },
+        {
+          "path": "registry/single/text.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/text.ts"
+        },
+        {
+          "path": "registry/single/textarea.ts",
+          "type": "registry:file",
+          "target": "~/src/features/blocks/kit/textarea.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "single",
+          "role": "block"
+        },
+        "blockCategory": "Workspace"
+      }
+    },
+    {
+      "name": "block-workspace-setup-workspace",
+      "type": "registry:block",
+      "title": "Workspace setup",
+      "description": "An organization or workspace setup form with a validated slug.",
+      "dependencies": ["zod@4.6.7"],
+      "files": [
+        {
+          "path": "src/block-workspace-setup.tsx",
+          "type": "registry:component",
+          "target": "~/src/block-workspace-setup.tsx"
+        },
+        {
+          "path": "src/kit/form.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/form.ts"
+        },
+        {
+          "path": "src/kit/text.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/text.ts"
+        },
+        {
+          "path": "src/kit/textarea.ts",
+          "type": "registry:file",
+          "target": "~/src/kit/textarea.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "blocks",
+          "layout": "monorepo",
+          "role": "block"
+        },
+        "blockCategory": "Workspace",
+        "workspacePrerequisites": ["@features/field-kit", "@features/form-kit"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+---
+title: Code
+description: Bind code to Form Kit with typed schema validation, native field feedback, and reset.
+icon: Binary
+---
+
+Use the existing [Field Kit code](/docs/kits/field-kit/basic-fields/code) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+
+## Installation
+
+<RegistryCards names={["form-kit", "field-code"]} />
+
+Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+
+## Code preview
+
+Preserve leading zeros and validate code length using a string schema.
+
+Enter fewer than six digits and submit, then enter 001234 and submit. Reset clears the code. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="code" />
+
+### Value contract
+
+Editable and submitted string. Do not coerce a code to a number. This sample is local; real verification belongs to the authenticated server and must never be logged.
+
+```tsx
+const schema = z.object({
+  value: z.string().regex(/^\d{6}$/, "Enter exactly six digits."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Controller behavior
+
+Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+
+Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
+
+Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

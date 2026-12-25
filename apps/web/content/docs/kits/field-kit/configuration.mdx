@@ -1,0 +1,77 @@
+---
+title: Configuration
+description: Describe existing Field Kit controls with typed configuration or validated JSON.
+---
+
+Field Kit configuration is an optional rendering layer for the same 18 controls, not a form engine or another component library. It is useful when your application builds a screen from a field definition, allows users to configure preferences, or renders a repeatable set of controls. Use direct JSX wherever it is clearer.
+
+## Installation
+
+<RegistryCards names={["field-kit-config"]} />
+
+This optional registry entry installs the full field catalog and configuration renderer. Individual field imports and Field Kit Core do not depend on the renderer.
+
+## Typed descriptors
+
+Every descriptor has a unique field name, label, and discriminating `type`. The remaining properties are serializable settings specific to that field type. Values and event handlers remain separate.
+
+```tsx
+import { FieldConfig, type FieldDescriptor, type FieldValueOf } from "@/src/features/field-kit/config";
+import { useState } from "react";
+
+const density = {
+  type: "segmented",
+  name: "density",
+  label: "Display density",
+  options: [
+    { value: "compact", label: "Compact" },
+    { value: "comfortable", label: "Comfortable" },
+  ],
+} as const satisfies FieldDescriptor;
+
+export function DensityField() {
+  const [value, setValue] = useState<FieldValueOf<typeof density>>("compact");
+  return <FieldConfig field={density} value={value} onValueChange={setValue} />;
+}
+```
+
+Use `FieldDescriptorFor<T>` when a descriptor must be compatible with an already defined value type. For a nullable literal choice union, the options must use allowed values; open-ended text needs a string value; a checkbox needs a boolean. A choice that may be cleared needs a nullable value. Arrays of IDs are used for multiple selections.
+
+## One state owner
+
+<FieldConfigPreview kind="typed" />
+
+Direct JSX and descriptors may share the same controlled state. Runtime flags (`disabled`, `readOnly`, `loading`, `hidden`) override corresponding descriptor flags when supplied. Pass validation errors, blur handlers, focus refs, and value handlers as live props so they are never serialized. Use the original controls directly for custom callbacks or arbitrary React content.
+
+## Validated JSON
+
+<FieldConfigPreview kind="json" />
+
+```ts
+import { parseFieldDescriptor } from "@/src/features/field-kit/config";
+
+const field = parseFieldDescriptor(JSON.parse(source));
+if (field.name !== "heading" || field.type !== "text") {
+  throw new TypeError("Unsupported field");
+}
+```
+
+The parser accepts known field types and properties, rejects malformed options and duplicate choice IDs, checks supported bounds, and throws a TypeError for an invalid descriptor. The example retains the last valid descriptor if editing produces invalid JSON.
+
+**Transport checks are not business validation or authorization.** A real application must separately allowlist field paths, their types and permitted customization; validate values using its own schema; and keep permission rules on the server. Do not treat a descriptor as a command, function or permission grant.
+
+## Supported value contracts
+
+| Kind | Controlled value |
+| --- | --- |
+| text, textarea, decimal, code | String |
+| number | Number or null |
+| checkbox, switch | Boolean |
+| select, radio, searchable-select, segmented | Option ID or null |
+| checkbox-group, searchable-multiple, toggle-group | Array of option IDs |
+| date-time | String or null |
+| date-range | Object with nullable start and end |
+| quarter | Object with nullable year and quarter |
+| range | Number |
+
+The text and date-time descriptors use `inputType` for their native input variant because `type` already identifies the field kind. Creatable searchable fields allow arbitrary string IDs; explicit choice descriptors infer literal IDs where possible.

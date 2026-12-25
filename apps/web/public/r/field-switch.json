@@ -18,7 +18,8 @@
   "meta": {
     "featureKit": {
       "kit": "field-kit",
-      "layout": "single"
+      "layout": "single",
+      "role": "plugin"
     }
   },
   "type": "registry:block"

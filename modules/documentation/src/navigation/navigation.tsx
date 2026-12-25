@@ -148,7 +148,7 @@ function SpaceSwitcher({
               ? "General guides"
               : space.href === "/kits"
                 ? "Installable capabilities"
-                : "Kit documentation"}
+                : space.description}
           </span>
         </span>
         {selected.href === space.href && (
@@ -172,7 +172,7 @@ function SpaceSwitcher({
       <DropdownMenuContent align="start" className="min-w-52">
         <DropdownMenuGroup>
           <DropdownMenuLabel>General</DropdownMenuLabel>
-          {spaces.filter((space) => space.href === "/docs" || space.href === "/kits").map(option)}
+          {spaces.filter((space) => !space.href.startsWith("/docs/kits/")).map(option)}
         </DropdownMenuGroup>
         {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
           <>

@@ -1,0 +1,47 @@
+---
+title: Quarter
+description: Bind quarter to Form Kit with typed schema validation, native field feedback, and reset.
+icon: CalendarDays
+---
+
+Use the existing [Field Kit quarter](/docs/kits/field-kit/basic-fields/quarter) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+
+## Installation
+
+<RegistryCards names={["form-kit", "field-quarter"]} />
+
+Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+
+## Quarter preview
+
+Bind the local year/quarter object, retain partial input, and validate the complete period.
+
+Submit without a complete quarter, choose a valid year and quarter, then submit. Reset clears both values. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="quarter" />
+
+### Value contract
+
+Editable and submitted `{ year: number | null, quarter: 1 | 2 | 3 | 4 | null }`. The schema independently enforces year range and completion.
+
+```tsx
+const schema = z.object({
+  value: z.object({ year: z.number().nullable(), quarter: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).nullable() }).superRefine(({ year, quarter }, context) => {
+  if (year === null || !Number.isInteger(year) || year < 2020 || year > 2040 || quarter === null) {
+    context.addIssue({ code: "custom", message: "Choose a year from 2020–2040 and a quarter." });
+  }
+}),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Controller behavior
+
+Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+
+Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
+
+Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

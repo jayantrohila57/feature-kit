@@ -3,6 +3,7 @@
 import type { Ref } from "react";
 import { FieldLabel } from "@/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldOption, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -22,6 +23,7 @@ export function RadioField({
   ref,
   ...field
 }: RadioFieldProps) {
+  const localized = useFieldKitLocalization({ locale: field.locale, dir: field.dir });
   const firstEnabled = options.findIndex((option) => !option.disabled);
   return (
     <FieldShell {...field} group>
@@ -58,9 +60,11 @@ export function RadioField({
                 htmlFor={`${control.id}-${index}`}
                 className="flex min-w-0 flex-1 flex-col gap-1"
               >
-                {option.label}
+                {localized.text(option.label)}
                 {option.description ? (
-                  <span className="text-muted-foreground">{option.description}</span>
+                  <span className="text-muted-foreground">
+                    {localized.text(option.description)}
+                  </span>
                 ) : null}
               </FieldLabel>
             </div>

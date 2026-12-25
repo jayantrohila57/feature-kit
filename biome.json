@@ -19,7 +19,8 @@
       "!!**/next-env.d.ts",
       "!!apps/web/public/r",
       "!!modules/registry/src/catalog/catalog.generated.json",
-      "!!apps/web/public/examples"
+      "!!apps/web/public/examples",
+      "!!modules/documentation/src/preview/preview.blocks.source.generated.ts"
     ]
   },
   "formatter": {

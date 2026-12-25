@@ -1,0 +1,65 @@
+---
+title: Searchable selections
+description: Bind searchable selections to Form Kit with typed schema validation, native field feedback, and reset.
+icon: Search
+---
+
+Use the existing [Field Kit searchable selections](/docs/kits/field-kit/basic-fields/searchable-select) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+
+## Installation
+
+<RegistryCards names={["form-kit", "field-searchable-select"]} />
+
+Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+
+## Searchable select preview
+
+Bind the current option ID, not the search query. Validate the ID against the known vocabulary.
+
+Search for a shape, choose one, submit, then clear the selection and validate again. Reset returns null. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="searchable-select" />
+
+### Value contract
+
+Editable option ID or null; search text is internal to the control. The schema is independent of local or remote filtering.
+
+```tsx
+const schema = z.object({
+  value: z.enum(["circle", "square", "triangle"]).nullable().refine((value) => value !== null, "Choose a shape."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Searchable multiple select preview
+
+Bind selected IDs as one array and validate list limits separately from option searching.
+
+Choose all three to show a max-selection error, remove one and submit. Reset restores an empty array. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="searchable-multiple" />
+
+### Value contract
+
+Editable and submitted array of option IDs. Only selected IDs enter form state; query and popup state belong to the shared Field Kit control.
+
+```tsx
+const schema = z.object({
+  value: z.array(z.enum(["circle", "square", "triangle"])).min(1, "Choose at least one shape.").max(2, "Choose no more than two shapes."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Controller behavior
+
+Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+
+Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
+
+Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

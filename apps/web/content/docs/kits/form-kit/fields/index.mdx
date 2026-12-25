@@ -1,0 +1,46 @@
+---
+title: Form fields
+description: Individually installable Field Kit controls composed into Form Kit with typed validation and reset.
+icon: TextCursorInput
+---
+
+These examples bridge the existing Field Kit controls into one Form Kit lifecycle with React Hook Form Controller and Zod. No duplicate form-specific input implementation is installed. Choose an individual field and the Form Kit core, or install all fields in Field Kit.
+
+## Shared field plugins
+
+A plugin is an optional, installable capability that can be reused across kits. Each control below is a Field Kit plugin: install its existing registry item once, then use the same component in a standalone filter, a Form Kit controller or another composition. Form Kit remains independently installable and does not create a second set of field implementations or a separate runtime plugin loader.
+
+Each field page includes a live compact form, validated payload output, reset, a full copyable controller implementation, an agent prompt and the exact installation entries. For a plain independent field without form submission, use its [Field Kit counterpart](/docs/kits/field-kit/basic-fields).
+
+## Available controls
+
+<DocsLinkCards>
+  <DocsLinkCard icon="kit" title="Text" description="Bind a string input, retain the editable text, and trim whitespace before validating the email." href="/docs/kits/form-kit/fields/text" />
+  <DocsLinkCard icon="kit" title="Number" description="Keep the editable number nullable until it is provided, then validate and produce a number." href="/docs/kits/form-kit/fields/number" />
+  <DocsLinkCard icon="kit" title="Textarea" description="Bind a multiline string and enforce length through the schema, independent of the displayed input limit." href="/docs/kits/form-kit/fields/textarea" />
+  <DocsLinkCard icon="kit" title="Checkbox" description="Bind the checked boolean rather than interpreting a native checkbox string." href="/docs/kits/form-kit/fields/checkbox" />
+  <DocsLinkCard icon="kit" title="Switch" description="Bind a boolean preference; off must remain a valid, explicit value." href="/docs/kits/form-kit/fields/switch" />
+  <DocsLinkCard icon="kit" title="Select" description="Validate the selected option ID against a fixed vocabulary, rather than submitting its display label." href="/docs/kits/form-kit/fields/select" />
+  <DocsLinkCard icon="kit" title="Radio group" description="Bind exactly one option ID and preserve its keyboard and screen reader group associations." href="/docs/kits/form-kit/fields/radio" />
+  <DocsLinkCard icon="kit" title="Date and time" description="Keep a native calendar-date string and validate its format. Do not silently convert a local date to a timestamp." href="/docs/kits/form-kit/fields/date-time" />
+  <DocsLinkCard icon="kit" title="Checkbox group" description="Bind an array of option IDs and apply group-level selection rules." href="/docs/kits/form-kit/fields/checkbox-group" />
+  <DocsLinkCard icon="kit" title="Date range" description="Treat both dates as one composite editable value and validate their relationship together." href="/docs/kits/form-kit/fields/date-range" />
+  <DocsLinkCard icon="kit" title="Quarter" description="Bind the local year/quarter object, retain partial input, and validate the complete period." href="/docs/kits/form-kit/fields/quarter" />
+  <DocsLinkCard icon="kit" title="Decimal" description="Preserve the locale-dependent raw string and transform it through the exact-decimal parser at submission." href="/docs/kits/form-kit/fields/decimal" />
+  <DocsLinkCard icon="kit" title="Code" description="Preserve leading zeros and validate code length using a string schema." href="/docs/kits/form-kit/fields/code" />
+  <DocsLinkCard icon="kit" title="Range" description="Bind the numeric range directly and use a schema for domain-specific bounds stricter than the UI bounds." href="/docs/kits/form-kit/fields/range" />
+  <DocsLinkCard icon="kit" title="Searchable selections" description="Bind the current option ID, not the search query. Validate the ID against the known vocabulary." href="/docs/kits/form-kit/fields/searchable-select" />
+  <DocsLinkCard icon="kit" title="Segmented and toggle groups" description="Bind one selected toggle ID, while allowing its empty state until validated." href="/docs/kits/form-kit/fields/toggle-group" />
+</DocsLinkCards>
+
+## Underlying Field Kit plugins
+
+For isolated editing behavior, props and supported states, follow the corresponding Field Kit documentation. These are the same installable registry entries used by Form Kit, not a duplicate catalog.
+
+[Text](/docs/kits/field-kit/basic-fields/text) · [Number](/docs/kits/field-kit/basic-fields/number) · [Textarea](/docs/kits/field-kit/basic-fields/textarea) · [Checkbox](/docs/kits/field-kit/basic-fields/checkbox) · [Switch](/docs/kits/field-kit/basic-fields/switch) · [Select](/docs/kits/field-kit/basic-fields/select) · [Radio group](/docs/kits/field-kit/basic-fields/radio) · [Date and time](/docs/kits/field-kit/basic-fields/date-time) · [Checkbox group](/docs/kits/field-kit/basic-fields/checkbox-group) · [Date range](/docs/kits/field-kit/basic-fields/date-range) · [Quarter](/docs/kits/field-kit/basic-fields/quarter) · [Decimal](/docs/kits/field-kit/basic-fields/decimal) · [Code](/docs/kits/field-kit/basic-fields/code) · [Range](/docs/kits/field-kit/basic-fields/range) · [Searchable selections](/docs/kits/field-kit/basic-fields/searchable-select) · [Segmented and toggle groups](/docs/kits/field-kit/basic-fields/toggle-group)
+
+## Shared integration contract
+
+Every example calls the same Form Kit root and Field Kit control. Controller supplies the editable value and the update handler; field state supplies accessible validation feedback. Use concrete input defaults (including null and [] where the field requires them), and keep the submitted schema separate from transport or persistence.
+
+For enhanced configuration-driven composition, see [Form configuration](/docs/kits/form-kit/configuration). For shared semantic sections and actions, see [Form layout](/docs/kits/form-kit/layout).

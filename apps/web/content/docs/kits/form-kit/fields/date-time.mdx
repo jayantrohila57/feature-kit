@@ -1,0 +1,43 @@
+---
+title: Date and time
+description: Bind date and time to Form Kit with typed schema validation, native field feedback, and reset.
+icon: Calendar
+---
+
+Use the existing [Field Kit date and time](/docs/kits/field-kit/basic-fields/date-time) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+
+## Installation
+
+<RegistryCards names={["form-kit", "field-date-time"]} />
+
+Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+
+## Date and time preview
+
+Keep a native calendar-date string and validate its format. Do not silently convert a local date to a timestamp.
+
+Submit without a date, choose a date in the native control, then review the resulting YYYY-MM-DD string. Reset clears it. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="date-time" />
+
+### Value contract
+
+Editable local string or null. This example uses ISO calendar-date validation. Month, time and datetime-local modes require their own explicit format and timezone policy.
+
+```tsx
+const schema = z.object({
+  value: z.iso.date().nullable().refine((value) => value !== null, "Choose a calendar date."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Controller behavior
+
+Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+
+Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
+
+Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

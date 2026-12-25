@@ -1,6 +1,7 @@
 import type { FormHTMLAttributes, ReactNode } from "react";
 import type { DefaultValues, FieldPath, FieldValues, UseFormReturn } from "react-hook-form";
 import type { z } from "zod";
+import type { FormKitLocalizationOptions } from "./form-kit.localization";
 
 /** The consumer translates transport-specific failures into safe form messages. */
 export type FormKitServerErrors<TInput extends FieldValues> = {
@@ -18,6 +19,7 @@ export type FormKitProps<TInput extends FieldValues, TOutput extends FieldValues
   /** A typed render function makes the form's control directly available. */
   children: ReactNode | ((form: UseFormReturn<TInput, unknown, TOutput>) => ReactNode);
   isPending?: boolean;
+  localization?: FormKitLocalizationOptions | undefined;
   /** Restore the original editable defaults after a successful submission. */
   resetOnSuccess?: boolean;
   mapServerError?: (error: unknown) => FormKitServerErrors<TInput>;

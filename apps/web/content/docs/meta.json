@@ -3,9 +3,12 @@
     "index",
     "installation",
     "ai-agents",
+    "examples",
     "---Extra---",
     "contributing",
     "changelog",
-    "kits"
+    "kits",
+    "components",
+    "blocks"
   ]
 }

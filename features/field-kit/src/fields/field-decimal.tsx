@@ -2,6 +2,7 @@
 
 import type { Ref } from "react";
 import { Input } from "@/components/ui/input";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -86,7 +87,7 @@ export type DecimalFieldProps = FieldBaseProps &
   };
 
 export function DecimalField({
-  locale = "en-US",
+  locale,
   currency,
   placeholder,
   value,
@@ -96,10 +97,12 @@ export function DecimalField({
   label,
   ...field
 }: DecimalFieldProps) {
-  const separator = getDecimalSeparator(locale);
+  const localized = useFieldKitLocalization({ locale, dir: field.dir });
+  const separator = getDecimalSeparator(localized.locale ?? "en-US");
   return (
     <FieldShell
       {...field}
+      locale={localized.locale}
       label={
         currency ? (
           <>
@@ -117,6 +120,7 @@ export function DecimalField({
           name={field.name}
           type="text"
           inputMode="decimal"
+          dir="ltr"
           placeholder={placeholder ?? `0${separator}00`}
           value={value}
           defaultValue={defaultValue}

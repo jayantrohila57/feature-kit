@@ -14,14 +14,20 @@ import { Children, type ComponentProps, cloneElement, isValidElement, type React
 import { CodeViewer } from "../code/index";
 import { InstallPanel } from "../install/index";
 import { DocsPreview } from "../preview/index";
+import { BlockPreview } from "../preview/preview.blocks";
 import { ChoiceCardsPreview } from "../preview/preview.choice-cards";
+import { ComponentPreview } from "../preview/preview.components";
+import { FieldConfigPreview } from "../preview/preview.field-config";
 import { FieldFormPreview } from "../preview/preview.field-form";
 import { BasicFieldPreview, FieldGroupPreview } from "../preview/preview.field-kit";
 import { FormAsyncValidationPreview } from "../preview/preview.form-async-validation";
 import { FormConditionalPreview } from "../preview/preview.form-conditional";
+import { FormConfigPreview } from "../preview/preview.form-config";
 import { FormDependentOptionsPreview } from "../preview/preview.form-dependent-options";
 import { FormEditPreview } from "../preview/preview.form-edit";
+import { FormFieldPreview } from "../preview/preview.form-fields";
 import { FormKitPreview, FormRecoveryPreview } from "../preview/preview.form-kit";
+import { FormLayoutPreview } from "../preview/preview.form-layout";
 import { FormRepeatablePreview } from "../preview/preview.form-repeatable";
 import { FormStepsPreview } from "../preview/preview.form-steps";
 import {
@@ -30,6 +36,7 @@ import {
   RangeFieldPreview,
   TextTransformPreview,
 } from "../preview/preview.input-fields";
+import { FieldLocalizationPreview, FormLocalizationPreview } from "../preview/preview.localization";
 import { PeriodFieldPreview } from "../preview/preview.period-fields";
 import { SelectionFieldPreview } from "../preview/preview.selection-fields";
 import { TextVariantsPreview } from "../preview/preview.text-variants";
@@ -215,6 +222,7 @@ export function getMDXComponents(components?: MDXComponents) {
     TextVariantsPreview,
     FieldGroupPreview,
     FieldFormPreview,
+    FormFieldPreview,
     FormKitPreview,
     FormRecoveryPreview,
     FormConditionalPreview,
@@ -230,6 +238,13 @@ export function getMDXComponents(components?: MDXComponents) {
     RangeFieldPreview,
     TextTransformPreview,
     ChoiceCardsPreview,
+    ComponentPreview,
+    BlockPreview,
+    FieldConfigPreview,
+    FormConfigPreview,
+    FormLayoutPreview,
+    FieldLocalizationPreview,
+    FormLocalizationPreview,
     ...components,
   } satisfies MDXComponents;
 }

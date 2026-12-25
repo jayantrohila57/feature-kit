@@ -1,0 +1,45 @@
+---
+title: Examples
+description: Find the right field, form workflow or installable block for the interaction you need.
+icon: ListChecks
+---
+
+Start from the behavior you need. A field controls one value; a Form Kit workflow explains how fields cooperate; a block is an installable composition of those pieces, with application-owned mutations. Every preview is original and uses mock data or local state, not your business records.
+
+## Complete form workflows
+
+| Scenario | Explore |
+| --- | --- |
+| Create and reset a validated record | [Form Kit introduction](/docs/kits/form-kit) |
+| Submit failures, targeted server messages and recovery | [Production patterns](/docs/kits/form-kit/patterns) |
+| Show, clear or unregister conditional inputs | [Conditional fields](/docs/kits/form-kit/conditional-fields) |
+| Add, remove and validate rows | [Repeatable rows](/docs/kits/form-kit/repeatable-rows) |
+| Dirty state, reload and revision conflict | [Edit an existing record](/docs/kits/form-kit/edit-record) |
+| Async options, stale responses and retry | [Dependent options](/docs/kits/form-kit/dependent-options) |
+| Validate one step, move back and preserve fields | [Multi-step forms](/docs/kits/form-kit/multi-step) |
+| Async cross-field checks | [Asynchronous validation](/docs/kits/form-kit/async-validation) |
+| Combine typed JSON descriptors and direct JSX | [Form configuration](/docs/kits/form-kit/configuration) |
+| Group sections, shell and actions | [Form layout](/docs/kits/form-kit/layout) |
+| Opt-in translation and LTR/RTL | [Form localization](/docs/kits/form-kit/localization) |
+
+## Fields and controls
+
+<DocsLinkCards>
+  <DocsLinkCard title="Form fields" description="Eighteen existing controls across sixteen field families with typed validation, reset and parsed output." href="/docs/kits/form-kit/fields" icon="kit" />
+  <DocsLinkCard title="All basic fields" description="Sixteen field families with isolated controls, states, and accessible value contracts." href="/docs/kits/field-kit/basic-fields" icon="kit" />
+  <DocsLinkCard title="Typed and JSON configuration" description="One shared renderer for existing controls, with runtime shape validation and explicit state ownership." href="/docs/kits/field-kit/configuration" icon="kit" />
+  <DocsLinkCard title="Field integration examples" description="Standalone filters, remote options, dependent values, and controlled Form Kit binding." href="/docs/kits/field-kit/integration" icon="kit" />
+  <DocsLinkCard title="UI components" description="Native shadcn primitives used in the kits and their installation dependencies." href="/docs/components" icon="kit" />
+</DocsLinkCards>
+
+## Installable blocks
+
+<DocsLinkCards>
+  <DocsLinkCard title="Account settings" href="/docs/blocks/account-settings" description="An editable profile with validation, preferences, and reset." icon="kit" />
+  <DocsLinkCard title="Sign in" href="/docs/blocks/sign-in" description="Credential collection with pending state, without implementing authentication." icon="kit" />
+  <DocsLinkCard title="Registration" href="/docs/blocks/sign-up" description="Confirmation validation and a parsed registration payload." icon="kit" />
+  <DocsLinkCard title="Password reset request" href="/docs/blocks/password-reset" description="Email collection with neutral acknowledgement and no account enumeration." icon="kit" />
+  <DocsLinkCard title="Workspace setup" href="/docs/blocks/workspace-setup" description="A workspace editor with stable slug constraints and settings." icon="kit" />
+</DocsLinkCards>
+
+Use the [Import Builder](/import) to plan installations. The [example source index](/examples/index.json) links every live documentation source to its raw Markdown page. Do not install a preview file as though it were a registry entry.

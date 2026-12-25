@@ -8,6 +8,8 @@ description: Compose Feature Kit forms for React or Next.js using schema validat
 
 Read the [Form Kit introduction](https://feature-kits.vercel.app/api/docs/markdown/kits/form-kit), [core concepts](https://feature-kits.vercel.app/api/docs/markdown/kits/form-kit/concepts) and [API reference](https://feature-kits.vercel.app/api/docs/markdown/kits/form-kit/api). Find the closest original example through [llms.txt](https://feature-kits.vercel.app/llms.txt). Read the corresponding [reference example source](https://feature-kits.vercel.app/examples/index.json) when needed. Use the [Feature Kit skill](https://feature-kits.vercel.app/skills/feature-kit/SKILL.md) for installation and the [Field Kit skill](https://feature-kits.vercel.app/skills/field-kit/SKILL.md) when composing independently installed fields.
 
+Use the base Form Kit lifecycle by itself with native or controlled inputs. Install configuration or layout plugins separately only when needed. Compose existing Field Kit control plugins through the Controller instead of adding a second form-specific copy of a control. Respect the registry dependency graph and separate workspace prerequisites when using independent feature packages.
+
 Choose the smallest appropriate form pattern:
 
 - A normal create/edit form: typed Zod input and output, concrete defaults, one Form Kit owner. Do not duplicate React Hook Form state. Edit forms retain dirty values and explicitly accept new server defaults after save or user-approved reload.

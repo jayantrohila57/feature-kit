@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "features/field-kit/src/fields/field-number.tsx",
-      "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { Input } from \"@/components/ui/input\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type NumberFieldProps = FieldBaseProps &\n  FieldValueProps<number | null> & {\n    min?: number;\n    max?: number;\n    step?: number | \"any\";\n    placeholder?: string;\n    ref?: Ref<HTMLInputElement> | undefined;\n  };\n\nexport function NumberField({\n  value,\n  defaultValue,\n  onValueChange,\n  min,\n  max,\n  step = \"any\",\n  placeholder,\n  ref,\n  ...field\n}: NumberFieldProps) {\n  return (\n    <FieldShell {...field}>\n      {(control) => (\n        <Input\n          {...control}\n          ref={ref}\n          name={field.name}\n          type=\"number\"\n          value={value === undefined ? undefined : (value ?? \"\")}\n          defaultValue={defaultValue === undefined ? undefined : (defaultValue ?? \"\")}\n          min={min}\n          max={max}\n          step={step}\n          placeholder={placeholder}\n          onChange={(event) => {\n            const numeric = event.currentTarget.valueAsNumber;\n            onValueChange?.(Number.isFinite(numeric) ? numeric : null);\n          }}\n          onBlur={field.onBlur}\n          required={field.required}\n          readOnly={field.readOnly}\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
+      "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { Input } from \"@/components/ui/input\";\nimport { useFieldKitLocalization } from \"../field.localization\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type NumberFieldProps = FieldBaseProps &\n  FieldValueProps<number | null> & {\n    min?: number;\n    max?: number;\n    step?: number | \"any\";\n    placeholder?: string;\n    ref?: Ref<HTMLInputElement> | undefined;\n  };\n\nexport function NumberField({\n  value,\n  defaultValue,\n  onValueChange,\n  min,\n  max,\n  step = \"any\",\n  placeholder,\n  ref,\n  ...field\n}: NumberFieldProps) {\n  const localized = useFieldKitLocalization();\n  return (\n    <FieldShell {...field}>\n      {(control) => (\n        <Input\n          {...control}\n          ref={ref}\n          name={field.name}\n          type=\"number\"\n          value={value === undefined ? undefined : (value ?? \"\")}\n          defaultValue={defaultValue === undefined ? undefined : (defaultValue ?? \"\")}\n          min={min}\n          max={max}\n          step={step}\n          placeholder={localized.text(placeholder)}\n          onChange={(event) => {\n            const numeric = event.currentTarget.valueAsNumber;\n            onValueChange?.(Number.isFinite(numeric) ? numeric : null);\n          }}\n          onBlur={field.onBlur}\n          required={field.required}\n          readOnly={field.readOnly}\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
       "type": "registry:component",
       "target": "~/src/fields/field-number.tsx"
     }
@@ -18,7 +18,8 @@
   "meta": {
     "featureKit": {
       "kit": "field-kit",
-      "layout": "monorepo"
+      "layout": "monorepo",
+      "role": "plugin"
     }
   },
   "type": "registry:block"

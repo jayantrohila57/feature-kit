@@ -30,6 +30,7 @@ export function getExampleAgentPrompt({
     `Register or merge the namespace ${registryNamespace} with ${registryUrlTemplate}. Use the native shadcn CLI for the detected package manager.`,
     `Single app: run the CLI from the app root and install ${names.map((name) => `${registryNamespace}/${name}`).join(", ")}.`,
     `Monorepo: use the corresponding workspace entries (${names.map((name) => `${registryNamespace}/${name}-workspace`).join(", ")}) in their own kit workspace(s). Keep different full kits in separate workspaces, with package-qualified aliases, source exports, app dependencies and Tailwind scanning.`,
+    "For configuration adapters and blocks that depend on other kit workspaces, install separate prerequisite kits first and expose their public exports. Inspect every registry item metadata and documentation; do not duplicate their files.",
     "Run shadcn info first and add with --dry-run from the intended target. Review the registry targets and dependencies, then apply without --overwrite. Adapt the imports to the installed entry points; partial installs do not include the full kit barrel.",
     "",
     "Reproduce the example behavior, not its demo data. Keep real application logic, data fetching and authorization in the surrounding app. Use the existing design tokens and copy no unrelated demo infrastructure.",

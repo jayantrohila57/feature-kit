@@ -1,0 +1,76 @@
+---
+title: Localization
+description: Optional translated field defaults, stable values, locale-aware hints and right-to-left layouts.
+icon: Languages
+---
+
+Field Kit works with plain labels and English defaults without a translation dependency. A caller can opt into localization at any scope using FieldKitProvider, or the localization prop on FieldKit. Explicit locale and dir on an individual field override its enclosing Field Kit configuration.
+
+## Interactive language and direction
+
+<FieldLocalizationPreview />
+
+The example changes language and direction independently. Existing form values, option identifiers and decimal drafts are preserved. The plain caller-supplied label remains unchanged. Built-in dropdown, clear, search, and date labels update through the injected translator.
+
+## Provider and translator
+
+```tsx
+"use client";
+
+import { FieldKitProvider, FieldKit, SelectField } from "@/src/features/field-kit";
+
+const messages: Record<string, string> = {
+  "field.select.placeholder": "اختر…",
+  "field.select.empty": "لا توجد خيارات.",
+};
+
+export function Example() {
+  return (
+    <FieldKitProvider
+      locale="ar-EG"
+      dir="rtl"
+      translate={(key) => messages[key]}
+    >
+      <FieldKit>
+        <SelectField label="الخيار" options={[]} />
+      </FieldKit>
+    </FieldKitProvider>
+  );
+}
+```
+
+The optional translator receives (key, fallback, values). Return undefined to use the English fallback. Dynamic messages contain named placeholders such as `{label}`; an adapter can return the translated template and the kit interpolates provided values. The translator can adapt any application i18n library or a plain object.
+
+For application labels, descriptions, errors, placeholders, and option names, supply already localized React nodes or strings. The optional useFieldKitLocalization hook provides t(key, fallback, values) for applications that choose to resolve their own text through the same adapter.
+
+## Built-in message keys
+
+| Keys | What they describe |
+| --- | --- |
+| field.select.placeholder, field.select.empty | Standard dropdown prompt and empty state. |
+| field.searchable.placeholder, field.searchable.multiPlaceholder | Search and multiple-selection prompts. |
+| field.searchable.empty, field.searchable.noResults, field.searchable.noSelection | Empty results and selection status. |
+| field.searchable.create, field.searchable.newChoice | Creatable option, including the label placeholder. |
+| field.searchable.clear, field.searchable.clearAll, field.searchable.remove | Clear and remove affordances. |
+| field.group.required | Required choice-group instruction. |
+| field.dateRange.start, field.dateRange.end | Date range input labels. |
+| field.quarter.year, field.quarter.label, field.quarter.option | Calendar year, quarter, and localized quarter option. |
+| field.loading | Loading status text. |
+
+The fieldKitMessages export is the source of truth for available built-in keys and their English fallbacks. For a missing translation the fallback is intentional.
+
+## Direction and locale boundaries
+
+- Set HTML dir and lang at the application boundary when the entire application shares a language. Fields detect surrounding HTML direction when no explicit override is configured. An explicit provider direction also configures Base UI keyboard behavior; select and combobox popup content receives dir and lang because portals live outside the local DOM subtree.
+- Use explicit locale and dir during server rendering when possible, rather than guessing a locale from the browser after hydration.
+- Native date and numeric controls use browser/platform presentation; their editable value format remains unchanged. DecimalField preserves ASCII digits and uses the configured locale separator. CodeField preserves ASCII digits and keeps its text left-to-right even when the surrounding layout is RTL.
+- Quarter month labels and range value labels use Intl formatting. A caller can override range formatting. Changing locale does not mutate stored identifiers or accepted dates; locale changes affecting raw decimal drafts need an explicit business policy.
+- Caller-owned validation (including schema validation and remote option failures) is not automatically translated. Build or adapt the schema at the application boundary.
+
+Field Kit does not provide language files, an i18n runtime, locale persistence, or translation services.
+
+## Global documentation preview settings
+
+The documentation toolbar saves its translation, example language and independent direction preferences in this browser. They apply to live previews as you navigate between controls, workflows and blocks. English remains the fallback for demo strings without a supplied translation. The installed kits do not persist these settings.
+
+An optional `translateCopy` callback can translate caller-provided string copy when the application explicitly chooses that mode. If omitted, literal labels, descriptions and errors remain unchanged. The provider never translates stored values, identifiers or credentials.

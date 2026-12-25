@@ -1,14 +1,28 @@
 ---
-title: Introduction
+title: Field Kit
 description: Independently installable field behavior for small editors, filters and larger forms.
 icon: BookOpen
 ---
 
 Field Kit adds reusable behavior to the shadcn controls already in your project. It is not a form or styling framework.
 
+## Find the right documentation
+
+<DocsLinkCards>
+  <DocsLinkCard icon="kit" title="Field plugins" description="Browse 16 field families and their 18 controls: previews, props, value contracts and individual installation." href="/docs/kits/field-kit/basic-fields" />
+  <DocsLinkCard icon="kit" title="Core concepts" description="Learn value ownership, shared field states and accessibility." href="/docs/kits/field-kit/concepts" />
+  <DocsLinkCard icon="kit" title="Typed configuration" description="Render installed controls from typed or validated JSON descriptors." href="/docs/kits/field-kit/configuration" />
+  <DocsLinkCard icon="kit" title="Localization" description="Translate shared labels and support left-to-right and right-to-left layouts." href="/docs/kits/field-kit/localization" />
+  <DocsLinkCard icon="kit" title="Integration examples" description="Standalone filters, remote options and controller binding." href="/docs/kits/field-kit/integration" />
+  <DocsLinkCard icon="kit" title="Form fields" description="Compose the same controls with validation, submission and reset." href="/docs/kits/form-kit/fields" />
+  <DocsLinkCard icon="kit" title="Blocks" description="Install complete reusable compositions that combine fields and forms." href="/docs/blocks" />
+</DocsLinkCards>
+
+[Browse all examples](/docs/examples) · [Installation guide](/docs/installation)
+
 ## Installation
 
-Install the full kit or pick individual fields from the [Import Builder](/import). Both project layouts use the same source.
+Install the full kit or pick individual field plugins from the [Import Builder](/import). Both project layouts use the same source.
 
 <RegistryCards names={["field-kit", "field-kit-core"]} />
 
@@ -26,21 +40,12 @@ Use each field alone or [compose it with Form Kit](/docs/kits/form-kit). See [ba
 
 | Need | Install |
 | --- | --- |
-| One input or setting | The individual field entry. |
+| One input or setting | The individual field plugin. |
 | Shared shell and a small typed filter group | Field Kit core. |
 | A reusable library of basic controls | Full Field Kit. |
 | Schema validation and submit lifecycle | Form Kit separately, with any selected fields. |
 
-The registry automatically includes declared dependencies. Inspect the proposed targets with the dry-run command before installing, especially in a monorepo.
-
-## What is included
-
-<DocsLinkCards>
-  <DocsLinkCard icon="kit" title="Core concepts" description="Shared props, value ownership, accessible state and boundaries." href="/docs/kits/field-kit/concepts" />
-  <DocsLinkCard icon="kit" title="Integration patterns" description="Remote options, filter groups and typed form controllers." href="/docs/kits/field-kit/integration" />
-  <DocsLinkCard icon="kit" title="Basic fields" description="Sixteen individually installable controls with examples and API references." href="/docs/kits/field-kit/basic-fields" />
-  <DocsLinkCard icon="kit" title="Form Kit" description="Add schema validation and a submission lifecycle to these controls." href="/docs/kits/form-kit" />
-</DocsLinkCards>
+The shared core provides foundation behavior. Field plugins are independently installable and reusable across kits. The full kit bundles its actual dependency graph; optional configuration is installed separately. The registry automatically includes declared dependencies. Inspect the proposed targets with the dry-run command before installing, especially in a monorepo.
 
 ## Design principles
 

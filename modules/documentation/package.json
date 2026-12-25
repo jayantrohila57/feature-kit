@@ -21,7 +21,8 @@
     "@modules/registry": "workspace:*",
     "@features/field-kit": "workspace:*",
     "@features/form-kit": "workspace:*",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "@features/blocks": "workspace:*"
   },
   "devDependencies": {
     "typescript": "catalog:",
@@ -36,6 +37,7 @@
     "./server": "./src/server/index.ts",
     "./search/client": "./src/search/client/index.ts",
     "./kit": "./src/kit/index.ts",
-    "./install": "./src/install/install.page.tsx"
+    "./install": "./src/install/install.page.tsx",
+    "./blocks": "./src/blocks/blocks.page.tsx"
   }
 }

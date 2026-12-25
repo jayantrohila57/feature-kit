@@ -1,0 +1,55 @@
+---
+title: Sign in
+description: Email and password credentials with validation and pending state.
+icon: Blocks
+---
+
+A sign-in form that collects credentials and delegates authentication to your application. It never creates a session by itself.
+
+## Preview
+
+The local preview only reports submission success after validation. It never calls a service, creates an account, or stores credentials.
+
+<BlockPreview kind="sign-in" />
+
+## Install
+
+Choose your workspace layout. Register the namespace first using the [Installation guide](/docs/installation).
+
+<RegistryCards names={["block-sign-in"]} />
+
+For a single application, the registry entry includes the required fields and Form Kit. The installed block is exported from `src/features/blocks/block-sign-in.tsx`.
+
+For a monorepo, first install and configure the Field Kit and Form Kit workspaces, declare them as workspace dependencies in the blocks workspace, then install the workspace block into that workspace. That variant includes only the new block and its import adapters; it does not duplicate shared kits. The block source lives at `src/block-sign-in.tsx`. Adjust adapter package names to your repository's conventions. For pnpm workspaces named `@features/field-kit` and `@features/form-kit`, run `pnpm --filter <your-blocks-package> add @features/field-kit@workspace:* @features/form-kit@workspace:*` before building.
+
+## Integrate
+
+```tsx
+<SignInBlock
+  onSubmit={async (values) => {
+    // Replace with a trusted application handler.
+    await save(values);
+  }}
+/>
+```
+
+The `onSubmit` callback receives validated output. It can return a promise. Add `mapServerError` to turn backend validation failures into field or form errors; do not expose raw internal server errors to users.
+
+Client-side validation is a convenience, not authentication. Enforce all password, rate-limit, verification, authorization and session rules server-side. Never log raw credentials.
+
+## API and behavior
+
+| Prop | Type / meaning |
+| --- | --- |
+| onSubmit | Receives validated output (email: string, password: string, remember: boolean); optionally returns a Promise. |
+| isPending | Optional boolean controlled by the application, defaults to false. |
+| mapServerError | Optional mapping from unknown errors to safe field or form messages. |
+| Additional props | Optional forgotPasswordHref navigation URL. |
+
+SignInBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation.
+
+## Edge cases
+
+Use synthetic credentials in the preview. Test empty password, invalid email, a server rejection mapped to a neutral form error, and repeated clicks while pending. Session storage and remember-me lifetime depend on your backend.
+
+Next: [Form Kit error handling](/docs/kits/form-kit/patterns) and [all examples](/docs/examples).
