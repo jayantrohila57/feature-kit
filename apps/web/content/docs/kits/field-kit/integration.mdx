@@ -34,6 +34,14 @@ export function ProjectFilters() {
 
 For shareable filters, parse URL parameters in the owner and pass controlled values. Debounce expensive network searches there, not inside TextField. When the filter changes, reset pagination if required. Keep browser history behavior predictable.
 
+## Choice presentation
+
+The same value and state contract works with compact controls or visually grouped choices. Radio and checkbox groups offer an optional card appearance; individual checkbox and switch controls can be styled through their existing className. No second field implementation is needed.
+
+<ChoiceCardsPreview />
+
+Use cards for small choices that benefit from a title and description. Keep ordinary compact rows for dense forms. Do not change the keyboard interaction or value contract when presentation changes.
+
 ## Remote options
 
 SelectField accepts already-resolved options. It intentionally performs no data fetching. Keep the selected ID separate from the display label. For changing options, decide whether to preserve or clear an ID that is no longer selectable.
@@ -91,6 +99,16 @@ Field Kit controls use value/onValueChange rather than native change events. For
 ```
 
 Use boolean schema defaults for checkbox and switch; string or nullable string defaults for choices; number or null for NumberField. Validation transforms belong to the schema, not to the field. Do not register the same input through both register and Controller.
+
+## Compose date and multiple-choice fields
+
+The form controller can own a nullable local date and a string-array selection without any extra field adapter. The schema requires a valid date and at least one allowed channel. Try submitting with both empty, then select a date and one or both channels.
+
+<FieldFormPreview />
+
+The preview returns the literal calendar date, not a UTC timestamp. The application can add a timezone or convert it to an instant if the business rule requires that. The selection is an array of stable identifiers, including when it is empty.
+
+<RegistryCards names={["field-date-time", "field-checkbox-group", "form-kit"]} />
 
 ## Conditional sections and recovery
 

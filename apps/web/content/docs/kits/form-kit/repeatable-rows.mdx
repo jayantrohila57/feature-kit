@@ -1,0 +1,47 @@
+---
+title: Repeatable rows
+description: Add and remove typed rows with useFieldArray, stable keys, duplicate checks and list limits.
+icon: ListPlus
+---
+
+Many business forms need editable collections: invitation lists, invoice line items, contacts, or project members. Form Kit exposes React Hook Form's useFieldArray for these cases.
+
+## Member invitations
+
+Add up to five members. Try an empty email, a duplicate, removing a row, or resetting the entire collection. The preview validates and shows the parsed payload after a short local delay; no invitation is sent.
+
+<RegistryCards names={["form-kit", "field-text"]} />
+
+<FormRepeatablePreview />
+
+## Model the collection
+
+Store an array of objects, not parallel arrays of unrelated controls. Define list bounds as well as constraints on each row.
+
+```tsx
+const schema = z.object({
+  members: z.array(z.object({ email: z.email() })).min(1).max(5),
+});
+type Input = z.input<typeof schema>;
+```
+
+The full example also performs a case-insensitive duplicate check and attaches each duplicate issue to its specific email path.
+
+## Keep row identity stable
+
+| Concern | Pattern |
+| --- | --- |
+| React identity | Use field.id returned by useFieldArray as each React key. |
+| Form path | Use the current index, for example members.0.email. |
+| Add | Append a complete editable row with concrete defaults. |
+| Remove | Remove by current index and keep at least one required row. |
+| Pending | Disable add, remove and field editing while submitting. |
+| Reset | Restore the form's original collection through FormKit.Reset. |
+
+Avoid using a rendered input value as a React key or keeping array values in another state store. For reordering, use the field array's move or swap methods rather than mutating its fields snapshot.
+
+## Production considerations
+
+The client-side cap helps the user avoid invalid input, but the schema and server still enforce row count, duplicate checks, authorization and item limits. For persisted records, keep business record IDs separate from React Hook Form's temporary field IDs. Validate each row on the server and map failures back to known field paths when appropriate.
+
+Next: [edit an existing record](/docs/kits/form-kit/edit-record) to keep user edits safe during refresh and save.

@@ -1,0 +1,85 @@
+---
+title: Quarter
+description: Choose a calendar year and a quarter together, preserving partial editable values.
+icon: CalendarDays
+---
+
+Use a quarter field when the selected period is one of the four calendar quarters of a year. The year and quarter are separately editable and reported as a single typed object.
+
+## Preview
+
+<PeriodFieldPreview kind="quarter" />
+
+## Installation
+
+<RegistryCards names={["field-quarter"]} />
+
+Install the component along with its shared Field Kit core and the local shadcn Input and Radio Group.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import {
+  QuarterField,
+  type QuarterValue,
+} from "@/src/features/field-kit/fields/field-quarter";
+
+export function QuarterExample() {
+  const [period, setPeriod] = useState<QuarterValue>({
+    year: null,
+    quarter: null,
+  });
+  return (
+    <QuarterField
+      label="Calendar quarter"
+      name="period"
+      minYear={2020}
+      maxYear={2040}
+      value={period}
+      onValueChange={setPeriod}
+      required
+    />
+  );
+}
+```
+
+## API reference
+
+```ts
+type Quarter = 1 | 2 | 3 | 4;
+type QuarterValue = {
+  year: number | null;
+  quarter: Quarter | null;
+};
+```
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| value | QuarterValue | Uncontrolled | Current editable year and quarter. |
+| defaultValue | QuarterValue | Both null | Initial uncontrolled year and quarter. |
+| onValueChange | (value: QuarterValue) => void | None | Reports a pair when either value changes. |
+| minYear | number | 1 | Native minimum year constraint. |
+| maxYear | number | 9999 | Native maximum year constraint. |
+| ref | Ref of HTMLInputElement | None | Error recovery focuses the year input. |
+
+The [shared field contract](/docs/kits/field-kit/concepts#shared-field-contract) applies. Required means both the year and the quarter are required. Disabled or read-only applies to both controls, and blur is reported when focus leaves the group.
+
+## Calendar conventions
+
+| Quarter | Months |
+| --- | --- |
+| Q1 | January–March |
+| Q2 | April–June |
+| Q3 | July–September |
+| Q4 | October–December |
+
+The field uses calendar quarters, not fiscal years. Changing the year never changes the chosen quarter. It emits a partial value until both choices have been made, and the year input emits null when cleared. The native year constraints are not automatic business validation; validate integer years, bounds and the allowed quarter values in your schema.
+
+To clear both selections, assign an empty controlled object or remount an uncontrolled field. A selected radio is not toggleable, as in native radio behavior.
+
+When name is supplied the controls are named period.year and period.quarter (replace period with your name). Native FormData values are strings, while controlled state uses numbers.
+
+Use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit) for schema-controlled submission. Fiscal-quarter conversion and timezone-dependent period boundaries belong to the consuming application, rather than this generic field.

@@ -1,0 +1,43 @@
+---
+title: Multi-step forms
+description: Validate the active step, move backward without losing edits and validate the complete payload on Finish.
+icon: ListChecks
+---
+
+Form Kit is a form owner, not a predefined wizard. Compose the step navigation as application state while keeping one React Hook Form instance and schema.
+
+## Display preferences
+
+Enter a label, select a display density and decide whether to show hints. Next validates the current step; Back retains earlier input. Finish validates and displays the complete payload locally. Try Next with a missing label or density, or return from the final step to inspect earlier values.
+
+<RegistryCards names={["form-kit", "field-text", "field-radio", "field-checkbox"]} />
+
+<FormStepsPreview />
+
+## Validate by step
+
+Keep a typed list of fields for each step. The navigation does not invent a second validation schema.
+
+```tsx
+const steps = [
+  { title: "Label", fields: ["label"] },
+  { title: "Display", fields: ["density"] },
+  { title: "Preferences", fields: ["hints"] },
+] satisfies { title: string; fields: FieldPath<Input>[] }[];
+
+if (await trigger(active.fields, { shouldFocus: true })) {
+  setStep(step + 1);
+}
+```
+
+Next is a button, not a final form submission. The example prevents an implicit native submit on intermediate steps. Back does not validate the step or reset its values.
+
+## Preserve values deliberately
+
+By default, React Hook Form preserves registered values when fields unmount. This supports ordinary back navigation. Unlike [conditional fields](/docs/kits/form-kit/conditional-fields), the fields in this wizard are still part of the final payload, so they do not use shouldUnregister.
+
+Keep the form root mounted for all steps. Do not use a separate form instance per step unless each step owns an independent mutation.
+
+Finish runs the complete schema before invoking onSubmit. If your final schema can invalidate an earlier step after a later edit, route the user back to the first invalid step and focus that field after it mounts. The sample has independent step rules, so valid earlier steps remain valid.
+
+Next: [asynchronous validation](/docs/kits/form-kit/async-validation).

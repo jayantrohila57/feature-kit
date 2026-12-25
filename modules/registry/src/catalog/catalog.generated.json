@@ -198,9 +198,217 @@
       "type": "registry:block"
     },
     {
+      "name": "field-date-time",
+      "title": "Date and time field",
+      "description": "Native date, time, local date-time and month values without timezone conversion.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-date-time.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-date-time.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-checkbox-group",
+      "title": "Checkbox group field",
+      "description": "Multiple choices with accessible labels and array state.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-checkbox-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-checkbox-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-date-range",
+      "title": "Date range field",
+      "description": "Editable local calendar interval with independent nullable endpoints.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-date-range.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-date-range.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-quarter",
+      "title": "Quarter field",
+      "description": "Select a calendar year and quarter with typed value and clear semantics.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-quarter.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-quarter.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-decimal",
+      "title": "Decimal field",
+      "description": "Exact decimal draft strings, locale-aware parsing and optional currency labels.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-decimal.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-decimal.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-code",
+      "title": "Code field",
+      "description": "Accessible single-input code entry preserving leading zeros.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-code.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-code.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-range",
+      "title": "Range field",
+      "description": "Bounded accessible numeric slider with integer steps and formatted values.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-range.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-range.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-searchable-select",
+      "title": "Searchable selection fields",
+      "description": "Searchable single and multiple choices, grouping, rich labels, creation and clear states.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "combobox",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-searchable-select.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-searchable-select.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-toggle-group",
+      "title": "Segmented and toggle group fields",
+      "description": "Visible single or multiple option toggles with keyboard interaction.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-toggle-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-toggle-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
       "name": "field-kit",
       "title": "Field Kit",
-      "description": "All basic fields and shared field utilities.",
+      "description": "Complete collection of core, native, period, formatted and selection fields.",
       "registryDependencies": [
         "@feature-kit/field-text",
         "@feature-kit/field-number",
@@ -208,7 +416,16 @@
         "@feature-kit/field-checkbox",
         "@feature-kit/field-switch",
         "@feature-kit/field-select",
-        "@feature-kit/field-radio"
+        "@feature-kit/field-radio",
+        "@feature-kit/field-date-time",
+        "@feature-kit/field-checkbox-group",
+        "@feature-kit/field-date-range",
+        "@feature-kit/field-quarter",
+        "@feature-kit/field-decimal",
+        "@feature-kit/field-code",
+        "@feature-kit/field-range",
+        "@feature-kit/field-searchable-select",
+        "@feature-kit/field-toggle-group"
       ],
       "files": [
         {
@@ -420,9 +637,217 @@
       "type": "registry:block"
     },
     {
+      "name": "field-date-time-workspace",
+      "title": "Date and time field",
+      "description": "Native date, time, local date-time and month values without timezone conversion.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-date-time.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-date-time.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-checkbox-group-workspace",
+      "title": "Checkbox group field",
+      "description": "Multiple choices with accessible labels and array state.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-checkbox-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-checkbox-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-date-range-workspace",
+      "title": "Date range field",
+      "description": "Editable local calendar interval with independent nullable endpoints.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-date-range.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-date-range.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-quarter-workspace",
+      "title": "Quarter field",
+      "description": "Select a calendar year and quarter with typed value and clear semantics.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-quarter.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-quarter.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-decimal-workspace",
+      "title": "Decimal field",
+      "description": "Exact decimal draft strings, locale-aware parsing and optional currency labels.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-decimal.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-decimal.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-code-workspace",
+      "title": "Code field",
+      "description": "Accessible single-input code entry preserving leading zeros.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-code.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-code.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-range-workspace",
+      "title": "Range field",
+      "description": "Bounded accessible numeric slider with integer steps and formatted values.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-range.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-range.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-searchable-select-workspace",
+      "title": "Searchable selection fields",
+      "description": "Searchable single and multiple choices, grouping, rich labels, creation and clear states.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "combobox",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-searchable-select.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-searchable-select.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-toggle-group-workspace",
+      "title": "Segmented and toggle group fields",
+      "description": "Visible single or multiple option toggles with keyboard interaction.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-toggle-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-toggle-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
       "name": "field-kit-workspace",
       "title": "Field Kit",
-      "description": "All basic fields and shared field utilities.",
+      "description": "Complete collection of core, native, period, formatted and selection fields.",
       "registryDependencies": [
         "@feature-kit/field-text-workspace",
         "@feature-kit/field-number-workspace",
@@ -430,7 +855,16 @@
         "@feature-kit/field-checkbox-workspace",
         "@feature-kit/field-switch-workspace",
         "@feature-kit/field-select-workspace",
-        "@feature-kit/field-radio-workspace"
+        "@feature-kit/field-radio-workspace",
+        "@feature-kit/field-date-time-workspace",
+        "@feature-kit/field-checkbox-group-workspace",
+        "@feature-kit/field-date-range-workspace",
+        "@feature-kit/field-quarter-workspace",
+        "@feature-kit/field-decimal-workspace",
+        "@feature-kit/field-code-workspace",
+        "@feature-kit/field-range-workspace",
+        "@feature-kit/field-searchable-select-workspace",
+        "@feature-kit/field-toggle-group-workspace"
       ],
       "files": [
         {

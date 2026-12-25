@@ -1,0 +1,67 @@
+---
+title: Range slider
+description: Native keyboard and pointer slider with safe-integer bounds and steps, plus a readable formatted value.
+icon: SlidersHorizontal
+---
+
+Use RangeField for a bounded, single numeric preference such as an intensity, percentage or level. It uses a native range control, with no extra slider dependency or custom keyboard handling.
+
+## Preview
+
+<RangeFieldPreview />
+
+## Installation
+
+<RegistryCards names={["field-range"]} />
+
+Install the range slider alone or through the full kit. It depends on only the Field Kit core.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { RangeField } from "@/src/features/field-kit/fields/field-range";
+
+export function Example() {
+  const [intensity, setIntensity] = useState(35);
+
+  return (
+    <RangeField
+      label="Intensity"
+      min={0}
+      max={100}
+      step={5}
+      value={intensity}
+      onValueChange={setIntensity}
+      formatValue={(value) => `${value}%`}
+    />
+  );
+}
+```
+
+## API reference
+
+The editable value is a safe integer. The common [field contract](/docs/kits/field-kit/concepts#shared-field-contract) applies except for required, because the native range always has a value.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| min | Safe integer | 0 | Lower bound. |
+| max | Safe integer | 100 | Upper bound, strictly greater than min. |
+| step | Positive safe integer | 1 | Step size, no greater than max minus min. |
+| value | number | Uncontrolled | Controlled tick value. |
+| defaultValue | number | min | Initial uncontrolled tick. |
+| onValueChange | (value: number) => void | None | Reports the new bounded tick. |
+| formatValue | (value: number) => string | Numeric string | Visual value and accessible value text. |
+| ref | Ref of HTMLInputElement | None | Native slider for focus recovery. |
+
+## Behavior and boundaries
+
+The input always displays a bounded tick, measured from the minimum. Off-grid or out-of-range values are normalized for display without reporting a change until the user edits. When the maximum is not aligned to the step, the last valid tick is the greatest step-aligned value not greater than the maximum. Invalid bounds or non-integer steps raise a configuration error. A read-only slider is disabled because native ranges have no editable read-only mode; its value is preserved by a hidden input when a native form name is provided and the field is not otherwise disabled.
+
+Choose controlled state when form resets, new defaults or dynamic bounds need to update the authoritative value. A native range is not a nullable number, interval picker, dual-thumb slider, or exact financial decimal control. For fractional ticks, model an integer scale (for example tenths) and format the displayed value, or use [DecimalField](/docs/kits/field-kit/basic-fields/decimal) for exact text-based decimal entry.
+
+## Edge cases
+
+Check the minimum and maximum, step alignment, keyboard operation, controlled value changes, disabled/read-only and loading states. Normalize and validate values in the consuming form schema; UI bounds alone are not server-side validation.

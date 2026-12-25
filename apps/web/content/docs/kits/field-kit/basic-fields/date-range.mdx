@@ -1,0 +1,84 @@
+---
+title: Date range
+description: Edit two independent calendar dates as one nullable-endpoint interval, without timezone conversion.
+icon: CalendarRange
+---
+
+A date range is a pair of editable calendar dates. Use it when start and end belong to the same interval, while allowing the user to choose their own order of entry.
+
+## Preview
+
+<PeriodFieldPreview kind="date-range" />
+
+## Installation
+
+<RegistryCards names={["field-date-range"]} />
+
+Install this field with its shared core and local shadcn Input. No calendar overlay or timezone package is needed.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import {
+  DateRangeField,
+  type DateRangeValue,
+} from "@/src/features/field-kit/fields/field-date-range";
+
+export function DateRangeExample() {
+  const [range, setRange] = useState<DateRangeValue>({ start: null, end: null });
+  return (
+    <DateRangeField
+      name="interval"
+      label="Date interval"
+      startLabel="From"
+      endLabel="Through"
+      min="2026-01-01"
+      max="2026-12-31"
+      value={range}
+      onValueChange={setRange}
+      required
+    />
+  );
+}
+```
+
+## API reference
+
+The editable value has the shape shown below. Use defaultValue rather than value to provide an uncontrolled initial interval.
+
+```ts
+type DateRangeValue = {
+  start: string | null;
+  end: string | null;
+};
+```
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| value | DateRangeValue | Uncontrolled | Current calendar endpoints. |
+| defaultValue | DateRangeValue | Both endpoints null | Initial uncontrolled selection. |
+| onValueChange | (value: DateRangeValue) => void | None | Reports a complete pair on any endpoint edit. |
+| startLabel | string | Start date | Visible first endpoint label. |
+| endLabel | string | End date | Visible second endpoint label. |
+| min | string | None | Native minimum for both inputs. |
+| max | string | None | Native maximum for both inputs. |
+| ref | Ref of HTMLInputElement | None | Focuses the start date. |
+
+The [shared field contract](/docs/kits/field-kit/concepts#shared-field-contract) applies. Blur is reported when focus leaves the group. Required applies to both dates, while errors and descriptions are shared by both controls.
+
+## Validation and native submission
+
+- A missing endpoint remains null; it is not inferred from the other endpoint.
+- Values are calendar-date strings, not JavaScript Date objects or UTC instants.
+- The field deliberately does not force an ordering or adjust the other endpoint. It emits the draft pair so the owner can decide whether equal dates, partial intervals, or reversed dates are allowed.
+- Native min and max constrain browser validity. Validate date format, chronological order, and application-specific interval bounds in the application schema and on the trusted server.
+- When name is supplied, the two native inputs have names joined by dots, for example interval.start and interval.end. Native FormData values are strings; Form Kit instead receives the typed object through onValueChange.
+
+<DocsCallout variant="note" title="Calendar dates and interval membership">
+  Inclusive or exclusive endpoints, timezone-aware instants and working-day calculations are application decisions. The component only represents the editable endpoints.
+</DocsCallout>
+
+For strict fixed-width YYYY-MM-DD values, comparing the strings is sufficient after confirming both are valid calendar dates. For other calendar conventions, parse with an explicit calendar strategy instead. Use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit) for schema-controlled submission.

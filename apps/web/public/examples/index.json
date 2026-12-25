@@ -1,0 +1,155 @@
+{
+  "description": "Original interactive reference examples. These files are documentation source, not installable registry entries. Read associated Markdown and use the published registry to install controls. Adapt repo-local imports and replace mock data with your application logic.",
+  "items": [
+    {
+      "components": [
+        "ChoiceCardsPreview"
+      ],
+      "source": "/examples/choice-cards.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/integration"
+      ]
+    },
+    {
+      "components": [
+        "FieldFormPreview"
+      ],
+      "source": "/examples/field-form.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/integration"
+      ]
+    },
+    {
+      "components": [
+        "BasicFieldPreview",
+        "FieldGroupPreview"
+      ],
+      "source": "/examples/field-kit.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit",
+        "/api/docs/markdown/kits/field-kit/basic-fields/checkbox",
+        "/api/docs/markdown/kits/field-kit/basic-fields/checkbox-group",
+        "/api/docs/markdown/kits/field-kit/basic-fields/date-time",
+        "/api/docs/markdown/kits/field-kit/basic-fields/number",
+        "/api/docs/markdown/kits/field-kit/basic-fields/radio",
+        "/api/docs/markdown/kits/field-kit/basic-fields/select",
+        "/api/docs/markdown/kits/field-kit/basic-fields/switch",
+        "/api/docs/markdown/kits/field-kit/basic-fields/text",
+        "/api/docs/markdown/kits/field-kit/basic-fields/textarea"
+      ]
+    },
+    {
+      "components": [
+        "FormAsyncValidationPreview"
+      ],
+      "source": "/examples/form-async-validation.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/async-validation"
+      ]
+    },
+    {
+      "components": [
+        "FormConditionalPreview"
+      ],
+      "source": "/examples/form-conditional.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/conditional-fields"
+      ]
+    },
+    {
+      "components": [
+        "FormDependentOptionsPreview"
+      ],
+      "source": "/examples/form-dependent-options.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/dependent-options"
+      ]
+    },
+    {
+      "components": [
+        "EditProjectForm",
+        "FormEditPreview",
+        "EditProjectForm"
+      ],
+      "source": "/examples/form-edit.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/edit-record",
+        "/api/docs/markdown/kits/form-kit/patterns"
+      ]
+    },
+    {
+      "components": [
+        "FormKitPreview",
+        "FormRecoveryPreview"
+      ],
+      "source": "/examples/form-kit.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit",
+        "/api/docs/markdown/kits/form-kit/patterns"
+      ]
+    },
+    {
+      "components": [
+        "FormRepeatablePreview"
+      ],
+      "source": "/examples/form-repeatable.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/repeatable-rows"
+      ]
+    },
+    {
+      "components": [
+        "FormStepsPreview"
+      ],
+      "source": "/examples/form-steps.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/multi-step"
+      ]
+    },
+    {
+      "components": [
+        "DecimalFieldPreview",
+        "CodeFieldPreview",
+        "RangeFieldPreview",
+        "TextTransformPreview"
+      ],
+      "source": "/examples/input-fields.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/basic-fields/code",
+        "/api/docs/markdown/kits/field-kit/basic-fields/decimal",
+        "/api/docs/markdown/kits/field-kit/basic-fields/range",
+        "/api/docs/markdown/kits/field-kit/basic-fields/text"
+      ]
+    },
+    {
+      "components": [
+        "PeriodFieldPreview"
+      ],
+      "source": "/examples/period-fields.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/basic-fields/date-range",
+        "/api/docs/markdown/kits/field-kit/basic-fields/date-time",
+        "/api/docs/markdown/kits/field-kit/basic-fields/quarter"
+      ]
+    },
+    {
+      "components": [
+        "SelectionFieldPreview"
+      ],
+      "source": "/examples/selection-fields.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/basic-fields/searchable-select",
+        "/api/docs/markdown/kits/field-kit/basic-fields/toggle-group"
+      ]
+    },
+    {
+      "components": [
+        "TextVariantsPreview"
+      ],
+      "source": "/examples/text-variants.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/basic-fields/text"
+      ]
+    }
+  ]
+}

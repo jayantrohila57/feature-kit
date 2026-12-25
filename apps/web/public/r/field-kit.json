@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-kit",
   "title": "Field Kit",
-  "description": "All basic fields and shared field utilities.",
+  "description": "Complete collection of core, native, period, formatted and selection fields.",
   "registryDependencies": [
     "@feature-kit/field-text",
     "@feature-kit/field-number",
@@ -10,12 +10,21 @@
     "@feature-kit/field-checkbox",
     "@feature-kit/field-switch",
     "@feature-kit/field-select",
-    "@feature-kit/field-radio"
+    "@feature-kit/field-radio",
+    "@feature-kit/field-date-time",
+    "@feature-kit/field-checkbox-group",
+    "@feature-kit/field-date-range",
+    "@feature-kit/field-quarter",
+    "@feature-kit/field-decimal",
+    "@feature-kit/field-code",
+    "@feature-kit/field-range",
+    "@feature-kit/field-searchable-select",
+    "@feature-kit/field-toggle-group"
   ],
   "files": [
     {
       "path": "features/field-kit/src/index.ts",
-      "content": "export type { FieldBaseProps, FieldOption, FieldValueProps } from \"./field.types\";\nexport { FieldKit, useFieldKit } from \"./field-kit\";\nexport { FieldShell } from \"./field-shell\";\nexport { CheckboxField, type CheckboxFieldProps } from \"./fields/field-checkbox\";\nexport { NumberField, type NumberFieldProps } from \"./fields/field-number\";\nexport { RadioField, type RadioFieldProps } from \"./fields/field-radio\";\nexport { SelectField, type SelectFieldProps } from \"./fields/field-select\";\nexport { SwitchField, type SwitchFieldProps } from \"./fields/field-switch\";\nexport { TextField, type TextFieldProps } from \"./fields/field-text\";\nexport { TextareaField, type TextareaFieldProps } from \"./fields/field-textarea\";\n",
+      "content": "export type { FieldBaseProps, FieldOption, FieldValueProps } from \"./field.types\";\nexport { FieldKit, useFieldKit } from \"./field-kit\";\nexport { FieldShell } from \"./field-shell\";\nexport { CheckboxField, type CheckboxFieldProps } from \"./fields/field-checkbox\";\nexport { CheckboxGroupField, type CheckboxGroupFieldProps } from \"./fields/field-checkbox-group\";\nexport { CodeField, type CodeFieldProps } from \"./fields/field-code\";\nexport {\n  DateRangeField,\n  type DateRangeFieldProps,\n  type DateRangeValue,\n} from \"./fields/field-date-range\";\nexport { DateTimeField, type DateTimeFieldProps } from \"./fields/field-date-time\";\nexport {\n  DecimalField,\n  type DecimalFieldProps,\n  type DecimalParseOptions,\n  type DecimalParseResult,\n  getDecimalSeparator,\n  parseDecimalInput,\n} from \"./fields/field-decimal\";\nexport { NumberField, type NumberFieldProps } from \"./fields/field-number\";\nexport {\n  type Quarter,\n  QuarterField,\n  type QuarterFieldProps,\n  type QuarterValue,\n} from \"./fields/field-quarter\";\nexport { RadioField, type RadioFieldProps } from \"./fields/field-radio\";\nexport { RangeField, type RangeFieldProps } from \"./fields/field-range\";\nexport {\n  SearchableMultiSelectField,\n  type SearchableMultiSelectFieldProps,\n  type SearchableOption,\n  SearchableSelectField,\n  type SearchableSelectFieldProps,\n} from \"./fields/field-searchable-select\";\nexport { SelectField, type SelectFieldProps } from \"./fields/field-select\";\nexport { SwitchField, type SwitchFieldProps } from \"./fields/field-switch\";\nexport { TextField, type TextFieldProps } from \"./fields/field-text\";\nexport { TextareaField, type TextareaFieldProps } from \"./fields/field-textarea\";\nexport {\n  SegmentedField,\n  type SegmentedFieldProps,\n  ToggleGroupField,\n  type ToggleGroupFieldProps,\n} from \"./fields/field-toggle-group\";\n",
       "type": "registry:file",
       "target": "~/src/features/field-kit/index.ts"
     }

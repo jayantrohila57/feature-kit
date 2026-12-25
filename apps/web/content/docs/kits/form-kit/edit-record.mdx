@@ -1,0 +1,54 @@
+---
+title: Edit an existing record
+description: Retain unsaved edits, reset to accepted defaults and resolve a changed server revision explicitly.
+icon: Pencil
+---
+
+Editing existing data is different from creating a blank record. The application owns the latest persisted record; the form owns the user's editable snapshot. These must not be synchronized blindly.
+
+## Project editor
+
+Change the project name and notice the dirty state. Discard changes to restore the accepted snapshot, or save to establish a new baseline. Simulate a server update while editing: your input remains unchanged. A stale save is rejected locally until you explicitly load the latest revision. No real server or record is modified.
+
+<RegistryCards names={["form-kit", "field-text"]} />
+
+<FormEditPreview />
+
+## Separate persisted and editable state
+
+The record snapshot consists of its revision and editable values:
+
+```tsx
+type Input = z.input<typeof schema>;
+type RecordSnapshot = { revision: number; values: Input };
+```
+
+The surrounding application stores the latest server snapshot separately from the accepted baseline. Form Kit receives the accepted editable values initially; the ordinary dirty state compares against that baseline.
+
+## Accept a new baseline intentionally
+
+| Workflow | Result |
+| --- | --- |
+| User edits a field | isDirty becomes true; the persisted record is unchanged. |
+| Discard changes | FormKit.Reset restores the last accepted defaults. |
+| Remote refresh | Update the latest server snapshot, not the editable form. |
+| Load latest | Explicitly discard the previous edits and initialize from the latest server values. |
+| Successful save | Accept the canonical returned record, so the form is clean again. |
+| Stale revision | Reject the mutation and preserve editable values until the user resolves the conflict. |
+
+The demo uses a changed accepted revision as the Form Kit key, deliberately remounting only when an explicit reload or successful save accepts newer defaults. For an editor that should stay mounted, call the exposed reset with the canonical values instead.
+
+```tsx
+const { reset } = useFormContext<Input>();
+
+// After an explicit user decision or a successful mutation:
+reset(savedRecord.values);
+```
+
+Do not use an effect that resets the form whenever cache data changes unless that is the intended UX. A query refetch must not silently erase edits.
+
+## Production considerations
+
+Use a trusted version, ETag or concurrency policy in your actual backend; the sample models the conflict locally rather than implementing persistence. Coordinate reset and mutation completion, map safe errors, prevent unnecessary duplicate submits, and define navigation or discard confirmation where appropriate. Avoid logging form values or sensitive data.
+
+Explore [production patterns](/docs/kits/form-kit/patterns) for the broader lifecycle.
