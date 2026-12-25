@@ -19,15 +19,15 @@ export function SiteNavigationLinks() {
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
   return (
     <>
-      <div className="hidden items-center gap-5 sm:flex">
+      <div className="hidden h-full min-w-0 items-center gap-1 md:flex">
         {siteLinks.map((link) => (
           <Link
             key={link.href}
             href={link.href}
             aria-current={isActive(link.href) ? "page" : undefined}
             className={cn(
-              "text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
-              isActive(link.href) && "font-medium text-foreground",
+              "inline-flex h-8 shrink-0 items-center rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+              isActive(link.href) && "bg-secondary font-medium text-foreground",
             )}
           >
             {link.title}
@@ -37,7 +37,7 @@ export function SiteNavigationLinks() {
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button variant="ghost" size="icon" aria-label="Open site menu" className="sm:hidden" />
+            <Button variant="ghost" size="icon" aria-label="Open site menu" className="md:hidden" />
           }
         >
           <Menu className="size-4" aria-hidden />

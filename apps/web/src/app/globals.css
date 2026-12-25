@@ -7,17 +7,27 @@
 
 html {
   scrollbar-gutter: stable;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: calc(var(--site-header-height) + 0.75rem);
   --site-max-width: 90rem;
   --site-gutter: clamp(1rem, 2.5vw, 2rem);
   --section-y: clamp(3rem, 5.5vw, 5rem);
   --content-y: clamp(1.5rem, 3vw, 2.75rem);
   --hero-y: clamp(3.5rem, 7vw, 6rem);
+  --site-header-row-height: 3.25rem;
+  --site-header-height: calc(var(--site-header-row-height) + 1px);
+  --docs-sidebar-width: 16rem;
+  --docs-toc-width: 14rem;
   --docs-bar-height: 3rem;
 }
 
+@media (min-width: 1536px) {
+  html {
+    --docs-sidebar-width: 17rem;
+  }
+}
+
 html:has([data-docs-layout]) {
-  scroll-padding-top: calc(4rem + 1px + var(--docs-bar-height) + 0.75rem);
+  scroll-padding-top: calc(var(--site-header-height) + var(--docs-bar-height) + 0.75rem);
 }
 
 @utility site-container {
@@ -36,7 +46,7 @@ html:has([data-docs-layout]) {
 @utility editorial-screen {
   padding-block: var(--section-y);
   @media (min-width: 768px) {
-    min-height: calc(100svh - 65px);
+    min-height: calc(100svh - var(--site-header-height));
     grid-template-rows: 1fr auto;
     row-gap: clamp(1.5rem, 3vh, 2.5rem);
     padding-block: clamp(2rem, 5vh, 3.5rem);

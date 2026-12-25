@@ -44,13 +44,13 @@ export function DocsHeaderSearch() {
           <Button
             variant="outline"
             aria-label="Search documentation"
-            className="gap-2 sm:min-w-44 sm:justify-start"
+            className="min-w-0 gap-1.5 md:justify-start xl:flex-1"
           />
         }
       >
         <Search className="size-4" aria-hidden />
-        <span className="hidden flex-1 text-start sm:inline">Search docs</span>
-        <kbd className="hidden rounded border px-1 font-mono text-[10px] text-muted-foreground lg:inline">
+        <span className="hidden min-w-0 flex-1 truncate text-start md:inline">Search</span>
+        <kbd className="hidden shrink-0 rounded border px-1 font-mono text-[10px] text-muted-foreground 2xl:inline">
           Ctrl/⌘ K
         </kbd>
       </DialogTrigger>

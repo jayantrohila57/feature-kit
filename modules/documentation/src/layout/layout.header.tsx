@@ -29,7 +29,7 @@ export function DocsLayoutHeader({
   const pathname = usePathname();
   const crumbs = getDocumentationBreadcrumbs(spaces, pathname);
   return (
-    <div className="sticky top-[calc(4rem+1px)] z-30 flex h-[var(--docs-bar-height)] min-w-0 items-center gap-3 border-b border-border bg-background px-[var(--site-gutter)]">
+    <div className="sticky top-[var(--site-header-height)] z-30 flex h-[var(--docs-bar-height)] min-w-0 items-center gap-3 border-b border-border bg-background px-[var(--site-gutter)]">
       <Button
         type="button"
         variant="secondary"

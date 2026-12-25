@@ -38,9 +38,7 @@ export function DocsLayoutShell({
         data-docs-layout
         className={cn(
           "grid w-full min-w-0 flex-1",
-          desktopOpen
-            ? "lg:grid-cols-[16rem_minmax(0,1fr)] 2xl:grid-cols-[17rem_minmax(0,1fr)] lg:[&>aside>nav]:ps-[var(--site-gutter)]"
-            : "grid-cols-1",
+          desktopOpen ? "lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)]" : "grid-cols-1",
         )}
       >
         <DocsNavigation
