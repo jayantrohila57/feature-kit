@@ -46,13 +46,7 @@ function NavItem({
       "hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
   );
   const icon = (
-    <span
-      className={cn(
-        "flex size-4 shrink-0 items-center justify-center [&_svg]:size-4",
-        active && "text-link",
-      )}
-      aria-hidden
-    >
+    <span className={cn("icon-box", active && "border-primary/40 text-link")} aria-hidden>
       {item.icon ?? (isParent ? <FolderOpen /> : <FileText />)}
     </span>
   );
@@ -100,10 +94,7 @@ function NavItem({
 
 function SpaceIcon({ space }: { space: DocumentationSpace }) {
   return (
-    <span
-      className="flex size-4 shrink-0 items-center justify-center text-link [&_svg]:size-4"
-      aria-hidden
-    >
+    <span className="icon-box text-link" aria-hidden>
       {space.icon ?? (space.href === "/docs" ? <BookOpen /> : <Box />)}
     </span>
   );
@@ -150,7 +141,9 @@ function SpaceSwitcher({
       >
         <SpaceIcon space={selected} />
         <span className="min-w-0 flex-1 truncate text-sm font-medium">{selected.title}</span>
-        <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+        <span className="icon-box text-muted-foreground" aria-hidden>
+          <ChevronsUpDown />
+        </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-52">
         <DropdownMenuGroup>
@@ -196,10 +189,7 @@ export function DocsNavigation({
               )}
             >
               {section.icon && (
-                <span
-                  className="flex size-3.5 items-center justify-center [&_svg]:size-3.5"
-                  aria-hidden
-                >
+                <span className="icon-box" aria-hidden>
                   {section.icon}
                 </span>
               )}
@@ -221,7 +211,9 @@ export function DocsNavigation({
       {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
         <section aria-label="Kits">
           <p className="mb-1.5 flex items-center gap-2 px-2.5 text-xs font-semibold text-muted-foreground">
-            <Box className="size-3.5" aria-hidden />
+            <span className="icon-box" aria-hidden>
+              <Box />
+            </span>
             Kits
           </p>
           <ul className="ms-2 space-y-0.5 border-s border-border ps-1.5">
@@ -238,10 +230,7 @@ export function DocsNavigation({
                       selected.href === space.href && "bg-primary/10 font-medium text-link",
                     )}
                   >
-                    <span
-                      className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4"
-                      aria-hidden
-                    >
+                    <span className="icon-box" aria-hidden>
                       {space.icon ?? <Box />}
                     </span>
                     <span className="min-w-0 flex-1">{space.title}</span>

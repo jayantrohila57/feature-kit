@@ -32,7 +32,7 @@ export function DocsLinkCard({
       className="group relative flex min-w-0 flex-col gap-3 rounded-lg border bg-background p-4 transition-colors hover:border-primary/40 hover:bg-muted/30 focus-visible:outline-2 focus-visible:outline-ring"
     >
       <span className="flex items-start justify-between">
-        <span className="relative flex size-10 items-center justify-center rounded-lg border border-link/20 bg-link/5 text-link">
+        <span className="icon-box relative [--icon-box-size:2.5rem] [--icon-glyph-size:1.125rem] border-link/20 bg-link/5 text-link">
           <span aria-hidden className="absolute inset-[3px] rounded-md border border-link/10" />
           <Icon className="size-5" strokeWidth={1.5} aria-hidden />
         </span>

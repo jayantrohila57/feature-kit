@@ -35,9 +35,11 @@ export function DocsPageActions({
         <Copy aria-hidden />
         Copy page
       </Button>
-      <Button variant="ghost" size="icon" aria-label="Copy link" onClick={copyLink}>
-        <Link2 aria-hidden />
-      </Button>
+      <div className="flex size-7 items-center justify-center border border-border">
+        <Button variant="ghost" size="icon-sm" aria-label="Copy link" onClick={copyLink}>
+          <Link2 aria-hidden />
+        </Button>
+      </div>
       <a
         href={markdownUrl}
         target="_blank"

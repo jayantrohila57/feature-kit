@@ -47,7 +47,7 @@ export function InstallPanel({
     >
       <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-secondary p-4">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-link">
+          <span className="icon-box [--icon-box-size:2.25rem] [--icon-glyph-size:1rem] text-link">
             <Terminal aria-hidden className="size-4" />
           </span>
           <div>

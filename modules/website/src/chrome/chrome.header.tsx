@@ -55,6 +55,29 @@ export function GitHubNavLink({
   );
 }
 
+export function HeaderActionCell({
+  children,
+  className,
+  kind = "icon",
+}: {
+  children: ReactNode;
+  className?: string;
+  kind?: "icon" | "search";
+}) {
+  return (
+    <div
+      data-header-action-cell={kind}
+      className={cn(
+        "flex h-full w-[var(--header-cell-size,var(--site-header-row-height))] min-w-0 shrink-0 items-center justify-center border-e border-border",
+        kind === "search" && "md:w-auto md:px-2 xl:flex-1 xl:shrink",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function FeatureKitHeader({
   className,
   leading,
@@ -85,25 +108,26 @@ export function FeatureKitHeader({
       >
         <div
           data-header-brand
-          className="flex min-w-0 items-center gap-2 ps-[var(--site-gutter)] pe-2 sm:pe-4 lg:border-e lg:border-border"
+          className="flex min-w-0 items-center gap-2 border-e border-border ps-[var(--site-gutter)] pe-3 sm:pe-4"
         >
           {leading}
           <FeatureKitBrandLink className="gap-1.5 [&_svg]:size-5" />
         </div>
-        <div
-          data-header-navigation
-          className="flex min-w-0 items-center justify-start px-1.5 md:px-3 lg:px-[var(--site-gutter)]"
-        >
+        <div data-header-navigation className="flex min-w-0 items-stretch justify-start">
           <SiteNavigationLinks />
         </div>
         <div
           data-header-actions
-          className="flex min-w-0 items-center justify-end gap-1 border-s border-border ps-2 pe-[var(--site-gutter)] sm:gap-1.5 xl:px-3"
+          className="flex min-w-0 items-stretch justify-end border-s border-border"
         >
           {actions ?? (
             <>
-              <ThemeToggle />
-              <GitHubNavLink iconOnly />
+              <HeaderActionCell>
+                <ThemeToggle />
+              </HeaderActionCell>
+              <HeaderActionCell>
+                <GitHubNavLink iconOnly />
+              </HeaderActionCell>
             </>
           )}
         </div>
