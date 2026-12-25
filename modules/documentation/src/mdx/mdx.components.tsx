@@ -10,12 +10,12 @@ import {
 import { cn } from "@packages/ui/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import type { MDXComponents } from "mdx/types";
-import type { ComponentProps } from "react";
+import { Children, type ComponentProps, cloneElement, isValidElement, type ReactNode } from "react";
 import { CodeViewer } from "../code/index";
 import { InstallPanel } from "../install/index";
 import { DocsPreview } from "../preview/index";
 import { BasicFieldPreview, FieldGroupPreview } from "../preview/preview.field-kit";
-import { FormKitPreview } from "../preview/preview.form-kit";
+import { FormKitPreview, FormRecoveryPreview } from "../preview/preview.form-kit";
 import { DocsCallout } from "./mdx.callout";
 import { DocsLinkCard, DocsLinkCards } from "./mdx.cards";
 import { Step, Steps } from "./mdx.steps";
@@ -68,6 +68,55 @@ function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6", classes: string) 
   };
 }
 
+function elementChildren(node: ReactNode): ReactNode[] {
+  return isValidElement<{ children?: ReactNode }>(node)
+    ? Children.toArray(node.props.children)
+    : [];
+}
+
+function textContent(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  return elementChildren(node).map(textContent).join("");
+}
+
+/** Documentation tables have author-provided column headings, so compact screens
+ * can show each record vertically without losing its field labels. */
+function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
+  const parts = Children.toArray(children);
+  const headerRow = elementChildren(parts[0])[0];
+  const labels = elementChildren(headerRow).map(textContent);
+  const stacked = labels.length > 2;
+  const sections = stacked
+    ? parts.map((part, index) => {
+        if (!isValidElement<{ children?: ReactNode }>(part) || index === 0) return part;
+        return cloneElement(part, {
+          children: elementChildren(part).map((row) => {
+            if (!isValidElement<{ children?: ReactNode }>(row)) return row;
+            return cloneElement(row, {
+              children: elementChildren(row).map((cell, column) => {
+                if (!isValidElement<{ children?: ReactNode; "data-column-label"?: string }>(cell))
+                  return cell;
+                return cloneElement(cell, {
+                  "data-column-label": labels[column] ?? "",
+                  children: <span className="min-w-0">{cell.props.children}</span>,
+                });
+              }),
+            });
+          }),
+        });
+      })
+    : children;
+  return (
+    <Table
+      {...props}
+      role="table"
+      className={cn("docs-table", stacked && "docs-table-stacked", className)}
+    >
+      {sections}
+    </Table>
+  );
+}
+
 export function getMDXComponents(components?: MDXComponents) {
   return {
     h1: heading("h1", "mt-8 mb-4 text-3xl"),
@@ -103,20 +152,27 @@ export function getMDXComponents(components?: MDXComponents) {
       />
     ),
     pre: CodeViewer,
-    table: Table,
+    table: DocsTable,
     thead: ({ className, ...props }: ComponentProps<"thead">) => (
-      <TableHeader className={cn("bg-secondary text-secondary-foreground", className)} {...props} />
+      <TableHeader
+        role="rowgroup"
+        className={cn("bg-secondary text-secondary-foreground", className)}
+        {...props}
+      />
     ),
-    tbody: TableBody,
-    tr: TableRow,
+    tbody: (props: ComponentProps<"tbody">) => <TableBody role="rowgroup" {...props} />,
+    tr: (props: ComponentProps<"tr">) => <TableRow role="row" {...props} />,
     th: ({ className, ...props }: ComponentProps<"th">) => (
       <TableHead
+        role="columnheader"
+        scope="col"
         className={cn("whitespace-normal border-e border-border p-3 last:border-e-0", className)}
         {...props}
       />
     ),
     td: ({ className, ...props }: ComponentProps<"td">) => (
       <TableCell
+        role="cell"
         className={cn(
           "whitespace-normal break-words border-e border-border p-3 align-top last:border-e-0",
           className,
@@ -141,6 +197,7 @@ export function getMDXComponents(components?: MDXComponents) {
     BasicFieldPreview,
     FieldGroupPreview,
     FormKitPreview,
+    FormRecoveryPreview,
     ...components,
   } satisfies MDXComponents;
 }

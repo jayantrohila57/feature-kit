@@ -279,3 +279,44 @@ html:has([data-docs-layout]) {
 .mdx-content > [data-slot="table-container"] {
   border: 1px solid var(--border);
 }
+
+/* API tables stay readable at narrow widths instead of hiding off-screen columns. */
+.docs-table :is(th, td, code) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  .docs-table-stacked {
+    display: block;
+  }
+  .docs-table-stacked thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .docs-table-stacked tbody,
+  .docs-table-stacked tr {
+    display: block;
+  }
+  .docs-table-stacked td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0.75rem;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--border);
+  }
+  .docs-table-stacked td:last-child {
+    border-block-end: 0;
+  }
+  .docs-table-stacked td::before {
+    content: attr(data-column-label);
+    color: var(--muted-foreground);
+    font-weight: 600;
+  }
+  .docs-table-stacked tr:not(:last-child) {
+    border-block-end: 2px solid var(--border);
+  }
+}

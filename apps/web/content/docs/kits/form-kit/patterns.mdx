@@ -1,0 +1,180 @@
+---
+title: Production patterns
+description: Server error mapping, record editing, dynamic arrays and enterprise workflow checks.
+icon: Workflow
+---
+
+A production form combines a reusable lifecycle with application-specific data, security and recovery rules. Keep API orchestration in feature consumers or domain modules. The following patterns do not require Form Kit to know which backend or query library you use.
+
+## Create a record
+
+Define a schema, defaults and one mutation. Return only after the real mutation has resolved, and throw a safe domain error when it fails so Form Kit can recover.
+
+```tsx
+"use client";
+
+import { z } from "zod";
+import { FormKit } from "@/features/form-kit";
+import { TextField } from "@/features/field-kit/fields/field-text";
+
+const schema = z.object({
+  name: z.string().trim().min(2, "Enter a project name."),
+});
+
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+
+export function CreateProjectForm({
+  createProject,
+}: {
+  createProject: (value: Output) => Promise<void>;
+}) {
+  const defaults: Input = { name: "" };
+
+  return (
+    <FormKit
+      schema={schema}
+      defaultValues={defaults}
+      onSubmit={createProject}
+      className="space-y-4"
+    >
+      {({ control, formState }) => (
+        <>
+          <FormKit.Field
+            control={control}
+            name="name"
+            render={({ field, fieldState }) => (
+              <TextField
+                label="Project name"
+                name={field.name}
+                value={field.value}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                ref={field.ref}
+                error={fieldState.error?.message}
+                disabled={formState.isSubmitting}
+                required
+              />
+            )}
+          />
+          <FormKit.Actions className="flex justify-end gap-2">
+            <FormKit.Reset />
+            <FormKit.Submit pendingChildren="Creating…">Create project</FormKit.Submit>
+          </FormKit.Actions>
+        </>
+      )}
+    </FormKit>
+  );
+}
+```
+
+The example accepts an injected async mutation and leaves navigation, notifications and refresh behavior to the caller. If the mutation returns a record that includes computed values, use that server response when updating local application state.
+
+## Server errors and recovery
+
+Use an adapter to translate structured application error codes into safe field or form messages. Do not display raw exceptions, headers, internal database errors, tokens or stack traces.
+
+```tsx
+import type { FormKitServerErrors } from "@/features/form-kit";
+
+class ProjectConflict extends Error {}
+
+function mapServerError(error: unknown): FormKitServerErrors<Input> {
+  if (error instanceof ProjectConflict) {
+    return { fields: { name: "A project already uses this name." } };
+  }
+  return { form: "Could not save the project. Try again." };
+}
+
+// Pass mapServerError={mapServerError} to FormKit.
+// The service adapter throws ProjectConflict for the known domain conflict.
+```
+
+Validate the error shape when translating a remote response. Do not trust arbitrary field paths returned by a server without checking they are expected. Use a root error when there is no specific editable field.
+
+When authorization fails, preserve the typed values only as appropriate for the product, and surface a safe message. A disabled UI control does not prevent crafted requests. The server must verify user and organization access, schema constraints and operation-specific rules before a write.
+
+### Try error recovery
+
+The preview below simulates a delayed server rejection locally. It does not transmit or persist any data. Use the prefilled value to trigger a duplicate-name error, then correct it and submit again.
+
+<FormRecoveryPreview />
+
+## Edit an existing record
+
+Fetch the record in the surrounding page or module, and mount the form when editable defaults are available. Use a stable record ID as a key when switching directly between different records.
+
+```tsx
+<EditProjectForm key={project.id} project={project} />
+```
+
+If the same record refreshes while the form is dirty, do not silently overwrite the user's edits. Present an intentional discard/reload or conflict resolution flow. After a successful save, use reset with the canonical saved values to update dirty-state baselines.
+
+For concurrent edits, the API should use a version, ETag or appropriate conflict strategy. Client duplicate-submit prevention is useful, but it is not a substitute for server-side idempotency or concurrency control.
+
+## Dynamic arrays and dependent fields
+
+Use Form Kit's re-exported useFieldArray with the existing form context. Render rows using each stable field.id rather than the index as the React key. Indexes belong to field paths.
+
+```tsx
+function MemberRows() {
+  const { control } = useFormContext<{
+    members: { email: string }[];
+  }>();
+  const { fields, append, remove } = useFieldArray({ control, name: "members" });
+  return (
+    <>
+      {fields.map((row, index) => (
+        <div key={row.id}>
+          <FormKit.Field
+            control={control}
+            name={`members.${index}.email` as const}
+            render={({ field, fieldState }) => (
+              <TextField
+                label={`Member ${index + 1} email`}
+                type="email"
+                value={field.value}
+                name={field.name}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                ref={field.ref}
+                error={fieldState.error?.message}
+              />
+            )}
+          />
+          <button type="button" onClick={() => remove(index)}>Remove</button>
+        </div>
+      ))}
+      <button type="button" onClick={() => append({ email: "" })}>Add member</button>
+    </>
+  );
+}
+```
+
+The parent schema and defaults must contain the members array; use an email schema for each member and enforce list limits. Keep append/remove operations disabled during submission if the workflow requires a frozen payload.
+
+Use useWatch when one field controls another. For example, watching country can trigger application-owned region loading. Clear or preserve the previous region intentionally when options change; validate the relationship on the server.
+
+## Multi-step and sensitive workflows
+
+Form Kit is not a wizard. For a multi-step flow, keep a single coherent form owner and define step validation, review and back navigation in the application. If steps perform independent server changes, use scoped forms and clear completion states instead.
+
+Do not place passwords, secrets, financial details or personal records in local storage or analytics simply because they are in form state. Avoid logging values; capture only safe event metadata where needed. Render server errors with actionable wording and no internal details.
+
+## Release checklist
+
+| Area | Verify in the consuming application |
+| --- | --- |
+| Keyboard and screen reader | Labels, error association, focus recovery, tab order and actions. |
+| Validation | Empty, invalid, boundary, cross-field and transformed values; server repeats validation. |
+| Pending | Fast repeated submit, rejected promise, reset prevention while pending and retry. |
+| Record lifecycle | Loading, switching records, dirty changes, save success, cancellation and stale data. |
+| Data integrity | Authentication, tenant isolation, authorization, validation, idempotency and concurrency. |
+| Responsive UI | Narrow screens, long error messages, nested fields, and error feedback remaining visible. |
+| Operational recovery | Safe error mapping, offline/network failure, useful retry and no accidental data loss. |
+
+Form Kit offers a foundation to implement these workflows; enterprise readiness depends on the consuming application's review, integration and verification. This is not a compliance or capacity certification.
+
+## When to extend the kit
+
+If several projects repeat the same generic lifecycle, consider making it an optional kit capability. Keep domain-specific schemas, API clients, permissions and billing decisions in the appropriate module. Add integrations only when a real workflow needs them.

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useRef, useState } from "react";
 import { FieldGroup } from "@/components/ui/field";
 
 type FieldKitStateProps<T extends Record<string, unknown>> =
@@ -20,17 +20,29 @@ export function useFieldKit<T extends Record<string, unknown>>(props: FieldKitSt
     return initial;
   });
   const values = props.values ?? local;
+  // Track the latest uncontrolled snapshot synchronously so multiple edits
+  // in one event do not overwrite one another before React renders.
+  const localSnapshot = useRef(local);
+
+  function setValues(update: Partial<T> | ((current: T) => Partial<T>)) {
+    const current = props.values ?? localSnapshot.current;
+    const patch = typeof update === "function" ? update(current) : update;
+    const next = { ...current, ...patch };
+    if (Object.keys(patch).every((key) => Object.is(current[key], next[key]))) return;
+    if (props.values === undefined) {
+      localSnapshot.current = next;
+      setLocal(next);
+    }
+    props.onValuesChange?.(next);
+  }
 
   function setValue<K extends keyof T>(name: K, value: T[K]) {
-    if (Object.is(values[name], value)) return;
-    const next = { ...values, [name]: value };
-    if (props.values === undefined) setLocal(next);
-    props.onValuesChange?.(next);
+    setValues((current) => ({ ...current, [name]: value }));
   }
 
   function bind<K extends keyof T & string>(name: K) {
     return { name, value: values[name], onValueChange: (value: T[K]) => setValue(name, value) };
   }
 
-  return { values, setValue, bind };
+  return { values, setValue, setValues, bind };
 }

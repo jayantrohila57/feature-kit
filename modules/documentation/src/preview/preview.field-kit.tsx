@@ -2,6 +2,7 @@
 
 import {
   CheckboxField,
+  type FieldBaseProps,
   FieldKit,
   NumberField,
   RadioField,
@@ -11,7 +12,9 @@ import {
   TextField,
   useFieldKit,
 } from "@features/field-kit";
-import type { ReactNode } from "react";
+import { Button } from "@packages/ui/components/button";
+import { cn } from "@packages/ui/lib/utils";
+import { cloneElement, type ReactElement, useState } from "react";
 import { DocsPreview } from "./preview.panel";
 
 const choices = [
@@ -43,6 +46,14 @@ export function FieldKitPreview() {
         />
         <SwitchField {...filters.bind("active")} label="Only active projects" />
       </FieldKit>
+      <Button
+        type="button"
+        variant="outline"
+        className="mt-3"
+        onClick={() => filters.setValues({ query: "", status: "all", active: false })}
+      >
+        Clear filters
+      </Button>
       <output
         aria-live="polite"
         className="mt-4 block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
@@ -53,10 +64,29 @@ export function FieldKitPreview() {
   );
 }
 
+const states = [
+  { key: "default", label: "Default", props: {}, code: "" },
+  { key: "disabled", label: "Disabled", props: { disabled: true }, code: " disabled" },
+  { key: "readOnly", label: "Read only", props: { readOnly: true }, code: " readOnly" },
+  { key: "loading", label: "Loading", props: { loading: true }, code: " loading" },
+  {
+    key: "error",
+    label: "Error",
+    props: { error: "Review this value." },
+    code: ' error="Review this value."',
+  },
+  { key: "required", label: "Required", props: { required: true }, code: " required" },
+] as const satisfies readonly {
+  key: string;
+  label: string;
+  props: Partial<FieldBaseProps>;
+  code: string;
+}[];
+
 const demos = {
   text: {
     title: "Text field",
-    code: '<TextField label="Email" type="email" placeholder="hello@example.com" />',
+    code: '<TextField label="Email" type="email" placeholder="hello@example.com" description="Uses a native email input." />',
     content: (
       <TextField
         label="Email"
@@ -78,7 +108,7 @@ const demos = {
   },
   checkbox: {
     title: "Checkbox field",
-    code: '<CheckboxField label="Accept terms" defaultValue={false} />',
+    code: '<CheckboxField label="Accept terms" defaultValue={false} description="This demo does not submit anything." />',
     content: (
       <CheckboxField
         label="Accept terms"
@@ -102,13 +132,33 @@ const demos = {
     code: '<RadioField label="Department" options={[{ value: "design", label: "Design" }, { value: "engineering", label: "Engineering" }]} defaultValue="design" />',
     content: <RadioField label="Department" options={choices} defaultValue="design" />,
   },
-} satisfies Record<string, { title: string; code: string; content: ReactNode }>;
+} satisfies Record<string, { title: string; code: string; content: ReactElement<FieldBaseProps> }>;
 
 export function BasicFieldPreview({ kind }: { kind: keyof typeof demos }) {
   const entry = demos[kind];
+  const [state, setState] = useState<(typeof states)[number]["key"]>("default");
+  const selected = states.find((option) => option.key === state) ?? states[0];
   return (
-    <DocsPreview title={entry.title} code={entry.code}>
-      {entry.content}
+    <DocsPreview title={entry.title} code={entry.code.replace(/\s*\/>$/, `${selected.code} />`)}>
+      <fieldset className="mb-4 grid grid-cols-2 gap-px border border-border bg-border @lg/preview:grid-cols-3">
+        <legend className="sr-only">Field state</legend>
+        {states.map((option) => (
+          <Button
+            key={option.key}
+            type="button"
+            variant="ghost"
+            className={cn(
+              "min-w-0 rounded-none bg-background",
+              state === option.key && "bg-primary/10 text-link",
+            )}
+            aria-pressed={state === option.key}
+            onClick={() => setState(option.key)}
+          >
+            {option.label}
+          </Button>
+        ))}
+      </fieldset>
+      {cloneElement(entry.content, selected.props)}
     </DocsPreview>
   );
 }
@@ -125,7 +175,10 @@ export function FieldGroupPreview() {
   <TextField {...filters.bind("query")} type="search" label="Search" />
   <SelectField {...filters.bind("status")} label="Status" options={options} />
   <SwitchField {...filters.bind("active")} label="Only active projects" />
-</FieldKit>`}
+</FieldKit>
+<Button type="button" onClick={() => filters.setValues({ query: "", status: "all", active: false })}>
+  Clear filters
+</Button>`}
     >
       <FieldKitPreview />
     </DocsPreview>

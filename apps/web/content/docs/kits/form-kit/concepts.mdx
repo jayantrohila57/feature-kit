@@ -1,40 +1,156 @@
 ---
 title: Core concepts
-description: Form ownership, schema, controls and submission.
+description: Form ownership, editable and parsed types, accessible validation, and submission recovery.
 icon: Layers
 ---
 
+The Form Kit root creates one React Hook Form instance and a Zod resolver. It exposes the same form instance through its render callback and context; do not copy values into a second state store unless the product truly requires it.
+
 ## Schema and state
 
-Supply a Zod schema and editable defaults. The schema defines input types and parsed submission output; business validation must still be enforced on the server. Form Kit exposes the typed React Hook Form methods through a render callback or hooks.
+Use a schema that describes what a user may edit and what the application expects to submit. Zod can transform or refine values; the editable input type and parsed output type do not have to be identical.
+
+```tsx
+import { z } from "zod";
+
+const schema = z.object({
+  name: z.string().trim().min(2, "Enter a name."),
+  seats: z.number().int().min(1).max(50),
+  notifications: z.boolean(),
+});
+
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+
+const defaults: Input = {
+  name: "",
+  seats: 1,
+  notifications: false,
+};
+```
+
+Use concrete defaults for every controlled field. For an optional number control, define the schema as nullable if the editor permits clearing it. Supply an empty string instead of undefined to controlled text controls. The schema should decide whether an empty field is valid.
+
+Default values are initial form state. They do not automatically replace a dirty record when a new server response arrives. To switch records or accept a saved canonical value, use the exposed reset method or a form key. See [editing existing records](/docs/kits/form-kit/patterns#edit-an-existing-record).
+
+### Parsed output can differ from editable input
+
+For an editable string that must be submitted as a nonnegative integer, validate the string first, then transform it. Transformations should happen deliberately rather than silently changing a user's display value.
+
+```tsx
+const quantitySchema = z.object({
+  quantity: z.string().regex(/^\d+$/, "Enter a whole number.")
+    .transform(Number)
+    .pipe(z.number().int().nonnegative()),
+});
+type QuantityInput = z.input<typeof quantitySchema>; // { quantity: string }
+type QuantityOutput = z.output<typeof quantitySchema>; // { quantity: number }
+```
+
+When using this schema with Form Kit, pass string defaults and a text control with numeric inputMode; onSubmit receives the parsed number. Validate the parsed output on the trusted server as well.
 
 ## Composition
 
-`FormKit.Field` is a React Hook Form Controller. Pass its typed control and name to bind a UI component; use a native input or optional Field Kit control. The latter uses `value`, `onValueChange`, `onBlur` and `ref`. Errors come from the controller's field state.
+FormKit renders a native form with noValidate: Zod and React Hook Form own client validation. It never nests another native form around children. Use ordinary shadcn components or controlled adapters.
+
+### Native shadcn controls
+
+A native component supporting register can use the form's register function without a controller. Set meaningful labels and associate errors.
 
 ```tsx
 <FormKit schema={schema} defaultValues={defaults} onSubmit={save}>
-  {({ control }) => (
+  {({ register, formState }) => (
     <>
-      <FormKit.Field
-        control={control}
-        name="name"
-        render={({ field, fieldState }) => (
-          <Input {...field} aria-invalid={fieldState.invalid} />
-        )}
+      <label htmlFor="project-name">Project name</label>
+      <Input
+        id="project-name"
+        {...register("name")}
+        aria-invalid={Boolean(formState.errors.name)}
+        aria-describedby={formState.errors.name ? "project-name-error" : undefined}
       />
+      {formState.errors.name?.message && (
+        <p id="project-name-error" role="alert">
+          {formState.errors.name.message}
+        </p>
+      )}
       <FormKit.Submit>Save</FormKit.Submit>
     </>
   )}
 </FormKit>
 ```
 
-## Submission and recovery
+### Controlled controls
 
-By default validation runs on submit then change. Async submission prevents duplicate submits, and errors focus the registered control in the current form. Use `mapServerError` to map transport-specific failures into typed field paths and an optional form-level message. Entered values remain after success unless `resetOnSuccess` is true. Use `FormKit.Reset` to explicitly restore defaults.
+FormKit.Field is React Hook Form Controller. It supplies the value, onChange, onBlur, name and ref. Field Kit expects onValueChange rather than a native event.
+
+```tsx
+<FormKit.Field
+  control={control}
+  name="name"
+  render={({ field, fieldState }) => (
+    <TextField
+      label="Project name"
+      name={field.name}
+      value={field.value}
+      onValueChange={field.onChange}
+      onBlur={field.onBlur}
+      ref={field.ref}
+      error={fieldState.error?.message}
+      required
+    />
+  )}
+/>
+```
+
+Do not register an input twice. Use register for compatible uncontrolled native controls or Controller for controlled controls. Pass a ref to the focusable element if error focus matters.
+
+## Validation lifecycle
+
+The default validation mode is onSubmit, with revalidation onChange. Customize it using validationMode where the user journey benefits from earlier feedback.
+
+| Mode | Typical use |
+| --- | --- |
+| onSubmit | Default; avoid showing errors before the user attempts to submit. |
+| onBlur | Validate after leaving a field, useful for longer fields. |
+| onChange | Immediate feedback when inexpensive and helpful. |
+| onTouched | After first blur, then subsequent changes. |
+| all | Validate on both blur and change, with care for performance. |
+
+Client validation improves feedback, but it is not a security boundary. Repeat validation of the actual submitted payload on the server, with authorization and tenant checks. Async uniqueness checks belong in a server mutation or separately managed query.
+
+### Cross-field rules
+
+Zod refinements can attach issues to a specific field path or to the form root. Prefer a field path for actionable feedback. Form Kit renders a root error banner when the error has no field path or the caller maps a form-level server error.
+
+## Submission lifecycle
+
+<Steps>
+  <Step title="Validate the editable state">
+    React Hook Form invokes the Zod resolver. A parsed object is handed to onSubmit only if validation succeeds.
+  </Step>
+  <Step title="Focus the first invalid field">
+    Form Kit finds an invalid registered field in the error tree and attempts focus after pending state clears. The control must forward its ref.
+  </Step>
+  <Step title="Run the async operation">
+    The provided onSubmit function owns the API call. The submit and reset actions are disabled during validation or submission; a synchronous guard prevents overlapping submissions.
+  </Step>
+  <Step title="Handle success or recovery">
+    Successful values remain by default, or reset to defaults when resetOnSuccess is enabled. Failed mutations retain the user's edits and show safe mapped errors.
+  </Step>
+</Steps>
+
+## Pending state
+
+Use the supplied FormKit.Submit and FormKit.Reset actions for consistent pending behavior. Use useFormKitPending inside nested sections to disable conflicting operations if the workflow requires it.
+
+Form Kit does not automatically disable every input; some forms allow editing during network operations while others must lock edits. Make that choice intentionally. Set isPending for work external to the root submission cycle, such as a separate mutation or record transition.
+
+## Error recovery
+
+Validation errors come from fieldState.error or formState.errors. For a thrown server failure, mapServerError translates domain-specific errors into a form message and/or typed field paths. The kit never displays raw exception details automatically. If mapping fails or no useful field/message exists, fallbackError is used.
+
+Review [production patterns](/docs/kits/form-kit/patterns#server-errors-and-recovery) for an example of mapping server response codes to safe messages and preserving edits.
 
 ## Extending the form
 
-Use `useFormContext`, `useFormState`, `useController`, `useWatch` and `useFieldArray` for form sections, dependent controls and arrays. Your module owns option fetching, persistence and business rules. Use your own layout; Form Kit does not impose a card or scrolling container.
-
-See [Field Kit](/docs/kits/field-kit) for optional shared controls.
+The public entry re-exports useFormContext, useFormState, useController, useWatch and useFieldArray. Consume the narrowest state subscription practical. Build dynamic sections inside the same provider; use separate forms for independent mutations. Keep option fetching, persistence and business policies outside the reusable Form Kit.

@@ -114,7 +114,7 @@ function FormKitRoot<TInput extends FieldValues, TOutput extends FieldValues = T
           onSubmit={submit}
           onReset={(event) => {
             event.preventDefault();
-            if (!pending) {
+            if (!pending && !submitting.current) {
               setFocusPath(null);
               reset();
             }

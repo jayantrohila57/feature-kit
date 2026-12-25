@@ -1,25 +1,135 @@
 ---
 title: Core concepts
-description: Shared field states and independent composition.
+description: Field contracts, value ownership, accessible state, and installation boundaries.
 icon: Layers
 ---
 
+Field Kit is the small reusable layer between your application state and its Base UI shadcn controls. A field renders one value with its label, state and feedback. It does not decide what a valid business record is.
+
 ## UI independence
 
-Fields compose your project's shadcn Base UI primitives. Your components, aliases, styling and design tokens remain yours. Field Kit supplies the behavior and consistent label, description, required, disabled, read-only, loading and error states.
+Field Kit imports your local shadcn components. It does not install a second theme or control library. Keep your own tokens, focus styles and visual variants; check that any local replacement preserves the Base UI component's props and ref.
+
+<DocsCallout variant="note" title="Choose the correct boundary">
+  Use Field Kit for inputs, filter bars and small editors. Use Form Kit when you need schema validation, submit state, error recovery or a complete form lifecycle. Your domain module remains responsible for the actual operation.
+</DocsCallout>
+
+## Shared field contract
+
+All seven basic controls support the following props, in addition to their own value and options.
+
+| Prop | Type | Behavior |
+| --- | --- | --- |
+| label | ReactNode, required | Visible label; supply a meaningful accessible name even when hidden. |
+| id | string | Optional stable identifier. If omitted, React generates one. |
+| name | string | Identifies the control for form integrations; not an automatic data binding. |
+| description | ReactNode | Helpful instructions associated with the control. |
+| error | ReactNode | Marks the control invalid and associates the error with it. |
+| required | boolean | Required indicator and native/ARIA semantics where supported. |
+| disabled | boolean | Prevents interaction. Disabled values may be absent from native FormData. |
+| readOnly | boolean | Displays the existing value without allowing edits. |
+| loading | boolean | Keeps the control's layout while showing a skeleton; interaction is disabled. |
+| hidden | boolean | Removes the field from the DOM. Does not clear external state. |
+| hideLabel | boolean | Visually hides the label, preserving its accessible name. |
+| className | string | Styles the outer field wrapper, not the inner primitive. |
+| onBlur | () => void | Notifies the owner that the control lost focus. |
+
+The shell links label, description and error IDs with ARIA attributes. Pass an error message instead of relying on color alone. When an error is resolved, remove the error prop. If loading is temporary, keep the current value in the owner instead of resetting it.
 
 ## Value ownership
 
-Each field supports `value` with `onValueChange` (controlled), or `defaultValue` (uncontrolled). Text values are strings, numbers are numbers or null, switches and checkboxes are booleans, single selections are strings or null. Empty numeric fields are distinct from zero.
+Use one ownership model per mounted control.
 
-Use `useFieldKit` only when a small group needs shared state. Its typed `bind(name)` returns the name, value and change callback. Keep URL filters, remote options, schemas and mutations in your application.
+| Field | Editable type | Empty value |
+| --- | --- | --- |
+| Text, Textarea | string | Empty string |
+| Number | number or null | null |
+| Checkbox, Switch | boolean | false |
+| Select, Radio | string or null | null |
+
+### Controlled fields
+
+Use controlled values when the parent needs to coordinate filters, react to another field, persist changes, or run schema validation.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { TextField } from "@/features/field-kit/fields/field-text";
+
+export function SearchField() {
+  const [query, setQuery] = useState("");
+  return (
+    <TextField
+      name="query"
+      label="Search projects"
+      type="search"
+      value={query}
+      onValueChange={setQuery}
+      autoComplete="off"
+    />
+  );
+}
+```
+
+Keep initial controlled values defined. Do not start with undefined and later switch to a controlled value. Do not combine value and defaultValue; the owner must update value in response to onValueChange.
+
+### Uncontrolled fields
+
+Use defaultValue for a small independent control that owns its DOM state. It is an initial value only, not a reactive reset mechanism. You can still observe edits through onValueChange. To reset across a record change, use a controlled value or intentionally remount with a new key.
+
+## Field groups
+
+FieldKit renders the local FieldGroup primitive. It is not a form element and does not submit or validate its children.
+
+Use useFieldKit for optional, shallow, typed state shared by a small group. It accepts either defaultValues (uncontrolled) or values together with onValuesChange (controlled).
+
+| Returned member | Purpose |
+| --- | --- |
+| values | Current typed group snapshot. |
+| bind(name) | Returns name, value and onValueChange for one key. |
+| setValue(name, value) | Changes one field without replacing the other keys. |
+| setValues(patch) | Shallow merges multiple fields in one update. Also accepts an updater function. |
+
+```tsx
+const filters = useFieldKit({
+  defaultValues: { query: "", active: false, department: null as string | null },
+});
+
+filters.setValues({ query: "", active: false, department: null });
+```
+
+For controlled groups, the parent owns the authoritative snapshot; use one setValues call for related changes in the same event. This hook is not a nested-path form store. Prefer Form Kit for nested arrays, touched/dirty flags, complex validation and asynchronous submissions.
+
+## Accessibility and behavior
+
+- Give every field a label, not just a placeholder. Use hideLabel only for clear surrounding context.
+- Preserve keyboard navigation and focus rings when customizing primitives. Text and number inputs use native behavior; choice controls rely on Base UI.
+- Required is a UI and native semantic, not a guarantee of server validation.
+- Read-only means the user can inspect a value without editing it. Disabled means the control is unavailable. Neither is an authorization boundary.
+- Use loading only for genuine asynchronous work; announce broader loading context at the containing panel when necessary.
+- Use stable, unique option values and IDs. Do not use display labels as database IDs.
 
 ## Form integration
 
-Fields accept a ref, blur callback and error message. Use a form controller to supply them; Field Kit does not import React Hook Form or Zod. Form Kit may compose these controls without requiring the full Field Kit.
+Fields accept a control ref, blur callback and error message. Forward all of these when connecting a controller. Checkbox and switch refs refer to the focusable primitive. Radio forwards its ref to the first enabled radio for error focus.
+
+Field Kit does not import React Hook Form or Zod. It can be used with either your own validation or [Form Kit](/docs/kits/form-kit). See [integration patterns](/docs/kits/field-kit/integration) for a controller example and remote choices.
 
 ## Installation granularity
 
-The core contains the shared shell, types, FieldKit and state hook. Individual fields install the core plus their own shadcn control. The full kit installs every basic field and a public entry point. Partial installs import the selected files directly.
+The core contains the shell, group and types. Individual fields install the core and their UI primitive. The full kit installs seven fields and its public entry point. A partial install does not include the full barrel file: import the installed field directly.
 
-See the [dependency model](/docs/installation#dependencies).
+| Installation | Single app | Feature workspace |
+| --- | --- | --- |
+| Core | field-kit-core | field-kit-core-workspace |
+| Complete | field-kit | field-kit-workspace |
+| Individual | field-text, field-number, etc. | the same entry with -workspace suffix |
+
+For monorepo installs, the source is feature-local under src/ and imports depend on the feature's configured aliases. Expose its public exports from your own package manifest.
+
+See the [dependency model](/docs/installation#dependencies) and use the [Import Builder](/import) to preview file placement before installation.
+
+## Known boundaries
+
+Field Kit does not supply date pickers, rich text, multi-select, masked inputs, currency formatting, file uploads, search requests, persistence or access control. These are separate capabilities rather than hidden behavior in basic fields. Add a domain-specific adapter or additional kit when your project genuinely needs one.

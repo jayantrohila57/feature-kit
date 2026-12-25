@@ -1,0 +1,110 @@
+---
+title: Integration patterns
+description: Connect fields to URL filters, remote options and typed form controllers safely.
+icon: Workflow
+---
+
+Use the same fields in different application contexts without changing their internal implementation. The surrounding module owns data fetching, permissions and persistence.
+
+## Filter and search controls
+
+A filter bar is usually not a submit form. Use a controlled group for immediate filtering or explicit apply/reset behavior.
+
+```tsx
+"use client";
+
+import { FieldKit, useFieldKit } from "@/features/field-kit/field-kit";
+import { TextField } from "@/features/field-kit/fields/field-text";
+import { SwitchField } from "@/features/field-kit/fields/field-switch";
+
+export function ProjectFilters() {
+  const filters = useFieldKit({ defaultValues: { query: "", active: false } });
+
+  return (
+    <FieldKit>
+      <TextField {...filters.bind("query")} label="Search" type="search" />
+      <SwitchField {...filters.bind("active")} label="Active only" />
+      <button type="button" onClick={() => filters.setValues({ query: "", active: false })}>
+        Clear filters
+      </button>
+    </FieldKit>
+  );
+}
+```
+
+For shareable filters, parse URL parameters in the owner and pass controlled values. Debounce expensive network searches there, not inside TextField. When the filter changes, reset pagination if required. Keep browser history behavior predictable.
+
+## Remote options
+
+SelectField accepts already-resolved options. It intentionally performs no data fetching. Keep the selected ID separate from the display label. For changing options, decide whether to preserve or clear an ID that is no longer selectable.
+
+```tsx
+<SelectField
+  label="Project owner"
+  name="ownerId"
+  options={members.map((member) => ({
+    value: member.id,
+    label: member.name,
+    description: member.role,
+  }))}
+  value={ownerId}
+  onValueChange={setOwnerId}
+  loading={membersPending}
+  optionsError={membersError ? "Could not load members. Retry." : undefined}
+  emptyMessage="No eligible members."
+/>
+```
+
+The consuming query should enforce tenant boundaries and permissions, cancel or ignore stale requests, and provide a retry action outside the field. Avoid placing privileged records or internal API messages in option labels.
+
+## Connect to Form Kit
+
+Field Kit controls use value/onValueChange rather than native change events. Forward the controller's name, value, onChange, onBlur and ref explicitly so the form can track edits and focus invalid controls.
+
+```tsx
+<FormKit schema={schema} defaultValues={defaults} onSubmit={save}>
+  {({ control, formState }) => (
+    <>
+      <FormKit.Field
+        control={control}
+        name="email"
+        render={({ field, fieldState }) => (
+          <TextField
+            label="Email"
+            type="email"
+            autoComplete="email"
+            name={field.name}
+            value={field.value}
+            onValueChange={field.onChange}
+            onBlur={field.onBlur}
+            ref={field.ref}
+            error={fieldState.error?.message}
+            disabled={formState.isSubmitting}
+            required
+          />
+        )}
+      />
+      <FormKit.Submit>Save</FormKit.Submit>
+    </>
+  )}
+</FormKit>
+```
+
+Use boolean schema defaults for checkbox and switch; string or nullable string defaults for choices; number or null for NumberField. Validation transforms belong to the schema, not to the field. Do not register the same input through both register and Controller.
+
+## Conditional sections and recovery
+
+If a field is hidden, the DOM control disappears but its parent value can remain. Make the intended behavior explicit: retain an optional draft, clear the value, or exclude it from the submitted payload. In a form, align the schema with the active step and use React Hook Form's reset, unregister or conditional validation where appropriate.
+
+For failed saves, keep user-entered values. Associate field-level errors with the relevant field and show general errors near the action. Do not automatically clear the editor on failure.
+
+## Enterprise review checklist
+
+- Keyboard-only users can enter, select, clear where supported, and move focus in logical order.
+- Loading and validation states preserve layout, have readable feedback, and prevent conflicting interactions.
+- IDs and option values are stable across filtering and server updates.
+- Empty, disabled, read-only and error cases behave intentionally.
+- Sensitive or regulated values are not logged, persisted, or copied into telemetry by the reusable field layer.
+- Domain validation and authorization happen on trusted server boundaries before any mutation.
+
+These are implementation responsibilities for each consuming application. Field Kit provides the reusable UI contract, not compliance certification.
