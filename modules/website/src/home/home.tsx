@@ -31,7 +31,7 @@ const principles = [
 
 function SectionLabel({ number, children }: { number: string; children: string }) {
   return (
-    <div className="lg:absolute lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)] lg:pt-[var(--chrome-row-height)]">
+    <div className="border-b border-border px-[var(--site-gutter)] py-3 lg:absolute lg:border-0 lg:px-0 lg:py-0 lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)] lg:pt-[var(--chrome-row-height)]">
       <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[calc(var(--site-header-height)+var(--chrome-row-height))] lg:h-[var(--chrome-row-height)] lg:gap-0 lg:border-y lg:border-border lg:bg-secondary/35">
         <span className="shrink-0 text-muted-foreground lg:flex lg:h-full lg:w-[var(--chrome-row-height)] lg:items-center lg:justify-center lg:border-e lg:border-border">
           {number} /
@@ -60,22 +60,22 @@ export default function HomePage() {
           data-home-hero-grid
           className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border"
         >
-          <div className="site-container content-space flex min-w-0 flex-col gap-6">
+          <div className="min-w-0">
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
             <h1
               id="hero-title"
-              className="font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[5rem]"
+              className="site-container content-space border-b border-border font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[5rem]"
             >
               Build once.
               <br />
               <span className="text-link">Own the source.</span>
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Stop rebuilding the same application features in every project. Feature Kit extends
               shadcn's source-code ownership model beyond UI components, so you can install reusable
               capabilities and make them your own.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="site-container flex flex-wrap gap-3 py-4">
               <Link href="/docs" className={buttonVariants({ size: "lg" })}>
                 Read documentation <ArrowRight aria-hidden className="size-4" />
               </Link>
@@ -95,23 +95,23 @@ export default function HomePage() {
           <div className="site-container content-space plotter-grid order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <OwnershipIllustration />
           </div>
-          <div className="site-container content-space order-1 min-w-0 space-y-5 md:order-2 md:border-s md:border-border">
+          <div className="order-1 min-w-0 md:order-2 md:border-s md:border-border">
             <SectionLabel number="02">The principle</SectionLabel>
             <h2
               id="principles-title"
-              className="font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Reusable by design.
               <br />
               Yours by default.
             </h2>
-            <p className="text-base leading-relaxed text-muted-foreground">
+            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
               A feature should accelerate your work, not become another framework you have to work
               around.
             </p>
-            <dl className="divide-y border-y">
+            <dl className="divide-y divide-border">
               {principles.map(({ icon: Icon, title, description }) => (
-                <div key={title} className="flex gap-4 py-4">
+                <div key={title} className="site-container flex gap-4 py-4">
                   <Icon
                     aria-hidden
                     strokeWidth={1.25}
@@ -132,24 +132,24 @@ export default function HomePage() {
       <SectionSeparator />
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
-          <div className="site-container content-space min-w-0 space-y-5">
+          <div className="min-w-0">
             <SectionLabel number="03">Installation model</SectionLabel>
             <h2
               id="setup-title"
-              className="font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               One feature.
               <br />
               Two ways to organize it.
             </h2>
-            <p className="text-base leading-relaxed text-muted-foreground">
+            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
               Choose the structure that fits your project. The registry describes source files and
               dependencies, while shadcn handles the installation.
             </p>
-            <div className="divide-y border-y">
+            <div className="divide-y divide-border">
               <Link
                 href="/docs/installation#single-application"
-                className="group flex items-start justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-ring"
+                className="site-container group flex items-start justify-between gap-4 py-4 transition-colors hover:bg-secondary/35 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
               >
                 <div>
                   <h3 className="font-medium group-hover:text-link">Single application</h3>
@@ -165,7 +165,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/docs/installation#monorepo"
-                className="group flex items-start justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-ring"
+                className="site-container group flex items-start justify-between gap-4 py-4 transition-colors hover:bg-secondary/35 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
               >
                 <div>
                   <h3 className="font-medium group-hover:text-link">Monorepo</h3>
@@ -195,34 +195,34 @@ export default function HomePage() {
           <div className="site-container content-space plotter-grid order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <RegistryIllustration />
           </div>
-          <div className="site-container content-space order-1 min-w-0 space-y-6 md:order-2 md:border-s md:border-border">
+          <div className="order-1 min-w-0 md:order-2 md:border-s md:border-border">
             <SectionLabel number="04">Developer workflow</SectionLabel>
             <h2
               id="registry-title"
-              className="font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               From documentation
               <br />
               to your codebase.
             </h2>
-            <p className="text-base leading-relaxed text-muted-foreground">
+            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
               Understand the installation model, prepare your project, and explore the registry as
               features become available. Each published kit has its own documentation and a clear
               installation path.
             </p>
-            <ol className="divide-y border-y text-sm">
+            <ol className="divide-y divide-border text-sm">
               {[
                 "Prepare a React or Next.js project with Base UI shadcn components.",
                 "Choose your project structure and register the namespace.",
                 "Browse published features and install only what you need.",
               ].map((step, index) => (
-                <li key={step} className="flex gap-4 py-4">
+                <li key={step} className="site-container flex gap-4 py-4">
                   <span className="font-mono text-link">0{index + 1}</span>
                   <span>{step}</span>
                 </li>
               ))}
             </ol>
-            <div className="flex flex-wrap gap-3">
+            <div className="site-container flex flex-wrap gap-3 border-t border-border py-4">
               <Link
                 href="/docs/installation#requirements"
                 className={buttonVariants({ size: "lg" })}
