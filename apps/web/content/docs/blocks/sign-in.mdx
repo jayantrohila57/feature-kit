@@ -50,7 +50,42 @@ pnpm dlx shadcn@4.24.1 add @feature-kit/block-sign-in-workspace --dry-run
 pnpm dlx shadcn@4.24.1 add @feature-kit/block-sign-in-workspace
 ```
 
-The workspace block writes `src/block-sign-in.tsx` and small import adapters; it does not install another field or form system. Expose the block source through your package manifest and add that workspace dependency to the consuming app.
+The workspace block writes `src/block-sign-in.tsx` and small import adapters; it does not install another field or form system.
+
+Merge this public subpath into the existing `@features/blocks` package manifest; preserve exports for other installed blocks.
+
+```json
+{
+  "exports": {
+    "./sign-in": "./src/block-sign-in.tsx"
+  }
+}
+```
+
+With the example consuming app named `web`, add the workspace dependency from the repository root (change the filter to the app's actual package name):
+
+```sh
+pnpm --filter web add '@features/blocks@workspace:*'
+```
+
+## Consumer imports
+
+Choose the one path matching your installation and project's alias.
+
+```tsx
+// Standalone: @/* maps to the project root
+import { SignInBlock } from "@/src/features/blocks/block-sign-in";
+```
+
+```tsx
+// Standalone: @/* maps to src/*
+import { SignInBlock } from "@/features/blocks/block-sign-in";
+```
+
+```tsx
+// Monorepo: using the public export above
+import { SignInBlock } from "@features/blocks/sign-in";
+```
 
 ## Integrate
 

@@ -50,7 +50,42 @@ pnpm dlx shadcn@4.24.1 add @feature-kit/block-account-settings-workspace --dry-r
 pnpm dlx shadcn@4.24.1 add @feature-kit/block-account-settings-workspace
 ```
 
-The workspace block writes `src/block-account-settings.tsx` and small import adapters; it does not install another field or form system. Expose the block source through your package manifest and add that workspace dependency to the consuming app.
+The workspace block writes `src/block-account-settings.tsx` and small import adapters; it does not install another field or form system.
+
+Merge this public subpath into the existing `@features/blocks` package manifest; preserve exports for other installed blocks.
+
+```json
+{
+  "exports": {
+    "./account-settings": "./src/block-account-settings.tsx"
+  }
+}
+```
+
+With the example consuming app named `web`, add the workspace dependency from the repository root (change the filter to the app's actual package name):
+
+```sh
+pnpm --filter web add '@features/blocks@workspace:*'
+```
+
+## Consumer imports
+
+Choose the one path matching your installation and project's alias.
+
+```tsx
+// Standalone: @/* maps to the project root
+import { AccountSettingsBlock } from "@/src/features/blocks/block-account-settings";
+```
+
+```tsx
+// Standalone: @/* maps to src/*
+import { AccountSettingsBlock } from "@/features/blocks/block-account-settings";
+```
+
+```tsx
+// Monorepo: using the public export above
+import { AccountSettingsBlock } from "@features/blocks/account-settings";
+```
 
 ## Integrate
 

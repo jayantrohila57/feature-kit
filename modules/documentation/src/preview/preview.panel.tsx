@@ -289,7 +289,7 @@ export function DocsPreview({
   language?: string;
   registryItems?: readonly string[];
   /** Override Feature Kit installation guidance for a native CLI example. */
-  agentPrompt?: string;
+  agentPrompt?: string | ((code: string, alias?: ConsumerAlias) => string);
   /** Optional exact example/implementation link. Otherwise use registered payloads. */
   sourceHref?: string;
   sourceLabel?: string;
@@ -301,8 +301,12 @@ export function DocsPreview({
   const pathname = usePathname();
   const [alias, setAlias] = useState<ConsumerAlias>("root");
   const selectedCode = consumerAliases ? getConsumerCode(code, alias) : code;
+  const customPrompt =
+    typeof agentPrompt === "function"
+      ? agentPrompt(selectedCode, consumerAliases ? alias : undefined)
+      : agentPrompt;
   const prompt =
-    agentPrompt ??
+    customPrompt ??
     (registryItems?.length
       ? getExampleAgentPrompt({
           title,
