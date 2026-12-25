@@ -11,7 +11,7 @@
     {
       "path": "features/field-kit/src/fields/field-checkbox.tsx",
       "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { Checkbox } from \"@/components/ui/checkbox\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type CheckboxFieldProps = FieldBaseProps &\n  FieldValueProps<boolean> & { ref?: Ref<HTMLElement> | undefined };\n\nexport function CheckboxField({\n  value,\n  defaultValue,\n  onValueChange,\n  ref,\n  ...field\n}: CheckboxFieldProps) {\n  return (\n    <FieldShell {...field} horizontal>\n      {(control) => (\n        <Checkbox\n          {...control}\n          ref={ref}\n          name={field.name}\n          checked={value}\n          defaultChecked={defaultValue}\n          onCheckedChange={(checked) => onValueChange?.(checked)}\n          onBlur={field.onBlur}\n          readOnly={field.readOnly}\n          required={field.required}\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
-      "type": "registry:file",
+      "type": "registry:component",
       "target": "~/src/fields/field-checkbox.tsx"
     }
   ],

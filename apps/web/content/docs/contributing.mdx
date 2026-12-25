@@ -53,7 +53,7 @@ Register the manifest once in the root registry's `include` array. Source file p
 
 ### Same implementation, different targets
 
-When file destinations differ between standalone and monorepo projects, define two entries referencing the same source files. Use a standalone target such as `~/src/features/<kit>/...` and a workspace target such as `~/src/...`. Mark each entry with `meta.featureKit.kit` and `meta.featureKit.layout` (`single`, `monorepo`, or `both` only if the same targets work for both). Dependencies must select compatible variants.
+When file destinations differ between standalone and monorepo projects, define two entries referencing the same source files. Use a standalone target such as `~/src/features/<kit>/...` and a workspace target such as `~/src/...`. Mark each entry with `meta.featureKit.kit` and `meta.featureKit.layout` (`single`, `monorepo`, or `both` only if the same targets work for both). Dependencies must select compatible variants. Use `registry:component` for TSX files that import shadcn primitives, even with explicit targets. The CLI transforms aliases for component files; `registry:file` is copied verbatim and should be reserved for source that does not require alias rewriting (such as type-only files and relative-import barrel exports).
 
 For monorepo validation, use a self-contained feature workspace with local `components` and `ui` aliases, plus local CSS and utility paths. The native shadcn CLI uses those aliases to decide where files and dependencies belong. A consuming project can connect a shared UI package manually after installation; do not assume a shared UI alias preserves feature-local placement.
 

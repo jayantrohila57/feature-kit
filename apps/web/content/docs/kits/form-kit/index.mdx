@@ -50,4 +50,4 @@ Form Kit coordinates a native form, React Hook Form state and Zod parsing. It pr
 
 Form Kit targets React and Next.js client components. The registry installs its source together with React Hook Form, the hook-form Zod resolver, Zod and the local shadcn Button. It does not require Field Kit; install only the controls you want.
 
-The examples use standalone source paths under @/features/form-kit. In a feature workspace, expose the installed src/index.ts through your package's exports and import from that package instead.
+The examples use standalone source paths under `@/src/features/form-kit` (the default shadcn Next.js template maps `@/*` to the project root). If your alias maps to `src/*`, import from `@/features/form-kit` instead. In a feature workspace, expose the installed src/index.ts through your package's exports and import from that package instead.

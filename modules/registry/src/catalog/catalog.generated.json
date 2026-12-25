@@ -14,12 +14,12 @@
       "files": [
         {
           "path": "features/field-kit/src/field-kit.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/field-kit/field-kit.tsx"
         },
         {
           "path": "features/field-kit/src/field-shell.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/field-kit/field-shell.tsx"
         },
         {
@@ -47,7 +47,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-text.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-text.tsx"
         }
       ],
@@ -70,7 +70,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-number.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-number.tsx"
         }
       ],
@@ -93,7 +93,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-textarea.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-textarea.tsx"
         }
       ],
@@ -116,7 +116,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-checkbox.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-checkbox.tsx"
         }
       ],
@@ -139,7 +139,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-switch.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-switch.tsx"
         }
       ],
@@ -162,7 +162,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-select.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-select.tsx"
         }
       ],
@@ -185,7 +185,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-radio.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-radio.tsx"
         }
       ],
@@ -236,12 +236,12 @@
       "files": [
         {
           "path": "features/field-kit/src/field-kit.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/field-kit.tsx"
         },
         {
           "path": "features/field-kit/src/field-shell.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/field-shell.tsx"
         },
         {
@@ -269,7 +269,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-text.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/fields/field-text.tsx"
         }
       ],
@@ -292,7 +292,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-number.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/fields/field-number.tsx"
         }
       ],
@@ -315,7 +315,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-textarea.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/fields/field-textarea.tsx"
         }
       ],
@@ -338,7 +338,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-checkbox.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/fields/field-checkbox.tsx"
         }
       ],
@@ -361,7 +361,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-switch.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/fields/field-switch.tsx"
         }
       ],
@@ -384,7 +384,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-select.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/fields/field-select.tsx"
         }
       ],
@@ -407,7 +407,7 @@
       "files": [
         {
           "path": "features/field-kit/src/fields/field-radio.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/fields/field-radio.tsx"
         }
       ],
@@ -477,7 +477,7 @@
         },
         {
           "path": "features/form-kit/src/form-kit.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/features/form-kit/form-kit.tsx"
         }
       ],
@@ -519,7 +519,7 @@
         },
         {
           "path": "features/form-kit/src/form-kit.tsx",
-          "type": "registry:file",
+          "type": "registry:component",
           "target": "~/src/form-kit.tsx"
         }
       ],
