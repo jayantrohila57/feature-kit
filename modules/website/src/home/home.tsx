@@ -196,8 +196,8 @@ const faq = [
 
 function SectionLabel({ number, children }: { number: string; children: string }) {
   return (
-    <div className="border-b border-border px-[var(--site-gutter)] py-3 lg:absolute lg:border-0 lg:px-0 lg:py-0 lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)] lg:pt-[var(--chrome-row-height)]">
-      <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[calc(var(--site-header-height)+var(--chrome-row-height))] lg:h-[var(--chrome-row-height)] lg:gap-0 lg:border-y lg:border-border lg:bg-secondary/35">
+    <div className="border-b border-border px-[var(--site-gutter)] py-3 lg:absolute lg:border-0 lg:px-0 lg:py-0 lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)] lg:bg-secondary/40 lg:pt-[var(--chrome-row-height)]">
+      <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[calc(var(--site-header-height)+var(--chrome-row-height))] lg:h-[var(--chrome-row-height)] lg:gap-0 lg:border-y lg:border-border lg:bg-secondary/70">
         <span className="shrink-0 text-muted-foreground lg:flex lg:h-full lg:w-[var(--chrome-row-height)] lg:items-center lg:justify-center lg:border-e lg:border-border">
           {number} /
         </span>
@@ -249,7 +249,7 @@ function SectionSeparator() {
   return (
     <div
       aria-hidden
-      className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/20"
+      className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/45"
     />
   );
 }
@@ -300,7 +300,7 @@ export default function HomePage() {
               <SectionAction href="/kits">Explore registry</SectionAction>
             </div>
           </div>
-          <div className="site-container content-space plotter-grid flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
+          <div className="site-container content-space plotter-grid bg-secondary/20 flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
             <FeatureCompositionIllustration />
           </div>
         </div>
@@ -308,7 +308,7 @@ export default function HomePage() {
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="principles-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
-          <div className="site-container content-space plotter-grid order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
+          <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <OwnershipIllustration />
           </div>
           <div className="order-1 min-w-0 md:order-2 md:border-s md:border-border">
@@ -400,7 +400,7 @@ export default function HomePage() {
               Explore all available kits
             </SectionAction>
           </div>
-          <div className="site-container content-space plotter-grid flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
+          <div className="site-container content-space plotter-grid bg-secondary/20 flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
             <KitsIllustration />
           </div>
         </div>
@@ -464,7 +464,7 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          <div className="site-container content-space plotter-grid order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
+          <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <InstallationIllustration />
           </div>
         </div>
@@ -525,7 +525,7 @@ export default function HomePage() {
               <SectionAction href="/docs/installation">Installation guide</SectionAction>
             </div>
           </div>
-          <div className="site-container content-space plotter-grid flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
+          <div className="site-container content-space plotter-grid bg-secondary/20 flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
             <BuilderIllustration />
           </div>
         </div>
@@ -533,7 +533,7 @@ export default function HomePage() {
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="registry-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
-          <div className="site-container content-space plotter-grid order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
+          <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <RegistryIllustration />
           </div>
           <div className="order-1 min-w-0 md:order-2 md:border-s md:border-border">
