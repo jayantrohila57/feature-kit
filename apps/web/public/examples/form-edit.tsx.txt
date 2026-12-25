@@ -1,6 +1,7 @@
 "use client";
 
-import { FieldKit, TextField } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit/core";
+import { TextField } from "@features/field-kit/fields/text";
 import { FormKit, useFormContext, useFormKitPending, useFormState } from "@features/form-kit";
 import { Button } from "@packages/ui/components/button";
 import { useState } from "react";
@@ -153,12 +154,15 @@ export function EditProjectForm() {
 export function FormEditPreview() {
   return (
     <DocsPreview
-      registryItems={["field-kit", "form-kit"]}
+      registryItems={["form-kit", "field-text"]}
+      consumerAliases
+      sourceHref="/examples/form-edit.tsx.txt"
       title="Edit an existing project"
       filename="edit-project.tsx"
       code={`"use client";
 
-import { FieldKit, TextField } from "@/src/features/field-kit";
+import { FieldKit } from "@/src/features/field-kit/field-kit";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
 import { FormKit, useFormContext, useFormKitPending, useFormState } from "@/src/features/form-kit";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";

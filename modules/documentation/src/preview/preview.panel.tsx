@@ -25,6 +25,11 @@ import {
   DocsPreviewLocalization,
 } from "../localization/docs-localization";
 import { getExampleAgentPrompt } from "./preview.agent-prompt";
+import {
+  consumerAliases as aliasOptions,
+  type ConsumerAlias,
+  getConsumerCode,
+} from "./preview.consumer-code";
 
 const devices = [
   { name: "Mobile", width: 375, icon: Smartphone },
@@ -275,6 +280,7 @@ export function DocsPreview({
   sourceHref,
   sourceLabel,
   mobileFirst = false,
+  consumerAliases = false,
 }: {
   title: string;
   code: string;
@@ -283,27 +289,44 @@ export function DocsPreview({
   language?: string;
   registryItems?: readonly string[];
   /** Override Feature Kit installation guidance for a native CLI example. */
-  agentPrompt?: string;
+  agentPrompt?: string | ((code: string, alias?: ConsumerAlias) => string);
   /** Optional exact example/implementation link. Otherwise use registered payloads. */
   sourceHref?: string;
   sourceLabel?: string;
   /** Field examples start at the compact device width; larger presets remain available. */
   mobileFirst?: boolean;
+  /** Examples verified in standalone alias layouts and workspace consumers. */
+  consumerAliases?: boolean;
 }) {
   const pathname = usePathname();
+  const [alias, setAlias] = useState<ConsumerAlias>("root");
+  const selectedCode = consumerAliases ? getConsumerCode(code, alias) : code;
+  const customPrompt =
+    typeof agentPrompt === "function"
+      ? agentPrompt(selectedCode, consumerAliases ? alias : undefined)
+      : agentPrompt;
   const prompt =
-    agentPrompt ??
+    customPrompt ??
     (registryItems?.length
-      ? getExampleAgentPrompt({ title, code, pathname, items: registryItems })
+      ? getExampleAgentPrompt({
+          title,
+          code: selectedCode,
+          pathname,
+          items: registryItems,
+          ...(consumerAliases ? { alias } : {}),
+        })
       : null);
-  const sources = sourceHref
-    ? [{ href: sourceHref, label: sourceLabel ?? "View source" }]
-    : [...new Set(registryItems ?? [])].flatMap((name) => {
-        const item = getRegisteredItem(name);
-        return item
-          ? [{ href: `/r/${encodeURIComponent(item.name)}.json`, label: item.title ?? item.name }]
-          : [];
-      });
+  const rawSources = sourceHref
+    ? [{ href: sourceHref, label: sourceLabel ?? "Original example source" }]
+    : [];
+  const registrySources = [...new Set(registryItems ?? [])].flatMap((name) => {
+    const target = consumerAliases && alias === "workspace" ? `${name}-workspace` : name;
+    const item = getRegisteredItem(target);
+    return item
+      ? [{ href: `/r/${encodeURIComponent(item.name)}.json`, label: item.title ?? item.name }]
+      : [];
+  });
+  const sources = sourceHref && !consumerAliases ? rawSources : [...rawSources, ...registrySources];
   return (
     <section
       className="my-6 min-w-0 overflow-hidden border-y border-border bg-background"
@@ -351,10 +374,39 @@ export function DocsPreview({
           </PreviewViewport>
         </TabsContent>
         <TabsContent value="code" className="min-w-0">
+          {consumerAliases ? (
+            <fieldset className="grid min-w-0 gap-2 border-b border-border p-3">
+              <legend className="px-1 text-xs font-medium text-muted-foreground">
+                Copy target
+              </legend>
+              <div className="grid min-w-0 grid-cols-1 gap-1 sm:grid-cols-3">
+                {aliasOptions.map((option) => (
+                  <Button
+                    key={option.value}
+                    type="button"
+                    size="sm"
+                    variant={alias === option.value ? "default" : "outline"}
+                    aria-pressed={alias === option.value}
+                    onClick={() => setAlias(option.value)}
+                    className="h-auto min-w-0 flex-col items-start gap-0 whitespace-normal px-2 py-1.5 text-start"
+                  >
+                    <span>{option.label}</span>
+                    <span className="text-xs font-mono opacity-80">{option.description}</span>
+                  </Button>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Choose the alias used by your installed source. The code, registry links and agent
+                prompt update together. The workspace target assumes the documented public exports.
+              </p>
+            </fieldset>
+          ) : null}
           {sources.length > 0 ? (
             <div className="grid min-w-0 gap-2 border-b border-border bg-secondary/20 p-3 text-xs">
               <span className="text-muted-foreground">
-                {sourceHref ? "Source" : "Registry source and dependencies"}
+                {sourceHref && !consumerAliases
+                  ? "Source"
+                  : "Example source and registry dependencies"}
               </span>
               <div className="grid min-w-0 gap-px border border-border bg-border sm:grid-cols-2">
                 {sources.map(({ href, label }) => (
@@ -382,7 +434,7 @@ export function DocsPreview({
           ) : null}
           <div className="[&>figure]:my-0 [&>figure]:border-t-0">
             <CodeViewer {...(filename ? { title: filename } : {})} data-language={language}>
-              <code>{code}</code>
+              <code>{selectedCode}</code>
             </CodeViewer>
           </div>
         </TabsContent>

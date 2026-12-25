@@ -25,11 +25,22 @@ import { DocsPreview } from "./preview.panel";
 
 export type BlockKind = keyof typeof blockSources;
 
+const blockWorkspaceFields = {
+  "sign-in": ["text", "checkbox"],
+  "sign-up": ["text"],
+  "password-reset": ["text"],
+  "account-settings": ["text", "checkbox"],
+  "workspace-setup": ["text", "textarea"],
+} as const satisfies Record<BlockKind, readonly string[]>;
+
 function getBlockPrompt(kind: BlockKind) {
+  const fields = blockWorkspaceFields[kind];
   return [
     "Install the Feature Kit block into my existing application. Use the existing React and shadcn configuration, theme, routing, API, and authentication provider.",
     `For a single app, inspect and install @feature-kit/block-${kind} with the configured Feature Kit registry.`,
-    "For a monorepo, install and reuse the Field Kit and Form Kit workspaces separately, expose their public exports, and declare workspace dependencies in the blocks package. Then install the -workspace block variant. Adjust only the import adapters if package names differ.",
+    `For a monorepo, install only the prerequisite ${fields.map((field) => `@feature-kit/field-${field}-workspace`).join(", ")} in the Field Kit workspace and @feature-kit/form-kit-workspace in the Form Kit workspace. Expose ${fields.map((field) => `@features/field-kit/fields/${field}`).join(", ")} and the @features/form-kit root export. A full Field Kit installation is not needed.`,
+    "From the workspace root declare the dependencies using: pnpm --filter @features/blocks add '@features/field-kit@workspace:*' '@features/form-kit@workspace:*'. The filter must be your actual blocks package name.",
+    `From the blocks workspace dry-run and install @feature-kit/block-${kind}-workspace. Do not use --overwrite. Adjust only the import adapters if package names differ. Merge the "./${kind}": "./src/block-${kind}.tsx" export into your blocks package.json. From the repo root run pnpm --filter web add '@features/blocks@workspace:*' (adapt web to the app's actual name). Import the block from @features/blocks/${kind}.`,
     "Connect the required onSubmit callback to the application's trusted backend. Keep authorization, rate limits, password policies, sessions and persistence outside the block. Do not invent a backend or log credentials.",
     "Check keyboard interaction, accessible error and pending states, and responsive layout.",
     "Canonical block source:",
@@ -499,17 +510,21 @@ function ConfiguredBlockPanel<Input extends FieldValues, Output extends FieldVal
       code={code}
       filename={`configured-${kind}.tsx`}
       registryItems={["form-kit-config"]}
+      consumerAliases
       sourceHref="/examples/blocks.tsx.txt"
       sourceLabel="Original block example source"
-      agentPrompt={[
-        `Recreate the object-based ${example.title} form using Feature Kit ConfiguredForm, not the JSX block registry entry.`,
-        "Read https://feature-kits.vercel.app/api/docs/markdown/kits/form-kit/configuration and the block documentation. Preserve the project's existing shadcn UI and package manager.",
-        "Single app: register @feature-kit and install @feature-kit/form-kit-config (it declares Form Kit and Field Kit configuration dependencies). Use shadcn add --dry-run and do not overwrite existing UI.",
-        "Monorepo: install @feature-kit/field-kit-config-workspace in the field-kit workspace, expose ./config and declare @features/field-kit as a dependency of form-kit. Install @feature-kit/form-kit-config-workspace in form-kit; expose ./config and add the form-kit workspace dependency in your consuming app. Adapt package imports to your actual names.",
-        "Keep the Zod schema, trusted submission callback, authorization and any backend error mapping in application code. Only descriptors are JSON; never evaluate transported code, log credentials or derive an API endpoint from JSON.",
-        "Check required fields, validation, pending duplicate-submit protection, reset/recovery, focus and responsive layout. Replace demo status feedback with the app's approved behavior.",
-        code,
-      ].join("\n\n")}
+      agentPrompt={(selectedCode, alias) =>
+        [
+          `Recreate the object-based ${example.title} form using Feature Kit ConfiguredForm, not the JSX block registry entry.`,
+          "Read https://feature-kits.vercel.app/api/docs/markdown/kits/form-kit/configuration and the block documentation. Preserve the project's existing shadcn UI and package manager.",
+          `Selected copy target: ${alias === "workspace" ? "workspace packages" : alias === "source" ? "source-root alias" : "project-root alias"}.`,
+          "Single app: register @feature-kit and install @feature-kit/form-kit-config (it declares Form Kit and Field Kit configuration dependencies). Use shadcn add --dry-run and do not overwrite existing UI.",
+          "Monorepo: install @feature-kit/field-kit-config-workspace in the field-kit workspace, expose ./config and declare @features/field-kit as a dependency of form-kit. Install @feature-kit/form-kit-config-workspace in form-kit; expose ./config and add the form-kit workspace dependency in your consuming app. Adapt package imports to your actual names.",
+          "Keep the Zod schema, trusted submission callback, authorization and any backend error mapping in application code. Only descriptors are JSON; never evaluate transported code, log credentials or derive an API endpoint from JSON.",
+          "Check required fields, validation, pending duplicate-submit protection, reset/recovery, focus and responsive layout. Replace demo status feedback with the app's approved behavior.",
+          selectedCode,
+        ].join("\n\n")
+      }
     >
       <section
         aria-label={`${localized.text(example.title)} (object configuration)`}

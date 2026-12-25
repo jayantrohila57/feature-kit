@@ -1,6 +1,9 @@
 "use client";
 
-import { CheckboxField, FieldKit, RadioField, TextField } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit/core";
+import { CheckboxField } from "@features/field-kit/fields/checkbox";
+import { RadioField } from "@features/field-kit/fields/radio";
+import { TextField } from "@features/field-kit/fields/text";
 import { FormKit } from "@features/form-kit";
 import {
   FormBody,
@@ -119,12 +122,16 @@ export function FormLayoutPreview() {
   return (
     <DocsPreview
       registryItems={["form-kit", "form-kit-layout", "field-text", "field-radio", "field-checkbox"]}
+      consumerAliases
       sourceHref="/examples/form-layout.tsx.txt"
       title="Sectioned reading-view form"
       filename="reading-view.tsx"
       code={`"use client";
 
-import { CheckboxField, FieldKit, RadioField, TextField } from "@/src/features/field-kit";
+import { CheckboxField } from "@/src/features/field-kit/fields/field-checkbox";
+import { FieldKit } from "@/src/features/field-kit/field-kit";
+import { RadioField } from "@/src/features/field-kit/fields/field-radio";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
 import { FormKit } from "@/src/features/form-kit";
 import { FormShell, FormHeader, FormBody, FormSection, FormFooter } from "@/src/features/form-kit/form-layout";
 import { useState } from "react";

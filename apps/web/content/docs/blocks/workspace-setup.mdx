@@ -6,22 +6,13 @@ icon: Blocks
 
 A workspace creation form for a display name, URL-friendly slug, and optional description. Your application owns uniqueness, permissions and persistence.
 
+**Install:** [block-workspace-setup (JSX)](#install) · [Project setup](/docs/installation)
+
 ## Preview
 
 The local preview only reports submission success after validation. It never calls a service.
 
 <BlockPreview kind="workspace-setup" />
-
-## Object-based rendering
-
-Render the same fields with the optional Form Kit configuration adapter. The code view contains a complete typed definition, the local Zod schema, a mock submission callback, and a JSON round-trip validated against the approved field descriptors. The trusted schema enforces the lowercase workspace slug and description limits. The configured form retains values after save; Reset restores the initial defaults. Slug uniqueness and workspace creation belong on the server.
-
-<BlockPreview kind="workspace-setup" mode="object" />
-
-For a single app, install the `form-kit-config` registry entry. It brings its core and field configuration dependencies. For a monorepo, install `field-kit-config-workspace` in Field Kit first, expose its config export and declare the dependency on Field Kit in Form Kit; then install `form-kit-config-workspace` and expose its config export. The configured sample is reference code, not another block registry entry. See [Form configuration](/docs/kits/form-kit/configuration) for typed descriptors, JSON validation, and integration instructions.
-
-<RegistryCards names={["form-kit-config"]} />
-
 
 ## Install
 
@@ -31,7 +22,70 @@ Choose your workspace layout. Register the namespace first using the [Installati
 
 For a single application, the registry entry includes the required fields and Form Kit. The installed block is exported from `src/features/blocks/block-workspace-setup.tsx`.
 
-For a monorepo, first install and configure the Field Kit and Form Kit workspaces, declare them as workspace dependencies in the blocks workspace, then install the workspace block into that workspace. That variant includes only the new block and its import adapters; it does not duplicate shared kits. The block source lives at `src/block-workspace-setup.tsx`. Adjust adapter package names to your repository's conventions. For pnpm workspaces named `@features/field-kit` and `@features/form-kit`, run `pnpm --filter <your-blocks-package> add @features/field-kit@workspace:* @features/form-kit@workspace:*` before building.
+For a monorepo, prepare the separate `@features/field-kit`, `@features/form-kit`, and `@features/blocks` workspaces and register the namespace in each. This block requires Form Kit's root export `@features/form-kit` and exactly these field exports: `@features/field-kit/fields/text`, `@features/field-kit/fields/textarea`. A full Field Kit is not required; expose those installed subpaths using the workspace manifest exports described in [installation](/docs/installation#monorepo).
+
+Install the prerequisites from their owning workspaces. These commands use the tested shadcn CLI; inspect the dry-run before applying the second command in each folder.
+
+```sh
+cd features/field-kit
+pnpm dlx shadcn@4.24.1 add @feature-kit/field-text-workspace @feature-kit/field-textarea-workspace --dry-run
+pnpm dlx shadcn@4.24.1 add @feature-kit/field-text-workspace @feature-kit/field-textarea-workspace
+cd ../form-kit
+pnpm dlx shadcn@4.24.1 add @feature-kit/form-kit-workspace --dry-run
+pnpm dlx shadcn@4.24.1 add @feature-kit/form-kit-workspace
+cd ../..
+```
+
+From the repository root declare the block workspace dependencies. The filter must match your actual blocks package name; this example uses `@features/blocks`. Quotes keep the workspace ranges literal.
+
+```sh
+pnpm --filter @features/blocks add '@features/field-kit@workspace:*' '@features/form-kit@workspace:*'
+```
+
+Then install the workspace block into its own package, not into Field Kit or Form Kit.
+
+```sh
+cd features/blocks
+pnpm dlx shadcn@4.24.1 add @feature-kit/block-workspace-setup-workspace --dry-run
+pnpm dlx shadcn@4.24.1 add @feature-kit/block-workspace-setup-workspace
+```
+
+The workspace block writes `src/block-workspace-setup.tsx` and small import adapters; it does not install another field or form system.
+
+Merge this public subpath into the existing `@features/blocks` package manifest; preserve exports for other installed blocks.
+
+```json
+{
+  "exports": {
+    "./workspace-setup": "./src/block-workspace-setup.tsx"
+  }
+}
+```
+
+With the example consuming app named `web`, add the workspace dependency from the repository root (change the filter to the app's actual package name):
+
+```sh
+pnpm --filter web add '@features/blocks@workspace:*'
+```
+
+## Consumer imports
+
+Choose the one path matching your installation and project's alias.
+
+```tsx
+// Standalone: @/* maps to the project root
+import { WorkspaceSetupBlock } from "@/src/features/blocks/block-workspace-setup";
+```
+
+```tsx
+// Standalone: @/* maps to src/*
+import { WorkspaceSetupBlock } from "@/features/blocks/block-workspace-setup";
+```
+
+```tsx
+// Monorepo: using the public export above
+import { WorkspaceSetupBlock } from "@features/blocks/workspace-setup";
+```
 
 ## Integrate
 
@@ -64,3 +118,15 @@ WorkspaceSetupBlock uses a single Form Kit lifecycle, with the same Field Kit co
 Try uppercase slug characters, repeated hyphens or a duplicate slug reported by the backend. Confirm membership and uniqueness in the application; this form has no tenant or business permission model.
 
 Next: [Form Kit error handling](/docs/kits/form-kit/patterns) and [all examples](/docs/examples).
+
+## Object-based rendering
+
+**Optional alternative:** the JSX block does not require the configuration adapter.
+
+Render the same fields with the optional Form Kit configuration adapter. The code view contains a complete typed definition, the local Zod schema, a mock submission callback, and a JSON round-trip validated against the approved field descriptors. The trusted schema enforces the lowercase workspace slug and description limits. The configured form retains values after save; Reset restores the initial defaults. Slug uniqueness and workspace creation belong on the server.
+
+<BlockPreview kind="workspace-setup" mode="object" />
+
+For a single app, install the `form-kit-config` registry entry. It brings its core and field configuration dependencies. For a monorepo, install `field-kit-config-workspace` in Field Kit first, expose its config export and declare the dependency on Field Kit in Form Kit; then install `form-kit-config-workspace` and expose its config export. The configured sample is reference code, not another block registry entry. See [Form configuration](/docs/kits/form-kit/configuration) for typed descriptors, JSON validation, and integration instructions.
+
+<RegistryCards names={["form-kit-config"]} />

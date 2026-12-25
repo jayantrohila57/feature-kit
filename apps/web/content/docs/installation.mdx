@@ -6,6 +6,56 @@ icon: Download
 
 Feature Kit distributes editable source through the shadcn CLI. Choose the capabilities that fit your application, install them into your existing structure, and keep control of the design system and implementation.
 
+## Registry
+
+Choose your project layout below to register the namespace, preview and install one real capability, then verify the result. The example installs only the text field.
+
+<InstallPanel quickStart />
+
+<DocsCallout variant="note" title="Namespace registration">
+
+Registration alone does not install a kit. It tells the shadcn CLI where to resolve Feature Kit entries.
+
+</DocsCallout>
+
+<DocsLinkCards>
+  <DocsLinkCard href="/import" title="Import Builder" description="Generate setup, preview and install commands for your project layout." icon="import" />
+  <DocsLinkCard href="/kits" title="Feature catalog" description="Browse available entries and inspect the source and dependencies." icon="kit" />
+</DocsLinkCards>
+
+The [registry JSON](/r/registry.json) is also available for developers and tools.
+
+### Install a capability
+
+<Steps>
+  <Step title="Choose the capability">
+
+  Select a full kit, shared core, optional plugin or block from the catalog. Install the smallest capability that meets the goal.
+
+  </Step>
+  <Step title="Choose the project layout">
+
+  Select the registry item variant matching the standalone application or monorepo workspace.
+
+  </Step>
+  <Step title="Preview the installation">
+
+  Run the generated dry-run command to inspect file targets and dependencies.
+
+  </Step>
+  <Step title="Install and integrate">
+
+  Run the installation command, review the Git diff and connect the feature to your application's data and domain logic.
+
+  </Step>
+</Steps>
+
+<DocsCallout variant="warning" title="Do not overwrite customizations">
+
+Keep existing UI components. Resolve any differences in the proposed file targets and review changes before writing the installed source.
+
+</DocsCallout>
+
 ## Requirements
 
 Before installing, confirm you have:
@@ -31,7 +81,34 @@ If shadcn is already configured, preserve its theme and customized components. T
 
 Each registry entry declares the dependencies and runtime constraints for that capability.
 
+### Tested compatibility baseline
+
+These versions are the tested consumer baseline, not minimum supported versions or a guarantee for every older package release. Verification date: 26 December 2026.
+
+| Tool or library | Tested version |
+| --- | --- |
+| React and React DOM | 19.3.1 |
+| TypeScript | 5.9.3 |
+| shadcn CLI | 4.24.1 |
+| Base UI | 1.10.0 |
+| Next.js | 16.5.3 |
+| Tailwind CSS | 4.3.5 |
+| React Hook Form | 7.91.0 |
+| Hook Form resolvers | 5.9.2 |
+| Zod | 4.6.7 |
+
+The tested layouts use the root alias or a src alias in a standalone app and package-qualified feature workspace exports in a monorepo. No older React or CLI compatibility is claimed. Verify your installed versions using your package manager's dependency listing and run the pinned shadcn inspection command before installing:
+
+```sh
+pnpm dlx shadcn@4.24.1 info
+```
+
+Check that the style/preset is Base UI-compatible (for example a base-prefixed style) and that the installed primitive dependency is @base-ui/react. Do not replace Radix or customized UI automatically; adapt the component boundary deliberately if your consumer uses another primitive system.
+
 ## Single application
+
+<details>
+<summary>Detailed single application setup and aliases</summary>
 
 A standalone project owns both its UI primitives and installed features. Run the CLI from the application root, using its existing Base UI shadcn aliases.
 
@@ -57,7 +134,12 @@ The registry installs kit source beneath src/features regardless of the UI direc
 
 Do not change the application's existing UI aliases to fit a documentation example. The CLI rewrites the kit's component imports to match its configured UI alias.
 
+</details>
+
 ## Monorepo
+
+<details>
+<summary>Detailed monorepo package setup and public exports</summary>
 
 Create an official Base UI monorepo for a fresh consumer (or use an existing workspace):
 
@@ -146,7 +228,7 @@ pnpm-workspace.yaml
   }
   ```
 
-  The example exports assume the full Field Kit plus its optional configuration entry. Expose only installed subpaths. For Form Kit use the same package-qualified UI, lib and hooks exports and add ./config and ./layout when installed. Declare @features/field-kit as a workspace dependency when installing Form Kit configuration; Blocks need both @features/field-kit and @features/form-kit.
+  The example exports assume the full Field Kit plus its optional configuration entry. Expose only installed subpaths; omit the root export when the core and individual field plugins are installed without the full barrel. The direct field import below works with the partial text-field package. For Form Kit use the same package-qualified UI, lib and hooks exports and add ./config and ./layout when installed. Declare @features/field-kit as a workspace dependency when installing Form Kit configuration; Blocks need both @features/field-kit and @features/form-kit.
 
   </Step>
   <Step title="Register and install from the feature workspace">
@@ -159,7 +241,7 @@ pnpm-workspace.yaml
   Add the installed feature package as an application workspace dependency (for pnpm, workspace:*). Import its public API using the package name, for example:
 
   ```tsx
-  import { TextField } from "@features/field-kit";
+  import { TextField } from "@features/field-kit/fields/text";
   import { FormKit } from "@features/form-kit";
   ```
 
@@ -178,55 +260,7 @@ The native shadcn CLI uses the selected workspace's aliases to determine file an
 
 The [shadcn monorepo guide](https://ui.shadcn.com/docs/monorepo) explains the underlying workspace behavior.
 
-## Registry
-
-Register the Feature Kit namespace with the existing shadcn CLI. Choose your project layout and package manager below.
-
-<InstallPanel />
-
-<DocsCallout variant="note" title="Namespace registration">
-
-Registration alone does not install a kit. It tells the shadcn CLI where to resolve Feature Kit entries.
-
-</DocsCallout>
-
-<DocsLinkCards>
-  <DocsLinkCard href="/import" title="Import Builder" description="Generate setup, preview and install commands for your project layout." icon="import" />
-  <DocsLinkCard href="/kits" title="Feature catalog" description="Browse available entries and inspect the source and dependencies." icon="kit" />
-</DocsLinkCards>
-
-The [registry JSON](/r/registry.json) is also available for developers and tools.
-
-### Install a capability
-
-<Steps>
-  <Step title="Choose the capability">
-
-  Select a full kit, shared core, optional plugin or block from the catalog. Install the smallest capability that meets the goal.
-
-  </Step>
-  <Step title="Choose the project layout">
-
-  Select the registry item variant matching the standalone application or monorepo workspace.
-
-  </Step>
-  <Step title="Preview the installation">
-
-  Run the generated dry-run command to inspect file targets and dependencies.
-
-  </Step>
-  <Step title="Install and integrate">
-
-  Run the installation command, review the Git diff and connect the feature to your application's data and domain logic.
-
-  </Step>
-</Steps>
-
-<DocsCallout variant="warning" title="Do not overwrite customizations">
-
-Keep existing UI components. Resolve any differences in the proposed file targets and review changes before writing the installed source.
-
-</DocsCallout>
+</details>
 
 ## Dependencies
 
