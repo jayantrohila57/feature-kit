@@ -32,6 +32,7 @@
     "./layout": "./src/layout/index.ts",
     "./server": "./src/server/index.ts",
     "./search/client": "./src/search/client/index.ts",
-    "./kit": "./src/kit/index.ts"
+    "./kit": "./src/kit/index.ts",
+    "./install": "./src/install/install.page.tsx"
   }
 }

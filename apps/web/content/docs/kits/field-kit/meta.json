@@ -1,0 +1,7 @@
+{
+  "title": "Field Kit",
+  "description": "Composable inputs and field-level behavior.",
+  "icon": "TextCursorInput",
+  "root": true,
+  "pages": ["index", "concepts"]
+}

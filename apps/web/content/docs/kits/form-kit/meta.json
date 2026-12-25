@@ -1,0 +1,7 @@
+{
+  "title": "Form Kit",
+  "description": "Form orchestration and reusable form workflows.",
+  "icon": "ListChecks",
+  "root": true,
+  "pages": ["index", "concepts"]
+}
