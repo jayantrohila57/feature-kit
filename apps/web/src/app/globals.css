@@ -12,6 +12,11 @@ html {
   --section-y: clamp(3rem, 5.5vw, 5rem);
   --content-y: clamp(1.5rem, 3vw, 2.75rem);
   --hero-y: clamp(3.5rem, 7vw, 6rem);
+  --docs-bar-height: 3rem;
+}
+
+html:has([data-docs-layout]) {
+  scroll-padding-top: calc(4rem + 1px + var(--docs-bar-height) + 0.75rem);
 }
 
 @utility site-container {

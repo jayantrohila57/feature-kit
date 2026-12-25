@@ -114,7 +114,7 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
     <aside className="relative hidden min-w-0 self-stretch ps-4 before:absolute before:-top-[var(--content-y)] before:-bottom-[var(--content-y)] before:start-0 before:w-px before:bg-border xl:block">
       <nav
         aria-label="On this page"
-        className="sticky top-[calc(4rem+1px+var(--content-y))] flex max-h-[calc(100dvh-4rem-1px-var(--content-y)-1.5rem)] min-h-0 flex-col rounded-lg border border-border bg-secondary/70 text-sm"
+        className="sticky top-[calc(4rem+1px+var(--docs-bar-height)+var(--content-y))] flex max-h-[calc(100dvh-4rem-1px-var(--docs-bar-height)-var(--content-y)-1.5rem)] min-h-0 flex-col rounded-lg border border-border bg-secondary/70 text-sm"
       >
         <div className="flex shrink-0 items-center justify-between gap-2 border-b bg-secondary px-3 py-2.5 rounded-t-lg">
           {title}

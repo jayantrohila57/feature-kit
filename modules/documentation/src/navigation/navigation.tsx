@@ -9,19 +9,17 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@packages/ui/components/dropdown-menu";
-import { cn } from "@packages/ui/lib/utils";
 import {
-  BookOpen,
-  Box,
-  Check,
-  ChevronDown,
-  ChevronsUpDown,
-  FileText,
-  FolderOpen,
-} from "lucide-react";
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@packages/ui/components/sheet";
+import { cn } from "@packages/ui/lib/utils";
+import { BookOpen, Box, Check, ChevronsUpDown, FileText, FolderOpen } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { getDocumentationSpace } from "../content/content.selection";
 import type { DocumentationItem, DocumentationSpace } from "../content/index";
 
 function containsPath(item: DocumentationItem, pathname: string): boolean {
@@ -174,19 +172,18 @@ function SpaceSwitcher({
   );
 }
 
-export function DocsNavigation({ spaces }: { spaces: DocumentationSpace[] }) {
+export function DocsNavigation({
+  spaces,
+  desktopOpen,
+  onNavigate,
+}: {
+  spaces: DocumentationSpace[];
+  desktopOpen: boolean;
+  onNavigate: () => void;
+}) {
   const pathname = usePathname();
-  const menuRef = useRef<HTMLDetailsElement>(null);
-  const selected =
-    spaces.find((space) =>
-      space.sections.some((section) => section.links.some((link) => link.url === pathname)),
-    ) ??
-    spaces.find((space) => space.href !== "/docs" && pathname.startsWith(`${space.href}/`)) ??
-    spaces[0];
+  const selected = getDocumentationSpace(spaces, pathname);
   if (!selected) return null;
-  function closeMobile() {
-    if (menuRef.current) menuRef.current.open = false;
-  }
   const links = (
     <div className="space-y-5">
       {selected.sections.map((section) => {
@@ -215,7 +212,7 @@ export function DocsNavigation({ spaces }: { spaces: DocumentationSpace[] }) {
                   key={item.url ?? item.title}
                   item={item}
                   pathname={pathname}
-                  onNavigate={closeMobile}
+                  onNavigate={onNavigate}
                 />
               ))}
             </ul>
@@ -235,7 +232,7 @@ export function DocsNavigation({ spaces }: { spaces: DocumentationSpace[] }) {
                 <li key={space.href}>
                   <Link
                     href={space.href}
-                    onClick={closeMobile}
+                    onClick={onNavigate}
                     aria-current={selected.href === space.href ? "location" : undefined}
                     className={cn(
                       "flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
@@ -262,34 +259,42 @@ export function DocsNavigation({ spaces }: { spaces: DocumentationSpace[] }) {
   );
   return (
     <>
-      <aside className="hidden border-e border-border lg:block">
+      <aside
+        id="desktop-docs-sidebar"
+        className={cn("hidden min-w-0 border-e border-border", desktopOpen && "lg:block")}
+      >
         <nav
           aria-label="Documentation navigation"
-          className="sticky top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto pe-4 py-6"
+          className="sticky top-[calc(4rem+1px)] max-h-[calc(100dvh-4rem-1px)] overflow-y-auto overscroll-contain pe-4 py-6"
         >
           <div className="mb-6">
-            <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={closeMobile} />
+            <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
           </div>
           {links}
         </nav>
       </aside>
-      <div className="space-y-2 border-b border-border py-3 lg:hidden">
-        <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={closeMobile} />
-        <details ref={menuRef} className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-md px-2 py-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
-            <span className="inline-flex items-center gap-2">
-              <BookOpen className="size-4" aria-hidden /> {selected.title} menu
-            </span>
-            <ChevronDown
-              className="size-4 transition-transform group-open:rotate-180"
-              aria-hidden
-            />
-          </summary>
-          <nav aria-label="Mobile documentation navigation" className="mt-2 border-t pt-4">
-            {links}
-          </nav>
-        </details>
-      </div>
+      <SheetContent
+        side="left"
+        className="w-[min(21rem,calc(100vw-2rem))] max-w-none gap-0"
+        data-lenis-prevent
+      >
+        <SheetHeader className="shrink-0 border-b px-4 py-4">
+          <SheetTitle>Documentation navigation</SheetTitle>
+          <SheetDescription className="sr-only">
+            Browse documentation and kit pages.
+          </SheetDescription>
+        </SheetHeader>
+        <nav
+          aria-label="Mobile documentation navigation"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
+          data-lenis-prevent
+        >
+          <div className="mb-5">
+            <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
+          </div>
+          {links}
+        </nav>
+      </SheetContent>
     </>
   );
 }
