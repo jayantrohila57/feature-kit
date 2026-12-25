@@ -13,7 +13,8 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "next-themes": "catalog:",
-    "lucide-react": "catalog:"
+    "lucide-react": "catalog:",
+    "lenis": "catalog:"
   },
   "devDependencies": {
     "typescript": "catalog:",

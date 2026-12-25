@@ -37,7 +37,6 @@ export function DocsPreview({
         </div>
         <TabsContent value="preview" className="min-w-0 bg-background">
           <div className="relative min-w-0 overflow-hidden p-5 sm:p-8">
-            <div aria-hidden className="dot-grid-fade" />
             <div className="relative mx-auto max-w-lg [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
               {children}
             </div>

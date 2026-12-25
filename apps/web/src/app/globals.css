@@ -33,20 +33,86 @@ html {
   padding-block: var(--section-y);
   @media (min-width: 768px) {
     min-height: calc(100svh - 65px);
+    grid-template-rows: 1fr auto;
+    row-gap: clamp(1.5rem, 3vh, 2.5rem);
+    padding-block: clamp(2rem, 5vh, 3.5rem);
   }
 }
-@utility dot-grid-fade {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--foreground) 19%, transparent) 0.75px,
-    transparent 0.75px
-  );
-  background-size: 18px 18px;
-  background-position: center;
-  mask-image: radial-gradient(ellipse at center, black 12%, rgb(0 0 0 / 70%) 42%, transparent 78%);
+/* Plotter drafting standard. One monochrome ink, one unit stroke, semantic opacities. */
+.plotter-frame {
+  --plotter-ink: var(--foreground);
 }
+.plotter-drawing {
+  color: var(--plotter-ink);
+  font-family: var(--font-sans), sans-serif;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plotter-drawing [data-plotter-role="primary"] {
+  opacity: 1;
+}
+.plotter-drawing
+  :is(
+    [data-plotter-role="secondary"],
+    [data-plotter-role="dimension"],
+    [data-plotter-role="transfer"],
+    [data-plotter-role="proposed"]
+  ) {
+  opacity: 0.32;
+}
+.plotter-drawing [data-plotter-role="guide"] {
+  opacity: 0.14;
+}
+.plotter-packet {
+  display: none;
+}
+@keyframes plotter-copy {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 100;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  56% {
+    opacity: 0.75;
+    stroke-dashoffset: 0;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes plotter-seat {
+  0%,
+  25%,
+  100% {
+    fill-opacity: 0.055;
+  }
+  51%,
+  72% {
+    fill-opacity: 0.105;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plotter-packet {
+    display: inline;
+    stroke-dasharray: 8 92;
+    animation: plotter-copy 7s linear infinite;
+    animation-delay: var(--beat, 0s);
+  }
+  .plotter-result {
+    animation: plotter-seat 7s ease-in-out infinite;
+    animation-delay: var(--beat, 0s);
+  }
+  .plotter-frame[data-visible="false"] .plotter-drawing * {
+    animation-play-state: paused;
+  }
+}
+
 .mdx-content pre code {
   background: transparent;
   border: 0;

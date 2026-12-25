@@ -1,329 +1,449 @@
-const hairline = { vectorEffect: "non-scaling-stroke" } as const;
+import type { CSSProperties, ReactNode } from "react";
+import { IllustrationFrame } from "./home.illustration-frame";
+
+// Native Plotter construction roles. Each drawing has one focal relationship;
+// no pictograms, perspective, decorative hatching, or duplicate stroke owners.
+function Drawing({
+  id,
+  title,
+  description,
+  children,
+}: {
+  id: string;
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  return (
+    <IllustrationFrame caption={description}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        data-plotter=""
+        className="plotter-drawing block h-auto w-full"
+        viewBox="0 0 560 440"
+        width="560"
+        height="440"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        role="img"
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-description`}
+      >
+        <title id={`${id}-title`}>{title}</title>
+        <desc id={`${id}-description`}>{description}</desc>
+        {children}
+      </svg>
+    </IllustrationFrame>
+  );
+}
+function Text({
+  x,
+  y,
+  children,
+  note = false,
+  center = false,
+}: {
+  x: number;
+  y: number;
+  children: ReactNode;
+  note?: boolean;
+  center?: boolean;
+}) {
+  return (
+    <text
+      x={x}
+      y={y}
+      textAnchor={center ? "middle" : "start"}
+      fontSize={note ? 10 : 12}
+      fontWeight="400"
+      stroke="none"
+      fill="currentColor"
+      fillOpacity={note ? 0.5 : 0.72}
+    >
+      {children}
+    </text>
+  );
+}
+function Rect({
+  x,
+  y,
+  w,
+  h,
+  r = 3,
+  mark = "primary",
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  r?: number;
+  mark?: "primary" | "secondary" | "proposed";
+}) {
+  return (
+    <rect
+      x={x}
+      y={y}
+      width={w}
+      height={h}
+      rx={r}
+      data-plotter-role={mark}
+      strokeDasharray={mark === "proposed" ? "3 5" : undefined}
+    />
+  );
+}
+function Transfer({ d, head, delay = 0 }: { d: string; head: string; delay?: number }) {
+  return (
+    <g>
+      <path d={d} data-plotter-role="transfer" strokeDasharray="4 6" />
+      <path d={head} data-plotter-role="transfer" strokeDasharray="none" />
+      <path
+        d={d}
+        pathLength="100"
+        className="plotter-packet"
+        style={{ "--beat": `${delay}s` } as CSSProperties}
+      />
+    </g>
+  );
+}
+function Region({
+  x,
+  y,
+  w,
+  h,
+  delay = 0,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  delay?: number;
+}) {
+  return (
+    <rect
+      x={x}
+      y={y}
+      width={w}
+      height={h}
+      rx="3"
+      fill="currentColor"
+      stroke="none"
+      fillOpacity=".055"
+      data-plotter-fill="highlight"
+      className="plotter-result"
+      style={{ "--beat": `${delay}s` } as CSSProperties}
+    />
+  );
+}
 
 export function FeatureCompositionIllustration() {
+  // INT-02 / SRV-08: separate components retain their sizes when inserted into corresponding slots.
   return (
-    <figure className="mx-auto w-full max-w-xl">
-      <svg
-        viewBox="0 0 520 350"
-        role="img"
-        aria-labelledby="composition-title composition-description"
-        className="block w-full text-link"
-        fill="none"
-      >
-        <title id="composition-title">Feature Kit composition</title>
-        <desc id="composition-description">
-          A hairline exploded diagram: reusable UI primitives at the bottom, feature capabilities in
-          the middle, and the consuming application on top.
-        </desc>
-        <g
-          stroke="currentColor"
-          strokeWidth=".8"
-          strokeLinecap="round"
-          strokeDasharray="2 5"
-          opacity=".35"
-        >
-          <path d="M65 73V267M345 73V267M205 117V313" {...hairline} />
+    <Drawing
+      id="assembly"
+      title="A feature assembled from its parts"
+      description="Three independent UI fragments align with the three matching positions in a reusable feature inside an application."
+    >
+      <Text x={54} y={79} note>
+        Independent controls
+      </Text>
+      <Text x={312} y={61} note>
+        Application
+      </Text>
+      <path
+        d="M296 73H502Q506 73 506 77V357Q506 361 502 361H296Q292 361 292 357V286M292 274V234M292 222V182M292 170V77Q292 73 296 73"
+        data-plotter-role="primary"
+      />
+      <path d="M292 103H506" data-plotter-role="secondary" />
+      <circle cx="305" cy="88" r="2" data-plotter-role="secondary" />
+      <path d="M317 88H367" data-plotter-role="secondary" />
+      <path
+        d="M312 118H486Q489 118 489 121V317Q489 320 486 320H312Q309 320 309 317V286M309 274V234M309 222V182M309 170V121Q309 118 312 118"
+        data-plotter-role="secondary"
+      />
+      <Text x={324} y={139}>
+        Reusable feature
+      </Text>
+      {/* Identical dimensions and positions for each corresponding control. */}
+      {([160, 212, 264] as const).map((y, i) => (
+        <g key={y}>
+          <Rect x={54} y={y} w={148} h={32} />
+          <path d={`M210 ${y}H284M210 ${y + 32}H284`} data-plotter-role="guide" />
+          <Transfer
+            d={`M202 ${y + 16}H325`}
+            head={`M321 ${y + 12}L325 ${y + 16}L321 ${y + 20}`}
+            delay={i * 1.1}
+          />
+          <Region x={325} y={y} w={148} h={32} delay={i * 1.1 + 1.4} />
+          <Rect x={325} y={y} w={148} h={32} />
         </g>
-        {/* Shared UI: small visual atoms, drawn on an open isometric grid. */}
-        <g
-          transform="matrix(1 .32 -1 .32 205 224)"
-          stroke="currentColor"
-          strokeWidth=".85"
-          strokeLinejoin="round"
-        >
-          <rect
-            x="0"
-            y="0"
-            width="140"
-            height="140"
-            rx="4"
-            className="fill-background"
-            {...hairline}
-          />
-          <path d="M70 8V132M8 70H132" opacity=".3" {...hairline} />
-          <rect x="12" y="16" width="46" height="12" rx="3" {...hairline} />
-          <path d="M18 22H44M12 39H40" opacity=".7" {...hairline} />
-          <rect x="12" y="46" width="46" height="13" rx="2" {...hairline} />
-          <path d="M18 52H40" {...hairline} />
-          <rect x="84" y="16" width="11" height="11" rx="2" {...hairline} />
-          <path d="m87 21 2 2 4-4M102 21H125" {...hairline} />
-          <rect x="84" y="38" width="31" height="13" rx="6.5" {...hairline} />
-          <circle cx="108" cy="44.5" r="3.5" {...hairline} />
-          <path d="M84 58H125" opacity=".5" {...hairline} />
-          <rect x="12" y="84" width="46" height="15" rx="2" {...hairline} />
-          <path d="M18 91H35M47 89l4 3-4 3M12 111H58M12 120H45" {...hairline} />
-          <circle cx="96" cy="97" r="11" {...hairline} />
-          <path d="M92 97h8M96 93v8" {...hairline} />
-          <rect x="113" y="86" width="15" height="22" rx="3" {...hairline} />
-          <path d="M84 120H128" opacity=".6" {...hairline} />
-        </g>
-        {/* Features: atoms composed into generic forms and tabular controls. */}
-        <g
-          transform="matrix(1 .32 -1 .32 205 126)"
-          stroke="currentColor"
-          strokeWidth=".9"
-          strokeLinejoin="round"
-        >
-          <rect
-            x="0"
-            y="0"
-            width="140"
-            height="140"
-            rx="4"
-            className="fill-background"
-            {...hairline}
-          />
-          <rect x="8" y="10" width="57" height="120" rx="4" {...hairline} />
-          <path d="M15 24H50M15 37H43M15 68H44" {...hairline} />
-          <rect x="15" y="43" width="43" height="16" rx="2" {...hairline} />
-          <path d="M20 51H45" opacity=".7" {...hairline} />
-          <rect x="15" y="74" width="43" height="16" rx="2" {...hairline} />
-          <path d="M20 82H38" opacity=".7" {...hairline} />
-          <rect x="15" y="107" width="30" height="12" rx="2" {...hairline} />
-          <rect x="75" y="10" width="57" height="120" rx="4" {...hairline} />
-          <path
-            d="M82 24H108M82 37H125M82 56H125M82 75H125M82 94H125M82 113H125M82 37V113M101 37V113M125 37V113"
-            {...hairline}
-          />
-          <path
-            d="M88 46H96M106 46H119M88 65H96M106 65H119M88 84H96M106 84H119M88 103H96M106 103H119"
-            opacity=".55"
-            {...hairline}
-          />
-        </g>
-        {/* Application: layout and product-specific composition over the features. */}
-        <g
-          transform="matrix(1 .32 -1 .32 205 28)"
-          stroke="currentColor"
-          strokeWidth=".95"
-          strokeLinejoin="round"
-        >
-          <rect
-            x="0"
-            y="0"
-            width="140"
-            height="140"
-            rx="4"
-            className="fill-background"
-            {...hairline}
-          />
-          <rect x="8" y="9" width="124" height="122" rx="3" {...hairline} />
-          <path d="M8 25H132M38 25V131" {...hairline} />
-          <circle cx="15" cy="17" r="2" fill="currentColor" stroke="none" />
-          <path d="M22 17H54M109 17H125" opacity=".7" {...hairline} />
-          <path d="M15 38H30M15 51H30M15 64H30M15 77H30M15 90H30" opacity=".65" {...hairline} />
-          <rect x="45" y="33" width="80" height="24" rx="3" {...hairline} />
-          <path d="M51 42H82M51 49H115" opacity=".75" {...hairline} />
-          <rect x="45" y="65" width="36" height="58" rx="3" {...hairline} />
-          <rect x="88" y="65" width="37" height="58" rx="3" {...hairline} />
-          <path
-            d="M51 75H72M51 84H75M51 96H75M51 107H65M94 75H116M94 84H119M94 95H119M94 107H112"
-            opacity=".75"
-            {...hairline}
-          />
-        </g>
-        <g stroke="currentColor" strokeWidth=".8" opacity=".65">
-          <path
-            d="M345 73H365L379 59H392M345 171H365L379 157H392M345 269H365L379 255H392"
-            {...hairline}
-          />
-          <circle cx="345" cy="73" r="2.2" className="fill-background" />
-          <circle cx="345" cy="171" r="2.2" className="fill-background" />
-          <circle cx="345" cy="269" r="2.2" className="fill-background" />
-        </g>
-        <g fill="currentColor" fontSize="11" className="font-mono">
-          <text x="397" y="54">
-            03 / APP
-          </text>
-          <text x="397" y="68" fontSize="10" opacity=".75">
-            Your product
-          </text>
-          <text x="397" y="152">
-            02 / FEATURE
-          </text>
-          <text x="397" y="166" fontSize="10" opacity=".75">
-            Reusable logic
-          </text>
-          <text x="397" y="250">
-            01 / UI
-          </text>
-          <text x="397" y="264" fontSize="10" opacity=".75">
-            Your primitives
-          </text>
-        </g>
-      </svg>
-      <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
-        COMPOSITION · FROM PRIMITIVES TO PRODUCT
-      </figcaption>
-    </figure>
+      ))}
+      {/* Field, checkbox and action are actual UI fragments, not metaphoric icons. */}
+      <Text x={65} y={180} note>
+        Field value
+      </Text>
+      <Text x={336} y={180} note>
+        Field value
+      </Text>
+      <Rect x={66} y={222} w={12} h={12} r={2} />
+      <path d="M68 228L71 231L76 225" />
+      <Text x={86} y={233}>
+        Option
+      </Text>
+      <Rect x={337} y={222} w={12} h={12} r={2} />
+      <path d="M339 228L342 231L347 225" />
+      <Text x={357} y={233}>
+        Option
+      </Text>
+      <Text x={128} y={284} center>
+        Submit
+      </Text>
+      <Text x={399} y={284} center>
+        Submit
+      </Text>
+      <path
+        d="M54 306V326M202 306V326M54 319H202M50 323L58 315M198 323L206 315"
+        data-plotter-role="dimension"
+      />
+      <Text x={128} y={342} center note>
+        148u
+      </Text>
+      <path
+        d="M325 304V334M473 304V334M325 327H473M321 331L329 323M469 331L477 323"
+        data-plotter-role="dimension"
+      />
+      <Text x={399} y={348} center note>
+        148u
+      </Text>
+      <Text x={280} y={397} center note>
+        Matching widths preserve the composition
+      </Text>
+    </Drawing>
   );
 }
 
 export function OwnershipIllustration() {
+  // SRV-09: matching contract ports permit integration without replacing local implementation.
+  const ports = [
+    { y: 142, left: "render(ui)", right: "Local components" },
+    { y: 218, left: "read(data)", right: "Application API" },
+    { y: 294, left: "validate(rule)", right: "Domain rules" },
+  ] as const;
   return (
-    <figure className="mx-auto w-full max-w-xl">
-      <svg
-        viewBox="0 0 480 330"
-        role="img"
-        aria-labelledby="ownership-title"
-        className="block w-full text-link"
-        fill="none"
-      >
-        <title id="ownership-title">
-          Reusable feature source connects to your existing UI, data, and product rules
-        </title>
-        <g stroke="currentColor" strokeWidth=".9" strokeLinejoin="round" strokeLinecap="round">
-          <rect x="161" y="111" width="158" height="108" rx="6" className="fill-background" />
-          <path d="M161 133h158M180 123h3m5 0h3m5 0h3M184 158l-10 9 10 9m20-18 10 9-10 9M194 153l-5 28M228 156h67M228 169h48M228 182h56M178 198h118" />
-          <path
-            d="M240 111V63M240 219v54M161 166H88M319 166h73"
-            strokeDasharray="3 5"
-            opacity=".65"
+    <Drawing
+      id="ownership"
+      title="Defined interfaces keep the source yours"
+      description="The feature has three explicit interfaces that connect to local application components, an API, and business rules. All three can be adapted independently."
+    >
+      <Text x={47} y={83}>
+        Feature source
+      </Text>
+      <Text x={330} y={83}>
+        Your application
+      </Text>
+      <path
+        d="M51 99H226Q230 99 230 103V138M230 146V214M230 222V290M230 298V339Q230 343 226 343H51Q47 343 47 339V103Q47 99 51 99"
+        data-plotter-role="primary"
+      />
+      <path
+        d="M334 99H509Q513 99 513 103V339Q513 343 509 343H334Q330 343 330 339V298M330 290V222M330 214V146M330 138V103Q330 99 334 99"
+        data-plotter-role="primary"
+      />
+      {ports.map(({ y, left, right }, i) => (
+        <g key={left}>
+          <path d={`M47 ${y + 32}H230M330 ${y + 32}H513`} data-plotter-role="secondary" />
+          <Text x={64} y={y + 6}>
+            {left}
+          </Text>
+          <Text x={347} y={y + 6}>
+            {right}
+          </Text>
+          <Transfer
+            d={`M235 ${y}H325`}
+            head={`M321 ${y - 4}L325 ${y}L321 ${y + 4}`}
+            delay={i * 1.4}
           />
-          <circle cx="240" cy="52" r="20" className="fill-background" />
-          <path d="M230 51l10-6 10 6-10 6-10-6m0 6 10 6 10-6" />
-          <circle cx="240" cy="281" r="20" className="fill-background" />
-          <path d="M232 274h16v14h-16zm4-4v5m8-5v5m-8 13v4m8-4v4" />
-          <circle cx="68" cy="166" r="20" className="fill-background" />
-          <rect x="58" y="157" width="20" height="18" rx="2" />
-          <path d="M58 163h20m-13 0v12" />
-          <circle cx="412" cy="166" r="20" className="fill-background" />
-          <ellipse cx="412" cy="160" rx="10" ry="4" />
-          <path d="M402 160v12c0 5 20 5 20 0v-12m-20 6c0 5 20 5 20 0" />
+          <circle cx={230} cy={y} r={4} fill="none" />
+          <circle cx={330} cy={y} r={4} fill="none" />
+          <Region x={347} y={y + 12} w={147} h={12} delay={i * 1.4 + 1.2} />
+          <path d={`M347 ${y + 18}H494`} data-plotter-role="secondary" />
         </g>
-        <g fill="currentColor" className="font-mono" fontSize="10" textAnchor="middle">
-          <text x="240" y="22">
-            YOUR COMPONENTS
-          </text>
-          <text x="68" y="203">
-            YOUR THEME
-          </text>
-          <text x="412" y="203">
-            YOUR DATA
-          </text>
-          <text x="240" y="318">
-            YOUR RULES
-          </text>
-          <text x="240" y="99">
-            FEATURE SOURCE
-          </text>
-        </g>
-      </svg>
-      <figcaption className="mt-3 text-center font-mono text-xs text-muted-foreground">
-        COMPOSE · DON'T REPLACE
-      </figcaption>
-    </figure>
+      ))}
+      <Text x={280} y={376} center note>
+        Interface alignment, independent implementations
+      </Text>
+    </Drawing>
   );
 }
 
 export function InstallationIllustration() {
+  // Identical source folders occupy distinct container hierarchies, with a single routing branch.
   return (
-    <figure className="mx-auto w-full max-w-xl">
-      <svg
-        viewBox="0 0 480 330"
-        role="img"
-        aria-labelledby="installation-title"
-        className="block w-full text-link"
-        fill="none"
-      >
-        <title id="installation-title">
-          The registry installs the same feature source in a single app or in a feature workspace in
-          a monorepo
-        </title>
-        <g stroke="currentColor" strokeWidth=".9" strokeLinejoin="round" strokeLinecap="round">
-          <path
-            d="M217 25h46l13 13v43h-72V25zm46 0v13h13M217 50h46m-46 12h34"
-            className="fill-background"
-          />
-          <path d="M240 81v38H112v32m128-32h128v32" strokeDasharray="3 4" />
-          <path d="m106 146 6 6 6-6m244 0 6 6 6-6" />
-          <rect x="39" y="155" width="146" height="136" rx="5" className="fill-background" />
-          <rect x="295" y="155" width="146" height="136" rx="5" className="fill-background" />
-          <path d="M39 177h146M295 177h146M54 168h3m5 0h3m5 0h3M310 168h3m5 0h3m5 0h3M55 196h7l4 4h12v10H55zM311 196h7l4 4h12v10h-23zM65 218v48h10M65 232h10M65 249h10M321 218v48h10M321 232h10M321 249h10" />
-          <path d="M82 223h9v11h-9zm0 17h9v11h-9zm0 17h9v11h-9zm256-34h9v11h-9zm0 17h9v11h-9zm0 17h9v11h-9z" />
-        </g>
-        <g fill="currentColor" className="font-mono" fontSize="10">
-          <text x="240" y="17" textAnchor="middle">
-            REGISTRY ITEM
-          </text>
-          <text x="112" y="140" textAnchor="middle">
-            SINGLE APP
-          </text>
-          <text x="368" y="140" textAnchor="middle">
-            MONOREPO
-          </text>
-          <text x="84" y="208">
-            src/
-          </text>
-          <text x="97" y="232">
-            components/
-          </text>
-          <text x="97" y="249">
-            features/
-          </text>
-          <text x="97" y="266">
-            app/
-          </text>
-          <text x="340" y="208">
-            workspace/
-          </text>
-          <text x="353" y="232">
-            apps/
-          </text>
-          <text x="353" y="249">
-            packages/
-          </text>
-          <text x="353" y="266">
-            features/
-          </text>
-        </g>
-      </svg>
-      <figcaption className="mt-3 text-center font-mono text-xs text-muted-foreground">
-        SAME SOURCE · YOUR STRUCTURE
-      </figcaption>
-    </figure>
+    <Drawing
+      id="installation"
+      title="Same source, two workspace structures"
+      description="One source directory is routed into a standalone app or into a separate feature workspace. The installed source keeps its identity in both locations."
+    >
+      <Rect x={223} y={33} w={114} h={53} />
+      <path d="M223 53H337" data-plotter-role="secondary" />
+      <Text x={280} y={47} center note>
+        Registry source
+      </Text>
+      <Text x={280} y={72} center>
+        features/
+      </Text>
+      <Transfer d="M280 87V110H151V132" head="M147 128L151 132L155 128" />
+      <Transfer d="M280 110H409V132" head="M405 128L409 132L413 128" delay={1.8} />
+      <Text x={47} y={151}>
+        Standalone application
+      </Text>
+      <Text x={305} y={151}>
+        Monorepo
+      </Text>
+      <Rect x={47} y={165} w={208} h={188} />
+      <Text x={62} y={185}>
+        App root
+      </Text>
+      <path d="M47 196H255" data-plotter-role="secondary" />
+      <Rect x={65} y={210} w={172} h={124} />
+      <Text x={80} y={230}>
+        src/
+      </Text>
+      <Text x={80} y={256} note>
+        app/
+      </Text>
+      <Text x={80} y={275} note>
+        components/
+      </Text>
+      <Region x={79} y={287} w={144} h={32} delay={1.9} />
+      <Rect x={79} y={287} w={144} h={32} />
+      <Text x={151} y={307} center>
+        features/
+      </Text>
+      <Rect x={305} y={165} w={208} h={188} />
+      <Text x={320} y={185}>
+        Workspace root
+      </Text>
+      <path d="M305 196H513" data-plotter-role="secondary" />
+      <Rect x={323} y={210} w={172} h={30} />
+      <Text x={338} y={229}>
+        apps/
+      </Text>
+      <Rect x={323} y={249} w={172} h={30} />
+      <Text x={338} y={268}>
+        packages/
+      </Text>
+      <Region x={337} y={287} w={144} h={32} delay={3.6} />
+      <Rect x={337} y={287} w={144} h={32} />
+      <Text x={409} y={307} center>
+        features/
+      </Text>
+      <path
+        d="M231 287H247M263 287H297M313 287H329M231 319H247M263 319H297M313 319H329"
+        data-plotter-role="guide"
+      />
+      <path
+        d="M79 362V386M223 362V386M79 379H223M75 383L83 375M219 383L227 375"
+        data-plotter-role="dimension"
+      />
+      <Text x={151} y={400} center note>
+        144u
+      </Text>
+      <path
+        d="M337 362V386M481 362V386M337 379H481M333 383L341 375M477 383L485 375"
+        data-plotter-role="dimension"
+      />
+      <Text x={409} y={400} center note>
+        144u
+      </Text>
+    </Drawing>
   );
 }
 
 export function RegistryIllustration() {
+  // One declared source file is copied into a matching slot in the developer's project.
   return (
-    <figure className="mx-auto w-full max-w-xl">
-      <svg
-        viewBox="0 0 480 330"
-        role="img"
-        aria-labelledby="registry-diagram-title"
-        className="block w-full text-link"
-        fill="none"
-      >
-        <title id="registry-diagram-title">
-          Read documentation, configure the registry, and install reusable source code
-        </title>
-        <g stroke="currentColor" strokeWidth=".9" strokeLinejoin="round" strokeLinecap="round">
-          <path
-            d="M55 55h100l15 15v110H55zM155 55v15h15M72 84h68M72 98h80M72 112h64M72 126h80M72 140h53M72 154h75"
-            className="fill-background"
-          />
-          <path d="M171 117h43v97h29m-5-5 5 5-5 5" strokeDasharray="3 4" />
-          <rect x="247" y="168" width="178" height="95" rx="5" className="fill-background" />
-          <path d="M247 189h178M261 179h3m5 0h3m5 0h3m-17 29 8 7-8 7m15 0h13M304 208h98M304 219h57M261 242h141M336 168V94m-5 5 5-5 5 5" />
-          <rect x="292" y="36" width="88" height="58" rx="4" className="fill-background" />
-          <path d="m307 64 10-9 10 9-10 9-10-9m24-9h32m-32 10h23m-23 10h29" />
-        </g>
-        <g fill="currentColor" className="font-mono" fontSize="10" textAnchor="middle">
-          <text x="112" y="198">
-            01 · DOCUMENTATION
-          </text>
-          <text x="336" y="26">
-            02 · REGISTRY
-          </text>
-          <text x="336" y="281">
-            03 · YOUR CODEBASE
-          </text>
-        </g>
-      </svg>
-      <figcaption className="mt-3 text-center font-mono text-xs text-muted-foreground">
-        LEARN · CONFIGURE · INSTALL
-      </figcaption>
-    </figure>
+    <Drawing
+      id="registry-transfer"
+      title="The registry transfers editable source"
+      description="A registry declaration identifies a source file and its dependencies. The source is copied into a matching file slot inside a local project."
+    >
+      <Text x={55} y={84}>
+        Registry definition
+      </Text>
+      <Text x={335} y={84}>
+        Local codebase
+      </Text>
+      <path
+        d="M59 100H221Q225 100 225 104V206M225 218V344Q225 348 221 348H59Q55 348 55 344V104Q55 100 59 100"
+        data-plotter-role="primary"
+      />
+      <path
+        d="M339 100H501Q505 100 505 104V344Q505 348 501 348H339Q335 348 335 344V218M335 206V104Q335 100 339 100"
+        data-plotter-role="primary"
+      />
+      <Text x={69} y={124} note>
+        Metadata
+      </Text>
+      <path d="M55 136H225" data-plotter-role="secondary" />
+      <Text x={69} y={155} note>
+        Name
+      </Text>
+      <path d="M69 166H209" data-plotter-role="secondary" />
+      <Rect x={69} y={185} w={142} h={54} />
+      <Text x={83} y={206}>
+        Source file
+      </Text>
+      <path d="M83 219H173M83 228H157" data-plotter-role="secondary" />
+      <Text x={69} y={263} note>
+        Dependencies
+      </Text>
+      <path d="M69 275H209M69 287H191" data-plotter-role="secondary" />
+      <Text x={69} y={323} note>
+        Install target
+      </Text>
+      <Text x={349} y={124} note>
+        Project files
+      </Text>
+      <path d="M335 136H505" data-plotter-role="secondary" />
+      <Text x={349} y={155}>
+        features/
+      </Text>
+      <Region x={349} y={185} w={142} h={54} delay={3} />
+      <Rect x={349} y={185} w={142} h={54} />
+      <Text x={363} y={206}>
+        Source file
+      </Text>
+      <path d="M363 219H453M363 228H437" data-plotter-role="secondary" />
+      <Text x={349} y={263} note>
+        Local dependencies
+      </Text>
+      <path d="M349 275H489M349 287H471" data-plotter-role="secondary" />
+      <Text x={349} y={323} note>
+        Editable implementation
+      </Text>
+      <Transfer d="M211 212H349" head="M345 208L349 212L345 216" />
+      <path d="M233 185H327M233 239H327" data-plotter-role="guide" />
+      <Text x={280} y={201} center note>
+        Copy
+      </Text>
+      <path
+        d="M69 356V380M211 356V380M69 373H211M65 377L73 369M207 377L215 369"
+        data-plotter-role="dimension"
+      />
+      <Text x={140} y={394} center note>
+        142u
+      </Text>
+      <path
+        d="M349 356V380M491 356V380M349 373H491M345 377L353 369M487 377L495 369"
+        data-plotter-role="dimension"
+      />
+      <Text x={420} y={394} center note>
+        142u
+      </Text>
+      <Text x={280} y={419} center note>
+        Identical source, now under your control
+      </Text>
+    </Drawing>
   );
 }
