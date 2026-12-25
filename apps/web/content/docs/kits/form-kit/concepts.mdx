@@ -1,19 +1,40 @@
 ---
 title: Core concepts
-description: How form behavior will remain separate from UI and application logic.
+description: Form ownership, schema, controls and submission.
 icon: Layers
 ---
 
-## Feature boundary
+## Schema and state
 
-Form Kit coordinates a form, rather than defining the product's business rules. The consuming application supplies its domain schema, submission destination and existing UI components.
+Supply a Zod schema and editable defaults. The schema defines input types and parsed submission output; business validation must still be enforced on the server. Form Kit exposes the typed React Hook Form methods through a render callback or hooks.
 
 ## Composition
 
-The planned full kit can be extended with optional capabilities. A dependency should be declared only when it is genuinely required, and UI primitives remain independently owned by the project.
+`FormKit.Field` is a React Hook Form Controller. Pass its typed control and name to bind a UI component; use a native input or optional Field Kit control. The latter uses `value`, `onValueChange`, `onBlur` and `ref`. Errors come from the controller's field state.
 
-## Project structure
+```tsx
+<FormKit schema={schema} defaultValues={defaults} onSubmit={save}>
+  {({ control }) => (
+    <>
+      <FormKit.Field
+        control={control}
+        name="name"
+        render={({ field, fieldState }) => (
+          <Input {...field} aria-invalid={fieldState.invalid} />
+        )}
+      />
+      <FormKit.Submit>Save</FormKit.Submit>
+    </>
+  )}
+</FormKit>
+```
 
-The same source-owned approach will support single React or Next.js apps and monorepo feature workspaces. See [project setup](/docs/getting-started/requirements) for the shared prerequisites.
+## Submission and recovery
 
-The exact API and installation items will be documented when they are implemented.
+By default validation runs on submit then change. Async submission prevents duplicate submits, and errors focus the registered control in the current form. Use `mapServerError` to map transport-specific failures into typed field paths and an optional form-level message. Entered values remain after success unless `resetOnSuccess` is true. Use `FormKit.Reset` to explicitly restore defaults.
+
+## Extending the form
+
+Use `useFormContext`, `useFormState`, `useController`, `useWatch` and `useFieldArray` for form sections, dependent controls and arrays. Your module owns option fetching, persistence and business rules. Use your own layout; Form Kit does not impose a card or scrolling container.
+
+See [Field Kit](/docs/kits/field-kit) for optional shared controls.

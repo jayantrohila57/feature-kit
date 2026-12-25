@@ -1,0 +1,23 @@
+---
+title: Textarea
+description: Multiline text with configurable rows and maximum length.
+icon: TextCursorInput
+---
+
+Set `rows` to choose the initial height and `maxLength` for an input limit. The value remains a string, including line breaks.
+
+## Preview
+
+<BasicFieldPreview kind="textarea" />
+
+## Installation
+
+<RegistryCards names={["field-textarea"]} />
+
+Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
+
+## Value and state
+
+The editable value is **string**. Use `value` and `onValueChange` for controlled behavior, or `defaultValue` for uncontrolled behavior. Shared field states include label, description, required, disabled, read-only, loading and error.
+
+See [core concepts](/docs/kits/field-kit/concepts) for the shared API.

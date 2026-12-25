@@ -156,10 +156,10 @@ export function InstallPanel({
           </div>
         ) : (
           <div className="rounded-lg border border-dashed bg-secondary/65 p-3 text-sm">
-            <p className="font-medium">No feature installation command yet</p>
+            <p className="font-medium">Choose a capability to install</p>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              The catalog is empty. This panel will include the actual install command when a
-              registry entry is published.
+              This panel registers the namespace. Select a published registry entry in the Import
+              Builder or catalog to get its install command.
             </p>
           </div>
         )}

@@ -1,25 +1,23 @@
 ---
 title: Introduction
-description: The planned kit for field-level behavior and smaller input workflows.
+description: Independently installable field behavior for small editors, filters and larger forms.
 icon: BookOpen
 ---
 
-Field Kit will make individual input and field behaviors reusable without requiring a complete form system.
+Field Kit adds reusable behavior to the shadcn controls already in your project. It is not a form or styling framework.
 
-<DocsCallout title="In planning">
+## Installation
 
-Field Kit is not yet published. These pages describe its intended boundary, not a released API.
+Install the full kit or pick individual fields from the [Import Builder](/import). Both project layouts use the same source.
 
-</DocsCallout>
+<RegistryCards names={["field-kit", "field-kit-core"]} />
 
-## What it will own
+Complete the [installation setup](/docs/installation) before installing.
 
-- Composable field behavior and field-level state.
-- Consistent patterns for labels, descriptions and validation feedback.
-- Reuse of the application's existing Base UI-compatible shadcn Field and input components.
+## Try a field group
 
-## Related kits
+Use `FieldKit` to group controls and `useFieldKit` for optional typed state. No submit cycle, resolver or server mutation is required.
 
-Field Kit should be usable independently. [Form Kit](/docs/kits/form-kit) may compose it for larger forms where that dependency makes sense.
+<FieldGroupPreview />
 
-Read [the core concepts](/docs/kits/field-kit/concepts) for the separation of concerns.
+Use each field alone or [compose it with Form Kit](/docs/kits/form-kit). See [basic fields](/docs/kits/field-kit/basic-fields) for individual controls and their installation links.

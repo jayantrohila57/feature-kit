@@ -6,6 +6,7 @@ import { Code2, FileCode, WrapText } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useRef, useState } from "react";
 import { CopyButton } from "./code.copy-button";
+import { readPlainCode, useSyntaxHighlight } from "./code.highlight";
 
 type CodeViewerProps = ComponentProps<"pre"> & {
   "data-language"?: string;
@@ -25,9 +26,11 @@ export function CodeViewer({
   const ref = useRef<HTMLPreElement>(null);
   const [wrap, setWrap] = useState(false);
   const name = dataTitle ?? title;
+  const source = readPlainCode(children);
+  const highlighted = useSyntaxHighlight(source, language);
 
   return (
-    <figure className="my-5 min-w-0 overflow-hidden rounded-lg border bg-secondary/55">
+    <figure className="my-5 min-w-0 overflow-hidden rounded-lg border bg-background">
       <figcaption className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b bg-secondary px-3 py-1.5">
         <div className="flex min-w-0 items-center gap-2 text-xs font-medium">
           {name ? (
@@ -44,6 +47,7 @@ export function CodeViewer({
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <Button
+            type="button"
             variant="ghost"
             size="sm"
             aria-pressed={wrap}
@@ -56,7 +60,7 @@ export function CodeViewer({
             <span className="hidden sm:inline">Wrap</span>
           </Button>
           <span className="h-4 w-px bg-border" aria-hidden />
-          <CopyButton readText={() => ref.current?.textContent ?? ""} />
+          <CopyButton readText={() => source ?? ref.current?.textContent ?? ""} />
         </div>
       </figcaption>
       <pre
@@ -65,13 +69,17 @@ export function CodeViewer({
         data-wrap={wrap}
         data-language={language}
         className={cn(
-          "min-w-0 overflow-x-auto p-4 font-mono text-sm leading-relaxed focus-visible:outline-2 focus-visible:outline-ring",
-          wrap ? "whitespace-pre-wrap break-words" : "whitespace-pre",
+          "min-w-0 overflow-x-auto bg-background p-4 font-mono text-sm leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+          "[&.shiki_span]:[color:var(--shiki-light,inherit)] dark:[&.shiki_span]:[color:var(--shiki-dark,inherit)]",
+          wrap
+            ? "whitespace-pre-wrap break-words [&>code]:whitespace-pre-wrap [&>code]:break-words"
+            : "whitespace-pre [&>code]:whitespace-pre",
+          highlighted && "shiki",
           className,
         )}
         tabIndex={props.tabIndex ?? 0}
       >
-        {children}
+        {highlighted ?? children}
       </pre>
     </figure>
   );

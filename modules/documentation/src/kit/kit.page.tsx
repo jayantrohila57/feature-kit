@@ -1,6 +1,6 @@
 import { getRegisteredItem, getRegisteredItems } from "@modules/registry";
 import { buttonVariants } from "@packages/ui/components/button";
-import { ArrowLeft, ChevronRight, ExternalLink, FileCode, Package, Puzzle } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileCode, Package, Puzzle } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,21 +27,12 @@ export default async function KitPage({ params }: KitPageProps) {
   const item = getRegisteredItem(name);
   if (!item) notFound();
   const layout = item.meta?.featureKit?.layout;
+  const baseName = name.replace(/-workspace$/, "");
+  const single = getRegisteredItem(baseName);
+  const workspace = getRegisteredItem(`${baseName}-workspace`);
 
   return (
-    <main id="main-content" className="site-container content-space flex-1">
-      <nav
-        aria-label="Breadcrumb"
-        className="mb-5 flex items-center gap-2 text-xs text-muted-foreground"
-      >
-        <Link href="/kits" className="hover:text-foreground">
-          Kits
-        </Link>
-        <ChevronRight className="size-3" aria-hidden />
-        <span aria-current="page" className="truncate text-foreground">
-          {item.title ?? item.name}
-        </span>
-      </nav>
+    <div className="content-space flex-1 min-w-0">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-6">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border bg-muted/25 px-2.5 py-1 font-mono text-xs text-muted-foreground">
@@ -70,6 +61,26 @@ export default async function KitPage({ params }: KitPageProps) {
       <div className="grid min-w-0 gap-8 py-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
           <h2 className="text-xl font-semibold">Installation</h2>
+          {single && workspace ? (
+            <nav
+              aria-label="Installation layout"
+              className="mt-3 flex w-fit gap-1 rounded-lg border bg-secondary p-1"
+            >
+              {[
+                { item: single, label: "Single app" },
+                { item: workspace, label: "Monorepo" },
+              ].map(({ item: variant, label }) => (
+                <Link
+                  key={variant.name}
+                  href={`/kits/${variant.name}`}
+                  aria-current={variant.name === name ? "page" : undefined}
+                  className={`rounded-md px-3 py-1.5 text-xs font-medium ${variant.name === name ? "bg-background text-foreground ring-1 ring-border" : "text-muted-foreground hover:text-foreground"}`}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          ) : null}
           <InstallPanel
             itemName={item.name}
             {...(layout && layout !== "both" ? { supportedLayout: layout } : {})}
@@ -129,6 +140,6 @@ export default async function KitPage({ params }: KitPageProps) {
           ) : null}
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

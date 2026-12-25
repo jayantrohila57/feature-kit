@@ -18,7 +18,10 @@
     "sonner": "catalog:",
     "fumadocs-mdx": "catalog:",
     "fumadocs-core": "catalog:",
-    "@modules/registry": "workspace:*"
+    "@modules/registry": "workspace:*",
+    "@features/field-kit": "workspace:*",
+    "@features/form-kit": "workspace:*",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "typescript": "catalog:",

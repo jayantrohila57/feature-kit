@@ -5,29 +5,26 @@ import { githubUrl, siteRoutes } from "../navigation/index";
 
 const footerGroups = [
   {
-    title: "Get started",
+    title: "Documentation",
     links: [
       { title: "Introduction", href: siteRoutes.docs.href },
-      { title: "Requirements", href: "/docs/getting-started/requirements" },
-      { title: "Single application", href: "/docs/getting-started/single-app" },
-      { title: "Monorepo", href: "/docs/getting-started/monorepo" },
+      { title: "Installation", href: siteRoutes.installation.href },
+      { title: "Contributing", href: siteRoutes.contributing.href },
+      { title: "Changelog", href: siteRoutes.changelog.href },
     ],
   },
   {
-    title: "Learn the system",
+    title: "Kits",
     links: [
-      { title: "Registry", href: "/docs/using-kits/registry" },
-      { title: "Dependencies", href: "/docs/using-kits/dependencies" },
-      { title: "Updates and ownership", href: "/docs/using-kits/updates" },
-      { title: "Architecture", href: "/docs/contributing/architecture" },
+      { title: "Field Kit", href: "/docs/kits/field-kit" },
+      { title: "Form Kit", href: "/docs/kits/form-kit" },
+      { title: "Feature catalog", href: siteRoutes.kits.href },
     ],
   },
   {
     title: "Project",
     links: [
-      { title: "Feature catalog", href: siteRoutes.kits.href },
       { title: "Import Builder", href: siteRoutes.importer.href },
-      { title: "Authoring a feature", href: "/docs/contributing/authoring" },
       { title: "GitHub repository", href: githubUrl },
     ],
   },

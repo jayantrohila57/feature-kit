@@ -152,7 +152,7 @@ export default function HomePage() {
             </p>
             <div className="divide-y border-y">
               <Link
-                href="/docs/getting-started/single-app"
+                href="/docs/installation#single-application"
                 className="group flex items-start justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <div>
@@ -168,13 +168,14 @@ export default function HomePage() {
                 />
               </Link>
               <Link
-                href="/docs/getting-started/monorepo"
+                href="/docs/installation#monorepo"
                 className="group flex items-start justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <div>
                   <h3 className="font-medium group-hover:text-link">Monorepo</h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Use a feature workspace with explicit dependencies and shared UI.
+                    Use a self-contained feature workspace with explicit dependencies and local UI
+                    aliases.
                   </p>
                   <code className="mt-2 block font-mono text-xs text-link">
                     features/&lt;kit&gt;/src/
@@ -212,8 +213,8 @@ export default function HomePage() {
             </h2>
             <p className="text-base leading-relaxed text-muted-foreground">
               Understand the installation model, prepare your project, and explore the registry as
-              features become available. Each published kit will have its own documentation and a
-              clear installation path.
+              features become available. Each published kit has its own documentation and a clear
+              installation path.
             </p>
             <ol className="divide-y border-y text-sm">
               {[
@@ -229,13 +230,13 @@ export default function HomePage() {
             </ol>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/docs/getting-started/requirements"
+                href="/docs/installation#requirements"
                 className={buttonVariants({ size: "lg" })}
               >
                 Get started <ArrowRight aria-hidden className="size-4" />
               </Link>
               <Link
-                href="/docs/using-kits/registry"
+                href="/docs/installation#registry"
                 className={buttonVariants({ size: "lg", variant: "outline" })}
               >
                 Registry setup

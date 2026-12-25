@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-kit-workspace",
+  "title": "Field Kit",
+  "description": "All basic fields and shared field utilities.",
+  "registryDependencies": [
+    "@feature-kit/field-text-workspace",
+    "@feature-kit/field-number-workspace",
+    "@feature-kit/field-textarea-workspace",
+    "@feature-kit/field-checkbox-workspace",
+    "@feature-kit/field-switch-workspace",
+    "@feature-kit/field-select-workspace",
+    "@feature-kit/field-radio-workspace"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/index.ts",
+      "content": "export type { FieldBaseProps, FieldOption, FieldValueProps } from \"./field.types\";\nexport { FieldKit, useFieldKit } from \"./field-kit\";\nexport { FieldShell } from \"./field-shell\";\nexport { CheckboxField, type CheckboxFieldProps } from \"./fields/field-checkbox\";\nexport { NumberField, type NumberFieldProps } from \"./fields/field-number\";\nexport { RadioField, type RadioFieldProps } from \"./fields/field-radio\";\nexport { SelectField, type SelectFieldProps } from \"./fields/field-select\";\nexport { SwitchField, type SwitchFieldProps } from \"./fields/field-switch\";\nexport { TextField, type TextFieldProps } from \"./fields/field-text\";\nexport { TextareaField, type TextareaFieldProps } from \"./fields/field-textarea\";\n",
+      "type": "registry:file",
+      "target": "~/src/index.ts"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "monorepo"
+    }
+  },
+  "type": "registry:block"
+}

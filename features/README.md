@@ -19,7 +19,7 @@ into the root registry or hand-edit the generated JSON payloads.
 Use registry file targets that match the selected layout. For the same source with
 different destinations, define two registry item variants: e.g. `<kit>` with
 `~/src/features/<kit>/...` and `<kit>-workspace` with `~/src/...`. Both entries
-reference the same source files. Set `meta.featureKit.kit` to the kit slug and
+reference the same source files. In a monorepo, prepare each feature as a self-contained workspace with local shadcn component and UI aliases. Run separate install commands for separate kits: the native CLI resolves dependency ownership through the UI alias. Set `meta.featureKit.kit` to the kit slug and
 `meta.featureKit.layout` to `single`, `monorepo`, or `both` (only when identical
 targets genuinely work in both). Dependencies must use compatible variants.
 

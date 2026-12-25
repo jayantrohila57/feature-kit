@@ -7,6 +7,7 @@ export default function ImportBuilderPage() {
     ...(title ? { title } : {}),
     ...(description ? { description } : {}),
     type,
+    kit: meta?.featureKit?.kit ?? name,
     layout: meta?.featureKit?.layout ?? "both",
   }));
   return (

@@ -1,0 +1,5 @@
+{
+  "title": "Basic fields",
+  "icon": "TextCursorInput",
+  "pages": ["index", "text", "number", "textarea", "checkbox", "switch", "select", "radio"]
+}

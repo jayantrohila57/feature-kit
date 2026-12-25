@@ -37,10 +37,10 @@ export function DocsLayoutShell({
       <div
         data-docs-layout
         className={cn(
-          "site-container grid min-w-0 flex-1 [--site-max-width:100rem]",
+          "grid w-full min-w-0 flex-1",
           desktopOpen
-            ? "lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6 2xl:grid-cols-[15rem_minmax(0,1fr)] [--docs-header-start:1.5rem]"
-            : "grid-cols-1 [--docs-header-start:var(--site-gutter)]",
+            ? "lg:grid-cols-[16rem_minmax(0,1fr)] 2xl:grid-cols-[17rem_minmax(0,1fr)] lg:[&>aside>nav]:ps-[var(--site-gutter)]"
+            : "grid-cols-1",
         )}
       >
         <DocsNavigation
@@ -54,7 +54,7 @@ export function DocsLayoutShell({
             desktopOpen={desktopOpen}
             onDesktopOpenChange={setDesktopOpen}
           />
-          {children}
+          <div className="flex min-w-0 flex-1 flex-col px-[var(--site-gutter)]">{children}</div>
         </main>
       </div>
     </Sheet>

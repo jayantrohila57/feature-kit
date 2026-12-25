@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-textarea",
+  "title": "Textarea field",
+  "description": "Multiline text with configurable rows and length.",
+  "registryDependencies": [
+    "@feature-kit/field-kit-core",
+    "textarea"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-textarea.tsx",
+      "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { Textarea } from \"@/components/ui/textarea\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type TextareaFieldProps = FieldBaseProps &\n  FieldValueProps<string> & {\n    rows?: number;\n    maxLength?: number;\n    placeholder?: string;\n    ref?: Ref<HTMLTextAreaElement> | undefined;\n  };\n\nexport function TextareaField({\n  value,\n  defaultValue,\n  onValueChange,\n  rows = 3,\n  maxLength,\n  placeholder,\n  ref,\n  ...field\n}: TextareaFieldProps) {\n  return (\n    <FieldShell {...field}>\n      {(control) => (\n        <Textarea\n          {...control}\n          ref={ref}\n          name={field.name}\n          value={value}\n          defaultValue={defaultValue}\n          rows={rows}\n          maxLength={maxLength}\n          placeholder={placeholder}\n          required={field.required}\n          readOnly={field.readOnly}\n          onChange={(event) => onValueChange?.(event.currentTarget.value)}\n          onBlur={field.onBlur}\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "~/src/features/field-kit/fields/field-textarea.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "single"
+    }
+  },
+  "type": "registry:block"
+}

@@ -63,17 +63,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
         <Providers>
-          <FeatureKitHeader
-            actions={
-              <>
-                <DocsHeaderSearch />
-                <ThemeToggle />
-                <GitHubNavLink iconOnly />
-              </>
-            }
-          />
-          <div className="flex min-w-0 flex-1 flex-col">{children}</div>
-          <LandingFooter />
+          <div
+            data-site-shell
+            className="mx-auto flex min-h-screen w-full max-w-[var(--site-max-width)] flex-1 flex-col border-x border-border bg-background"
+          >
+            <FeatureKitHeader
+              actions={
+                <>
+                  <DocsHeaderSearch />
+                  <ThemeToggle />
+                  <GitHubNavLink iconOnly />
+                </>
+              }
+            />
+            <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+            <LandingFooter />
+          </div>
         </Providers>
       </body>
     </html>

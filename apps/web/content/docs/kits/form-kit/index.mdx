@@ -1,25 +1,21 @@
 ---
 title: Introduction
-description: The planned reusable form orchestration kit.
+description: Independently installable form orchestration for React and Next.js.
 icon: BookOpen
 ---
 
-Form Kit will provide reusable form behavior for React and Next.js while leaving visual styling to your own Base UI-compatible shadcn components.
+Form Kit coordinates validation and submission with React Hook Form and Zod. It works with ordinary shadcn inputs, custom controls and optional Field Kit controls.
 
-<DocsCallout title="In planning">
+## Installation
 
-Form Kit has not been published. Installation instructions and API examples will be added as the implementation becomes available.
+<RegistryCards names={["form-kit"]} />
 
-</DocsCallout>
+See [installation](/docs/installation) for registry setup and dependency choices. Form Kit does not automatically install Field Kit.
 
-## What it will own
+## Try a form
 
-- Form-level values, submission and validation orchestration.
-- Reusable patterns for loading, errors and submission outcomes.
-- Composition with the project's own UI and smaller shared capabilities.
+Submit with the fields empty, complete them, then reset. The preview is local only: no data is sent.
 
-## Related kits
+<FormKitPreview />
 
-[Field Kit](/docs/kits/field-kit) focuses on individual fields. Form Kit may use it where a shared field contract is useful; the two are not automatically inseparable.
-
-Read [the core concepts](/docs/kits/form-kit/concepts) to understand the boundary.
+The kit exposes typed controllers and form hooks, accessible form-level errors, a pending state, submit and reset actions. Read [core concepts](/docs/kits/form-kit/concepts) for the form lifecycle.
