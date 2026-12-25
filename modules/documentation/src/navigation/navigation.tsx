@@ -19,6 +19,7 @@ import { cn } from "@packages/ui/lib/utils";
 import { BookOpen, Box, Check, ChevronsUpDown, FileText, FolderOpen } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import { getDocumentationSpace, normalizeDocumentationPath } from "../content/content.selection";
 import type { DocumentationItem, DocumentationSpace } from "../content/index";
 
@@ -26,36 +27,81 @@ function containsPath(item: DocumentationItem, pathname: string): boolean {
   return item.url === pathname || item.children.some((child) => containsPath(child, pathname));
 }
 
+const navRow =
+  "flex h-[var(--chrome-row-height)] min-w-0 items-center border-b border-border text-sm transition-colors";
+
+const navLink =
+  "hover:bg-secondary/40 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+
+const navLabel = "min-w-0 flex-1 truncate px-3";
+
+function GroupIcon({ children }: { children: ReactNode }) {
+  return (
+    <span
+      className="flex h-full w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border"
+      aria-hidden
+    >
+      <span className="icon-box icon-box-ghost">{children}</span>
+    </span>
+  );
+}
+
+function NavGroupHeading({
+  title,
+  icon,
+  active,
+}: {
+  title: string;
+  icon?: ReactNode;
+  active?: boolean;
+}) {
+  return (
+    <p
+      className={cn(
+        navRow,
+        "bg-secondary/35 font-semibold text-muted-foreground",
+        active && "text-foreground",
+      )}
+    >
+      <GroupIcon>{icon ?? <FolderOpen />}</GroupIcon>
+      <span className={navLabel}>{title}</span>
+    </p>
+  );
+}
+
 function NavItem({
   item,
   pathname,
   onNavigate,
-  depth = 0,
 }: {
   item: DocumentationItem;
   pathname: string;
   onNavigate: () => void;
-  depth?: number;
 }) {
   const active = item.url === pathname;
   const within = containsPath(item, pathname);
   const isParent = item.children.length > 0;
   const row = cn(
-    "relative flex h-8 min-w-0 items-center gap-2 border-b border-border px-3 text-sm transition-colors",
+    navRow,
     within ? "text-foreground" : "text-muted-foreground",
     active && "bg-secondary/70 font-medium text-link",
-    item.url &&
-      "hover:bg-secondary/40 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-  );
-  const icon = (
-    <span className={cn("icon-box icon-box-ghost", active && "text-link")} aria-hidden>
-      {item.icon ?? (isParent ? <FolderOpen /> : <FileText />)}
-    </span>
+    item.url && navLink,
   );
   const content = (
     <>
-      {icon}
-      <span className="min-w-0 flex-1 truncate">{item.title}</span>
+      {isParent ? (
+        <>
+          <GroupIcon>{item.icon ?? <FolderOpen />}</GroupIcon>
+          <span className={navLabel}>{item.title}</span>
+        </>
+      ) : (
+        <span className="flex min-w-0 flex-1 items-center gap-2 px-3">
+          <span className="icon-box icon-box-ghost" aria-hidden>
+            {item.icon ?? <FileText />}
+          </span>
+          <span className="min-w-0 flex-1 truncate">{item.title}</span>
+        </span>
+      )}
     </>
   );
   return (
@@ -66,24 +112,20 @@ function NavItem({
           aria-current={active ? "page" : undefined}
           onClick={onNavigate}
           className={row}
-          style={{ paddingInlineStart: `${12 + depth * 12}px` }}
         >
           {content}
         </Link>
       ) : (
-        <div className={row} style={{ paddingInlineStart: `${12 + depth * 12}px` }}>
-          {content}
-        </div>
+        <div className={row}>{content}</div>
       )}
       {isParent && (
-        <ul className="m-0">
+        <ul className="ms-[var(--chrome-row-height)]">
           {item.children.map((child) => (
             <NavItem
               key={child.url ?? child.title}
               item={child}
               pathname={pathname}
               onNavigate={onNavigate}
-              depth={depth + 1}
             />
           ))}
         </ul>
@@ -182,20 +224,19 @@ export function DocsNavigation({
         const active = section.links.some((link) => link.url === pathname);
         return (
           <section key={section.title}>
-            <p
-              className={cn(
-                "flex h-8 items-center gap-2 border-b border-border bg-secondary/35 px-3 text-xs font-semibold text-muted-foreground",
-                active && "text-foreground",
-              )}
-            >
-              {section.icon && (
-                <span className="icon-box icon-box-ghost" aria-hidden>
-                  {section.icon}
-                </span>
-              )}
-              {section.title}
-            </p>
-            <ul>
+            <NavGroupHeading
+              title={section.title}
+              icon={
+                section.icon ??
+                (section.title === "Overview" || section.title === "Basics" ? (
+                  <BookOpen />
+                ) : (
+                  <FolderOpen />
+                ))
+              }
+              active={active}
+            />
+            <ul className="ms-[var(--chrome-row-height)]">
               {section.items.map((item) => (
                 <NavItem
                   key={item.url ?? item.title}
@@ -210,13 +251,8 @@ export function DocsNavigation({
       })}
       {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
         <section aria-label="Kits">
-          <p className="flex h-8 items-center gap-2 border-b border-border bg-secondary/35 px-3 text-xs font-semibold text-muted-foreground">
-            <span className="icon-box icon-box-ghost" aria-hidden>
-              <Box />
-            </span>
-            Kits
-          </p>
-          <ul>
+          <NavGroupHeading title="Kits" icon={<Box />} />
+          <ul className="ms-[var(--chrome-row-height)]">
             {spaces
               .filter((space) => space.href.startsWith("/docs/kits/"))
               .map((space) => (
@@ -226,14 +262,18 @@ export function DocsNavigation({
                     onClick={onNavigate}
                     aria-current={selected.href === space.href ? "location" : undefined}
                     className={cn(
-                      "relative flex h-8 min-w-0 items-center gap-2 border-b border-border px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary/40 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                      navRow,
+                      navLink,
+                      "text-muted-foreground",
                       selected.href === space.href && "bg-secondary/70 font-medium text-link",
                     )}
                   >
-                    <span className="icon-box icon-box-ghost" aria-hidden>
-                      {space.icon ?? <Box />}
+                    <span className="flex min-w-0 flex-1 items-center gap-2 px-3">
+                      <span className="icon-box icon-box-ghost" aria-hidden>
+                        {space.icon ?? <Box />}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate">{space.title}</span>
                     </span>
-                    <span className="min-w-0 flex-1 truncate">{space.title}</span>
                   </Link>
                 </li>
               ))}
