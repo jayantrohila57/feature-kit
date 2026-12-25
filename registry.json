@@ -3,5 +3,5 @@
   "name": "feature-kit",
   "homepage": "https://feature-kits.vercel.app",
   "items": [],
-  "include": []
+  "include": ["features/field-kit/registry.json", "features/form-kit/registry.json"]
 }

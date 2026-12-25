@@ -1,3 +1,4 @@
+import { getRegisteredItems } from "@modules/registry";
 import type { ReactNode } from "react";
 import { getDocumentationSpace } from "./content.selection";
 import { source } from "./content.source";
@@ -100,6 +101,34 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
       sections: sections(source.pageTree.children, "Overview"),
     },
   ];
+
+  const registry = getRegisteredItems();
+  const canonical = registry.filter(
+    (item) =>
+      item.meta?.featureKit?.layout !== "monorepo" ||
+      !registry.some((other) => other.name === item.name.replace(/-workspace$/, "")),
+  );
+  const groups = new Map<string, DocumentationItem[]>();
+  for (const item of canonical) {
+    const kit = item.meta?.featureKit?.kit ?? item.name;
+    const items = groups.get(kit) ?? [];
+    items.push({ title: item.title ?? item.name, url: `/kits/${item.name}`, children: [] });
+    groups.set(kit, items);
+  }
+  const catalogOverview: DocumentationItem[] = [{ title: "All kits", url: "/kits", children: [] }];
+  spaces.push({
+    title: "Kit catalog",
+    description: "Installable capabilities",
+    href: "/kits",
+    sections: [
+      { title: "Overview", items: catalogOverview, links: flatten(catalogOverview) },
+      ...Array.from(groups, ([kit, items]) => {
+        const full = items.find((item) => item.url === `/kits/${kit}`);
+        const tree = full ? [{ ...full, children: items.filter((item) => item !== full) }] : items;
+        return { title: full?.title ?? kit, items: tree, links: flatten(tree) };
+      }),
+    ],
+  });
 
   function discover(nodes: TreeNode[]) {
     for (const node of nodes) {

@@ -1,6 +1,11 @@
 import type { DocumentationItem, DocumentationSpace } from "./content.navigation";
 
+export function normalizeDocumentationPath(pathname: string) {
+  return pathname.startsWith("/kits/") ? pathname.replace(/-workspace$/, "") : pathname;
+}
+
 export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: string) {
+  pathname = normalizeDocumentationPath(pathname);
   return (
     spaces.find((space) =>
       space.sections.some((section) => section.links.some((link) => link.url === pathname)),
@@ -25,6 +30,7 @@ export function getDocumentationBreadcrumbs(
   spaces: DocumentationSpace[],
   pathname: string,
 ): Crumb[] {
+  pathname = normalizeDocumentationPath(pathname);
   const space = getDocumentationSpace(spaces, pathname);
   const crumbs: Crumb[] = [{ title: "Documentation", href: "/docs" }];
   if (!space) return crumbs;
@@ -39,6 +45,14 @@ export function getDocumentationBreadcrumbs(
   if (!group) return crumbs;
   if (space.href === "/docs" && group.title !== "Overview") crumbs.push({ title: group.title });
   const trail = findTrail(group.items, pathname);
+  if (
+    space.href.startsWith("/docs/kits/") &&
+    group.title !== "Basics" &&
+    trail[0]?.title !== group.title
+  ) {
+    const parent = group.items.find((item) => item.title === group.title);
+    crumbs.push({ title: group.title, ...(parent?.url ? { href: parent.url } : {}) });
+  }
   for (const [index, item] of trail.entries()) {
     crumbs.push({
       title: item.title,

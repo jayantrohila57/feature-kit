@@ -23,7 +23,7 @@ export const installLayouts = {
     label: "Monorepo",
     source: "features/<kit>/src/",
     dependencies: "features/<kit>/package.json",
-    ui: "Shared UI workspace",
+    ui: "Feature-local UI aliases (self-contained workspace)",
     context: "Prepare the feature workspace, then run its commands from that workspace.",
   },
 } satisfies Record<
@@ -53,12 +53,12 @@ export function getAgentGuidance(
     `Intended source location: ${selected.source} (adapt it to the actual project aliases and folders).`,
     `Declare dependencies in ${selected.dependencies}. Use the existing Base UI-compatible shadcn components; do not overwrite UI customizations.`,
     layout === "monorepo"
-      ? "Confirm the workspace is registered and its components.json resolves the shared UI package before running the CLI."
+      ? "Confirm each feature's components.json resolves its own local components and UI aliases before running the CLI."
       : "Keep the app's existing components.json and source directory.",
     `Register the namespace using: ${getRegistryCommand(manager)}`,
     itemName
       ? `Install only the requested registry item: ${getInstallCommand(manager, itemName)}. Review its declared dependencies and files before applying.`
-      : "No Feature Kit item is published yet. Stop after checking the setup and registering the namespace if requested.",
+      : "No registry item is selected. Stop after checking the setup and registering the namespace if requested.",
     "Keep product-specific business logic separate. Review all generated changes and run the project's typecheck and build.",
   ].join("\n");
 }
@@ -112,7 +112,7 @@ export function getBuilderOutput({
     "Confirm it has a Base UI-compatible shadcn components.json and valid aliases. Preserve its theme and UI components. Do not initialize or replace a working design system.",
     ...(layout === "monorepo"
       ? [
-          "Ensure the feature workspace is declared in the package-manager workspace configuration, has its own package.json and components.json, and resolves the shared UI package correctly.",
+          "Ensure the feature workspace is declared in the workspace configuration and has its own package.json and components.json. Resolve both components and UI aliases locally so the shadcn CLI places source and dependencies in that workspace. Install different kits separately.",
         ]
       : ["Keep the installed source and dependencies inside the selected application."]),
     `Register the Feature Kit namespace: ${setup}`,

@@ -25,6 +25,7 @@ type PublishedEntry = {
   title?: string;
   description?: string;
   type: string;
+  kit: string;
   layout: RegistryInstallLayout;
 };
 
@@ -43,12 +44,79 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
       .toLowerCase()
       .includes(query.toLowerCase()),
   );
+  const groups = [...new Set(filtered.map((entry) => entry.kit))].map((kit) => ({
+    kit,
+    full: availableEntries.find(
+      (entry) => entry.kit === kit && entry.name.replace(/-workspace$/, "") === kit,
+    ),
+    children: filtered.filter(
+      (entry) => entry.kit === kit && entry.name.replace(/-workspace$/, "") !== kit,
+    ),
+  }));
   const validSelection = availableEntries
     .filter((entry) => selected.includes(entry.name))
     .map((entry) => entry.name);
+  const activeKit =
+    layout === "monorepo"
+      ? availableEntries.find((entry) => validSelection.includes(entry.name))?.kit
+      : undefined;
   const output = getBuilderOutput({ manager, layout, workspace, source, selected: validSelection });
   const workspaceValid = Boolean(normalizeProjectDirectory(workspace));
   const sourceValid = Boolean(normalizeProjectDirectory(source));
+
+  function toggleEntry(entry: PublishedEntry, checked: boolean, full: boolean) {
+    if (checked && layout === "monorepo" && activeKit && activeKit !== entry.kit) return;
+    if (
+      checked &&
+      layout === "monorepo" &&
+      !activeKit &&
+      (!workspace || entries.some((item) => workspace === `features/${item.kit}`))
+    ) {
+      setWorkspace(`features/${entry.kit}`);
+    }
+    setSelected((current) => {
+      if (!checked) return current.filter((name) => name !== entry.name);
+      const next = full
+        ? current.filter(
+            (name) =>
+              !availableEntries.some((item) => item.kit === entry.kit && item.name === name),
+          )
+        : current;
+      return [...new Set([...next, entry.name])];
+    });
+  }
+
+  function entryRow(entry: PublishedEntry, full: boolean, included = false) {
+    const disabled = Boolean(included || (activeKit && activeKit !== entry.kit));
+    return (
+      <label
+        key={entry.name}
+        htmlFor={`entry-${entry.name}`}
+        className={cn(
+          "flex items-start gap-3 p-3",
+          disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:bg-muted/20",
+        )}
+      >
+        <Checkbox
+          id={`entry-${entry.name}`}
+          aria-label={full ? `${entry.title ?? entry.name} full kit` : (entry.title ?? entry.name)}
+          checked={included || selected.includes(entry.name)}
+          disabled={disabled}
+          onCheckedChange={(checked) => toggleEntry(entry, checked, full)}
+        />
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-medium">
+            {entry.title ?? entry.name}
+            {full ? " · Full kit" : ""}
+          </span>
+          <span className="mt-1 block break-words text-xs text-muted-foreground">
+            {entry.description ?? entry.name}
+          </span>
+        </span>
+        {included ? <span className="shrink-0 text-xs text-muted-foreground">Included</span> : null}
+      </label>
+    );
+  }
 
   function chooseLayout(value: InstallLayout) {
     if (value === layout) return;
@@ -203,37 +271,31 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
-              <div className="divide-y rounded-lg border">
-                {filtered.length ? (
-                  filtered.map((entry) => (
-                    <label
-                      key={entry.name}
-                      htmlFor={`entry-${entry.name}`}
-                      className="flex cursor-pointer items-start gap-3 p-3 hover:bg-muted/20"
-                    >
-                      <Checkbox
-                        id={`entry-${entry.name}`}
-                        checked={selected.includes(entry.name)}
-                        onCheckedChange={(checked) =>
-                          setSelected((current) =>
-                            checked
-                              ? [...new Set([...current, entry.name])]
-                              : current.filter((name) => name !== entry.name),
-                          )
-                        }
-                      />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-medium">
-                          {entry.title ?? entry.name}
-                        </span>
-                        <span className="mt-1 block break-words text-xs text-muted-foreground">
-                          {entry.description ?? entry.name}
-                        </span>
-                      </span>
-                      <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
-                        {entry.type}
-                      </span>
-                    </label>
+              {layout === "monorepo" ? (
+                <p className="text-xs text-muted-foreground">
+                  Select one kit per feature workspace. Install the other kit separately to avoid
+                  overwriting its public entry point.
+                </p>
+              ) : null}
+              <div className="space-y-3">
+                {groups.length ? (
+                  groups.map(({ kit, full, children }) => (
+                    <fieldset key={kit} className="min-w-0 rounded-lg border bg-background">
+                      <legend className="ms-3 px-1 text-xs font-semibold text-muted-foreground">
+                        {full?.title ?? kit}
+                      </legend>
+                      {full ? entryRow(full, true) : null}
+                      {children.length ? (
+                        <div className="ms-5 mb-2 border-s border-border">
+                          <p className="px-3 pt-1 text-xs font-medium text-muted-foreground">
+                            Subcomponents
+                          </p>
+                          {children.map((entry) =>
+                            entryRow(entry, false, Boolean(full && selected.includes(full.name))),
+                          )}
+                        </div>
+                      ) : null}
+                    </fieldset>
                   ))
                 ) : (
                   <p className="p-4 text-sm text-muted-foreground">

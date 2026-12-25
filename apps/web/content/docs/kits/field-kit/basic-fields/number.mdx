@@ -1,0 +1,23 @@
+---
+title: Number
+description: Numeric values with native min, max and step constraints; an empty value is null.
+icon: TextCursorInput
+---
+
+Use `min`, `max` and `step` to constrain the native numeric input. The empty value is `null`, not zero. Supply stricter business or financial validation in your consuming schema.
+
+## Preview
+
+<BasicFieldPreview kind="number" />
+
+## Installation
+
+<RegistryCards names={["field-number"]} />
+
+Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
+
+## Value and state
+
+The editable value is **number or null**. Use `value` and `onValueChange` for controlled behavior, or `defaultValue` for uncontrolled behavior. Shared field states include label, description, required, disabled, read-only, loading and error.
+
+See [core concepts](/docs/kits/field-kit/concepts) for the shared API.

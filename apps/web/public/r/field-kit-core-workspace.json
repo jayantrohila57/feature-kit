@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-kit-core-workspace",
+  "title": "Field Kit core",
+  "description": "Shared field shell, types, group and optional state hook.",
+  "registryDependencies": [
+    "field",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/field-kit.tsx",
+      "content": "\"use client\";\n\nimport { type ComponentProps, useState } from \"react\";\nimport { FieldGroup } from \"@/components/ui/field\";\n\ntype FieldKitStateProps<T extends Record<string, unknown>> =\n  | { values: T; defaultValues?: never; onValuesChange: (values: T) => void }\n  | { values?: never; defaultValues: T; onValuesChange?: (values: T) => void };\n\n/** A group of independent fields, not a native form. */\nexport function FieldKit(props: ComponentProps<typeof FieldGroup>) {\n  return <FieldGroup {...props} />;\n}\n\n/** Optional shallow field-group state for filters and small editors. */\nexport function useFieldKit<T extends Record<string, unknown>>(props: FieldKitStateProps<T>) {\n  const [local, setLocal] = useState<T>(() => {\n    const initial = props.values ?? props.defaultValues;\n    if (initial === undefined) throw new Error(\"Field Kit requires values or defaultValues.\");\n    return initial;\n  });\n  const values = props.values ?? local;\n\n  function setValue<K extends keyof T>(name: K, value: T[K]) {\n    if (Object.is(values[name], value)) return;\n    const next = { ...values, [name]: value };\n    if (props.values === undefined) setLocal(next);\n    props.onValuesChange?.(next);\n  }\n\n  function bind<K extends keyof T & string>(name: K) {\n    return { name, value: values[name], onValueChange: (value: T[K]) => setValue(name, value) };\n  }\n\n  return { values, setValue, bind };\n}\n",
+      "type": "registry:file",
+      "target": "~/src/field-kit.tsx"
+    },
+    {
+      "path": "features/field-kit/src/field-shell.tsx",
+      "content": "\"use client\";\n\nimport { type ReactNode, useId } from \"react\";\nimport {\n  Field,\n  FieldContent,\n  FieldDescription,\n  FieldError,\n  FieldLabel,\n  FieldTitle,\n} from \"@/components/ui/field\";\nimport { Skeleton } from \"@/components/ui/skeleton\";\nimport type { FieldBaseProps } from \"./field.types\";\n\ntype ControlProps = {\n  id: string;\n  disabled: boolean;\n  \"aria-invalid\": boolean | undefined;\n  \"aria-describedby\": string | undefined;\n  \"aria-labelledby\": string;\n  \"aria-required\": boolean | undefined;\n};\n\ntype FieldShellProps = FieldBaseProps & {\n  group?: boolean;\n  horizontal?: boolean;\n  children: (props: ControlProps) => ReactNode;\n};\n\nexport function FieldShell({\n  id: propId,\n  label,\n  description,\n  error,\n  required,\n  disabled,\n  loading,\n  hidden,\n  className,\n  hideLabel,\n  group = false,\n  horizontal = false,\n  children,\n}: FieldShellProps) {\n  const generatedId = useId();\n  const id = propId ?? generatedId;\n  if (hidden) return null;\n  const inactive = Boolean(disabled || loading);\n  const labelId = `${id}-label`;\n  const descriptionId = `${id}-description`;\n  const errorId = `${id}-error`;\n  const invalid = Boolean(error);\n  const describedBy =\n    [description ? descriptionId : null, error ? errorId : null].filter(Boolean).join(\" \") ||\n    undefined;\n  const labelContent = (\n    <>\n      {label}\n      {required ? (\n        <span aria-hidden=\"true\" className=\"text-destructive\">\n          *\n        </span>\n      ) : null}\n    </>\n  );\n  const control = (\n    <div className={horizontal ? \"relative shrink-0\" : \"relative min-w-0\"}>\n      <div className={loading ? \"invisible\" : undefined}>\n        {children({\n          id,\n          disabled: inactive,\n          \"aria-invalid\": invalid || undefined,\n          \"aria-describedby\": describedBy,\n          \"aria-labelledby\": labelId,\n          \"aria-required\": required || undefined,\n        })}\n      </div>\n      {loading ? <Skeleton aria-hidden=\"true\" className=\"absolute inset-0 rounded-md\" /> : null}\n    </div>\n  );\n  const copy = (\n    <>\n      {group ? (\n        <FieldTitle id={labelId} className={hideLabel ? \"sr-only\" : undefined}>\n          {labelContent}\n        </FieldTitle>\n      ) : (\n        <FieldLabel id={labelId} htmlFor={id} className={hideLabel ? \"sr-only\" : undefined}>\n          {labelContent}\n        </FieldLabel>\n      )}\n      {horizontal ? null : control}\n      {description ? <FieldDescription id={descriptionId}>{description}</FieldDescription> : null}\n      {error ? <FieldError id={errorId}>{error}</FieldError> : null}\n    </>\n  );\n  return (\n    <Field\n      orientation={horizontal ? \"horizontal\" : \"vertical\"}\n      data-disabled={inactive || undefined}\n      data-invalid={invalid || undefined}\n      aria-busy={loading || undefined}\n      className={className}\n    >\n      {horizontal ? (\n        <>\n          {control}\n          <FieldContent>{copy}</FieldContent>\n        </>\n      ) : (\n        copy\n      )}\n    </Field>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "~/src/field-shell.tsx"
+    },
+    {
+      "path": "features/field-kit/src/field.types.ts",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type FieldBaseProps = {\n  id?: string | undefined;\n  name?: string | undefined;\n  label: ReactNode;\n  description?: ReactNode;\n  error?: ReactNode;\n  required?: boolean | undefined;\n  disabled?: boolean | undefined;\n  readOnly?: boolean | undefined;\n  loading?: boolean | undefined;\n  hidden?: boolean | undefined;\n  className?: string | undefined;\n  hideLabel?: boolean | undefined;\n  onBlur?: (() => void) | undefined;\n};\n\nexport type FieldValueProps<T> = {\n  value?: T | undefined;\n  defaultValue?: T | undefined;\n  onValueChange?: ((value: T) => void) | undefined;\n};\n\nexport type FieldOption = {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n};\n",
+      "type": "registry:file",
+      "target": "~/src/field.types.ts"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "monorepo"
+    }
+  },
+  "type": "registry:block"
+}

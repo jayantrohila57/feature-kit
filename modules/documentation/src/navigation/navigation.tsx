@@ -19,7 +19,7 @@ import { cn } from "@packages/ui/lib/utils";
 import { BookOpen, Box, Check, ChevronsUpDown, FileText, FolderOpen } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { getDocumentationSpace } from "../content/content.selection";
+import { getDocumentationSpace, normalizeDocumentationPath } from "../content/content.selection";
 import type { DocumentationItem, DocumentationSpace } from "../content/index";
 
 function containsPath(item: DocumentationItem, pathname: string): boolean {
@@ -129,7 +129,11 @@ function SpaceSwitcher({
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">{space.title}</span>
           <span className="block truncate text-[11px] text-muted-foreground">
-            {space.href === "/docs" ? "General guides" : "Kit documentation"}
+            {space.href === "/docs"
+              ? "General guides"
+              : space.href === "/kits"
+                ? "Installable capabilities"
+                : "Kit documentation"}
           </span>
         </span>
         {selected.href === space.href && (
@@ -156,14 +160,14 @@ function SpaceSwitcher({
       <DropdownMenuContent align="start" className="min-w-52">
         <DropdownMenuGroup>
           <DropdownMenuLabel>General</DropdownMenuLabel>
-          {spaces.filter((space) => space.href === "/docs").map(option)}
+          {spaces.filter((space) => space.href === "/docs" || space.href === "/kits").map(option)}
         </DropdownMenuGroup>
-        {spaces.some((space) => space.href !== "/docs") && (
+        {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
           <>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuLabel>Kits</DropdownMenuLabel>
-              {spaces.filter((space) => space.href !== "/docs").map(option)}
+              {spaces.filter((space) => space.href.startsWith("/docs/kits/")).map(option)}
             </DropdownMenuGroup>
           </>
         )}
@@ -181,7 +185,7 @@ export function DocsNavigation({
   desktopOpen: boolean;
   onNavigate: () => void;
 }) {
-  const pathname = usePathname();
+  const pathname = normalizeDocumentationPath(usePathname());
   const selected = getDocumentationSpace(spaces, pathname);
   if (!selected) return null;
   const links = (
@@ -219,7 +223,7 @@ export function DocsNavigation({
           </section>
         );
       })}
-      {spaces.some((space) => space.href !== "/docs") && (
+      {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
         <section aria-label="Kits">
           <p className="mb-1.5 flex items-center gap-2 px-2.5 text-xs font-semibold text-muted-foreground">
             <Box className="size-3.5" aria-hidden />
@@ -227,7 +231,7 @@ export function DocsNavigation({
           </p>
           <ul className="ms-2 space-y-0.5 border-s border-border ps-1.5">
             {spaces
-              .filter((space) => space.href !== "/docs")
+              .filter((space) => space.href.startsWith("/docs/kits/"))
               .map((space) => (
                 <li key={space.href}>
                   <Link

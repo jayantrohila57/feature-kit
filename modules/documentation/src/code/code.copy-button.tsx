@@ -40,6 +40,7 @@ export function CopyButton({
   return (
     <Button
       aria-label={copied ? "Copied to clipboard" : label}
+      type="button"
       variant="ghost"
       size="sm"
       {...(className ? { className } : {})}

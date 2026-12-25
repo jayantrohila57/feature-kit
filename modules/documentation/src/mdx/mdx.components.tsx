@@ -1,3 +1,4 @@
+import { RegistryCards } from "@modules/website/catalog";
 import {
   Table,
   TableBody,
@@ -12,7 +13,11 @@ import type { ComponentProps } from "react";
 import { CodeViewer } from "../code/index";
 import { InstallPanel } from "../install/index";
 import { DocsPreview } from "../preview/index";
+import { BasicFieldPreview, FieldGroupPreview } from "../preview/preview.field-kit";
+import { FormKitPreview } from "../preview/preview.form-kit";
 import { DocsCallout } from "./mdx.callout";
+import { DocsLinkCard, DocsLinkCards } from "./mdx.cards";
+import { Step, Steps } from "./mdx.steps";
 
 export function MdxLink({ href, className, ...props }: ComponentProps<"a">) {
   const styles = cn(
@@ -95,8 +100,16 @@ export function getMDXComponents(components?: MDXComponents) {
       );
     },
     DocsCallout,
+    DocsLinkCard,
+    DocsLinkCards,
+    Step,
+    Steps,
     InstallPanel,
     DocsPreview,
+    RegistryCards,
+    BasicFieldPreview,
+    FieldGroupPreview,
+    FormKitPreview,
     ...components,
   } satisfies MDXComponents;
 }

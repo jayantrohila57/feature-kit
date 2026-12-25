@@ -4,12 +4,11 @@ description: A reusable feature system for React and Next.js.
 icon: BookOpen
 ---
 
-
 Feature Kit brings the source-code ownership model of shadcn to application features. Rather than rebuild the same form behaviors, table controls or other workflows in every project, install the generic implementation and connect it to your own domain.
 
-<DocsCallout title="Project status">
+<DocsCallout variant="note" title="Source ownership">
 
-The documentation and distribution foundation is being prepared. No kits have been published yet. The [kit catalog](/kits) is the authoritative place to check what is available.
+Every capability declares its dependencies explicitly. Installing a feature copies the reusable source into your project; it does not introduce a separate UI framework.
 
 </DocsCallout>
 
@@ -22,10 +21,11 @@ The documentation and distribution foundation is being prepared. No kits have be
 
 The installed source belongs to your project. You can read it, adapt it and review changes before updating.
 
-## Choose your setup
+## Start here
 
-Start with the [requirements](/docs/getting-started/requirements), then choose the [single app](/docs/getting-started/single-app) or [monorepo](/docs/getting-started/monorepo) guide.
-
-## Learn the system
-
-Understand the [registry](/docs/using-kits/registry), [dependency model](/docs/using-kits/dependencies) and [update workflow](/docs/using-kits/updates). If you want to contribute, read the [architecture](/docs/contributing/architecture) first.
+<DocsLinkCards>
+  <DocsLinkCard href="/docs/installation" title="Installation" description="Prepare a single application or monorepo and install your first capability." icon="installation" />
+  <DocsLinkCard href="/import" title="Import Builder" description="Choose registry entries and generate a layout-aware installation plan." icon="import" />
+  <DocsLinkCard href="/docs/contributing" title="Contributing" description="Understand the architecture and author independently installable features." icon="contributing" />
+  <DocsLinkCard href="/docs/changelog" title="Changelog" description="Follow verified development milestones and improvements." icon="changelog" />
+</DocsLinkCards>

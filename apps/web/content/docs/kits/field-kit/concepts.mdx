@@ -1,19 +1,25 @@
 ---
 title: Core concepts
-description: How fields will be composed independently of form orchestration.
+description: Shared field states and independent composition.
 icon: Layers
 ---
 
 ## UI independence
 
-The kit will import the project's existing UI primitives instead of imposing its own theme or component styling. Existing shadcn configuration remains the source of visual decisions.
+Fields compose your project's shadcn Base UI primitives. Your components, aliases, styling and design tokens remain yours. Field Kit supplies the behavior and consistent label, description, required, disabled, read-only, loading and error states.
 
-## Small and large workflows
+## Value ownership
 
-A field can appear in a settings panel, small editor or larger form. The kit should support independent usage when a dedicated form orchestrator is unnecessary.
+Each field supports `value` with `onValueChange` (controlled), or `defaultValue` (uncontrolled). Text values are strings, numbers are numbers or null, switches and checkboxes are booleans, single selections are strings or null. Empty numeric fields are distinct from zero.
 
-## Dependencies
+Use `useFieldKit` only when a small group needs shared state. Its typed `bind(name)` returns the name, value and change callback. Keep URL filters, remote options, schemas and mutations in your application.
 
-Only capabilities required by the selected feature should be installed. Read the [shared dependency model](/docs/using-kits/dependencies) to understand how kits will compose.
+## Form integration
 
-Implementation details and released APIs will be added when available.
+Fields accept a ref, blur callback and error message. Use a form controller to supply them; Field Kit does not import React Hook Form or Zod. Form Kit may compose these controls without requiring the full Field Kit.
+
+## Installation granularity
+
+The core contains the shared shell, types, FieldKit and state hook. Individual fields install the core plus their own shadcn control. The full kit installs every basic field and a public entry point. Partial installs import the selected files directly.
+
+See the [dependency model](/docs/installation#dependencies).
