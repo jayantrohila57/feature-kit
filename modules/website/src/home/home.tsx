@@ -38,16 +38,27 @@ function SectionLabel({ number, children }: { number: string; children: string }
   );
 }
 
-function SectionNotes({ entries }: { entries: readonly { label: string; text: string }[] }) {
+function SectionNotes({
+  label,
+  entries,
+}: {
+  label: string;
+  entries: readonly { label: string; text: string }[];
+}) {
   return (
-    <dl className="order-last grid gap-4 border-t pt-5 sm:grid-cols-3 sm:gap-6 md:col-span-2 md:self-end">
-      {entries.map(({ label, text }) => (
-        <div key={label} className="min-w-0">
-          <dt className="font-mono text-xs uppercase tracking-wide text-link">{label}</dt>
-          <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      <SectionSeparator />
+      <section aria-label={label} className="border-b border-border">
+        <dl className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {entries.map(({ label, text }) => (
+            <div key={label} className="site-container py-4">
+              <dt className="font-mono text-xs uppercase tracking-wide text-link">{label}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </>
   );
 }
 
@@ -98,26 +109,21 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
-      <section aria-label="Feature Kit foundations" className="border-b border-border">
-        <dl className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {[
-            { label: "Distribution", text: "Source files instead of an opaque runtime." },
-            { label: "Compatibility", text: "React, Next.js and Base UI-compatible shadcn." },
-            { label: "License", text: "Open source, MIT licensed." },
-          ].map(({ label, text }) => (
-            <div key={label} className="site-container py-4">
-              <dt className="font-mono text-xs uppercase tracking-wide text-link">{label}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <SectionNotes
+        label="Feature Kit foundations"
+        entries={[
+          { label: "Distribution", text: "Source files instead of an opaque runtime." },
+          { label: "Compatibility", text: "React, Next.js and Base UI-compatible shadcn." },
+          { label: "License", text: "Open source, MIT licensed." },
+        ]}
+      />
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="principles-title">
-        <div className="site-container section-space grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
-          <OwnershipIllustration />
-          <div className="min-w-0 max-w-2xl space-y-5 md:order-2 -order-1">
+        <div className="grid items-stretch md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
+          <div className="site-container content-space order-2 flex min-w-0 items-start justify-center border-t border-border md:order-1 md:border-t-0">
+            <OwnershipIllustration />
+          </div>
+          <div className="site-container content-space order-1 min-w-0 space-y-5 md:order-2 md:border-s md:border-border">
             <SectionLabel number="02">The principle</SectionLabel>
             <h2
               id="principles-title"
@@ -149,19 +155,20 @@ export default function HomePage() {
               ))}
             </dl>
           </div>
-          <SectionNotes
-            entries={[
-              { label: "UI", text: "Your local components and design tokens." },
-              { label: "Feature", text: "Reusable logic, controls and integration points." },
-              { label: "Application", text: "Your routes, data and product decisions." },
-            ]}
-          />
         </div>
       </section>
+      <SectionNotes
+        label="Architecture layers"
+        entries={[
+          { label: "UI", text: "Your local components and design tokens." },
+          { label: "Feature", text: "Reusable logic, controls and integration points." },
+          { label: "Application", text: "Your routes, data and product decisions." },
+        ]}
+      />
       <SectionSeparator />
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
-        <div className="site-container section-space grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
-          <div className="min-w-0 max-w-2xl space-y-5">
+        <div className="grid items-stretch md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
+          <div className="site-container content-space min-w-0 space-y-5">
             <SectionLabel number="03">Installation model</SectionLabel>
             <h2
               id="setup-title"
@@ -213,21 +220,26 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <InstallationIllustration />
-          <SectionNotes
-            entries={[
-              { label: "Dependencies", text: "Install the dependencies declared by each feature." },
-              { label: "Placement", text: "Choose the target app or workspace." },
-              { label: "Updates", text: "Review changes against your customized source." },
-            ]}
-          />
+          <div className="site-container content-space flex min-w-0 items-start justify-center border-t border-border md:border-s md:border-t-0">
+            <InstallationIllustration />
+          </div>
         </div>
       </section>
+      <SectionNotes
+        label="Installation details"
+        entries={[
+          { label: "Dependencies", text: "Install the dependencies declared by each feature." },
+          { label: "Placement", text: "Choose the target app or workspace." },
+          { label: "Updates", text: "Review changes against your customized source." },
+        ]}
+      />
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="registry-title">
-        <div className="site-container section-space grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
-          <RegistryIllustration />
-          <div className="min-w-0 max-w-2xl space-y-6 md:order-2 -order-1">
+        <div className="grid items-stretch md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
+          <div className="site-container content-space order-2 flex min-w-0 items-start justify-center border-t border-border md:order-1 md:border-t-0">
+            <RegistryIllustration />
+          </div>
+          <div className="site-container content-space order-1 min-w-0 space-y-6 md:order-2 md:border-s md:border-border">
             <SectionLabel number="04">Developer workflow</SectionLabel>
             <h2
               id="registry-title"
@@ -269,21 +281,22 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <SectionNotes
-            entries={[
-              {
-                label: "Documentation",
-                text: "Read the requirements and implementation guidance.",
-              },
-              { label: "Registry", text: "Use source and dependency metadata for installation." },
-              {
-                label: "Your repository",
-                text: "Integrate, review and maintain the installed feature.",
-              },
-            ]}
-          />
         </div>
       </section>
+      <SectionNotes
+        label="Developer workflow details"
+        entries={[
+          {
+            label: "Documentation",
+            text: "Read the requirements and implementation guidance.",
+          },
+          { label: "Registry", text: "Use source and dependency metadata for installation." },
+          {
+            label: "Your repository",
+            text: "Integrate, review and maintain the installed feature.",
+          },
+        ]}
+      />
     </main>
   );
 }
