@@ -60,7 +60,7 @@ export default function HomePage() {
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
             <h1
               id="hero-title"
-              className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl"
+              className="font-serif text-4xl font-normal leading-[1.05] tracking-normal sm:text-5xl lg:text-6xl xl:text-7xl"
             >
               Build once.
               <br />
@@ -97,7 +97,7 @@ export default function HomePage() {
             <SectionLabel number="02">The principle</SectionLabel>
             <h2
               id="principles-title"
-              className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="font-serif text-3xl font-normal leading-tight tracking-normal sm:text-4xl lg:text-5xl"
             >
               Reusable by design.
               <br />
@@ -140,7 +140,7 @@ export default function HomePage() {
             <SectionLabel number="03">Installation model</SectionLabel>
             <h2
               id="setup-title"
-              className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="font-serif text-3xl font-normal leading-tight tracking-normal sm:text-4xl lg:text-5xl"
             >
               One feature.
               <br />
@@ -204,7 +204,7 @@ export default function HomePage() {
             <SectionLabel number="04">Developer workflow</SectionLabel>
             <h2
               id="registry-title"
-              className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="font-serif text-3xl font-normal leading-tight tracking-normal sm:text-4xl lg:text-5xl"
             >
               From documentation
               <br />
