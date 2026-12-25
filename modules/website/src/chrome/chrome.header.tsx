@@ -37,7 +37,7 @@ export function FeatureKitBrandLink({
             data-brand-label
             className="flex min-w-0 flex-1 items-center whitespace-nowrap px-2 sm:px-3"
           >
-            Feature Kits
+            <span className="min-w-0 truncate">Feature Kits</span>
           </span>
         </>
       ) : (
@@ -96,7 +96,7 @@ export function HeaderActionCell({
       data-header-action-cell={kind}
       className={cn(
         "flex h-full w-auto aspect-square min-w-0 shrink-0 items-center justify-center border-e border-border",
-        kind === "search" && "md:aspect-auto md:w-auto md:px-2 xl:flex-1 xl:shrink",
+        kind === "search" && "lg:aspect-auto lg:w-auto lg:px-2 xl:flex-1 xl:shrink",
         className,
       )}
     >
@@ -131,13 +131,13 @@ export function FeatureKitHeader({
       </a>
       <nav
         aria-label="Main"
-        className="grid h-full w-full grid-cols-[auto_minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto] xl:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_calc(var(--docs-toc-width)+var(--site-gutter))]"
+        className="grid h-full w-full grid-cols-[minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto] xl:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_calc(var(--docs-toc-width)+var(--site-gutter))]"
       >
-        <div data-header-brand className="flex min-w-0 items-stretch border-e border-border">
+        <div data-header-brand className="flex min-w-0 items-stretch border-border lg:border-e">
           {leading}
           <FeatureKitBrandLink split />
         </div>
-        <div data-header-navigation className="flex min-w-0 items-stretch justify-start">
+        <div data-header-navigation className="hidden min-w-0 items-stretch justify-start lg:flex">
           <SiteNavigationLinks />
         </div>
         <div

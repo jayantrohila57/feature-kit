@@ -3,10 +3,13 @@ import { useCallback } from "react";
 import { CheckboxField } from "../fields/field-checkbox";
 import { CheckboxGroupField } from "../fields/field-checkbox-group";
 import { CodeField } from "../fields/field-code";
+import { ColorPaletteField } from "../fields/field-color-palette";
+import { CurrencyField } from "../fields/field-currency";
 import { DateRangeField } from "../fields/field-date-range";
 import { DateTimeField } from "../fields/field-date-time";
 import { DecimalField } from "../fields/field-decimal";
 import { NumberField } from "../fields/field-number";
+import { PasswordField } from "../fields/field-password";
 import { QuarterField } from "../fields/field-quarter";
 import { RadioField } from "../fields/field-radio";
 import { RangeField } from "../fields/field-range";
@@ -15,6 +18,7 @@ import {
   SearchableSelectField,
 } from "../fields/field-searchable-select";
 import { SelectField } from "../fields/field-select";
+import { SlugField } from "../fields/field-slug";
 import { SwitchField } from "../fields/field-switch";
 import { TextField } from "../fields/field-text";
 import { TextareaField } from "../fields/field-textarea";
@@ -73,6 +77,50 @@ export function FieldConfig<D extends FieldDescriptor>({
         <TextField
           {...props}
           {...(inputType !== undefined ? { type: inputType } : {})}
+          {...live}
+          value={dispatch.value}
+          onValueChange={dispatch.onValueChange}
+        />
+      );
+    }
+    case "password": {
+      const { type: _, ...props } = dispatch.field;
+      return (
+        <PasswordField
+          {...props}
+          {...live}
+          value={dispatch.value}
+          onValueChange={dispatch.onValueChange}
+        />
+      );
+    }
+    case "slug": {
+      const { type: _, ...props } = dispatch.field;
+      return (
+        <SlugField
+          {...props}
+          {...live}
+          value={dispatch.value}
+          onValueChange={dispatch.onValueChange}
+        />
+      );
+    }
+    case "currency": {
+      const { type: _, ...props } = dispatch.field;
+      return (
+        <CurrencyField
+          {...props}
+          {...live}
+          value={dispatch.value}
+          onValueChange={dispatch.onValueChange}
+        />
+      );
+    }
+    case "color-palette": {
+      const { type: _, ...props } = dispatch.field;
+      return (
+        <ColorPaletteField
+          {...props}
           {...live}
           value={dispatch.value}
           onValueChange={dispatch.onValueChange}

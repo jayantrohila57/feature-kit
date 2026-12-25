@@ -1,0 +1,85 @@
+---
+title: Currency
+description: Optional exact-currency editing and localized display without floating-point conversion, built on DecimalField.
+icon: CircleDollarSign
+---
+
+CurrencyField extends [DecimalField](/docs/kits/field-kit/basic-fields/decimal) when a draft also needs a clearly labeled monetary display. The input remains editable text; the formatted amount is shown separately and is never submitted as the field value.
+
+## Preview
+
+<CurrencyFieldPreview />
+
+## Installation
+
+<RegistryCards names={["field-currency"]} />
+
+This optional plugin installs DecimalField and its dependencies. It is not bundled by the full Field Kit. Select the single-app or workspace entry to match your existing Field Kit installation. In a workspace, run the selected command in the Field Kit workspace, not in Form Kit or the application root.
+
+```tsx
+import { CurrencyField } from "@/src/features/field-kit/fields/field-currency";
+
+// For a workspace consumer:
+// import { CurrencyField } from "@features/field-kit/fields/currency";
+
+<CurrencyField
+  label="Budget"
+  currency="EUR"
+  locale="de-DE"
+  defaultValue="12,50"
+  maxFractionDigits={2}
+  allowNegative={false}
+/>
+```
+
+## Value contract
+
+Use a string for raw edits, including the locale's decimal separator and incomplete input. The pure helper `formatCurrencyDraft` returns the same parse states as `parseDecimalInput`: empty, incomplete, invalid, or valid. Only a valid result contains the canonical decimal and the localized currency display.
+
+```ts
+import { formatCurrencyDraft } from "@/src/features/field-kit/fields/field-currency";
+
+const result = formatCurrencyDraft("9007199254740993.25", {
+  currency: "USD",
+  locale: "en-US",
+  maxFractionDigits: 2,
+  allowNegative: false,
+});
+// { status: "valid", decimal: "9007199254740993.25",
+//   formatted: "USD 9,007,199,254,740,993.25" }
+```
+
+The formatter uses exact integer digits and localized fraction digits. It does not convert the amount into a JavaScript number, round a fraction, change the currency, or calculate any values. The display includes the explicit currency code and at least that currency's usual number of fractional digits; any extra accepted fractional digits are preserved. Padding for display does not alter the canonical decimal. Configure the fraction limit according to your actual domain policy, and validate again at the server boundary.
+
+| Draft / setting | Result |
+| --- | --- |
+| Empty string | Empty: distinct from zero. |
+| "12," with de-DE | Incomplete: continue editing. |
+| "12,50" with de-DE | Valid: canonical "12.50"; localized EUR display. |
+| "-0.05" with en-US | Valid if negatives are allowed; negative sign retained. |
+| "0.001" with maxFractionDigits 2 | Invalid, never rounded to "0.00". |
+| "1,000.00" with en-US | Invalid: grouping is intentionally not accepted in the draft. |
+
+## API reference
+
+All common [field props](/docs/kits/field-kit/concepts#shared-field-contract) apply, including name, label, error, readonly, disabled, loading, hidden, locale, blur and focus ref.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| currency | string | Required | Three-letter currency code for display; validate against a domain allowlist. |
+| maxFractionDigits | number | No limit | Parse fraction limit; does not modify input or perform rounding. |
+| allowNegative | boolean | true | Policy for accepting negative drafts. |
+| formattedLabel | string | Formatted amount | Visible text before the localized amount. |
+| value | string | Uncontrolled | Current raw editable draft. |
+| defaultValue | string | Empty | Initial internally managed draft. |
+| onValueChange | (value: string) => void | None | Receives the raw value, including invalid edits. |
+
+For native form submission the named input contains the raw draft; a disabled field does not submit a value. Use a controlled value when the form needs explicit reset, locale changes or server synchronization.
+
+## Form Kit integration
+
+Import CurrencyField from Field Kit, then bind its name, blur, value and change callback to the [Form fields workflow](/docs/kits/form-kit/fields). Store the string draft in form state; validate and transform accepted values at the domain or schema boundary. Do not store the formatted display or use floating-point arithmetic for exact amounts.
+
+<DocsCallout variant="warning" title="No implied monetary policy">
+  This plugin does not validate which currencies your product accepts, perform conversion, infer exchange rates, calculate tax, or impose a rounding policy. Those are application responsibilities.
+</DocsCallout>
