@@ -13,11 +13,11 @@ html {
   --section-y: clamp(3rem, 5.5vw, 5rem);
   --content-y: clamp(1.5rem, 3vw, 2.75rem);
   --hero-y: clamp(3.5rem, 7vw, 6rem);
-  --site-header-row-height: 3.25rem;
-  --site-header-height: calc(var(--site-header-row-height) + 1px);
+  --chrome-row-height: 3rem;
+  --site-header-height: var(--chrome-row-height);
   --docs-sidebar-width: 16rem;
   --docs-toc-width: 14rem;
-  --docs-bar-height: 3rem;
+  --docs-bar-height: var(--chrome-row-height);
 }
 
 @media (min-width: 1536px) {
@@ -35,8 +35,14 @@ html:has([data-docs-layout]) {
   border-inline-end: 0;
 }
 
+@media (min-width: 768px) {
+  [data-header-actions] > :nth-last-child(2) {
+    border-inline-end: 0;
+  }
+}
+
 @media (max-width: 360px) {
-  [data-header-brand] a > span {
+  [data-header-brand] [data-brand-label] {
     display: none;
   }
 }
@@ -50,7 +56,7 @@ html:has([data-docs-layout]) {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: calc(var(--radius) * 0.8);
   background: var(--background);
   padding: 2px;
   & > svg {
@@ -58,6 +64,11 @@ html:has([data-docs-layout]) {
     block-size: var(--icon-glyph-size, 0.875rem);
     flex-shrink: 0;
   }
+}
+
+@utility icon-box-ghost {
+  border-color: transparent;
+  background: transparent;
 }
 
 @utility site-container {

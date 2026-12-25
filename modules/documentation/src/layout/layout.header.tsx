@@ -11,7 +11,7 @@ import {
 } from "@packages/ui/components/breadcrumb";
 import { Button } from "@packages/ui/components/button";
 import { SheetTrigger } from "@packages/ui/components/sheet";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment } from "react";
@@ -30,12 +30,13 @@ export function DocsLayoutHeader({
   const pathname = usePathname();
   const crumbs = getDocumentationBreadcrumbs(spaces, pathname);
   return (
-    <div className="sticky top-[var(--site-header-height)] z-30 flex h-[var(--docs-bar-height)] min-w-0 items-stretch border-b border-border bg-background">
-      <HeaderActionCell className="hidden [--header-cell-size:var(--docs-bar-height)] lg:flex">
+    <div className="sticky top-[var(--site-header-height)] z-30 flex h-[var(--docs-bar-height)] min-w-0 shrink-0 items-stretch border-b border-border bg-background">
+      <HeaderActionCell className="hidden lg:flex">
         <Button
           type="button"
           variant="ghost"
           size="icon-lg"
+          className="aria-expanded:bg-transparent aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50"
           aria-label={
             desktopOpen ? "Collapse documentation sidebar" : "Expand documentation sidebar"
           }
@@ -44,14 +45,14 @@ export function DocsLayoutHeader({
           title={desktopOpen ? "Collapse sidebar" : "Expand sidebar"}
           onClick={() => onDesktopOpenChange(!desktopOpen)}
         >
-          {desktopOpen ? <PanelLeftClose aria-hidden /> : <PanelLeftOpen aria-hidden />}
+          {desktopOpen ? <ChevronsLeft aria-hidden /> : <ChevronsRight aria-hidden />}
         </Button>
       </HeaderActionCell>
-      <HeaderActionCell className="[--header-cell-size:var(--docs-bar-height)] lg:hidden">
+      <HeaderActionCell className="lg:hidden">
         <SheetTrigger
           render={<Button variant="ghost" size="icon-lg" aria-label="Open documentation sidebar" />}
         >
-          <PanelLeftOpen aria-hidden />
+          <ChevronsRight aria-hidden />
         </SheetTrigger>
       </HeaderActionCell>
       <Breadcrumb

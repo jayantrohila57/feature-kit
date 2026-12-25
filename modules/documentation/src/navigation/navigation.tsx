@@ -46,7 +46,7 @@ function NavItem({
       "hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
   );
   const icon = (
-    <span className={cn("icon-box", active && "border-primary/40 text-link")} aria-hidden>
+    <span className={cn("icon-box icon-box-ghost", active && "text-link")} aria-hidden>
       {item.icon ?? (isParent ? <FolderOpen /> : <FileText />)}
     </span>
   );
@@ -94,7 +94,7 @@ function NavItem({
 
 function SpaceIcon({ space }: { space: DocumentationSpace }) {
   return (
-    <span className="icon-box text-link" aria-hidden>
+    <span className="icon-box icon-box-ghost text-link" aria-hidden>
       {space.icon ?? (space.href === "/docs" ? <BookOpen /> : <Box />)}
     </span>
   );
@@ -134,14 +134,14 @@ function SpaceSwitcher({
     );
   }
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger
         aria-label="Switch documentation section"
-        className="flex h-full w-full min-w-0 items-center gap-2.5 bg-background text-start text-foreground transition-colors hover:bg-secondary/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="flex h-full w-full min-w-0 items-center gap-2.5 bg-background px-3 text-start text-foreground transition-colors hover:bg-secondary/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         <SpaceIcon space={selected} />
         <span className="min-w-0 flex-1 truncate text-sm font-medium">{selected.title}</span>
-        <span className="icon-box text-muted-foreground" aria-hidden>
+        <span className="icon-box icon-box-ghost text-muted-foreground" aria-hidden>
           <ChevronsUpDown />
         </span>
       </DropdownMenuTrigger>
@@ -189,7 +189,7 @@ export function DocsNavigation({
               )}
             >
               {section.icon && (
-                <span className="icon-box" aria-hidden>
+                <span className="icon-box icon-box-ghost" aria-hidden>
                   {section.icon}
                 </span>
               )}
@@ -211,7 +211,7 @@ export function DocsNavigation({
       {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
         <section aria-label="Kits">
           <p className="mb-1.5 flex items-center gap-2 px-2.5 text-xs font-semibold text-muted-foreground">
-            <span className="icon-box" aria-hidden>
+            <span className="icon-box icon-box-ghost" aria-hidden>
               <Box />
             </span>
             Kits
@@ -230,7 +230,7 @@ export function DocsNavigation({
                       selected.href === space.href && "bg-primary/10 font-medium text-link",
                     )}
                   >
-                    <span className="icon-box" aria-hidden>
+                    <span className="icon-box icon-box-ghost" aria-hidden>
                       {space.icon ?? <Box />}
                     </span>
                     <span className="min-w-0 flex-1">{space.title}</span>
@@ -257,7 +257,7 @@ export function DocsNavigation({
         >
           <div
             data-docs-switcher
-            className="h-[var(--docs-bar-height)] shrink-0 border-b border-border bg-background ps-[var(--site-gutter)] pe-4"
+            className="h-[var(--docs-bar-height)] shrink-0 border-b border-border bg-background"
           >
             <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
           </div>
@@ -285,7 +285,7 @@ export function DocsNavigation({
           className="flex min-h-0 flex-1 flex-col"
           data-lenis-prevent
         >
-          <div className="h-[var(--docs-bar-height)] shrink-0 border-b border-border bg-background px-4">
+          <div className="h-[var(--docs-bar-height)] shrink-0 border-b border-border bg-background">
             <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4" data-lenis-prevent>

@@ -82,7 +82,7 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
   const nodes = getHeadingTree(toc);
   const title = (
     <span className="inline-flex items-center gap-2 font-medium text-foreground">
-      <span className="icon-box text-muted-foreground" aria-hidden>
+      <span className="icon-box icon-box-ghost text-muted-foreground" aria-hidden>
         <ListTree />
       </span>
       On this page
@@ -96,7 +96,7 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm [&::-webkit-details-marker]:hidden">
           {title}
-          <span className="icon-box text-muted-foreground" aria-hidden>
+          <span className="icon-box icon-box-ghost text-muted-foreground" aria-hidden>
             <ChevronDown className="transition-transform group-open:rotate-180" />
           </span>
         </summary>
