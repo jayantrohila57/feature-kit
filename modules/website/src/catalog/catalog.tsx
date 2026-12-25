@@ -27,7 +27,7 @@ export default function CatalogPage() {
             <ArrowDownToLine aria-hidden /> Registry JSON
           </a>
         </header>
-        <div className="flex items-center justify-between gap-3 py-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 py-5">
           <h2 className="text-sm font-semibold">Available kits and capabilities</h2>
           <span className="font-mono text-sm text-muted-foreground">
             {kits.length} kits · {items.length - kits.length} subcomponents
@@ -54,15 +54,15 @@ export default function CatalogPage() {
                       Read documentation
                     </Link>
                   </div>
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    <RegistryCard item={kit} />
+                  <div className="grid border border-border">
+                    <RegistryCard item={kit} connected />
                   </div>
                   {capabilities.length ? (
                     <div className="space-y-3 border-s border-border ps-4 sm:ps-6">
                       <h4 className="text-sm font-semibold text-muted-foreground">Subcomponents</h4>
-                      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                      <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
                         {capabilities.map((item) => (
-                          <RegistryCard key={item.name} item={item} />
+                          <RegistryCard connected key={item.name} item={item} />
                         ))}
                       </div>
                     </div>

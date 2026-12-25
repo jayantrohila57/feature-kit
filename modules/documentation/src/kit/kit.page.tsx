@@ -1,6 +1,6 @@
 import { getRegisteredItem, getRegisteredItems } from "@modules/registry";
 import { buttonVariants } from "@packages/ui/components/button";
-import { ArrowLeft, ExternalLink, FileCode, Package, Puzzle } from "lucide-react";
+import { ArrowLeft, BookOpen, ExternalLink, FileCode, Package, Puzzle } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,14 +30,25 @@ export default async function KitPage({ params }: KitPageProps) {
   const baseName = name.replace(/-workspace$/, "");
   const single = getRegisteredItem(baseName);
   const workspace = getRegisteredItem(`${baseName}-workspace`);
+  const kit = item.meta?.featureKit?.kit;
+  const docsHref =
+    kit === "field-kit" && baseName !== "field-kit" && baseName !== "field-kit-core"
+      ? `/docs/kits/field-kit/basic-fields/${baseName.replace(/^field-/, "")}`
+      : kit
+        ? `/docs/kits/${kit}`
+        : "/docs";
 
   return (
     <div className="content-space flex-1 min-w-0">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-6">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border bg-muted/25 px-2.5 py-1 font-mono text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 border border-border bg-secondary/25 px-2.5 py-1 font-mono text-xs text-muted-foreground">
             <Puzzle aria-hidden className="size-3.5" />
-            {item.type}
+            {baseName === kit
+              ? "Full kit"
+              : baseName.endsWith("-core")
+                ? "Shared core"
+                : "Subcomponent"}
           </span>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
             {item.title ?? item.name}
@@ -49,40 +60,33 @@ export default async function KitPage({ params }: KitPageProps) {
           ) : null}
           <p className="mt-2 font-mono text-xs text-muted-foreground">@feature-kit/{item.name}</p>
         </div>
-        <a
-          href={`/r/${encodeURIComponent(item.name)}.json`}
-          target="_blank"
-          rel="noreferrer"
-          className={buttonVariants({ variant: "outline" })}
-        >
-          Registry JSON <ExternalLink aria-hidden className="size-3.5" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href={docsHref} className={buttonVariants({ variant: "outline" })}>
+            <BookOpen aria-hidden className="size-3.5" /> Documentation
+          </Link>
+          <a
+            href={`/r/${encodeURIComponent(item.name)}.json`}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            Registry JSON <ExternalLink aria-hidden className="size-3.5" />
+          </a>
+        </div>
       </header>
       <div className="grid min-w-0 gap-8 py-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
           <h2 className="text-xl font-semibold">Installation</h2>
-          {single && workspace ? (
-            <nav
-              aria-label="Installation layout"
-              className="mt-3 flex w-fit gap-1 rounded-lg border bg-secondary p-1"
-            >
-              {[
-                { item: single, label: "Single app" },
-                { item: workspace, label: "Monorepo" },
-              ].map(({ item: variant, label }) => (
-                <Link
-                  key={variant.name}
-                  href={`/kits/${variant.name}`}
-                  aria-current={variant.name === name ? "page" : undefined}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium ${variant.name === name ? "bg-background text-foreground ring-1 ring-border" : "text-muted-foreground hover:text-foreground"}`}
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          ) : null}
           <InstallPanel
             itemName={item.name}
+            {...(single && workspace
+              ? {
+                  layoutLinks: {
+                    single: `/kits/${single.name}`,
+                    monorepo: `/kits/${workspace.name}`,
+                  },
+                }
+              : {})}
             {...(layout && layout !== "both" ? { supportedLayout: layout } : {})}
           />
           <Link
@@ -92,11 +96,17 @@ export default async function KitPage({ params }: KitPageProps) {
             <ArrowLeft aria-hidden className="size-4" /> Back to catalog
           </Link>
         </div>
-        <aside className="min-w-0 space-y-4" aria-label="Registry entry details">
+        <aside
+          className="min-w-0 space-y-[var(--chrome-row-height)]"
+          aria-label="Registry entry details"
+        >
           {item.dependencies?.length || item.registryDependencies?.length ? (
-            <section className="rounded-lg border">
-              <h2 className="flex items-center gap-2 border-b p-3 text-sm font-semibold">
-                <Package className="size-4 text-link" aria-hidden /> Dependencies
+            <section className="border border-border">
+              <h2 className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/35 text-sm font-semibold">
+                <span className="chrome-icon-cell border-e border-border" aria-hidden>
+                  <Package className="size-4 text-link" />
+                </span>
+                <span className="flex items-center px-3">Dependencies</span>
               </h2>
               {item.dependencies?.length ? (
                 <div className="p-3">
@@ -125,11 +135,17 @@ export default async function KitPage({ params }: KitPageProps) {
             </section>
           ) : null}
           {item.files?.length ? (
-            <section className="rounded-lg border">
-              <h2 className="flex items-center gap-2 border-b p-3 text-sm font-semibold">
-                <FileCode className="size-4 text-link" aria-hidden /> Included files
+            <section className="border border-border">
+              <h2 className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/35 text-sm font-semibold">
+                <span className="chrome-icon-cell border-e border-border" aria-hidden>
+                  <FileCode className="size-4 text-link" />
+                </span>
+                <span className="flex items-center px-3">Included files</span>
               </h2>
-              <ul className="max-h-80 divide-y overflow-y-auto font-mono text-xs">
+              <ul
+                className="max-h-80 divide-y overflow-y-auto font-mono text-xs"
+                data-lenis-prevent
+              >
                 {item.files.map((file) => (
                   <li key={file.path} className="break-all p-3">
                     {file.target ?? file.path}

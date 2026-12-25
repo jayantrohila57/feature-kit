@@ -124,7 +124,13 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
       { title: "Overview", items: catalogOverview, links: flatten(catalogOverview) },
       ...Array.from(groups, ([kit, items]) => {
         const full = items.find((item) => item.url === `/kits/${kit}`);
-        const tree = full ? [{ ...full, children: items.filter((item) => item !== full) }] : items;
+        const children = items.filter((item) => item !== full);
+        const tree = full
+          ? [
+              { ...full, title: "Full kit" },
+              ...(children.length ? [{ title: "Subcomponents", children }] : []),
+            ]
+          : items;
         return { title: full?.title ?? kit, items: tree, links: flatten(tree) };
       }),
     ],

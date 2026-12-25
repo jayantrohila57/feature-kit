@@ -45,6 +45,18 @@ export function getDocumentationBreadcrumbs(
   if (!group) return crumbs;
   if (space.href === "/docs" && group.title !== "Overview") crumbs.push({ title: group.title });
   const trail = findTrail(group.items, pathname);
+  if (space.href === "/kits" && group.title !== "Overview") {
+    const fullKit = group.items.find((item) => item.title === "Full kit");
+    if (fullKit?.url === pathname) {
+      crumbs.push({ title: group.title });
+      return crumbs;
+    }
+    crumbs.push({ title: group.title, ...(fullKit?.url ? { href: fullKit.url } : {}) });
+    // The catalog group heading already describes the kit; avoid a duplicate breadcrumb.
+    const leaf = trail.at(-1);
+    if (leaf) crumbs.push({ title: leaf.title });
+    return crumbs;
+  }
   if (
     space.href.startsWith("/docs/kits/") &&
     group.title !== "Basics" &&

@@ -75,6 +75,7 @@ export function CodeViewer({
       <pre
         ref={ref}
         {...props}
+        data-lenis-prevent
         data-wrap={wrap}
         data-language={language}
         className={cn(

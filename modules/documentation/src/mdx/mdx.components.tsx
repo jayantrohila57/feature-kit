@@ -109,8 +109,21 @@ export function getMDXComponents(components?: MDXComponents) {
     ),
     tbody: TableBody,
     tr: TableRow,
-    th: TableHead,
-    td: TableCell,
+    th: ({ className, ...props }: ComponentProps<"th">) => (
+      <TableHead
+        className={cn("whitespace-normal border-e border-border p-3 last:border-e-0", className)}
+        {...props}
+      />
+    ),
+    td: ({ className, ...props }: ComponentProps<"td">) => (
+      <TableCell
+        className={cn(
+          "whitespace-normal break-words border-e border-border p-3 align-top last:border-e-0",
+          className,
+        )}
+        {...props}
+      />
+    ),
     img: ({ className, alt = "", ...props }: ComponentProps<"img">) => {
       return (
         // biome-ignore lint/performance/noImgElement: Authored MDX images may not supply intrinsic dimensions.

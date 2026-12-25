@@ -2,6 +2,7 @@
 
 import { Button } from "@packages/ui/components/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@packages/ui/components/tabs";
+import { cn } from "@packages/ui/lib/utils";
 import { Code2, Eye, Maximize2, Monitor, Smartphone, Tablet } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { CodeViewer } from "../code/index";
@@ -21,13 +22,16 @@ function PreviewViewport({ children }: { children: ReactNode }) {
   return (
     <>
       <div className="grid border-b border-border bg-background xl:grid-cols-[minmax(0,1fr)_auto]">
-        <fieldset className="grid min-w-0 grid-cols-4 divide-x divide-border border-b border-border xl:border-b-0 xl:border-e">
+        <fieldset className="grid min-w-0 grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4 xl:border-b-0 xl:border-e">
           <legend className="sr-only">Preview container width</legend>
           <Button
             type="button"
             size="sm"
             variant="ghost"
-            className={`h-[var(--chrome-row-height)] min-w-0 rounded-none px-1 ${width === null ? "bg-primary/10 text-link" : ""}`}
+            className={cn(
+              "h-[var(--chrome-row-height)] min-w-0 rounded-none bg-background px-1",
+              width === null && "bg-primary/10 text-link",
+            )}
             aria-pressed={width === null}
             onClick={() => setWidth(null)}
           >
@@ -39,7 +43,10 @@ function PreviewViewport({ children }: { children: ReactNode }) {
               type="button"
               size="sm"
               variant="ghost"
-              className={`h-[var(--chrome-row-height)] min-w-0 rounded-none px-1 ${width === preset ? "bg-primary/10 text-link" : ""}`}
+              className={cn(
+                "h-[var(--chrome-row-height)] min-w-0 rounded-none bg-background px-1",
+                width === preset && "bg-primary/10 text-link",
+              )}
               aria-pressed={width === preset}
               title={`${name} · ${preset}px`}
               onClick={() => setWidth(preset)}
@@ -105,7 +112,7 @@ export function DocsPreview({
     >
       <Tabs defaultValue="preview" className="gap-0">
         <div className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch border-b border-border bg-secondary/35">
-          <div className="flex min-w-0 flex-1 items-stretch">
+          <div className="flex min-w-0 flex-1 basis-full items-stretch sm:basis-0">
             <span className="chrome-icon-cell border-e border-border" aria-hidden>
               <Eye className="size-4 text-link" />
             </span>
@@ -115,17 +122,17 @@ export function DocsPreview({
           </div>
           <TabsList
             aria-label="Example view"
-            className="h-[var(--chrome-row-height)] group-data-horizontal/tabs:h-[var(--chrome-row-height)] shrink-0 divide-x divide-border rounded-none border-s border-border bg-transparent p-0"
+            className="h-[var(--chrome-row-height)] group-data-horizontal/tabs:h-[var(--chrome-row-height)] w-full shrink-0 divide-x divide-border rounded-none border-t border-border bg-transparent p-0 sm:w-auto sm:border-s sm:border-t-0"
           >
             <TabsTrigger
               value="preview"
-              className="h-full cursor-pointer rounded-none border-0 px-3 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+              className="h-full flex-1 cursor-pointer rounded-none border-0 px-3 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
             >
               <Eye aria-hidden /> Preview
             </TabsTrigger>
             <TabsTrigger
               value="code"
-              className="h-full cursor-pointer rounded-none border-0 px-3 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+              className="h-full flex-1 cursor-pointer rounded-none border-0 px-3 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
             >
               <Code2 aria-hidden /> Code
             </TabsTrigger>
