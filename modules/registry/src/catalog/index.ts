@@ -1,4 +1,5 @@
 export {
+  getRegisteredItem,
   getRegisteredItems,
   getRegisteredKitCount,
   type RegistryCatalogItem,

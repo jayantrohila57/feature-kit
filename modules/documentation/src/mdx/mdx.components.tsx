@@ -9,8 +9,10 @@ import {
 import { cn } from "@packages/ui/lib/utils";
 import type { MDXComponents } from "mdx/types";
 import type { ComponentProps } from "react";
+import { CodeViewer } from "../code/index";
+import { InstallPanel } from "../install/index";
+import { DocsPreview } from "../preview/index";
 import { DocsCallout } from "./mdx.callout";
-import { MdxCodeBlock } from "./mdx.code-block";
 
 export function MdxLink({ href, className, ...props }: ComponentProps<"a">) {
   const styles = cn(
@@ -77,7 +79,7 @@ export function getMDXComponents(components?: MDXComponents) {
         {...props}
       />
     ),
-    pre: MdxCodeBlock,
+    pre: CodeViewer,
     table: Table,
     thead: TableHeader,
     tbody: TableBody,
@@ -91,6 +93,8 @@ export function getMDXComponents(components?: MDXComponents) {
       );
     },
     DocsCallout,
+    InstallPanel,
+    DocsPreview,
     ...components,
   } satisfies MDXComponents;
 }

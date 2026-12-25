@@ -6,9 +6,47 @@
 
 html {
   scrollbar-gutter: stable;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5rem;
+  --site-max-width: 90rem;
+  --site-gutter: clamp(1rem, 2.5vw, 2rem);
+  --section-y: clamp(3rem, 5.5vw, 5rem);
+  --content-y: clamp(1.5rem, 3vw, 2.75rem);
+  --hero-y: clamp(3.5rem, 7vw, 6rem);
 }
 
+@utility site-container {
+  width: 100%;
+  max-width: var(--site-max-width);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+@utility section-space {
+  padding-block: var(--section-y);
+}
+@utility content-space {
+  padding-block: var(--content-y);
+}
+@utility hero-space {
+  padding-block: var(--hero-y);
+}
+@utility editorial-screen {
+  padding-block: var(--section-y);
+  @media (min-width: 768px) {
+    min-height: calc(100svh - 65px);
+  }
+}
+@utility dot-grid-fade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 19%, transparent) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 18px 18px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, black 12%, rgb(0 0 0 / 70%) 42%, transparent 78%);
+}
 .mdx-content pre code {
   background: transparent;
   border: 0;
@@ -19,6 +57,15 @@ html {
 .mdx-content pre code {
   font-family: var(--font-mono);
 }
-.dark .mdx-content pre span {
+.mdx-content pre.shiki,
+.mdx-content pre.shiki span {
+  color: var(--shiki-light, inherit);
+}
+.dark .mdx-content pre.shiki,
+.dark .mdx-content pre.shiki span {
   color: var(--shiki-dark, inherit);
+}
+.mdx-content pre[data-wrap="true"] code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

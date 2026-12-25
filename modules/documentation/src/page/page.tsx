@@ -18,7 +18,7 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
     group.links.some((link) => link.url === page.url),
   );
   return (
-    <div className="mx-auto grid max-w-6xl min-w-0 gap-8 px-5 py-9 md:px-9 xl:grid-cols-[minmax(0,1fr)_14rem]">
+    <div className="content-space grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_14rem]">
       <article className="min-w-0">
         {section && (
           <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">

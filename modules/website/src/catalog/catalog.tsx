@@ -3,13 +3,12 @@ import { buttonVariants } from "@packages/ui/components/button";
 import { cn } from "@packages/ui/lib/utils";
 import { ArrowDownToLine, BookOpen, PackageOpen } from "lucide-react";
 import Link from "next/link";
-import { LandingFooter } from "../chrome/index";
 
 export default function CatalogPage() {
   const items = getRegisteredItems();
   return (
     <div className="flex flex-1 flex-col">
-      <main id="main-content" className="mx-auto w-full max-w-5xl flex-1 px-6 py-14 sm:py-20">
+      <main id="main-content" className="site-container section-space flex-1">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b pb-8">
           <div className="max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">Registry</p>
@@ -37,7 +36,14 @@ export default function CatalogPage() {
                 className="flex flex-wrap items-center justify-between gap-4 py-5"
               >
                 <div className="min-w-0">
-                  <h3 className="font-medium">{item.title ?? item.name}</h3>
+                  <h3 className="font-medium">
+                    <Link
+                      href={`/kits/${encodeURIComponent(item.name)}`}
+                      className="hover:text-link hover:underline"
+                    >
+                      {item.title ?? item.name}
+                    </Link>
+                  </h3>
                   <p className="mt-1 break-all text-muted-foreground text-sm">
                     {item.description ?? item.name}
                   </p>
@@ -57,7 +63,7 @@ export default function CatalogPage() {
             aria-labelledby="empty-title"
           >
             <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-lg border bg-background text-link">
-              <PackageOpen aria-hidden className="size-6" />
+              <PackageOpen aria-hidden className="size-6" strokeWidth={1.25} />
             </div>
             <h3 id="empty-title" className="text-xl font-semibold">
               No kits published yet
@@ -75,7 +81,6 @@ export default function CatalogPage() {
           </section>
         )}
       </main>
-      <LandingFooter />
     </div>
   );
 }

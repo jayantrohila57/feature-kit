@@ -43,12 +43,12 @@ export function DocsNavigation({ sections }: { sections: DocumentationSection[] 
       <aside className="hidden border-e border-border lg:block">
         <nav
           aria-label="Documentation navigation"
-          className="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto px-3 py-6"
+          className="sticky top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto pe-4 py-6"
         >
           {links}
         </nav>
       </aside>
-      <details ref={menuRef} className="group border-b border-border px-5 py-3 lg:hidden">
+      <details ref={menuRef} className="group border-b border-border py-3 lg:hidden">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
           <span className="inline-flex items-center gap-2">
             <BookOpen className="size-4" aria-hidden /> Documentation menu

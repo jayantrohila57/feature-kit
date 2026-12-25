@@ -16,12 +16,12 @@ export function FeatureKitBrandLink({
       aria-label="Feature Kits home"
       href={href}
       className={cn(
-        "inline-flex shrink-0 items-center gap-2 font-semibold text-sm tracking-tight",
+        "inline-flex shrink-0 items-center gap-2 font-semibold text-base tracking-tight",
         className,
       )}
       {...props}
     >
-      <LambdaIcon className="size-4 shrink-0 text-primary" strokeWidth={2.25} />
+      <LambdaIcon className="size-6 shrink-0 text-link" strokeWidth={2.25} />
       <span>Feature Kits</span>
     </Link>
   );
@@ -67,7 +67,12 @@ export function FeatureKitHeader({
   navMode?: "marketing" | "docs";
 }) {
   return (
-    <header className={cn("sticky top-0 z-50 w-full border-b bg-background", className)}>
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm",
+        className,
+      )}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded-md focus:border focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
@@ -76,14 +81,14 @@ export function FeatureKitHeader({
       </a>
       <nav
         aria-label="Main"
-        className="flex h-14 w-full items-center justify-between gap-3 px-4 lg:px-6"
+        className="site-container flex h-16 items-center justify-between gap-3"
       >
-        <div className="flex min-w-0 items-center gap-2 sm:gap-5">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-7">
           {leading}
           <FeatureKitBrandLink />
           <SiteNavigationLinks />
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {actions ?? (
             <>
               <ThemeToggle />
