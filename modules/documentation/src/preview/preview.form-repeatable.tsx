@@ -121,6 +121,7 @@ export function MemberInviteForm() {
 export function FormRepeatablePreview() {
   return (
     <DocsPreview
+      registryItems={["field-kit", "form-kit"]}
       title="Repeatable member invitations"
       filename="member-invite.tsx"
       code={`"use client";

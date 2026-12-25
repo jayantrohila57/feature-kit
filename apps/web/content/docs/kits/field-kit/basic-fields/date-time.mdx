@@ -1,16 +1,20 @@
 ---
 title: Date and time
-description: Native date, time and local date-time inputs that retain editable strings rather than converting timezones.
+description: Native date, month, time and local date-time inputs that retain editable strings rather than converting timezones.
 icon: Calendar
 ---
 
-Use the browser's date and time controls for a calendar date, a wall-clock time or an appointment in local time. Clearing the input yields null. The component never constructs a Date or converts the value to UTC.
+Use the browser's date and time controls for a calendar date, a reporting month, a wall-clock time or an appointment in local time. Clearing the input yields null. The component never constructs a Date or converts the value to UTC.
 
 ## Preview
 
 ### Date
 
 <BasicFieldPreview kind="date-time" />
+
+### Month
+
+<PeriodFieldPreview kind="month" />
 
 ### Time
 
@@ -60,10 +64,10 @@ The editable type is string or null, and the ref points to the native input. All
 
 | Prop | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| type | date, time or datetime-local | date | Native input mode. |
+| type | date, month, time or datetime-local | date | Native input mode. |
 | min | string | None | Earliest accepted native value in the selected format. |
 | max | string | None | Latest accepted native value in the selected format. |
-| step | number or any | Browser default | Days for date; seconds for time and datetime-local. |
+| step | number or any | Browser default | Days for date; months for month; seconds for time and datetime-local. |
 | value | string or null | Uncontrolled | Current editable value. |
 | defaultValue | string or null | Empty | Initial uncontrolled value. |
 | onValueChange | (value: string or null) => void | None | Observes edits; null when cleared. |
@@ -74,6 +78,7 @@ The editable type is string or null, and the ref points to the native input. All
 | Mode | Example input value | Meaning |
 | --- | --- | --- |
 | date | 2026-06-15 | Calendar date, independent of timezone. |
+| month | 2026-06 | Calendar month, independent of day or timezone. |
 | time | 09:30 | Wall-clock time, independent of date. |
 | datetime-local | 2026-06-15T09:30 | Local date and time; no timezone offset. |
 
@@ -87,8 +92,8 @@ The input may include seconds or milliseconds when the native step supports them
 
 - Preserve null for an empty controlled field. Do not map it to today's date or midnight.
 - Keep initial values, min and max in the corresponding native string format.
-- Browser date and time pickers vary in appearance and keyboard behavior; check the browsers your product supports.
+- Browser date, month and time pickers vary in appearance and keyboard behavior; check the browsers your product supports. A browser without a native month picker can fall back to text, so validate the YYYY-MM format independently.
 - A schema must independently validate range, business-day rules and timezone-dependent scheduling.
-- For custom calendar ranges or unavailable dates, use a dedicated date picker rather than hiding those rules inside this basic input.
+- For two calendar endpoints, use the [date range field](/docs/kits/field-kit/basic-fields/date-range). For custom calendar selection or unavailable dates, use a dedicated date picker rather than hiding those rules inside this basic input.
 
 Use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit) for schema-controlled submission.

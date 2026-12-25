@@ -1,0 +1,86 @@
+---
+title: Segmented and toggle group
+description: Compact single-choice or multi-choice pressed buttons with stable string values, disabled options and keyboard navigation.
+icon: Rows3
+---
+
+A segmented control is useful when a small set of alternatives should remain visible. Use a toggle group when independent options can be combined. Both controls share the same local shadcn Toggle Group primitive and are installed together.
+
+## Segmented choice
+
+<SelectionFieldPreview kind="segmented" />
+
+## Multiple toggles
+
+<SelectionFieldPreview kind="toggle-group" />
+
+## Installation
+
+<RegistryCards names={["field-toggle-group"]} />
+
+The entry installs the two independently usable controls, shared Field Kit core, Toggle Group and its Toggle dependency. A Form Kit provider is not required.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { SegmentedField, ToggleGroupField } from "@/src/features/field-kit/fields/field-toggle-group";
+
+const views = [{ value: "grid", label: "Grid" }, { value: "list", label: "List" }];
+const features = [
+  { value: "captions", label: "Captions" },
+  { value: "autoplay", label: "Autoplay" },
+  { value: "loop", label: "Loop" },
+];
+
+export function DisplaySettings() {
+  const [view, setView] = useState<string | null>("grid");
+  const [enabled, setEnabled] = useState<string[]>(["captions"]);
+
+  return (
+    <>
+      <SegmentedField label="View" name="view" options={views} value={view} onValueChange={setView} />
+      <ToggleGroupField label="Playback options" name="features" options={features}
+        value={enabled} onValueChange={setEnabled} />
+    </>
+  );
+}
+```
+
+Use defaultValue for initial uncontrolled state; pass value with onValueChange when the application owns the selection. SegmentedField emits one string or null. ToggleGroupField emits a string array, including an empty array.
+
+## API reference
+
+All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| options | readonly FieldOption array | Required | Stable values with labels, optional descriptions and disabled states. |
+| orientation | horizontal or vertical | horizontal | Keyboard navigation axis. |
+| value | string or null / string array | Uncontrolled | Selected item or items. |
+| defaultValue | string or null / string array | Empty | Initial uncontrolled selection. |
+| onValueChange | Callback | None | Receives the exact next selection. |
+| ref | Ref of HTMLButtonElement | None | Focus recovery on first enabled option. |
+
+## Behavior and validation
+
+- SegmentedField uses exclusive pressed-state selection. Press the selected option again to clear it.
+- ToggleGroupField retains earlier choices when another is pressed.
+- Arrow-key navigation and toggle state are managed by Base UI. Labels remain accessible when visual text wraps.
+- Read-only mode renders the selection and disables changes. Disabled and loading controls omit the hidden native form values; read-only selections remain represented.
+- Native FormData contains one entry per selected item under name. Use getAll(name) for multiple values.
+- Required mode supplies an accessible instruction; validate the single value or array in your application or Form Kit schema. It does not force all options to be pressed.
+
+<DocsCallout variant="note" title="Segmented controls are toggle buttons">
+  Use this compact pattern for a preference that can be cleared. For a strictly required radio choice or longer descriptions, consider RadioField; do not force a toggle group to mimic tabs or navigation.
+</DocsCallout>
+
+## Integration cases
+
+- Layout or display mode: choose one compact value.
+- Playback preferences: select independent options.
+- Vertical arrangement: preserve keyboard orientation for narrow layouts.
+- Disabled options: show choices that cannot currently be changed without clearing existing selections.
+- Required and invalid state: provide schema feedback and focus the first enabled option.

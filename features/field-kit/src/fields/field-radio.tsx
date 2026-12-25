@@ -9,11 +9,13 @@ import { FieldShell } from "../field-shell";
 export type RadioFieldProps = FieldBaseProps &
   FieldValueProps<string | null> & {
     options: readonly FieldOption[];
+    appearance?: "plain" | "card";
     ref?: Ref<HTMLElement> | undefined;
   };
 
 export function RadioField({
   options,
+  appearance = "plain",
   value,
   defaultValue,
   onValueChange,
@@ -38,14 +40,24 @@ export function RadioField({
           required={field.required}
         >
           {options.map((option, index) => (
-            <div className="flex items-start gap-2" key={option.value}>
+            <div
+              className={
+                appearance === "card"
+                  ? "flex items-start gap-3 rounded-md border p-3 has-[[data-checked]]:border-primary has-[[data-checked]]:bg-primary/5"
+                  : "flex items-start gap-2"
+              }
+              key={option.value}
+            >
               <RadioGroupItem
                 ref={index === firstEnabled ? ref : undefined}
                 id={`${control.id}-${index}`}
                 value={option.value}
                 disabled={option.disabled}
               />
-              <FieldLabel htmlFor={`${control.id}-${index}`} className="flex flex-col gap-1">
+              <FieldLabel
+                htmlFor={`${control.id}-${index}`}
+                className="flex min-w-0 flex-1 flex-col gap-1"
+              >
                 {option.label}
                 {option.description ? (
                   <span className="text-muted-foreground">{option.description}</span>

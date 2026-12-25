@@ -1,0 +1,170 @@
+---
+title: AI agents
+description: Use machine-readable documentation, the registry, native shadcn CLI, and optional skills or MCP for reliable coding-agent integration.
+icon: Bot
+---
+
+Feature Kit is designed to work with a coding agent that can inspect your project, read documentation and install source code. The agent should use the same registry and installation workflow as a human developer rather than invent a feature API or reproduce a component by hand.
+
+## Discover capabilities
+
+| Resource | Purpose |
+| --- | --- |
+| [llms.txt](/llms.txt) | Machine-readable index of installation guidance and every current documentation page. |
+| [Registry index](/r/registry.json) | Current registry item identifiers, layout variants, metadata and dependencies. |
+| [Example source index](/examples/index.json) | Read original live-preview source linked to its documentation. Example files are reference material, not installable components. |
+| [Kit catalog](/kits) | Browse installable capabilities and their installation instructions. |
+| [Import Builder](/import) | Generate commands and tailored agent guidance for a selected project layout. |
+
+Every documentation page has a Markdown link and copy action. The exact authored content is available as plain text under the [Markdown API](/api/docs/markdown), with a separate URL for each page linked by the generated index. These documents include examples and type contracts; some MDX markup identifies interactive previews or related registry items.
+
+Read the targeted pages and exact registry payloads before changing source. The registry index links names to metadata, and each entry's payload at `/r/{name}.json` defines its actual files and install targets.
+
+## Native CLI workflow
+
+First let the agent identify the package manager, Git changes, relevant application or workspace, shadcn configuration, TypeScript aliases and Base UI primitive compatibility. Do not reinitialize or replace a working design system.
+
+Examples below use pnpm. Use the equivalent runner for your existing package manager rather than switching the project.
+
+### Single application
+
+In the app root, inspect setup, register the namespace, search the published items and inspect the desired item. Then preview the installation without writing source.
+
+```bash
+pnpm dlx shadcn@latest info --cwd .
+pnpm dlx shadcn@latest registry add '@feature-kit=https://feature-kits.vercel.app/r/{name}.json' --cwd .
+pnpm dlx shadcn@latest search @feature-kit --query text --cwd .
+pnpm dlx shadcn@latest view @feature-kit/field-text --cwd .
+pnpm dlx shadcn@latest add @feature-kit/field-text --cwd . --dry-run
+```
+
+When the proposed files and dependencies are correct, install only that capability.
+
+```bash
+pnpm dlx shadcn@latest add @feature-kit/field-text --cwd .
+```
+
+The namespace configuration is equivalent to merging this entry into existing components.json without removing other registries or altering aliases:
+
+```json
+{
+  "registries": {
+    "@feature-kit": "https://feature-kits.vercel.app/r/{name}.json"
+  }
+}
+```
+
+Registration changes the project configuration; it does not install a kit.
+
+### Monorepo
+
+Use the [monorepo setup](/docs/installation#monorepo) to prepare a feature package with its own manifest, components.json, feature-qualified aliases and source exports. Run the CLI from that package, not the consuming app or shared UI package. Select the corresponding workspace variant of each entry.
+
+```bash
+pnpm dlx shadcn@latest info --cwd features/field-kit
+pnpm dlx shadcn@latest registry add '@feature-kit=https://feature-kits.vercel.app/r/{name}.json' --cwd features/field-kit
+pnpm dlx shadcn@latest view @feature-kit/field-text-workspace --cwd features/field-kit
+pnpm dlx shadcn@latest add @feature-kit/field-text-workspace --cwd features/field-kit --dry-run
+```
+
+Install into the selected feature only after reviewing the preview.
+
+```bash
+pnpm dlx shadcn@latest add @feature-kit/field-text-workspace --cwd features/field-kit
+```
+
+Install Form Kit separately under its own feature workspace. For a partial install, import the installed source directly or expose its specific path through the package's own exports; a full-kit barrel may not exist. Ensure the consuming app resolves/transpiles the selected package and scans its source for Tailwind classes.
+
+See the [official shadcn CLI reference](https://ui.shadcn.com/docs/cli) for current flags and command behavior.
+
+## Optional agent skills
+
+Install only the instructions relevant to your agent and task. Skills are plain Markdown files, not runtime dependencies and not automatically included with kit installations.
+
+| Skill | Download / inspect | Purpose |
+| --- | --- | --- |
+| Feature Kit | [SKILL.md](/skills/feature-kit/SKILL.md) | Shared discovery, selection and project installation workflow. |
+| Field Kit | [SKILL.md](/skills/field-kit/SKILL.md) | Specialized guidance for reusable field behavior, state and form integration. |
+| Form Kit | [SKILL.md](/skills/form-kit/SKILL.md) | Specialized guidance for form ownership, validation and mutation workflows. |
+
+Review each selected file and copy it into its own directory in your coding agent's supported skills location. For a project-scoped setup using the .agents convention:
+
+```text
+.agents/skills/
+  feature-kit/SKILL.md
+  field-kit/SKILL.md
+  form-kit/SKILL.md
+```
+
+Alternatively, use the user's supported skills directory (for example ~/.codex/skills/feature-kit/SKILL.md on a Codex setup that uses that directory), with one directory per chosen skill. Confirm what your specific agent supports, preserve existing customized instructions, and reload the agent if required. Nothing in Feature Kit writes these directories for you.
+
+## Optional shadcn MCP
+
+The official shadcn MCP server can discover and inspect registered items. Feature Kit is a standard shadcn-compatible third-party registry; it does not require a separate hosted MCP service.
+
+Register the namespace in the target components.json using the native CLI first. For a supported client such as Claude Code or Cursor, initialize the official MCP configuration from the intended project and review the change:
+
+```bash
+pnpm dlx shadcn@latest mcp init --client claude
+```
+
+Use the appropriate client name instead of claude (for example cursor or vscode). The [official shadcn MCP guide](https://ui.shadcn.com/docs/mcp) describes each client configuration. For Codex, the documented manual configuration is:
+
+```toml
+[mcp_servers.shadcn]
+command = "npx"
+args = ["shadcn@latest", "mcp"]
+```
+
+Review the change to ~/.codex/config.toml before enabling the server and reload Codex. Never overwrite an existing MCP entry blindly. No credentials are needed for the public Feature Kit registry.
+
+In a monorepo, ensure the MCP process reads the intended feature workspace's components.json. The local shadcn MCP CLI supports --cwd; configure the correct directory or use explicit CLI commands with --cwd. Do not assume a server launched from the monorepo root is installing into the selected feature.
+
+The agent can use MCP to discover items and obtain installation information, then follow the same dry-run and diff-review sequence. MCP is optional: a coding agent with web and terminal access already has everything it needs through the public documentation, registry and CLI.
+
+## Example prompts
+
+These are requests to hand to your coding agent. Replace the target workspace, feature and business requirements with your own information.
+
+### Inspect a project
+
+```text
+Read https://feature-kits.vercel.app/llms.txt and inspect my repository.
+Identify the existing project layout, package manager, shadcn Base UI
+configuration, aliases and target workspace. List the selected registry
+items with the exact identifiers, dependencies and intended file targets.
+Do not modify the project yet.
+```
+
+### Install one reusable field
+
+```text
+Use the Feature Kit documentation and published registry to add only the
+reusable control that satisfies the requested field behavior. Check whether
+it is already present. Use the native shadcn CLI, select the correct
+layout variant and inspect the dry run. Preserve customized primitives.
+After installation, integrate the actual installed API and verify the
+resulting changes with the existing typecheck and build.
+```
+
+### Compose a form
+
+```text
+Read the Form Kit and Field Kit documentation for the intended form.
+Use an explicit typed schema and initial values. Install Form Kit and only
+the necessary reusable fields; do not install unrelated controls. Keep API
+calls, authorization, service-specific validation and business rules in
+the application. Demonstrate both validation and valid submission using
+the existing test or development setup.
+```
+
+## Verify before shipping
+
+- Select identifiers from the current registry, not from assumptions about an unpublished component.
+- Preview installation and inspect dependencies and targets before changing files.
+- Preserve existing user changes and project configuration. Do not use blanket --overwrite.
+- Read the installed source and types; adapt import paths to the actual aliases and exports.
+- Connect the source to your own data and domain logic.
+- Review the Git diff and run the existing typecheck, build and appropriate interactive checks.
+
+A registry install delivers editable source, not a production application's authorization, data model or deployment. The coding agent is responsible for those application-specific boundaries.

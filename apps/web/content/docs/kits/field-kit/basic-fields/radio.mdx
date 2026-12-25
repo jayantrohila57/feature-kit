@@ -50,6 +50,10 @@ export function Example() {
 
 For an uncontrolled field, pass defaultValue instead of value. The initial value is not a reactive reset. See [value ownership](/docs/kits/field-kit/concepts#value-ownership).
 
+## Presentation
+
+Set `appearance="card"` to render visible bordered choices with their label and description. The same control, accessibility behavior, and value contract apply; plain rows remain the default. See [choice presentation](/docs/kits/field-kit/integration#choice-presentation).
+
 ## API reference
 
 The editable value is **string or null**. The underlying shadcn primitive is RadioGroup, RadioGroupItem. Shared state and accessibility props are documented in the [common field contract](/docs/kits/field-kit/concepts#shared-field-contract).
@@ -57,6 +61,7 @@ The editable value is **string or null**. The underlying shadcn primitive is Rad
 | Prop | Type | Default | Purpose |
 | --- | --- | --- | --- |
 | `options` | `readonly FieldOption[]` | Required | Stable, unique choices with label, description and optional disabled flag. |
+| appearance | plain or card | plain | Choice presentation without a new value contract. |
 | `value` | `string or null` | Uncontrolled when omitted | Selected option ID. |
 | `defaultValue` | `string or null` | Primitive default | Initial choice. |
 | `ref` | `Ref<HTMLElement>` | None | Points to the first enabled radio for focus recovery. |

@@ -106,6 +106,7 @@ export function ConditionalBillingForm() {
 export function FormConditionalPreview() {
   return (
     <DocsPreview
+      registryItems={["field-kit", "form-kit"]}
       title="Conditional company billing"
       filename="conditional-billing.tsx"
       code={`"use client";

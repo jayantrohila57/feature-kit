@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-decimal",
+  "title": "Decimal field",
+  "description": "Exact decimal draft strings, locale-aware parsing and optional currency labels.",
+  "registryDependencies": [
+    "@feature-kit/field-kit-core",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-decimal.tsx",
+      "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { Input } from \"@/components/ui/input\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type DecimalParseOptions = {\n  locale?: string;\n  maxFractionDigits?: number;\n  allowNegative?: boolean;\n};\n\nexport type DecimalParseResult =\n  | { status: \"empty\" }\n  | { status: \"incomplete\" }\n  | { status: \"invalid\"; reason: \"syntax\" | \"negative\" | \"fraction\" }\n  | { status: \"valid\"; decimal: string };\n\n/** Locale determines the decimal separator, while editable digits remain ASCII. */\nexport function getDecimalSeparator(locale = \"en-US\"): string {\n  return (\n    new Intl.NumberFormat(locale, { numberingSystem: \"latn\" })\n      .formatToParts(1.1)\n      .find((part) => part.type === \"decimal\")?.value ?? \".\"\n  );\n}\n\n/** Parse a complete draft without rounding or converting it to a JavaScript number. */\nexport function parseDecimalInput(\n  draft: string,\n  { locale = \"en-US\", maxFractionDigits, allowNegative = true }: DecimalParseOptions = {},\n): DecimalParseResult {\n  if (\n    maxFractionDigits !== undefined &&\n    (!Number.isSafeInteger(maxFractionDigits) || maxFractionDigits < 0)\n  ) {\n    throw new RangeError(\"maxFractionDigits must be a non-negative safe integer\");\n  }\n\n  const text = draft.trim();\n  if (text.length === 0) return { status: \"empty\" };\n  const negative = text.startsWith(\"-\");\n  if (negative && !allowNegative) return { status: \"invalid\", reason: \"negative\" };\n  const magnitude = negative ? text.slice(1) : text;\n  const separator = getDecimalSeparator(locale);\n  const parts = magnitude.split(separator);\n  const whole = parts[0] ?? \"\";\n  const fraction = parts[1];\n  if (\n    parts.length > 2 ||\n    !/^[0-9]*$/.test(whole) ||\n    (fraction !== undefined && !/^[0-9]*$/.test(fraction))\n  ) {\n    return { status: \"invalid\", reason: \"syntax\" };\n  }\n  if (fraction !== undefined && maxFractionDigits === 0) {\n    return { status: \"invalid\", reason: \"fraction\" };\n  }\n  if (magnitude === \"\" || fraction === \"\") return { status: \"incomplete\" };\n  if (\n    fraction !== undefined &&\n    maxFractionDigits !== undefined &&\n    fraction.length > maxFractionDigits\n  ) {\n    return { status: \"invalid\", reason: \"fraction\" };\n  }\n\n  const integer = whole.replace(/^0+(?=[0-9])/, \"\") || \"0\";\n  const isZero = !/[1-9]/.test(integer + (fraction ?? \"\"));\n  const sign = negative && !isZero ? \"-\" : \"\";\n  return {\n    status: \"valid\",\n    decimal: `${sign}${integer}${fraction === undefined ? \"\" : `.${fraction}`}`,\n  };\n}\n\nexport type DecimalFieldProps = FieldBaseProps &\n  FieldValueProps<string> & {\n    /** Locale for the visible decimal separator. Defaults to en-US, not browser locale. */\n    locale?: string;\n    /** Explicit currency code in the label. This does not convert or round the draft. */\n    currency?: string;\n    placeholder?: string;\n    ref?: Ref<HTMLInputElement> | undefined;\n  };\n\nexport function DecimalField({\n  locale = \"en-US\",\n  currency,\n  placeholder,\n  value,\n  defaultValue,\n  onValueChange,\n  ref,\n  label,\n  ...field\n}: DecimalFieldProps) {\n  const separator = getDecimalSeparator(locale);\n  return (\n    <FieldShell\n      {...field}\n      label={\n        currency ? (\n          <>\n            {label} ({currency})\n          </>\n        ) : (\n          label\n        )\n      }\n    >\n      {(control) => (\n        <Input\n          {...control}\n          ref={ref}\n          name={field.name}\n          type=\"text\"\n          inputMode=\"decimal\"\n          placeholder={placeholder ?? `0${separator}00`}\n          value={value}\n          defaultValue={defaultValue}\n          onChange={(event) => onValueChange?.(event.currentTarget.value)}\n          onBlur={field.onBlur}\n          required={field.required}\n          readOnly={field.readOnly}\n          autoComplete=\"off\"\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/features/field-kit/fields/field-decimal.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "single"
+    }
+  },
+  "type": "registry:block"
+}

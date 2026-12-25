@@ -1,0 +1,44 @@
+---
+title: Asynchronous validation
+description: Await cross-field validation, track pending checks and recover from path-specific validation failures.
+icon: Timer
+---
+
+Some validation rules depend on multiple input values or an asynchronous calculation. Zod's asynchronous refinement and the React Hook Form resolver already support this without a second validation framework.
+
+## Validate a numeric interval
+
+The default start and end values form a reversed interval. Submit to run the delayed local rule, then try valid values such as 20–40. An interval longer than 30 units fails too. The form waits for validation before producing the payload. No network request is made.
+
+<RegistryCards names={["form-kit", "field-number"]} />
+
+<FormAsyncValidationPreview />
+
+## Attach cross-field errors to actionable controls
+
+```tsx
+const schema = z.object({
+  start: z.number().min(0).max(100).nullable(),
+  end: z.number().min(0).max(100).nullable(),
+}).superRefine(async ({ start, end }, context) => {
+  if (start === null || end === null) return;
+  await new Promise((resolve) => setTimeout(resolve, 900));
+  if (end <= start) {
+    context.addIssue({
+      code: "custom",
+      path: ["end"],
+      message: "End must be greater than start.",
+    });
+  }
+});
+```
+
+The complete example also handles null values and the maximum interval width. A path-specific error appears beside its field, and Form Kit can focus that registered control after pending submission clears.
+
+## Pending and recovery
+
+useFormState provides isValidating for in-flight validation. Form Kit's pending actions prevent duplicate submission; the consuming component can disable additional actions while a validation check is running.
+
+In a real application, prefer pure deterministic schema refinements where possible. An expensive or remote check should have cancellation, bounded latency, and clear failure semantics. Avoid issuing a network request on every keystroke; use submit, blur, or an explicitly managed query when appropriate. Server-side validation remains authoritative.
+
+Return to [production patterns](/docs/kits/form-kit/patterns).

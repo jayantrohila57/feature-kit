@@ -47,6 +47,10 @@ export function ChannelsField() {
 
 An uncontrolled group accepts defaultValue as an initial array. To reset the selection on external changes, use controlled values or remount it intentionally rather than changing defaultValue.
 
+## Presentation
+
+Set `appearance="card"` to render visible bordered choices with their label and description. The same control, accessibility behavior, and value contract apply; plain rows remain the default. See [choice presentation](/docs/kits/field-kit/integration#choice-presentation).
+
 ## API reference
 
 The editable type is string array, and the ref points to the first enabled checkbox. All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
@@ -54,6 +58,7 @@ The editable type is string array, and the ref points to the first enabled check
 | Prop | Type | Default | Purpose |
 | --- | --- | --- | --- |
 | options | readonly FieldOption array | Required | Stable string values, labels, descriptions and disabled states. |
+| appearance | plain or card | plain | Choice presentation without a new value contract. |
 | value | string array | Uncontrolled | Current selected option values. |
 | defaultValue | string array | Empty array | Initial uncontrolled selection. |
 | onValueChange | (values: string array) => void | None | Next selection in selection order. |

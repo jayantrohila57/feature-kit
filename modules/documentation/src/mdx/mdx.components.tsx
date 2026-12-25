@@ -14,12 +14,24 @@ import { Children, type ComponentProps, cloneElement, isValidElement, type React
 import { CodeViewer } from "../code/index";
 import { InstallPanel } from "../install/index";
 import { DocsPreview } from "../preview/index";
+import { ChoiceCardsPreview } from "../preview/preview.choice-cards";
 import { FieldFormPreview } from "../preview/preview.field-form";
 import { BasicFieldPreview, FieldGroupPreview } from "../preview/preview.field-kit";
+import { FormAsyncValidationPreview } from "../preview/preview.form-async-validation";
 import { FormConditionalPreview } from "../preview/preview.form-conditional";
+import { FormDependentOptionsPreview } from "../preview/preview.form-dependent-options";
 import { FormEditPreview } from "../preview/preview.form-edit";
 import { FormKitPreview, FormRecoveryPreview } from "../preview/preview.form-kit";
 import { FormRepeatablePreview } from "../preview/preview.form-repeatable";
+import { FormStepsPreview } from "../preview/preview.form-steps";
+import {
+  CodeFieldPreview,
+  DecimalFieldPreview,
+  RangeFieldPreview,
+  TextTransformPreview,
+} from "../preview/preview.input-fields";
+import { PeriodFieldPreview } from "../preview/preview.period-fields";
+import { SelectionFieldPreview } from "../preview/preview.selection-fields";
 import { TextVariantsPreview } from "../preview/preview.text-variants";
 import { DocsCallout } from "./mdx.callout";
 import { DocsLinkCard, DocsLinkCards } from "./mdx.cards";
@@ -208,6 +220,16 @@ export function getMDXComponents(components?: MDXComponents) {
     FormConditionalPreview,
     FormEditPreview,
     FormRepeatablePreview,
+    FormDependentOptionsPreview,
+    FormStepsPreview,
+    FormAsyncValidationPreview,
+    PeriodFieldPreview,
+    SelectionFieldPreview,
+    DecimalFieldPreview,
+    CodeFieldPreview,
+    RangeFieldPreview,
+    TextTransformPreview,
+    ChoiceCardsPreview,
     ...components,
   } satisfies MDXComponents;
 }

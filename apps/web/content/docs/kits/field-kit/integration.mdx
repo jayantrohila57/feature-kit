@@ -34,6 +34,14 @@ export function ProjectFilters() {
 
 For shareable filters, parse URL parameters in the owner and pass controlled values. Debounce expensive network searches there, not inside TextField. When the filter changes, reset pagination if required. Keep browser history behavior predictable.
 
+## Choice presentation
+
+The same value and state contract works with compact controls or visually grouped choices. Radio and checkbox groups offer an optional card appearance; individual checkbox and switch controls can be styled through their existing className. No second field implementation is needed.
+
+<ChoiceCardsPreview />
+
+Use cards for small choices that benefit from a title and description. Keep ordinary compact rows for dense forms. Do not change the keyboard interaction or value contract when presentation changes.
+
 ## Remote options
 
 SelectField accepts already-resolved options. It intentionally performs no data fetching. Keep the selected ID separate from the display label. For changing options, decide whether to preserve or clear an ID that is no longer selectable.

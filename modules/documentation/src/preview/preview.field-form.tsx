@@ -57,7 +57,11 @@ const options = [
 export function FieldFormPreview() {
   const [result, setResult] = useState("");
   return (
-    <DocsPreview title="Date and multiple choices in a form" code={example}>
+    <DocsPreview
+      registryItems={["field-kit", "form-kit"]}
+      title="Date and multiple choices in a form"
+      code={example}
+    >
       <p className="mb-4 text-xs text-muted-foreground">
         Local preview only. No reminder is scheduled or sent.
       </p>

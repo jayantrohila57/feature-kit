@@ -1,3 +1,11 @@
 {
-  "pages": ["index", "installation", "---Extra---", "contributing", "changelog", "kits"]
+  "pages": [
+    "index",
+    "installation",
+    "ai-agents",
+    "---Extra---",
+    "contributing",
+    "changelog",
+    "kits"
+  ]
 }

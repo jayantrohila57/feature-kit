@@ -10,6 +10,9 @@
     "patterns",
     "conditional-fields",
     "repeatable-rows",
-    "edit-record"
+    "edit-record",
+    "dependent-options",
+    "multi-step",
+    "async-validation"
   ]
 }

@@ -27,7 +27,7 @@ export function ContactFields() {
 
 export function TextVariantsPreview() {
   return (
-    <DocsPreview title="Native text input variants" code={example}>
+    <DocsPreview registryItems={["field-kit"]} title="Native text input variants" code={example}>
       <p className="mb-4 text-xs text-muted-foreground">
         These inputs are local and uncontrolled. No values are submitted or displayed back. Use
         dummy text only for the password example.

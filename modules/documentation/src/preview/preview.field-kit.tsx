@@ -179,7 +179,13 @@ export function BasicFieldPreview({ kind }: { kind: keyof typeof demos }) {
   const [state, setState] = useState<(typeof states)[number]["key"]>("default");
   const selected = states.find((option) => option.key === state) ?? states[0];
   return (
-    <DocsPreview title={entry.title} code={entry.code.replace(/\s*\/>$/, `${selected.code} />`)}>
+    <DocsPreview
+      registryItems={[
+        kind === "time" || kind === "datetime-local" ? "field-date-time" : `field-${kind}`,
+      ]}
+      title={entry.title}
+      code={entry.code.replace(/\s*\/>$/, `${selected.code} />`)}
+    >
       <fieldset className="mb-4 grid grid-cols-2 gap-px border border-border bg-border @lg/preview:grid-cols-3">
         <legend className="sr-only">Field state</legend>
         {states.map((option) => (
@@ -206,6 +212,7 @@ export function BasicFieldPreview({ kind }: { kind: keyof typeof demos }) {
 export function FieldGroupPreview() {
   return (
     <DocsPreview
+      registryItems={["field-kit"]}
       title="Interactive filter group"
       code={`const filters = useFieldKit({
   defaultValues: { query: "", status: "all" as string | null, active: false },

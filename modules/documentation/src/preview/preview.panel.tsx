@@ -3,9 +3,11 @@
 import { Button } from "@packages/ui/components/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@packages/ui/components/tabs";
 import { cn } from "@packages/ui/lib/utils";
-import { Code2, Eye, Maximize2, Monitor, Smartphone, Tablet } from "lucide-react";
+import { Bot, Code2, Eye, Maximize2, Monitor, Smartphone, Tablet } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
-import { CodeViewer } from "../code/index";
+import { CodeViewer, CopyButton } from "../code/index";
+import { getExampleAgentPrompt } from "./preview.agent-prompt";
 
 const devices = [
   { name: "Mobile", width: 375, icon: Smartphone },
@@ -98,13 +100,19 @@ export function DocsPreview({
   children,
   filename,
   language = "tsx",
+  registryItems,
 }: {
   title: string;
   code: string;
   children: ReactNode;
   filename?: string;
   language?: string;
+  registryItems?: readonly string[];
 }) {
+  const pathname = usePathname();
+  const prompt = registryItems?.length
+    ? getExampleAgentPrompt({ title, code, pathname, items: registryItems })
+    : null;
   return (
     <section
       className="my-6 min-w-0 overflow-hidden border-y border-border bg-background"
@@ -136,6 +144,14 @@ export function DocsPreview({
             >
               <Code2 aria-hidden /> Code
             </TabsTrigger>
+            {prompt ? (
+              <TabsTrigger
+                value="agent-prompt"
+                className="h-full flex-1 cursor-pointer rounded-none border-0 px-2 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+              >
+                <Bot aria-hidden /> Agent prompt
+              </TabsTrigger>
+            ) : null}
           </TabsList>
         </div>
         <TabsContent value="preview" className="min-w-0 bg-background">
@@ -148,6 +164,29 @@ export function DocsPreview({
             </CodeViewer>
           </div>
         </TabsContent>
+        {prompt ? (
+          <TabsContent value="agent-prompt" className="min-w-0 bg-background">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/20 p-3">
+              <p className="text-xs text-muted-foreground">
+                Copy this prompt into your coding agent. It adapts installation to the actual
+                project structure and package manager.
+              </p>
+              <CopyButton
+                text={prompt}
+                label="Copy agent installation prompt"
+                displayLabel="Copy prompt"
+              />
+            </div>
+            <textarea
+              readOnly
+              value={prompt}
+              rows={14}
+              aria-label="Agent installation prompt"
+              className="block w-full min-w-0 resize-y bg-background p-4 font-mono text-xs leading-relaxed focus-visible:outline-2 focus-visible:outline-ring"
+              data-lenis-prevent
+            />
+          </TabsContent>
+        ) : null}
       </Tabs>
     </section>
   );

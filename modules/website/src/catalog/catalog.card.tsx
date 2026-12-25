@@ -5,11 +5,18 @@ import {
   ArrowRight,
   Box,
   CalendarClock,
+  CalendarDays,
+  CalendarRange,
+  CircleDollarSign,
   CircleDot,
+  GripHorizontal,
   Hash,
+  KeyRound,
   Layers3,
   List,
   ListChecks,
+  Search,
+  SlidersHorizontal,
   SquareCheck,
   ToggleRight,
   Type,
@@ -141,6 +148,76 @@ export function RegistryIllustration({ name }: { name: string }) {
             <path d="m32 47 2 2 4-4" className="stroke-primary" />
             <path d="M47 17h43M47 32h32M47 47h39" />
           </>
+        ) : type === "field-date-range" ? (
+          <>
+            <rect x="26" y="20" width="32" height="24" rx="2" />
+            <rect x="70" y="20" width="32" height="24" rx="2" />
+            <path d="M26 26h32M70 26h32M34 33h15M78 33h15M58 32h12" />
+            <path d="m64 29 4 3-4 3" className="stroke-primary" />
+          </>
+        ) : type === "field-quarter" ? (
+          <>
+            <rect x="32" y="12" width="64" height="40" rx="2" />
+            <path d="M32 22h64M64 22v30M32 37h64" />
+            <rect
+              x="64"
+              y="22"
+              width="32"
+              height="15"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+          </>
+        ) : type === "field-decimal" ? (
+          <>
+            <rect x="24" y="22" width="80" height="20" rx="3" />
+            <path d="M34 28h8v8h-8zM46 28h8v8h-8zM63 28h8v8h-8zM75 28h8v8h-8zM92 27v10" />
+            <circle cx="58.5" cy="36" r="1" className="fill-primary stroke-primary" />
+          </>
+        ) : type === "field-code" ? (
+          <>
+            {[0, 1, 2, 3, 4, 5].map((n) => (
+              <rect
+                key={n}
+                x={23 + n * 14}
+                y="24"
+                width="12"
+                height="16"
+                rx="2"
+                className={n === 3 ? "fill-primary/15 stroke-primary" : undefined}
+              />
+            ))}
+            <path d="M40 32h6M54 32h6M68 32h6" />
+          </>
+        ) : type === "field-range" ? (
+          <>
+            <path d="M24 32h80M24 28v8M104 28v8" />
+            <path d="M24 32h52" className="stroke-primary" strokeWidth="2" />
+            <circle cx="76" cy="32" r="5" className="fill-background stroke-primary" />
+          </>
+        ) : type === "field-searchable-select" ? (
+          <>
+            <rect x="25" y="12" width="78" height="16" rx="2" />
+            <circle cx="35" cy="19" r="3" className="stroke-primary" />
+            <path d="m37 21 3 3M46 20h35" />
+            <rect x="25" y="32" width="78" height="20" rx="2" />
+            <rect
+              x="30"
+              y="35"
+              width="68"
+              height="7"
+              rx="1"
+              className="fill-primary/15 stroke-primary"
+            />
+            <path d="M34 39h34M34 48h46" />
+          </>
+        ) : type === "field-toggle-group" ? (
+          <>
+            <rect x="25" y="22" width="78" height="20" rx="2" />
+            <path d="M51 22v20M77 22v20M32 32h12M84 32h12" />
+            <rect x="51" y="22" width="26" height="20" className="fill-primary/15 stroke-primary" />
+            <path d="m59 32 4 4 6-8" className="stroke-primary" />
+          </>
         ) : type === "field-select" ? (
           <>
             <rect x="26" y="14" width="76" height="15" rx="3" />
@@ -193,6 +270,13 @@ const registryIcons = {
   "field-radio": CircleDot,
   "field-date-time": CalendarClock,
   "field-checkbox-group": ListChecks,
+  "field-date-range": CalendarRange,
+  "field-quarter": CalendarDays,
+  "field-decimal": CircleDollarSign,
+  "field-code": KeyRound,
+  "field-range": SlidersHorizontal,
+  "field-searchable-select": Search,
+  "field-toggle-group": GripHorizontal,
 } as const;
 
 export function RegistryCard({

@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  alternates: { types: { "text/plain": [{ url: "/llms.txt", title: "AI documentation index" }] } },
   appleWebApp: {
     title: SITE_NAME,
     capable: true,

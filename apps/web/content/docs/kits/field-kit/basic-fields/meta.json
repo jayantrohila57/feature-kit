@@ -11,6 +11,13 @@
     "select",
     "radio",
     "date-time",
-    "checkbox-group"
+    "checkbox-group",
+    "date-range",
+    "quarter",
+    "decimal",
+    "code",
+    "range",
+    "searchable-select",
+    "toggle-group"
   ]
 }

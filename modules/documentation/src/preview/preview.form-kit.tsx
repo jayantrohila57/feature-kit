@@ -18,6 +18,7 @@ export function FormKitPreview() {
   const [result, setResult] = useState("");
   return (
     <DocsPreview
+      registryItems={["field-kit", "form-kit"]}
       title="Create a profile"
       code={`<FormKit schema={schema} defaultValues={defaultValues} onSubmit={save}>
   {({ control }) => (
@@ -124,6 +125,7 @@ export function FormRecoveryPreview() {
   const [saved, setSaved] = useState("");
   return (
     <DocsPreview
+      registryItems={["field-kit", "form-kit"]}
       title="Recover from a failed save"
       code={`const schema = z.object({ name: z.string().trim().min(2, "Enter a project name.") });
 class DemoConflict extends Error {}

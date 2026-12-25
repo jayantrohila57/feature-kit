@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-date-time-workspace",
   "title": "Date and time field",
-  "description": "Native date, time and local datetime values without timezone conversion.",
+  "description": "Native date, time, local date-time and month values without timezone conversion.",
   "registryDependencies": [
     "@feature-kit/field-kit-core-workspace",
     "input"
@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "features/field-kit/src/fields/field-date-time.tsx",
-      "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { Input } from \"@/components/ui/input\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type DateTimeFieldProps = FieldBaseProps &\n  FieldValueProps<string | null> & {\n    type?: \"date\" | \"time\" | \"datetime-local\";\n    min?: string;\n    max?: string;\n    step?: number | \"any\";\n    ref?: Ref<HTMLInputElement> | undefined;\n  };\n\nexport function DateTimeField({\n  type = \"date\",\n  min,\n  max,\n  step,\n  value,\n  defaultValue,\n  onValueChange,\n  ref,\n  ...field\n}: DateTimeFieldProps) {\n  return (\n    <FieldShell {...field}>\n      {(control) => (\n        <Input\n          {...control}\n          ref={ref}\n          name={field.name}\n          type={type}\n          min={min}\n          max={max}\n          step={step}\n          value={value === undefined ? undefined : (value ?? \"\")}\n          defaultValue={defaultValue === undefined ? undefined : (defaultValue ?? \"\")}\n          onChange={(event) => onValueChange?.(event.currentTarget.value || null)}\n          onBlur={field.onBlur}\n          required={field.required}\n          readOnly={field.readOnly}\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
+      "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { Input } from \"@/components/ui/input\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\nimport { FieldShell } from \"../field-shell\";\n\nexport type DateTimeFieldProps = FieldBaseProps &\n  FieldValueProps<string | null> & {\n    type?: \"date\" | \"month\" | \"time\" | \"datetime-local\";\n    min?: string;\n    max?: string;\n    step?: number | \"any\";\n    ref?: Ref<HTMLInputElement> | undefined;\n  };\n\nexport function DateTimeField({\n  type = \"date\",\n  min,\n  max,\n  step,\n  value,\n  defaultValue,\n  onValueChange,\n  ref,\n  ...field\n}: DateTimeFieldProps) {\n  return (\n    <FieldShell {...field}>\n      {(control) => (\n        <Input\n          {...control}\n          ref={ref}\n          name={field.name}\n          type={type}\n          min={min}\n          max={max}\n          step={step}\n          value={value === undefined ? undefined : (value ?? \"\")}\n          defaultValue={defaultValue === undefined ? undefined : (defaultValue ?? \"\")}\n          onChange={(event) => onValueChange?.(event.currentTarget.value || null)}\n          onBlur={field.onBlur}\n          required={field.required}\n          readOnly={field.readOnly}\n        />\n      )}\n    </FieldShell>\n  );\n}\n",
       "type": "registry:component",
       "target": "~/src/fields/field-date-time.tsx"
     }

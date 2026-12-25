@@ -153,6 +153,7 @@ export function EditProjectForm() {
 export function FormEditPreview() {
   return (
     <DocsPreview
+      registryItems={["field-kit", "form-kit"]}
       title="Edit an existing project"
       filename="edit-project.tsx"
       code={`"use client";

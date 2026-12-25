@@ -7,7 +7,7 @@ import { FieldShell } from "../field-shell";
 
 export type DateTimeFieldProps = FieldBaseProps &
   FieldValueProps<string | null> & {
-    type?: "date" | "time" | "datetime-local";
+    type?: "date" | "month" | "time" | "datetime-local";
     min?: string;
     max?: string;
     step?: number | "any";

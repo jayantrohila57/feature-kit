@@ -18,7 +18,8 @@
       "!!**/coverage",
       "!!**/next-env.d.ts",
       "!!apps/web/public/r",
-      "!!modules/registry/src/catalog/catalog.generated.json"
+      "!!modules/registry/src/catalog/catalog.generated.json",
+      "!!apps/web/public/examples"
     ]
   },
   "formatter": {

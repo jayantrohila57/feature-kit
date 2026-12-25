@@ -9,11 +9,13 @@ import { FieldShell } from "../field-shell";
 export type CheckboxGroupFieldProps = FieldBaseProps &
   FieldValueProps<string[]> & {
     options: readonly FieldOption[];
+    appearance?: "plain" | "card";
     ref?: Ref<HTMLElement> | undefined;
   };
 
 export function CheckboxGroupField({
   options,
+  appearance = "plain",
   value,
   defaultValue,
   onValueChange,
@@ -69,7 +71,14 @@ export function CheckboxGroupField({
               const optionId = `${id}-${index}`;
               const optionDescription = option.description ? `${optionId}-description` : undefined;
               return (
-                <div className="flex items-start gap-2" key={option.value}>
+                <div
+                  className={
+                    appearance === "card"
+                      ? "flex items-start gap-3 rounded-md border p-3 has-[[data-checked]]:border-primary has-[[data-checked]]:bg-primary/5"
+                      : "flex items-start gap-2"
+                  }
+                  key={option.value}
+                >
                   <Checkbox
                     id={optionId}
                     ref={index === firstEnabled ? ref : undefined}
@@ -85,7 +94,7 @@ export function CheckboxGroupField({
                       [groupDescription, optionDescription].filter(Boolean).join(" ") || undefined
                     }
                   />
-                  <FieldLabel htmlFor={optionId} className="flex flex-col gap-1">
+                  <FieldLabel htmlFor={optionId} className="flex min-w-0 flex-1 flex-col gap-1">
                     <span id={`${optionId}-label`}>{option.label}</span>
                     {optionDescription ? (
                       <span id={optionDescription} className="text-muted-foreground">

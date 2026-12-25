@@ -26,6 +26,12 @@ Each example uses the same TextField implementation. Install it once; choose a n
 | Password | password, autoComplete=new-password | Masked input; never echo or log the value. |
 | Postal code | text, inputMode=numeric when appropriate | Preserve leading zeros; inputMode is only a keyboard hint. |
 
+## Normalization and constraints
+
+<TextTransformPreview />
+
+Normalize a controlled identifier at an explicit owner boundary. Keep user input editable, show a clear error for invalid values, and apply trimming or casing only when the domain requires it. Do not use these restrictions on arbitrary human names.
+
 ## Installation
 
 <RegistryCards names={["field-text"]} />
