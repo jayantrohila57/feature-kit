@@ -1,43 +1,142 @@
+import type { ReactNode } from "react";
 import { source } from "./content.source";
 
 type TreeNode = (typeof source.pageTree.children)[number];
+type Folder = Extract<TreeNode, { type: "folder" }>;
 
 export type DocumentationLink = { title: string; url: string };
-export type DocumentationSection = { title: string; links: DocumentationLink[] };
+export type DocumentationItem = {
+  title: string;
+  icon?: ReactNode;
+  url?: string;
+  children: DocumentationItem[];
+};
+export type DocumentationSection = {
+  title: string;
+  icon?: ReactNode;
+  items: DocumentationItem[];
+  links: DocumentationLink[];
+};
+export type DocumentationSpace = {
+  title: string;
+  description: string;
+  href: string;
+  icon?: ReactNode;
+  sections: DocumentationSection[];
+};
 
-export function getDocumentationSections(): DocumentationSection[] {
+function label(name: ReactNode, fallback: string) {
+  return typeof name === "string" ? name : fallback;
+}
+
+function flatten(items: DocumentationItem[]): DocumentationLink[] {
+  return items.flatMap((item) => [
+    ...(item.url ? [{ title: item.title, url: item.url }] : []),
+    ...flatten(item.children),
+  ]);
+}
+
+export function getDocumentationSpaces(): DocumentationSpace[] {
   const pages = new Map(source.getPages().map((page) => [page.url, page.data.title]));
-  const sections: DocumentationSection[] = [];
-  let current: DocumentationSection = { title: "Overview", links: [] };
-
-  function add(node: TreeNode, links: DocumentationLink[]) {
+  function toItem(node: TreeNode): DocumentationItem | undefined {
     if (node.type === "page") {
       const title = pages.get(node.url);
-      if (title) links.push({ title, url: node.url });
-    } else if (node.type === "folder") {
-      if (node.index) add(node.index, links);
-      for (const child of node.children) add(child, links);
+      return title ? { title, url: node.url, icon: node.icon, children: [] } : undefined;
     }
+    if (node.type !== "folder" || node.root) return undefined;
+    const children = node.children.flatMap((child) => {
+      const item = toItem(child);
+      return item ? [item] : [];
+    });
+    const url = node.index?.url;
+    if (!url && !children.length) return undefined;
+    return {
+      title: label(node.name, "Documentation"),
+      icon: node.icon,
+      ...(url ? { url } : {}),
+      children,
+    };
   }
 
-  function flush() {
-    if (current.links.length) sections.push(current);
+  function sections(nodes: TreeNode[], initialTitle: string): DocumentationSection[] {
+    const result: DocumentationSection[] = [];
+    let title = initialTitle;
+    let items: DocumentationItem[] = [];
+    function flush() {
+      if (items.length) result.push({ title, items, links: flatten(items) });
+      items = [];
+    }
+    for (const node of nodes) {
+      if (node.type === "separator") {
+        flush();
+        title = label(node.name, "Documentation");
+        continue;
+      }
+      const item = toItem(node);
+      if (!item) continue;
+      if (node.type === "folder" && !item.url) {
+        flush();
+        result.push({
+          title: item.title,
+          icon: item.icon,
+          items: item.children,
+          links: flatten(item.children),
+        });
+        title = initialTitle;
+      } else {
+        items.push(item);
+      }
+    }
+    flush();
+    return result;
   }
 
-  for (const node of source.pageTree.children) {
-    if (node.type === "folder") {
-      flush();
-      current = { title: typeof node.name === "string" ? node.name : "Documentation", links: [] };
-      add(node, current.links);
-      flush();
-      current = { title: "Overview", links: [] };
-    } else if (node.type === "separator") {
-      flush();
-      current = { title: typeof node.name === "string" ? node.name : "Documentation", links: [] };
-    } else {
-      add(node, current.links);
+  const spaces: DocumentationSpace[] = [
+    {
+      title: "Documentation",
+      description: "Getting started and guides",
+      href: "/docs",
+      sections: sections(source.pageTree.children, "Overview"),
+    },
+  ];
+
+  function discover(nodes: TreeNode[]) {
+    for (const node of nodes) {
+      if (node.type !== "folder") continue;
+      if (node.root) {
+        const folder: Folder = node;
+        const groups = sections(
+          [...(folder.index ? [folder.index] : []), ...folder.children],
+          "Basics",
+        );
+        const href = groups[0]?.links[0]?.url;
+        if (href) {
+          spaces.push({
+            title: label(folder.name, "Kit"),
+            description: label(folder.description, "Kit documentation"),
+            icon: folder.icon,
+            href,
+            sections: groups,
+          });
+        }
+      }
+      discover(node.children);
     }
   }
-  flush();
-  return sections;
+  discover(source.pageTree.children);
+  return spaces;
+}
+
+export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: string) {
+  return (
+    spaces.find((space) =>
+      space.sections.some((section) => section.links.some((link) => link.url === pathname)),
+    ) ??
+    spaces.find((space) => space.href !== "/docs" && pathname.startsWith(`${space.href}/`)) ??
+    spaces[0]
+  );
+}
+
+export function getDocumentationSections(pathname = "/docs"): DocumentationSection[] {
+  return getDocumentationSpace(getDocumentationSpaces(), pathname)?.sections ?? [];
 }

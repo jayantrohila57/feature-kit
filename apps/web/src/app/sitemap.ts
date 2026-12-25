@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${origin}${siteRoutes.home.href}`,
     },
     { url: `${origin}${siteRoutes.kits.href}` },
+    { url: `${origin}${siteRoutes.importer.href}` },
     ...docsEntries,
   ];
 }

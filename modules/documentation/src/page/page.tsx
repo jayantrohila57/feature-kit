@@ -14,7 +14,7 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
   if (!page) notFound();
   const { body: MDX, toc } = await page.data.load();
   const { previous, next } = getDocsFooterItems(slug);
-  const section = getDocumentationSections().find((group) =>
+  const section = getDocumentationSections(page.url).find((group) =>
     group.links.some((link) => link.url === page.url),
   );
   return (

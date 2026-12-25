@@ -10,7 +10,8 @@ export function getDocsFooterItems(slug?: string[]): {
   previous?: DocsFooterItem | undefined;
   next?: DocsFooterItem | undefined;
 } {
-  const orderedUrls = getDocumentationSections().flatMap((section) =>
+  const currentUrl = slug?.length ? `/docs/${slug.join("/")}` : "/docs";
+  const orderedUrls = getDocumentationSections(currentUrl).flatMap((section) =>
     section.links.map((page) => page.url),
   );
   const byUrl = new Map(source.getPages().map((page) => [page.url, page]));
@@ -18,7 +19,6 @@ export function getDocsFooterItems(slug?: string[]): {
     const page = byUrl.get(url);
     return page ? [page] : [];
   });
-  const currentUrl = slug?.length ? `/docs/${slug.join("/")}` : "/docs";
   const index = pages.findIndex((page) => page.url === currentUrl);
   if (index === -1) {
     return {};

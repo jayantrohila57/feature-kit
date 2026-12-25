@@ -1,4 +1,5 @@
 {
   "title": "Using kits",
-  "pages": ["registry", "dependencies", "updates"]
+  "pages": ["registry", "dependencies", "updates"],
+  "icon": "Package"
 }

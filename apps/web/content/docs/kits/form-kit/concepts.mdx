@@ -1,0 +1,19 @@
+---
+title: Core concepts
+description: How form behavior will remain separate from UI and application logic.
+icon: Layers
+---
+
+## Feature boundary
+
+Form Kit coordinates a form, rather than defining the product's business rules. The consuming application supplies its domain schema, submission destination and existing UI components.
+
+## Composition
+
+The planned full kit can be extended with optional capabilities. A dependency should be declared only when it is genuinely required, and UI primitives remain independently owned by the project.
+
+## Project structure
+
+The same source-owned approach will support single React or Next.js apps and monorepo feature workspaces. See [project setup](/docs/getting-started/requirements) for the shared prerequisites.
+
+The exact API and installation items will be documented when they are implemented.

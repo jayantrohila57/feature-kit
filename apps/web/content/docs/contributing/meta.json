@@ -1,4 +1,5 @@
 {
   "title": "Contributing",
-  "pages": ["architecture", "authoring"]
+  "pages": ["architecture", "authoring"],
+  "icon": "CodeXml"
 }

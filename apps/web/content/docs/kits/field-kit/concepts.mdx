@@ -1,0 +1,19 @@
+---
+title: Core concepts
+description: How fields will be composed independently of form orchestration.
+icon: Layers
+---
+
+## UI independence
+
+The kit will import the project's existing UI primitives instead of imposing its own theme or component styling. Existing shadcn configuration remains the source of visual decisions.
+
+## Small and large workflows
+
+A field can appear in a settings panel, small editor or larger form. The kit should support independent usage when a dedicated form orchestrator is unnecessary.
+
+## Dependencies
+
+Only capabilities required by the selected feature should be installed. Read the [shared dependency model](/docs/using-kits/dependencies) to understand how kits will compose.
+
+Implementation details and released APIs will be added when available.

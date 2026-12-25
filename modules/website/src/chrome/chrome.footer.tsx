@@ -26,6 +26,7 @@ const footerGroups = [
     title: "Project",
     links: [
       { title: "Feature catalog", href: siteRoutes.kits.href },
+      { title: "Import Builder", href: siteRoutes.importer.href },
       { title: "Authoring a feature", href: "/docs/contributing/authoring" },
       { title: "GitHub repository", href: githubUrl },
     ],

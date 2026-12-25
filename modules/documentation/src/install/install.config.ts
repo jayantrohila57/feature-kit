@@ -62,3 +62,80 @@ export function getAgentGuidance(
     "Keep product-specific business logic separate. Review all generated changes and run the project's typecheck and build.",
   ].join("\n");
 }
+
+/** Project-relative directories only. Commands never interpolate arbitrary shell syntax. */
+export function normalizeProjectDirectory(value: string): string | undefined {
+  const path = value.trim().replace(/^\.\//, "").replace(/\/+$/, "");
+  if (value.trim() === "." || value.trim() === "./") return ".";
+  if (!path || !/^[a-zA-Z0-9_. -]+(?:\/[a-zA-Z0-9_. -]+)*$/.test(path)) return undefined;
+  if (path.split("/").some((segment) => segment === "." || segment === ".." || !segment.trim()))
+    return undefined;
+  return path;
+}
+
+export function getRegistryJson() {
+  return JSON.stringify({ registries: { [registryNamespace]: registryUrlTemplate } }, null, 2);
+}
+
+export function getBuilderOutput({
+  manager,
+  layout,
+  workspace,
+  source,
+  selected,
+}: {
+  manager: PackageManager;
+  layout: InstallLayout;
+  workspace: string;
+  source: string;
+  selected: readonly string[];
+}) {
+  const cwd = normalizeProjectDirectory(workspace);
+  const sourceDirectory = normalizeProjectDirectory(source);
+  if (!cwd || !sourceDirectory) return undefined;
+  // Registry names are taken only from the published catalog, not free-form text.
+  const names = [...new Set(selected)].filter((name) => /^[a-z0-9][a-z0-9-]*$/.test(name));
+  const runner = packageManagers.find((option) => option.id === manager)?.runner ?? "pnpm dlx";
+  const cwdArgument = `--cwd '${cwd}'`;
+  const setup = `${getRegistryCommand(manager)} ${cwdArgument}`;
+  const selection = names.map((name) => `${registryNamespace}/${name}`).join(" ");
+  const preview = selection
+    ? `${runner} shadcn@latest add ${selection} ${cwdArgument} --dry-run`
+    : undefined;
+  const install = selection ? `${runner} shadcn@latest add ${selection} ${cwdArgument}` : undefined;
+  const projectInfo = `${runner} shadcn@latest info ${cwdArgument}`;
+  const agent = [
+    "Inspect the existing React or Next.js repository before making changes.",
+    `Project layout: ${installLayouts[layout].label}. Package manager: ${manager}.`,
+    `Run from the repository root. Target workspace: ${cwd}. Intended feature source directory relative to that workspace: ${sourceDirectory}.`,
+    `Inspect the selected workspace with: ${projectInfo}`,
+    "Confirm it has a Base UI-compatible shadcn components.json and valid aliases. Preserve its theme and UI components. Do not initialize or replace a working design system.",
+    ...(layout === "monorepo"
+      ? [
+          "Ensure the feature workspace is declared in the package-manager workspace configuration, has its own package.json and components.json, and resolves the shared UI package correctly.",
+        ]
+      : ["Keep the installed source and dependencies inside the selected application."]),
+    `Register the Feature Kit namespace: ${setup}`,
+    ...(preview && install
+      ? [
+          `Preview the selected registry entries: ${preview}`,
+          "Review all file targets, registry dependencies and npm dependencies. The registry declares file placement; do not blindly relocate files or pass --overwrite. Reconcile the intended source directory with those targets before installation.",
+          `After reviewing the preview, install only the selected entries: ${install}`,
+        ]
+      : [
+          "No registry entry is selected. Stop after checking the setup and registering the namespace. Do not fabricate or install unpublished kits.",
+        ]),
+    "Review the resulting diff, preserve unrelated project files, and run the existing typecheck and build.",
+  ].join("\n");
+  return {
+    cwd,
+    sourceDirectory,
+    setup,
+    preview,
+    install,
+    projectInfo,
+    agent,
+    json: getRegistryJson(),
+    names,
+  };
+}
