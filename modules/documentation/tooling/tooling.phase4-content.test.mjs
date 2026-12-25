@@ -118,3 +118,57 @@ test("both registry layouts publish the same optional block heading contract", (
     }
   }
 });
+
+test("every renamed canonical heading retains its exact legacy alias", () => {
+  const source = fs.readFileSync(
+    path.join(root, "modules/documentation/src/mdx/mdx.components.tsx"),
+    "utf8",
+  );
+  const body = source.match(/export function getDocHeadingAliases[\s\S]+?\n\}/)?.[0];
+  assert.ok(body);
+  const aliases = new Function(
+    `${stripTypeScriptTypes(body.replace("export function", "function"))}\nreturn getDocHeadingAliases;`,
+  )();
+  const blockAliases = { installation: ["install"], "api-reference": ["api-and-behavior"] };
+  for (const file of [
+    "account-settings",
+    "password-reset",
+    "sign-in",
+    "sign-up",
+    "workspace-setup",
+  ]) {
+    assert.deepEqual(aliases(`/docs/blocks/${file}`), blockAliases);
+  }
+  for (const file of [
+    "button",
+    "checkbox",
+    "combobox",
+    "field",
+    "input",
+    "radio-group",
+    "select",
+    "skeleton",
+    "switch",
+    "textarea",
+    "toggle-group",
+  ]) {
+    assert.deepEqual(aliases(`/docs/components/${file}`), {
+      "api-reference": ["api-and-integration"],
+    });
+  }
+  for (const file of ["password", "slug"]) {
+    assert.deepEqual(aliases(`/docs/kits/field-kit/basic-fields/${file}`), {
+      "api-reference": ["api"],
+    });
+  }
+  for (const file of ["searchable-select", "toggle-group"]) {
+    const doc = readDoc(`kits/form-kit/fields/${file}.mdx`);
+    assert.match(doc, /^### Single-value contract$/m);
+    assert.match(doc, /^### Multiple-value contract$/m);
+    assert.deepEqual(aliases(`/docs/kits/form-kit/fields/${file}`), {
+      "single-value-contract": ["value-contract"],
+      "multiple-value-contract": ["value-contract-1"],
+    });
+  }
+  assert.equal(aliases("/docs/kits/form-kit"), undefined);
+});
