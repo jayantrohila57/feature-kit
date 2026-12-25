@@ -16,19 +16,19 @@ Use public package exports (`@packages/*`, `@features/*`, `@modules/*`) between 
 - `packages/ui`: shared Base UI shadcn primitives with the documentation site's Base Mira styling.
 - `packages/fumadocs`: headless Fumadocs server, client and Next.js integration entry points. The MDX compiler emits vendor imports into the documentation source and web content; those workspaces therefore declare Fumadocs as a direct compiler dependency, with a single pinned version in the pnpm catalog.
 - `packages/config`: TypeScript configuration.
-- `modules/registry`: catalog access and distribution build; root `registry.json` is the source of truth.
+- `modules/registry`: catalog access and distribution build; root `registry.json` composes explicit per-kit manifests; generated catalog and payloads share the flattened result.
 - `modules/documentation`: docs source, rendering, search, Markdown export and navigation.
 - `modules/website`: site home, brand, chrome and provider composition.
 - `apps/web`: website routes and authored MDX content. Layouts/pages compose module exports.
 - `features/`: reserved for kits; currently empty.
 
-## Installation contract (next milestone)
+## Installation contract
 
 - React-first, Next.js adapters where required; Base UI initially. Consumer shadcn styling is independent from feature behavior.
 - A single implementation supports both a standalone app and a monorepo feature workspace.
 - Standalone app: `src/features/<kit>/` with dependencies in the app manifest. Monorepo: `features/<kit>/src/` with self-contained manifest and public exports.
 - Each capability and full-kit preset is a shadcn registry item; required dependencies are explicit, optional capabilities individually selectable. No dependency cycles.
-- Per-kit registry definitions feed the root registry; generated payloads are served by the web app. Verify installation with the real shadcn CLI before introducing an import builder.
+- Per-kit registry definitions feed the root registry through native shadcn includes. Layout variants reference the same source but declare explicit consumer targets; the Import Builder filters them by layout. Generated payloads are served by the web app. Validate new entries with the installed shadcn CLI before publication.
 - Public documentation and working demos live on the website. Installable source excludes docs/demos; optional agent guidance can be distributed separately.
 - Automated feature test suites are deferred; verify functional demos and both actual installation layouts before shipping a kit.
 

@@ -2,11 +2,12 @@ import { getRegisteredItems } from "@modules/registry";
 import { ImportBuilder } from "./install.builder";
 
 export default function ImportBuilderPage() {
-  const entries = getRegisteredItems().map(({ name, title, description, type }) => ({
+  const entries = getRegisteredItems().map(({ name, title, description, type, meta }) => ({
     name,
     ...(title ? { title } : {}),
     ...(description ? { description } : {}),
     type,
+    layout: meta?.featureKit?.layout ?? "both",
   }));
   return (
     <main id="main-content" className="site-container content-space flex-1">

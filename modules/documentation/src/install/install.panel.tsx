@@ -26,8 +26,15 @@ import {
   registryNamespace,
 } from "./install.config";
 
-export function InstallPanel({ itemName }: { itemName?: string }) {
-  const [layout, setLayout] = useState<InstallLayout>("single");
+export function InstallPanel({
+  itemName,
+  supportedLayout,
+}: {
+  itemName?: string;
+  supportedLayout?: InstallLayout;
+}) {
+  const [chosenLayout, setLayout] = useState<InstallLayout>("single");
+  const layout = supportedLayout ?? chosenLayout;
   const [manager, setManager] = useState<PackageManager>("pnpm");
   const selected = installLayouts[layout];
   const command = getRegistryCommand(manager);
@@ -67,8 +74,12 @@ export function InstallPanel({ itemName }: { itemName?: string }) {
             }}
           >
             <TabsList aria-label="Project layout" className="w-full justify-start sm:w-fit">
-              <TabsTrigger value="single">Single app</TabsTrigger>
-              <TabsTrigger value="monorepo">Monorepo</TabsTrigger>
+              <TabsTrigger value="single" disabled={supportedLayout === "monorepo"}>
+                Single app
+              </TabsTrigger>
+              <TabsTrigger value="monorepo" disabled={supportedLayout === "single"}>
+                Monorepo
+              </TabsTrigger>
             </TabsList>
             {(["single", "monorepo"] as const).map((value) => (
               <TabsContent

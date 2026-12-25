@@ -9,7 +9,13 @@ Before creating a feature, establish that it is genuinely reusable across differ
 
 ## Source and registry contract
 
-Each kit will own its source and public exports, with a feature-specific registry manifest. Required libraries, UI primitives, source files and other registry dependencies must be explicit. Optional capabilities remain separate installable items; the full kit is a composition of these entries.
+Each kit owns its source and public exports, with a feature-specific registry manifest. Required libraries, UI primitives, source files and other registry dependencies must be explicit. Optional capabilities remain separate installable items; the full kit is a composition of these entries.
+
+Register the manifest once in the root registry's `include` array. Source file paths are relative to the kit manifest. The native shadcn build flattens all includes, so the catalog, installer and served payloads use the same entries.
+
+### Same implementation, different targets
+
+When file destinations differ between standalone and monorepo projects, define two entries referencing the same source files. Use a standalone target such as `~/src/features/<kit>/...` and a workspace target such as `~/src/...`. Mark each entry with `meta.featureKit.kit` and `meta.featureKit.layout` (`single`, `monorepo`, or `both` only if the same targets work for both). Dependencies must select compatible variants.
 
 Website documentation and examples explain the API and expected behavior. They should not be copied into a consuming project as installation files.
 
@@ -32,9 +38,12 @@ Work on short-lived branches from `dev`, then merge validated changes into `dev`
 ```bash
 pnpm install
 pnpm dev
+pnpm registry:validate
+pnpm registry:build
+pnpm registry:check
 pnpm check
 pnpm check-types
 pnpm build
 ```
 
-The repository is available on [GitHub](https://github.com/jayantrohila57/feature-kit). No feature kits are being added until the surrounding foundation is complete.
+The repository is available on [GitHub](https://github.com/jayantrohila57/feature-kit). Published entries remain empty until the first real kit is implemented.

@@ -1,4 +1,6 @@
-import registry from "../../../../registry.json";
+import registry from "./catalog.generated.json";
+
+export type RegistryInstallLayout = "single" | "monorepo" | "both";
 
 export type RegistryCatalogItem = {
   name: string;
@@ -8,6 +10,7 @@ export type RegistryCatalogItem = {
   dependencies?: string[];
   registryDependencies?: string[];
   files?: { path: string; type: string; target?: string }[];
+  meta?: { featureKit?: { kit: string; layout: RegistryInstallLayout } };
 };
 
 export function getRegisteredItems(): readonly RegistryCatalogItem[] {
@@ -15,7 +18,7 @@ export function getRegisteredItems(): readonly RegistryCatalogItem[] {
 }
 
 export function getRegisteredKitCount() {
-  return getRegisteredItems().length;
+  return new Set(getRegisteredItems().map((item) => item.meta?.featureKit?.kit ?? item.name)).size;
 }
 
 export function getRegisteredItem(name: string) {
