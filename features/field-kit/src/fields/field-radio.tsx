@@ -1,6 +1,6 @@
 "use client";
 
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { FieldLabel } from "@/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useFieldKitLocalization } from "../field.localization";
@@ -11,12 +11,15 @@ export type RadioFieldProps = FieldBaseProps &
   FieldValueProps<string | null> & {
     options: readonly FieldOption[];
     appearance?: "plain" | "card";
+    /** Decorative content before the option label. The accessible name stays text. */
+    renderOptionDecoration?: ((option: FieldOption) => ReactNode) | undefined;
     ref?: Ref<HTMLElement> | undefined;
   };
 
 export function RadioField({
   options,
   appearance = "plain",
+  renderOptionDecoration,
   value,
   defaultValue,
   onValueChange,
@@ -60,7 +63,16 @@ export function RadioField({
                 htmlFor={`${control.id}-${index}`}
                 className="flex min-w-0 flex-1 flex-col gap-1"
               >
-                {localized.text(option.label)}
+                {renderOptionDecoration ? (
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span aria-hidden="true" className="inline-flex shrink-0">
+                      {renderOptionDecoration(option)}
+                    </span>
+                    {localized.text(option.label)}
+                  </span>
+                ) : (
+                  localized.text(option.label)
+                )}
                 {option.description ? (
                   <span className="text-muted-foreground">
                     {localized.text(option.description)}

@@ -98,16 +98,16 @@ pnpm-workspace.yaml
   ```json
   {
     "aliases": {
-      "components": "@workspace/field-kit/components",
-      "ui": "@workspace/field-kit/components/ui",
-      "utils": "@workspace/field-kit/lib/utils",
-      "lib": "@workspace/field-kit/lib",
-      "hooks": "@workspace/field-kit/hooks"
+      "components": "@features/field-kit/components",
+      "ui": "@features/field-kit/components/ui",
+      "utils": "@features/field-kit/lib/utils",
+      "lib": "@features/field-kit/lib",
+      "hooks": "@features/field-kit/hooks"
     }
   }
   ```
 
-  For Form Kit, use the corresponding package name. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset.
+  For Form Kit, use @features/form-kit; for Blocks, use @features/blocks. The shipped cross-kit bridges import @features/field-kit and @features/form-kit, so keep these package names or deliberately update the bridge imports to match your actual names. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset.
 
   </Step>
   <Step title="Configure TypeScript and source exports">
@@ -121,7 +121,7 @@ pnpm-workspace.yaml
       "moduleResolution": "Bundler",
       "noEmit": true,
       "paths": {
-        "@workspace/field-kit/*": ["./src/*"]
+        "@features/field-kit/*": ["./src/*"]
       }
     }
   }
@@ -131,17 +131,22 @@ pnpm-workspace.yaml
 
   ```json
   {
-    "name": "@workspace/field-kit",
+    "name": "@features/field-kit",
     "private": true,
     "type": "module",
     "exports": {
       ".": "./src/index.ts",
-      "./components/*": "./src/components/*.tsx",
+      "./components/ui/*": "./src/components/ui/*.tsx",
+      "./fields/*": "./src/fields/field-*.tsx",
+      "./core": "./src/field-kit.tsx",
+      "./config": "./src/config/index.ts",
       "./lib/*": "./src/lib/*.ts",
       "./hooks/*": "./src/hooks/*.ts"
     }
   }
   ```
+
+  The example exports assume the full Field Kit plus its optional configuration entry. Expose only installed subpaths. For Form Kit use the same package-qualified UI, lib and hooks exports and add ./config and ./layout when installed. Declare @features/field-kit as a workspace dependency when installing Form Kit configuration; Blocks need both @features/field-kit and @features/form-kit.
 
   </Step>
   <Step title="Register and install from the feature workspace">
@@ -154,13 +159,13 @@ pnpm-workspace.yaml
   Add the installed feature package as an application workspace dependency (for pnpm, workspace:*). Import its public API using the package name, for example:
 
   ```tsx
-  import { TextField } from "@workspace/field-kit";
-  import { FormKit } from "@workspace/form-kit";
+  import { TextField } from "@features/field-kit";
+  import { FormKit } from "@features/form-kit";
   ```
 
   Configure Next.js transpilePackages for the feature packages when consuming source. Ensure Tailwind scans `features/**/*.{ts,tsx}` from the actual stylesheet location (for the default shared stylesheet `packages/ui/src/styles/globals.css`, use `@source "../../../../features/**/*.{ts,tsx}";`). Keep the shared theme in the app; there is no need to import multiple global themes.
 
-  Run typecheck in the features and in the consuming app, then build the app itself.
+  Keep React Hook Form and its resolver on one compatible workspace version: mixed copies can create incompatible form context and TypeScript contracts. Inspect the package-manager dependency tree and deduplicate or align the workspace catalog rather than changing generated code. Run typecheck in the features and in the consuming app, then build the app itself.
 
   </Step>
 </Steps>

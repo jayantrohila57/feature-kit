@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import type { FieldOption } from "../field.types";
+import type { ColorPaletteOption } from "../fields/field-color-palette";
 import type { DateRangeValue } from "../fields/field-date-range";
 import type { QuarterValue } from "../fields/field-quarter";
 import type { SearchableOption } from "../fields/field-searchable-select";
@@ -43,6 +44,29 @@ type SpecificFields = {
     maxLength?: number;
     inputMode?: NativeInputMode;
   };
+  password: {
+    placeholder?: string;
+    autoComplete?: string;
+    maxLength?: number;
+    inputMode?: NativeInputMode;
+    showPasswordLabel?: string;
+    hidePasswordLabel?: string;
+  };
+  slug: {
+    placeholder?: string;
+    autoComplete?: string;
+    maxLength?: number;
+    inputMode?: NativeInputMode;
+    normalizeOnBlur?: boolean;
+  };
+  currency: {
+    currency: string;
+    placeholder?: string;
+    maxFractionDigits?: number;
+    allowNegative?: boolean;
+    formattedLabel?: string;
+  };
+  "color-palette": { options: readonly ColorPaletteOption[]; appearance?: "plain" | "card" };
   textarea: { placeholder?: string; maxLength?: number; rows?: number };
   number: { placeholder?: string; min?: number; max?: number; step?: number | "any" };
   checkbox: object;
@@ -70,6 +94,10 @@ export type FieldDescriptorMap = {
 export type FieldDescriptor = FieldDescriptorMap[FieldKind];
 export type FieldValueMap = {
   text: string;
+  password: string;
+  slug: string;
+  currency: string;
+  "color-palette": string | null;
   textarea: string;
   number: number | null;
   checkbox: boolean;
@@ -88,7 +116,7 @@ export type FieldValueMap = {
   segmented: string | null;
   "toggle-group": string[];
 };
-type SingleChoice = "select" | "radio" | "segmented" | "searchable-select";
+type SingleChoice = "select" | "radio" | "segmented" | "searchable-select" | "color-palette";
 type MultipleChoice = "checkbox-group" | "toggle-group" | "searchable-multiple";
 type OptionId<D> = D extends { options: readonly (infer O)[] }
   ? O extends { value: infer V extends string }

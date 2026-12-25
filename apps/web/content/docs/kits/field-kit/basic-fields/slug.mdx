@@ -1,0 +1,46 @@
+---
+title: Slug
+description: Editable URL path-segment strings with optional explicit ASCII normalization.
+icon: Link
+---
+
+SlugField builds on TextField and retains its string value contract. It does not generate routes, guarantee uniqueness or change a draft automatically while typing. Turn on blur normalization only for an application that deliberately uses ASCII path segments.
+
+## Preview
+
+<SlugFieldPreview />
+
+## Installation
+
+<RegistryCards names={["field-slug"]} />
+
+## Value and behavior
+
+Pass value and onValueChange for controlled state, or defaultValue for uncontrolled state. Normalization is off by default. When normalizeOnBlur is enabled, the plugin trims spaces, lowercases, replaces runs of non-ASCII-alphanumeric characters with one hyphen, and removes leading and trailing hyphens. The changed value is emitted before onBlur. Disabled, read-only, loading and hidden fields never normalize.
+
+The exported helpers are independent of the UI:
+
+```ts
+import { normalizeSlug, isValidSlug } from "@/src/features/field-kit/fields/field-slug";
+
+normalizeSlug(" Sample Page! "); // "sample-page"
+isValidSlug("sample-page"); // true
+isValidSlug("sample--page"); // false
+```
+
+Use isValidSlug with a domain schema or an explicit error state. It verifies only the simple ASCII pattern. Length, reserved words, Unicode policy, permissions and uniqueness are application decisions. Do not silently regenerate a user's chosen slug from another field.
+
+## API
+
+All [TextField props](/docs/kits/field-kit/basic-fields/text#api-reference), except type, apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| normalizeOnBlur | boolean | false | Opt in to normalized ASCII path-segment value when focusing away. |
+
+## Edge cases
+
+- Keep drafts intact with normalization disabled.
+- Empty or punctuation-only input may normalize to an empty string; required/schema validation must handle that case.
+- Uppercase, whitespace and repeated separators normalize only after explicit opt-in.
+- The ASCII helper deliberately does not transliterate Unicode. Use application-specific validation for broader scripts.

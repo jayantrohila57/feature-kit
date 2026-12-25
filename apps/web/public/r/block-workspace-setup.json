@@ -20,7 +20,7 @@
     },
     {
       "path": "features/blocks/registry/single/form.ts",
-      "content": "export { FormKit, useFormKitLocalization } from \"../../form-kit/form-kit\";\nexport type { FormKitServerErrors } from \"../../form-kit/form-kit.types\";\n",
+      "content": "export type { FormKitServerErrors } from \"../../form-kit\";\nexport { FormKit, useFormKitLocalization } from \"../../form-kit\";\n",
       "type": "registry:file",
       "target": "~/src/features/blocks/kit/form.ts"
     },

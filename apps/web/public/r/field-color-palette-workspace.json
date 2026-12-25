@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-color-palette-workspace",
+  "title": "Color palette field",
+  "description": "Named token selection with decorative swatches and accessible radio labels.",
+  "registryDependencies": [
+    "@feature-kit/field-radio-workspace"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-color-palette.tsx",
+      "content": "\"use client\";\n\nimport type { FieldOption } from \"../field.types\";\nimport { RadioField, type RadioFieldProps } from \"./field-radio\";\n\nexport type ColorPaletteOption = FieldOption & {\n  /** Opaque six-digit sRGB hexadecimal color, used only for visual decoration. */\n  color: `#${string}`;\n};\n\nexport type ColorPaletteFieldProps = Omit<RadioFieldProps, \"options\" | \"renderOptionDecoration\"> & {\n  options: readonly ColorPaletteOption[];\n};\n\n/** Select a named, application-defined color; never derive the value from the painted swatch. */\nexport function ColorPaletteField({\n  options,\n  appearance = \"card\",\n  ...props\n}: ColorPaletteFieldProps) {\n  const colors = new Map<string, string>();\n  for (const option of options) {\n    if (!/^#[0-9a-f]{6}$/i.test(option.color) || colors.has(option.value)) {\n      throw new TypeError(\"Palette options must have unique values and six-digit hex colors\");\n    }\n    colors.set(option.value, option.color);\n  }\n\n  return (\n    <RadioField\n      {...props}\n      options={options}\n      appearance={appearance}\n      renderOptionDecoration={(option) => (\n        <span\n          className=\"size-5 shrink-0 rounded-sm border border-border ring-1 ring-inset ring-foreground/10\"\n          style={{ backgroundColor: colors.get(option.value) }}\n        />\n      )}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/fields/field-color-palette.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "monorepo",
+      "role": "plugin"
+    }
+  },
+  "type": "registry:block"
+}

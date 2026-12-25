@@ -11,7 +11,7 @@ Reusable, editable features for React and Next.js, distributed through the nativ
 | Field Kit | Independently installable input and selection controls, shared field contracts and accessible field composition         |
 | Form Kit  | Typed form orchestration, validation, submission and lifecycle handling; compose it with Field Kit or your own controls |
 
-The initial production release includes 38 registry entries across standalone and monorepo variants, 16 field families, nine form examples and three optional agent skills. See the [changelog](CHANGELOG.md) for released and upcoming changes. Examples and documentation are not silently installed into your application.
+This registry includes 62 standalone and monorepo entries, 20 field plugins with 22 controls, interactive form workflows, five blocks, and three optional agent skills. See the [changelog](CHANGELOG.md) for released and upcoming changes. Examples and documentation are not silently installed into your application.
 
 Feature Kit currently supports TypeScript, React, Next.js and shadcn's Base UI primitives. Radix UI is not currently supported.
 

@@ -36,12 +36,21 @@ const richChoiceChecks = {
   group: string,
   keywords: (value: unknown) => Array.isArray(value) && value.every(string),
 };
-function choices(rich = false): Check {
+function choices(rich = false, palette = false): Check {
   return (value) => {
     if (!Array.isArray(value)) return false;
     const seen = new Set<string>();
     return value.every((item: unknown) => {
-      if (!records(item, rich ? richChoiceChecks : choiceChecks, ["value", "label"])) return false;
+      const checks = palette
+        ? {
+            ...choiceChecks,
+            color: (v: unknown) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v),
+          }
+        : rich
+          ? richChoiceChecks
+          : choiceChecks;
+      if (!records(item, checks, palette ? ["value", "label", "color"] : ["value", "label"]))
+        return false;
       const id = (item as { value: string }).value;
       if (seen.has(id)) return false;
       seen.add(id);
@@ -92,6 +101,29 @@ const specific: Record<FieldKind, Checks> = {
     maxLength: nonnegativeInteger,
     inputMode: oneOf("none", "text", "decimal", "numeric", "tel", "search", "email", "url"),
   },
+  password: {
+    placeholder: string,
+    autoComplete: string,
+    maxLength: nonnegativeInteger,
+    inputMode: oneOf("none", "text", "decimal", "numeric", "tel", "search", "email", "url"),
+    showPasswordLabel: string,
+    hidePasswordLabel: string,
+  },
+  slug: {
+    placeholder: string,
+    autoComplete: string,
+    maxLength: nonnegativeInteger,
+    inputMode: oneOf("none", "text", "decimal", "numeric", "tel", "search", "email", "url"),
+    normalizeOnBlur: boolean,
+  },
+  currency: {
+    currency: (v) => typeof v === "string" && /^[A-Z]{3}$/.test(v),
+    placeholder: string,
+    maxFractionDigits: nonnegativeInteger,
+    allowNegative: boolean,
+    formattedLabel: string,
+  },
+  "color-palette": { options: choices(false, true), appearance: oneOf("plain", "card") },
   textarea: { rows: positiveInteger, maxLength: nonnegativeInteger, placeholder: string },
   number: { min: number, max: number, step, placeholder: string },
   checkbox: {},
@@ -131,6 +163,7 @@ export function parseFieldDescriptor(raw: unknown): FieldDescriptor {
     "name",
     "label",
     ...(Object.hasOwn(specific[type], "options") ? ["options"] : []),
+    ...(type === "currency" ? ["currency"] : []),
   ];
   const checks = { ...common, ...specific[type], type: oneOf(type) };
   if (!records(raw, checks, required) || (type === "range" && Object.hasOwn(raw, "required")))

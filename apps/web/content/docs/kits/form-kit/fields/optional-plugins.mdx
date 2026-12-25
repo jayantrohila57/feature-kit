@@ -1,0 +1,36 @@
+---
+title: Optional field plugins
+description: Compose password visibility, slug normalization, exact currency and finite color choices in a typed form.
+icon: Puzzle
+---
+
+Each of these optional controls builds on an existing field family. The Form Kit lifecycle and Controller bindings stay the same. Install only the plugins you actually use; these can also be used in standalone fields.
+
+<RegistryCards names={["form-kit", "field-password", "field-slug", "field-currency", "field-color-palette"]} />
+
+## Try the controls in one form
+
+Use invented values only. This local configuration example does not authenticate, reserve a path, submit a payment, persist preferences, or send any data.
+
+- Submit empty fields to see their validation messages and error focus.
+- Enter eight or more invented password characters, show or hide them, then try a short value.
+- Enter a mixed-case path such as Summer Sky and leave the field; explicit blur normalization produces summer-sky.
+- Enter 1234,50 or 9007199254740993,25. The amount is parsed to an exact decimal string without conversion to a floating-point number. Try a third fractional digit to see a validation error.
+- Select an accent by its named color option, then submit. Output includes only non-secret parsed values. Successful submission resets the example; Reset also clears its prior output.
+
+<FormOptionalPluginsPreview />
+
+## Value contracts
+
+| Plugin | Editable value | Validated value |
+| --- | --- | --- |
+| [Password](/docs/kits/field-kit/basic-fields/password) | string | The example validates but omits the password from the output. |
+| [Slug](/docs/kits/field-kit/basic-fields/slug) | string | Normalized ASCII path segment; uniqueness is outside the field. |
+| [Currency](/docs/kits/field-kit/basic-fields/currency) | Localized decimal string | Canonical decimal string, with explicit precision and currency policy. |
+| [Color palette](/docs/kits/field-kit/basic-fields/color-palette) | Option ID or null | One of the allowed named tokens, never a value taken from CSS. |
+
+Use typed schema refinements and transformations at the form boundary. Visibility does not change the password value. Normalization on blur is an explicit editing behavior, not a guarantee of uniqueness. For money, never round an arbitrary decimal implicitly; define allowed precision and currency in application policy. For color, validate the selected ID against the approved vocabulary.
+
+The Code tab includes the complete source and schema. This demonstration intentionally removes the password from parsed output before submission, logging and rendering. A real credential workflow should submit credentials only over its trusted authentication path, never to analytics or debug displays. Server-side validation and authorization remain application responsibilities.
+
+See [Form fields](/docs/kits/form-kit/fields) for the shared Controller pattern and [Field Kit plugins](/docs/kits/field-kit/basic-fields) for isolated behavior.

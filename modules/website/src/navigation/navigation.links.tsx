@@ -18,7 +18,7 @@ export function SiteNavigationLinks() {
   const isActive = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
   return (
-    <div className="hidden h-full min-w-0 items-stretch md:flex">
+    <div className="hidden h-full min-w-0 items-stretch lg:flex">
       {siteLinks.map((link) => (
         <Link
           key={link.href}
@@ -43,7 +43,7 @@ export function SiteMobileMenu() {
   return (
     <div
       data-header-mobile-menu
-      className="flex h-full aspect-square w-auto shrink-0 items-center justify-center border-e border-border md:hidden"
+      className="flex h-full aspect-square w-auto shrink-0 items-center justify-center border-e border-border lg:hidden"
     >
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger

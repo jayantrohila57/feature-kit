@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-slug-workspace",
+  "title": "Slug field",
+  "description": "String path segment with optional blur normalization.",
+  "registryDependencies": [
+    "@feature-kit/field-text-workspace"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-slug.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { TextField, type TextFieldProps } from \"./field-text\";\n\nexport type SlugFieldProps = Omit<TextFieldProps, \"type\"> & {\n  /** Opt in to ASCII path-segment normalization when the input loses focus. */\n  normalizeOnBlur?: boolean | undefined;\n};\n\n/** Example ASCII URL path-segment policy. Does not imply uniqueness or reserve a route. */\nexport function normalizeSlug(draft: string): string {\n  return draft\n    .trim()\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, \"-\")\n    .replace(/^-+|-+$/g, \"\");\n}\n\n/** Returns true for one or more lowercase ASCII alphanumeric segments. */\nexport function isValidSlug(value: string): boolean {\n  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);\n}\n\n/** A string field whose optional blur normalization is explicit, never automatic while typing. */\nexport function SlugField({\n  value,\n  defaultValue,\n  onValueChange,\n  onBlur,\n  normalizeOnBlur = false,\n  autoComplete = \"off\",\n  disabled,\n  readOnly,\n  loading,\n  hidden,\n  ...field\n}: SlugFieldProps) {\n  const [local, setLocal] = useState(defaultValue ?? \"\");\n  const draft = value ?? local;\n\n  function change(next: string) {\n    if (value === undefined) setLocal(next);\n    onValueChange?.(next);\n  }\n\n  function blur() {\n    if (normalizeOnBlur && !disabled && !readOnly && !loading && !hidden) {\n      const normalized = normalizeSlug(draft);\n      if (normalized !== draft) change(normalized);\n    }\n    onBlur?.();\n  }\n\n  return (\n    <TextField\n      {...field}\n      type=\"text\"\n      autoComplete={autoComplete}\n      value={draft}\n      onValueChange={change}\n      onBlur={blur}\n      disabled={disabled}\n      readOnly={readOnly}\n      loading={loading}\n      hidden={hidden}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/fields/field-slug.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "monorepo",
+      "role": "plugin"
+    }
+  },
+  "type": "registry:block"
+}

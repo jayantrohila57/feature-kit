@@ -1,0 +1,50 @@
+---
+title: Nested collections and recovery
+description: Edit nested field arrays, map nested server errors and navigate an accessible error summary.
+icon: ListTree
+---
+
+Use one form for the full editable structure. A parent collection can contain independent child collections without creating nested HTML forms or separate copies of form values.
+
+## Try nested collections
+
+1. Submit the empty form to see the error summary. Each message focuses its field.
+2. Name the group, add a second item, then add a second group. Remove the first group and confirm that values stay with the correct remaining group.
+3. Enter **reserved** as one or more item labels and save. The simulated server attaches each message to its exact nested path.
+4. Correct those labels. Choose Simulate temporary failure and submit again. Retry after the failure; your edits are retained.
+5. Reset restores a single empty group with one item. This demonstration never sends any data.
+
+<RegistryCards names={["form-kit", "field-text"]} />
+
+<FormNestedCollectionsPreview />
+
+## Model the nested values
+
+Use an array of objects inside each parent object. The form schema enforces minimum and maximum counts independently of the Add and Remove buttons.
+
+```tsx
+const schema = z.object({
+  groups: z.array(z.object({
+    title: z.string().trim().min(2),
+    items: z.array(z.object({
+      label: z.string().trim().min(2),
+    })).min(1).max(3),
+  })).min(1).max(3),
+});
+```
+
+Use the stable field.id for React keys and the current array index for field paths. A nested useFieldArray hook must be mounted for the correct path: when a parent is removed and indices change, remount the child hook for its new path. Do not retain an index from an earlier render in an asynchronous callback.
+
+## Map complex errors at the boundary
+
+The simulated server returns safe, typed field-path messages and a form-level summary. Callers should validate transport errors and map id-based failures against the same submitted snapshot. While the request is pending, freeze editing and structural mutations so index-based paths cannot silently target a different item.
+
+Form Kit keeps user values on rejection and focuses the first registered invalid field after pending ends. The retryable global message belongs to Form Kit; the custom summary is for field-specific messages, so the form-level message is not announced twice.
+
+## Accessible error summary
+
+Derive the summary from the same current form state; do not create a second persistent error store. Use a named section, a polite count announcement and keyboard-operable buttons that focus each field's forwarded ref. Keep individual errors next to their controls. A summary complements, not replaces, labeled fields and error associations.
+
+This example lists the leaf paths rendered by the form. If an application exposes array-level, group-level or additional custom validation rules, include their appropriate focus targets (for example the group legend or Add button). Use server-side authorization and validation regardless of the client schema.
+
+For single-level collections see [repeatable rows](/docs/kits/form-kit/repeatable-rows). For server revision conflicts see [editing a record](/docs/kits/form-kit/edit-record).

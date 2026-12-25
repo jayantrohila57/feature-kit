@@ -1,0 +1,63 @@
+---
+title: Color palette
+description: Accessible named color choices with decorative swatches, based on RadioField.
+icon: Palette
+---
+
+ColorPaletteField selects one of a set of application-defined color tokens. It uses [RadioField](/docs/kits/field-kit/basic-fields/radio) for selection, focus, keyboard interaction, labels and errors. The color swatch is decorative; every option has a readable text name.
+
+## Preview
+
+<ColorPaletteFieldPreview />
+
+## Installation
+
+<RegistryCards names={["field-color-palette"]} />
+
+The optional plugin installs RadioField and the shared core as registry dependencies. It is not part of the full Field Kit. In a monorepo, install the workspace variant in Field Kit's existing feature workspace.
+
+```tsx
+import { ColorPaletteField } from "@/src/features/field-kit/fields/field-color-palette";
+
+// Workspace consumer:
+// import { ColorPaletteField } from "@features/field-kit/fields/color-palette";
+
+<ColorPaletteField
+  name="accent"
+  label="Accent"
+  options={[
+    { value: "ocean", label: "Ocean", color: "#2563eb" },
+    { value: "fern", label: "Fern", color: "#15803d" },
+  ]}
+  defaultValue="ocean"
+/>
+```
+
+## Value contract
+
+The selection is a string identifier or null. The painted hexadecimal value is never the submitted selection unless you intentionally use the same value as the identifier. The input accepts a predefined list, not arbitrary CSS or user-entered colors. Options must have unique identifiers and opaque six-digit hexadecimal colors; invalid configuration throws before rendering the selection.
+
+A selected choice communicates its state with the native radio semantics, not by color alone. Use text labels with enough information to distinguish similar colors. Arrow keys select among available options and skip disabled options; the application can also set the selection using the controlled value.
+
+## API reference
+
+All common [field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| options | readonly ColorPaletteOption[] | Required | Allowed tokens with value, text label, color, optional description and disabled flag. |
+| appearance | "plain" or "card" | card | Reuses RadioField's presentation. |
+| value | string or null | Uncontrolled | Selected token. |
+| defaultValue | string or null | None | Initial uncontrolled selection. |
+| onValueChange | (value: string or null) => void | None | Receives the selected token. |
+| ref | Ref of HTMLElement | None | Focuses the first enabled radio choice. |
+
+The group uses the same named form submission and required semantics as RadioField. Disabled choices cannot be selected by user interaction; the application remains responsible for validating allowed tokens. The complete field can be readonly or disabled.
+
+## Form Kit integration
+
+Use the [Form fields workflow](/docs/kits/form-kit/fields) to bind a string-or-null field value and change callback. Keep the palette's token-to-color mapping in domain configuration instead of persisting decorative color values. Preserve a valid selection when the configuration changes, or deliberately choose how to handle a removed token.
+
+<DocsCallout variant="note" title="A palette, not a free-form color picker">
+  Use this plugin for a fixed set of accessible, named choices. If the user must create arbitrary colors, that is a separate workflow and value contract.
+</DocsCallout>
