@@ -1,179 +1,217 @@
-import { getRegisteredKitCount } from "@modules/registry";
 import { buttonVariants } from "@packages/ui/components/button";
-import { ArrowRight, Blocks, Code2, Layers3, PackageOpen, Workflow } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Layers3, Workflow } from "lucide-react";
 import Link from "next/link";
+import {
+  FeatureCompositionIllustration,
+  InstallationIllustration,
+  OwnershipIllustration,
+  RegistryIllustration,
+} from "./home.illustration";
 
 const principles = [
   {
     icon: Code2,
     title: "Own the source",
     description:
-      "Installed code lives in your repository. Review it, adapt it, and choose when to update.",
+      "Review, modify and evolve the installed code in your repository. Updates are your decision.",
   },
   {
     icon: Layers3,
-    title: "Use your own UI",
+    title: "Keep your design system",
     description:
-      "Features compose existing Base UI-compatible shadcn components, so your project's styling stays yours.",
+      "Features compose your Base UI-compatible shadcn components. Your theme and styling stay yours.",
   },
   {
     icon: Workflow,
-    title: "Keep business logic separate",
+    title: "Separate product rules from reusable logic",
     description:
-      "Reusable capabilities connect to your own APIs, data and product rules rather than prescribing them.",
+      "Connect reusable behavior to your own APIs, data and business rules without prescribing them.",
   },
 ] as const;
 
-export default function HomePage() {
-  const count = getRegisteredKitCount();
+function SectionLabel({ number, children }: { number: string; children: string }) {
   return (
-    <div className="flex flex-1 flex-col">
-      <main id="main-content" className="flex-1">
-        <section className="border-b">
-          <div className="site-container hero-space grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-            <div className="max-w-2xl space-y-5">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-link">
-                <span className="size-2 rounded-full bg-primary" /> Open-source · React + Next.js
-              </p>
-              <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-                Build once.
-                <br />
-                Own the source.
-              </h1>
-              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Feature Kit brings shadcn's source-code ownership model to reusable application
-                features. Install the capabilities you need, compose them with your UI, and focus on
-                your product.
-              </p>
-              <div className="flex flex-wrap gap-2 pt-2">
-                <Link href="/docs" className={buttonVariants({ size: "lg" })}>
-                  Read documentation <ArrowRight aria-hidden className="size-4" />
-                </Link>
-                <Link href="/kits" className={buttonVariants({ size: "lg", variant: "outline" })}>
-                  Explore registry
-                </Link>
-              </div>
-            </div>
-            <div className="relative overflow-hidden rounded-xl border bg-muted/20 p-5 sm:p-7">
-              <div
-                className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px]"
-                aria-hidden
-              />
-              <div className="relative space-y-3">
-                <div className="flex items-center justify-between border-b pb-3">
-                  <span className="text-xs font-medium text-muted-foreground">
-                    Composition model
-                  </span>
-                  <Blocks aria-hidden className="size-4 text-link" />
-                </div>
-                {[
-                  ["01", "Shared UI", "Your shadcn primitives and theme"],
-                  ["02", "Feature Kit", "Reusable, installable capabilities"],
-                  ["03", "Your product", "Domain logic and application routes"],
-                ].map(([step, title, description]) => (
-                  <div
-                    key={step}
-                    className="flex items-center gap-3 rounded-lg border bg-background px-3 py-3"
-                  >
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 font-mono text-xs font-medium text-link">
-                      {step}
-                    </span>
-                    <div>
-                      <p className="text-sm font-semibold">{title}</p>
-                      <p className="text-xs text-muted-foreground">{description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+    <p className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-wider text-link">
+      <span className="text-muted-foreground">{number} /</span>
+      {children}
+    </p>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <main id="main-content" className="flex-1">
+      <section className="relative isolate border-b" aria-labelledby="hero-title">
+        <div aria-hidden className="dot-grid-fade -z-10" />
+        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div className="max-w-2xl space-y-6">
+            <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
+            <h1
+              id="hero-title"
+              className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-7xl"
+            >
+              Build once.
+              <br />
+              <span className="text-link">Own the source.</span>
+            </h1>
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Stop rebuilding the same application features in every project. Feature Kit extends
+              shadcn's source-code ownership model beyond UI components, so you can install reusable
+              capabilities and make them your own.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link href="/docs" className={buttonVariants({ size: "lg" })}>
+                Read documentation <ArrowRight aria-hidden className="size-4" />
+              </Link>
+              <Link href="/kits" className={buttonVariants({ size: "lg", variant: "outline" })}>
+                Explore registry
+              </Link>
             </div>
           </div>
-        </section>
-        <section className="site-container section-space" aria-labelledby="principles-title">
-          <div className="mb-8 max-w-xl">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-link">
-              Designed for reuse
-            </p>
-            <h2 id="principles-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Your application stays yours.
+          <FeatureCompositionIllustration />
+        </div>
+      </section>
+      <section className="relative isolate border-b" aria-labelledby="principles-title">
+        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <OwnershipIllustration />
+          <div className="max-w-2xl space-y-5 md:order-last -order-1">
+            <SectionLabel number="02">The principle</SectionLabel>
+            <h2
+              id="principles-title"
+              className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+            >
+              Reusable by design.
+              <br />
+              Yours by default.
             </h2>
-          </div>
-          <div className="divide-y border-y md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
-            {principles.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="space-y-3 py-6 md:px-6 md:first:ps-0 md:last:pe-0">
-                <Icon className="size-5 text-link" aria-hidden />
-                <h3 className="font-medium">{title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className="border-y bg-muted/20" aria-labelledby="setup-title">
-          <div className="site-container section-space">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-link">
-              Installation model
+            <p className="text-base leading-relaxed text-muted-foreground">
+              A feature should accelerate your work, not become another framework you have to work
+              around.
             </p>
-            <h2 id="setup-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              One source, two project layouts.
-            </h2>
-            <div className="mt-7 grid gap-4 md:grid-cols-2">
-              {[
-                {
-                  title: "Single application",
-                  description:
-                    "Keep source inside your app, with dependencies in the app manifest.",
-                  path: "src/features/",
-                  href: "/docs/getting-started/single-app",
-                },
-                {
-                  title: "Monorepo",
-                  description: "Keep each feature in its own workspace and consume shared UI.",
-                  path: "features/<kit>/src/",
-                  href: "/docs/getting-started/monorepo",
-                },
-              ].map((layout) => (
-                <Link
-                  key={layout.href}
-                  href={layout.href}
-                  className="group flex items-start justify-between gap-4 rounded-lg border bg-background p-5 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  <div className="space-y-2">
-                    <h3 className="font-medium">{layout.title}</h3>
-                    <p className="text-sm text-muted-foreground">{layout.description}</p>
-                    <code className="block break-all font-mono text-xs text-link">
-                      {layout.path}
-                    </code>
-                  </div>
-                  <ArrowRight
-                    className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-link"
+            <dl className="divide-y border-y">
+              {principles.map(({ icon: Icon, title, description }) => (
+                <div key={title} className="flex gap-4 py-4">
+                  <Icon
                     aria-hidden
+                    strokeWidth={1.25}
+                    className="mt-0.5 size-5 shrink-0 text-link"
                   />
-                </Link>
+                  <div>
+                    <dt className="font-medium">{title}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {description}
+                    </dd>
+                  </div>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
-        </section>
-        <section
-          className="site-container section-space flex flex-wrap items-center justify-between gap-6"
-          aria-labelledby="registry-title"
-        >
-          <div className="max-w-2xl">
-            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-link">
-              <PackageOpen aria-hidden className="size-4" /> Registry
-            </div>
-            <h2 id="registry-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {count ? "Explore published features." : "The foundation is taking shape."}
+        </div>
+      </section>
+      <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
+        <div aria-hidden className="dot-grid-fade -z-10" />
+        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div className="max-w-2xl space-y-5">
+            <SectionLabel number="03">Installation model</SectionLabel>
+            <h2
+              id="setup-title"
+              className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+            >
+              One feature.
+              <br />
+              Two ways to organize it.
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {count
-                ? `${count} entries are published in the registry.`
-                : "No kits have been published yet. Read the guides now and check the catalog for available releases."}
+            <p className="text-base leading-relaxed text-muted-foreground">
+              Choose the structure that fits your project. The registry describes source files and
+              dependencies, while shadcn handles the installation.
             </p>
+            <div className="divide-y border-y">
+              <Link
+                href="/docs/getting-started/single-app"
+                className="group flex items-start justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <div>
+                  <h3 className="font-medium group-hover:text-link">Single application</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Keep features in your app's source and use its existing UI components.
+                  </p>
+                  <code className="mt-2 block font-mono text-xs text-link">src/features/</code>
+                </div>
+                <ArrowUpRight
+                  aria-hidden
+                  className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-link"
+                />
+              </Link>
+              <Link
+                href="/docs/getting-started/monorepo"
+                className="group flex items-start justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <div>
+                  <h3 className="font-medium group-hover:text-link">Monorepo</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Use a feature workspace with explicit dependencies and shared UI.
+                  </p>
+                  <code className="mt-2 block font-mono text-xs text-link">
+                    features/&lt;kit&gt;/src/
+                  </code>
+                </div>
+                <ArrowUpRight
+                  aria-hidden
+                  className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-link"
+                />
+              </Link>
+            </div>
           </div>
-          <Link href="/kits" className={buttonVariants({ size: "lg", variant: "outline" })}>
-            View catalog <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        </section>
-      </main>
-    </div>
+          <InstallationIllustration />
+        </div>
+      </section>
+      <section className="relative isolate border-b" aria-labelledby="registry-title">
+        <div className="site-container editorial-screen grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <RegistryIllustration />
+          <div className="max-w-2xl space-y-6 md:order-last -order-1">
+            <SectionLabel number="04">Developer workflow</SectionLabel>
+            <h2
+              id="registry-title"
+              className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+            >
+              From documentation
+              <br />
+              to your codebase.
+            </h2>
+            <p className="text-base leading-relaxed text-muted-foreground">
+              Understand the installation model, prepare your project, and explore the registry as
+              features become available. Each published kit will have its own documentation and a
+              clear installation path.
+            </p>
+            <ol className="divide-y border-y text-sm">
+              {[
+                "Prepare a React or Next.js project with Base UI shadcn components.",
+                "Choose your project structure and register the namespace.",
+                "Browse published features and install only what you need.",
+              ].map((step, index) => (
+                <li key={step} className="flex gap-4 py-4">
+                  <span className="font-mono text-link">0{index + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/docs/getting-started/requirements"
+                className={buttonVariants({ size: "lg" })}
+              >
+                Get started <ArrowRight aria-hidden className="size-4" />
+              </Link>
+              <Link
+                href="/docs/using-kits/registry"
+                className={buttonVariants({ size: "lg", variant: "outline" })}
+              >
+                Registry setup
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

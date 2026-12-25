@@ -29,6 +29,24 @@ html {
 @utility hero-space {
   padding-block: var(--hero-y);
 }
+@utility editorial-screen {
+  padding-block: var(--section-y);
+  @media (min-width: 768px) {
+    min-height: calc(100svh - 65px);
+  }
+}
+@utility dot-grid-fade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 19%, transparent) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 18px 18px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, black 12%, rgb(0 0 0 / 70%) 42%, transparent 78%);
+}
 .mdx-content pre code {
   background: transparent;
   border: 0;

@@ -63,7 +63,7 @@ export default function CatalogPage() {
             aria-labelledby="empty-title"
           >
             <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-lg border bg-background text-link">
-              <PackageOpen aria-hidden className="size-6" />
+              <PackageOpen aria-hidden className="size-6" strokeWidth={1.25} />
             </div>
             <h3 id="empty-title" className="text-xl font-semibold">
               No kits published yet
