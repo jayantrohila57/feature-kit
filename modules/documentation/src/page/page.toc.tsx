@@ -9,10 +9,10 @@ import {
   useActiveAnchor,
 } from "@packages/fumadocs/toc";
 import { cn } from "@packages/ui/lib/utils";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Hash, ListTree } from "lucide-react";
 import { type ReactNode, useRef } from "react";
 
-import { navLink, navRow } from "../navigation/navigation.cells";
+import { GroupIcon, navChildren, navLink, navRow } from "../navigation/navigation.cells";
 
 type TocNode = TOCItemType & { children: TocNode[] };
 
@@ -53,7 +53,7 @@ function TocLinks({
 }) {
   const activeAnchor = useActiveAnchor();
   return (
-    <ul>
+    <ul className={depth > 0 ? navChildren : undefined}>
       {nodes.map((node) => {
         const active = node.url === `#${activeAnchor}`;
         const within = containsAnchor(node, activeAnchor);
@@ -73,12 +73,21 @@ function TocLinks({
                 active && "bg-secondary/70 font-medium text-link",
               )}
             >
-              <span
-                className="min-w-0 flex-1 line-clamp-2 pe-3 leading-4"
-                style={{ paddingInlineStart: `${12 + depth * 12}px` }}
-              >
-                {node.title}
-              </span>
+              {hasChildren ? (
+                <>
+                  <GroupIcon>
+                    <ListTree />
+                  </GroupIcon>
+                  <span className="min-w-0 flex-1 line-clamp-2 px-3 leading-4">{node.title}</span>
+                </>
+              ) : (
+                <span className="flex min-w-0 flex-1 items-center gap-2 px-3">
+                  <span className="icon-box icon-box-ghost" aria-hidden>
+                    <Hash />
+                  </span>
+                  <span className="min-w-0 flex-1 line-clamp-2 leading-4">{node.title}</span>
+                </span>
+              )}
             </TOCItem>
             {hasChildren && (
               <TocLinks
