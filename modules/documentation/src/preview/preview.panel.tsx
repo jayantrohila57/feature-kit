@@ -1,12 +1,25 @@
 "use client";
 
+import { getRegisteredItem } from "@modules/registry";
 import { Button } from "@packages/ui/components/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@packages/ui/components/tabs";
 import { cn } from "@packages/ui/lib/utils";
-import { Bot, Code2, Eye, Maximize2, Monitor, Smartphone, Tablet } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bot,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  Eye,
+  Maximize2,
+  Monitor,
+  Smartphone,
+  Tablet,
+} from "lucide-react";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { CodeViewer, CopyButton } from "../code/index";
+import { DocsPreviewLocalization } from "../localization/docs-localization";
 import { getExampleAgentPrompt } from "./preview.agent-prompt";
 
 const devices = [
@@ -18,12 +31,86 @@ const devices = [
 const minWidth = 280;
 const maxWidth = 1440;
 
+type PreviewMetrics = {
+  available: number;
+  rendered: number;
+  canScrollLeft: boolean;
+  canScrollRight: boolean;
+};
+
 function PreviewViewport({ children }: { children: ReactNode }) {
   const [width, setWidth] = useState<number | null>(null);
+  const canvasRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [metrics, setMetrics] = useState<PreviewMetrics>({
+    available: 0,
+    rendered: 0,
+    canScrollLeft: false,
+    canScrollRight: false,
+  });
+
+  const measure = useCallback(() => {
+    const canvas = canvasRef.current;
+    const viewport = viewportRef.current;
+    if (!canvas || !viewport) return;
+    const styles = window.getComputedStyle(canvas);
+    const available = Math.max(
+      0,
+      Math.floor(
+        canvas.clientWidth -
+          Number.parseFloat(styles.paddingLeft) -
+          Number.parseFloat(styles.paddingRight),
+      ),
+    );
+    const rendered = Math.round(viewport.getBoundingClientRect().width);
+    const canScrollLeft = canvas.scrollLeft > 1;
+    const canScrollRight = canvas.scrollLeft + canvas.clientWidth < canvas.scrollWidth - 1;
+    setMetrics((previous) =>
+      previous.available === available &&
+      previous.rendered === rendered &&
+      previous.canScrollLeft === canScrollLeft &&
+      previous.canScrollRight === canScrollRight
+        ? previous
+        : { available, rendered, canScrollLeft, canScrollRight },
+    );
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const viewport = viewportRef.current;
+    if (!canvas || !viewport) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(canvas);
+    observer.observe(viewport);
+    measure();
+    return () => observer.disconnect();
+  }, [measure]);
+
+  function chooseWidth(next: number | null) {
+    // A new preset starts at the beginning; never leave the leading fields off-screen.
+    if (canvasRef.current) canvasRef.current.scrollLeft = 0;
+    setWidth(next);
+    measure();
+  }
+
+  function pan(direction: -1 | 1) {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.scrollBy({
+      left: direction * Math.max(120, Math.floor(canvas.clientWidth * 0.75)),
+      behavior: "auto",
+    });
+    measure();
+  }
+
+  const hasOverflow = metrics.canScrollLeft || metrics.canScrollRight;
+  const exceedsCanvas = width !== null && metrics.available > 0 && width > metrics.available;
+  const sliderWidth =
+    width ?? Math.min(maxWidth, Math.max(minWidth, metrics.rendered || devices[2].width));
 
   return (
     <>
-      <div className="grid border-b border-border bg-background xl:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid min-w-0 border-b border-border bg-background xl:grid-cols-[minmax(0,1fr)_auto]">
         <fieldset className="grid min-w-0 grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4 xl:border-b-0 xl:border-e">
           <legend className="sr-only">Preview container width</legend>
           <Button
@@ -35,7 +122,7 @@ function PreviewViewport({ children }: { children: ReactNode }) {
               width === null && "bg-primary/10 text-link",
             )}
             aria-pressed={width === null}
-            onClick={() => setWidth(null)}
+            onClick={() => chooseWidth(null)}
           >
             <Maximize2 aria-hidden /> Fit
           </Button>
@@ -51,44 +138,101 @@ function PreviewViewport({ children }: { children: ReactNode }) {
               )}
               aria-pressed={width === preset}
               title={`${name} · ${preset}px`}
-              onClick={() => setWidth(preset)}
+              onClick={() => chooseWidth(preset)}
             >
               <Icon aria-hidden /> <span>{name}</span>
             </Button>
           ))}
         </fieldset>
-        <label className="flex min-h-[var(--chrome-row-height)] min-w-0 flex-wrap items-center gap-3 px-3 text-xs text-muted-foreground">
+        <label className="flex min-h-[var(--chrome-row-height)] min-w-0 flex-wrap items-center gap-2 px-3 text-xs text-muted-foreground sm:gap-3">
           <span>Width</span>
           <input
             type="range"
             min={minWidth}
             max={maxWidth}
             step={1}
-            value={width ?? devices[2].width}
+            value={sliderWidth}
             aria-label="Adjust preview container width"
             aria-valuetext={width === null ? "Fit available width" : `${width} pixels`}
-            onChange={(event) => setWidth(Number(event.currentTarget.value))}
-            className="w-24 max-w-full cursor-pointer accent-primary sm:w-32"
+            onChange={(event) => chooseWidth(Number(event.currentTarget.value))}
+            className="min-w-0 flex-1 cursor-pointer accent-primary sm:w-32"
           />
-          <output className="min-w-16 text-right font-mono tabular-nums">
-            {width === null ? "Auto" : `${width}px`}
+          <output className="shrink-0 text-right font-mono tabular-nums">
+            {width === null
+              ? metrics.rendered
+                ? `Auto · ${metrics.rendered}px`
+                : "Auto"
+              : `${width}px`}
           </output>
         </label>
       </div>
-      <div className="flex min-w-0 overflow-x-auto bg-secondary/25 p-3 sm:p-5" data-lenis-prevent>
+      {(hasOverflow || exceedsCanvas) && (
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/40 px-3 py-2">
+          <p className="min-w-0 flex-1 text-xs text-muted-foreground" role="status">
+            {exceedsCanvas ? (
+              <>
+                <span className="font-medium text-foreground">{width}px preview</span> ·{" "}
+                {metrics.available}px available. Scroll sideways to see the rest, or fit to this
+                screen.
+              </>
+            ) : (
+              "The example has more horizontal content. Scroll sideways to see the rest."
+            )}
+          </p>
+          <div className="flex shrink-0 items-center gap-1">
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="outline"
+              aria-label="Scroll preview left"
+              disabled={!metrics.canScrollLeft}
+              onClick={() => pan(-1)}
+            >
+              <ChevronLeft aria-hidden />
+            </Button>
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="outline"
+              aria-label="Scroll preview right"
+              disabled={!metrics.canScrollRight}
+              onClick={() => pan(1)}
+            >
+              <ChevronRight aria-hidden />
+            </Button>
+            {width !== null && (
+              <Button type="button" size="sm" variant="outline" onClick={() => chooseWidth(null)}>
+                <Maximize2 aria-hidden /> Fit screen
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+      <section
+        ref={canvasRef}
+        data-preview-canvas
+        aria-label={
+          hasOverflow ? "Example preview, scroll horizontally for more content" : "Example preview"
+        }
+        tabIndex={hasOverflow ? 0 : undefined}
+        onScroll={measure}
+        className="flex min-w-0 overflow-x-auto overscroll-x-contain bg-secondary/25 p-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-4"
+        data-lenis-prevent
+      >
         <div
+          ref={viewportRef}
           data-preview-viewport
           className="@container/preview relative mx-auto min-w-0 shrink-0 border border-border bg-background"
           style={{ width: width ?? "100%" }}
         >
-          <div className="min-w-0 p-4 @sm/preview:p-6 @lg/preview:p-8 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+          <div className="min-w-0 px-3 py-6 @sm/preview:px-6 @sm/preview:py-10 @lg/preview:px-10 @lg/preview:py-12 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
             {children}
           </div>
         </div>
-      </div>
+      </section>
       <p className="border-t bg-background px-4 py-2 text-xs text-muted-foreground">
-        Preview width controls the component container; viewport media queries still follow the
-        page. Scroll within the preview when a selected width is wider than the available space.
+        Fit matches the space available on your screen. The size controls change the component
+        container, not the page viewport.
       </p>
     </>
   );
@@ -101,6 +245,9 @@ export function DocsPreview({
   filename,
   language = "tsx",
   registryItems,
+  agentPrompt,
+  sourceHref,
+  sourceLabel,
 }: {
   title: string;
   code: string;
@@ -108,11 +255,26 @@ export function DocsPreview({
   filename?: string;
   language?: string;
   registryItems?: readonly string[];
+  /** Override Feature Kit installation guidance for a native CLI example. */
+  agentPrompt?: string;
+  /** Optional exact example/implementation link. Otherwise use registered payloads. */
+  sourceHref?: string;
+  sourceLabel?: string;
 }) {
   const pathname = usePathname();
-  const prompt = registryItems?.length
-    ? getExampleAgentPrompt({ title, code, pathname, items: registryItems })
-    : null;
+  const prompt =
+    agentPrompt ??
+    (registryItems?.length
+      ? getExampleAgentPrompt({ title, code, pathname, items: registryItems })
+      : null);
+  const sources = sourceHref
+    ? [{ href: sourceHref, label: sourceLabel ?? "View source" }]
+    : [...new Set(registryItems ?? [])].flatMap((name) => {
+        const item = getRegisteredItem(name);
+        return item
+          ? [{ href: `/r/${encodeURIComponent(item.name)}.json`, label: item.title ?? item.name }]
+          : [];
+      });
   return (
     <section
       className="my-6 min-w-0 overflow-hidden border-y border-border bg-background"
@@ -130,34 +292,56 @@ export function DocsPreview({
           </div>
           <TabsList
             aria-label="Example view"
-            className="h-[var(--chrome-row-height)] group-data-horizontal/tabs:h-[var(--chrome-row-height)] w-full shrink-0 divide-x divide-border rounded-none border-t border-border bg-transparent p-0 sm:w-auto sm:border-s sm:border-t-0"
+            className="grid h-[var(--chrome-row-height)] group-data-horizontal/tabs:h-[var(--chrome-row-height)] w-full min-w-0 shrink-0 grid-flow-col auto-cols-fr divide-x divide-border rounded-none border-t border-border bg-transparent p-0 sm:inline-flex sm:w-auto sm:border-s sm:border-t-0"
           >
             <TabsTrigger
               value="preview"
-              className="h-full flex-1 cursor-pointer rounded-none border-0 px-3 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+              className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface sm:px-3 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
             >
-              <Eye aria-hidden /> Preview
+              <Eye aria-hidden /> <span className="truncate">Preview</span>
             </TabsTrigger>
             <TabsTrigger
               value="code"
-              className="h-full flex-1 cursor-pointer rounded-none border-0 px-3 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+              className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface sm:px-3 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
             >
-              <Code2 aria-hidden /> Code
+              <Code2 aria-hidden /> <span className="truncate">Code</span>
             </TabsTrigger>
             {prompt ? (
               <TabsTrigger
                 value="agent-prompt"
-                className="h-full flex-1 cursor-pointer rounded-none border-0 px-2 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+                className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface sm:px-2 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
               >
-                <Bot aria-hidden /> Agent prompt
+                <Bot aria-hidden /> <span className="truncate">Agent prompt</span>
               </TabsTrigger>
             ) : null}
           </TabsList>
         </div>
         <TabsContent value="preview" className="min-w-0 bg-background">
-          <PreviewViewport>{children}</PreviewViewport>
+          <PreviewViewport>
+            <DocsPreviewLocalization>{children}</DocsPreviewLocalization>
+          </PreviewViewport>
         </TabsContent>
         <TabsContent value="code" className="min-w-0">
+          {sources.length > 0 ? (
+            <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-secondary/20 px-3 py-2 text-xs">
+              <span className="text-muted-foreground">
+                {sourceHref ? "Source" : "Registry source and dependencies"}
+              </span>
+              {sources.map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-w-0 items-center gap-1 font-medium text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  <span className="min-w-0 break-words">{label}</span>
+                  <ArrowUpRight aria-hidden className="size-3 shrink-0" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          ) : null}
           <div className="[&>figure]:my-0 [&>figure]:border-t-0">
             <CodeViewer {...(filename ? { title: filename } : {})} data-language={language}>
               <code>{code}</code>
@@ -168,8 +352,8 @@ export function DocsPreview({
           <TabsContent value="agent-prompt" className="min-w-0 bg-background">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/20 p-3">
               <p className="text-xs text-muted-foreground">
-                Copy this prompt into your coding agent. It adapts installation to the actual
-                project structure and package manager.
+                Copy this prompt into your coding agent to reproduce the example in an existing
+                project.
               </p>
               <CopyButton
                 text={prompt}

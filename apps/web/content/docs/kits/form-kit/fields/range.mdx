@@ -1,0 +1,43 @@
+---
+title: Range
+description: Bind range to Form Kit with typed schema validation, native field feedback, and reset.
+icon: SlidersHorizontal
+---
+
+Use the existing [Field Kit range](/docs/kits/field-kit/basic-fields/range) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+
+## Installation
+
+<RegistryCards names={["form-kit", "field-range"]} />
+
+Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+
+## Range preview
+
+Bind the numeric range directly and use a schema for domain-specific bounds stricter than the UI bounds.
+
+Submit the default 0 to show the rule; use the slider or arrow keys to set 30–100, then submit. Reset returns 0. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="range" />
+
+### Value contract
+
+Editable and submitted number. RangeField is never nullable and has no required prop; schema validation enforces the accepted bounds and step.
+
+```tsx
+const schema = z.object({
+  value: z.number().int().min(30, "Choose at least 30.").max(100).multipleOf(10),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Controller behavior
+
+Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+
+Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
+
+Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

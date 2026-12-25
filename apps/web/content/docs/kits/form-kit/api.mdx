@@ -32,6 +32,7 @@ FormKit accepts FormKitProps with typed input and output generics inferred from 
 | resetOnSuccess | boolean | false; reset to original defaults after a successful operation. |
 | mapServerError | (error: unknown) => FormKitServerErrors | Optional; map to safe form or field messages. |
 | fallbackError | string | Something went wrong. Please try again. |
+| localization | FormKitLocalizationOptions | Optional locale, direction, translator, and copy translation. Plain strings work without a localization library. |
 | validationMode | onBlur, onChange, onSubmit, onTouched, all | onSubmit. |
 
 The native form accepts normal HTML form props such as id, className, aria-label and data attributes, except action, children, onSubmit and onReset which are owned by the root. noValidate and aria-busy are managed by Form Kit. The form is a client-side JavaScript form; it is not a native action-based progressive-enhancement abstraction.
@@ -42,6 +43,10 @@ The native form accepts normal HTML form props such as id, className, aria-label
 import type {
   FormKitProps,
   FormKitServerErrors,
+  FormKitLocalizationOptions,
+  FormKitTranslator,
+  FormKitMessageKey,
+  FormKitMessageValues,
   FieldPath,
   FieldValues,
   UseFormReturn,
@@ -49,6 +54,8 @@ import type {
 ```
 
 The input type describes editable state; the output type describes the parsed payload. Prefer inference from the schema. When using a typed form context manually, provide the matching input/output types.
+
+The root also exports `FormKitProvider`, `useFormKitLocalization`, and `formKitMessages`. See [Localization](/docs/kits/form-kit/localization) for the optional translation and direction contracts.
 
 ## Compound components
 

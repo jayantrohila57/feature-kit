@@ -1,4 +1,10 @@
-import { getRegisteredItem, getRegisteredItems, type RegistryCatalogItem } from "@modules/registry";
+import {
+  getRegisteredItem,
+  getRegisteredItems,
+  getRegistryItemRole,
+  getRegistryItemRoleLabel,
+  type RegistryCatalogItem,
+} from "@modules/registry";
 import { cn } from "@packages/ui/lib/utils";
 import {
   AlignLeft,
@@ -289,12 +295,7 @@ export function RegistryCard({
   connected?: boolean;
 }) {
   const canonical = item.name.replace(/-workspace$/, "");
-  const isFullKit = canonical === item.meta?.featureKit?.kit;
-  const kind = isFullKit
-    ? "Full kit"
-    : canonical.endsWith("-core")
-      ? "Shared core"
-      : "Subcomponent";
+  const kind = getRegistryItemRoleLabel(item);
   const Icon = registryIcons[canonical as keyof typeof registryIcons] ?? Box;
   const isBoth =
     item.meta?.featureKit?.layout === "both" ||
@@ -373,7 +374,7 @@ export function RegistryCards({
 }
 
 export function getCatalogCards() {
-  const items = getRegisteredItems();
+  const items = getRegisteredItems().filter((item) => getRegistryItemRole(item) !== "block");
   return items.filter(
     (item) =>
       item.meta?.featureKit?.layout !== "monorepo" ||

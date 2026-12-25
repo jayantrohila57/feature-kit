@@ -1,0 +1,55 @@
+---
+title: Account settings
+description: A profile editor with notification preference, validation and reset.
+icon: Blocks
+---
+
+A small profile editor with editable defaults, email validation, a notification preference, and separate save and reset actions.
+
+## Preview
+
+The local preview only reports submission success after validation. It never calls a service.
+
+<BlockPreview kind="account-settings" />
+
+## Install
+
+Choose your workspace layout. Register the namespace first using the [Installation guide](/docs/installation).
+
+<RegistryCards names={["block-account-settings"]} />
+
+For a single application, the registry entry includes the required fields and Form Kit. The installed block is exported from `src/features/blocks/block-account-settings.tsx`.
+
+For a monorepo, first install and configure the Field Kit and Form Kit workspaces, declare them as workspace dependencies in the blocks workspace, then install the workspace block into that workspace. That variant includes only the new block and its import adapters; it does not duplicate shared kits. The block source lives at `src/block-account-settings.tsx`. Adjust adapter package names to your repository's conventions. For pnpm workspaces named `@features/field-kit` and `@features/form-kit`, run `pnpm --filter <your-blocks-package> add @features/field-kit@workspace:* @features/form-kit@workspace:*` before building.
+
+## Integrate
+
+```tsx
+<AccountSettingsBlock
+  onSubmit={async (values) => {
+    // Replace with a trusted application handler.
+    await save(values);
+  }}
+/>
+```
+
+The `onSubmit` callback receives validated output. It can return a promise. Add `mapServerError` to turn backend validation failures into field or form errors; do not expose raw internal server errors to users.
+
+Always verify identity, permissions and editable attributes on the server before saving.
+
+## API and behavior
+
+| Prop | Type / meaning |
+| --- | --- |
+| onSubmit | Receives validated output (displayName: string, email: string, updates: boolean); optionally returns a Promise. |
+| isPending | Optional boolean controlled by the application, defaults to false. |
+| mapServerError | Optional mapping from unknown errors to safe field or form messages. |
+| Additional props | Optional partial initial values. |
+
+AccountSettingsBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation.
+
+## Edge cases
+
+Try an invalid email then correct it. Reset restores the initial record; it never undoes an already saved change. To edit a different record, provide a new intentional key or manage the baseline at the application boundary.
+
+Next: [Form Kit error handling](/docs/kits/form-kit/patterns) and [all examples](/docs/examples).

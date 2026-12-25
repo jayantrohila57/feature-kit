@@ -4,6 +4,7 @@ import { type Ref, useRef, useState } from "react";
 import { FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -17,12 +18,7 @@ export type QuarterFieldProps = FieldBaseProps &
     ref?: Ref<HTMLInputElement> | undefined;
   };
 
-const quarters = [
-  { value: 1, label: "Q1 · Jan–Mar" },
-  { value: 2, label: "Q2 · Apr–Jun" },
-  { value: 3, label: "Q3 · Jul–Sep" },
-  { value: 4, label: "Q4 · Oct–Dec" },
-] as const;
+const quarters = [1, 2, 3, 4] as const;
 
 export function QuarterField({
   value,
@@ -33,6 +29,21 @@ export function QuarterField({
   ref,
   ...field
 }: QuarterFieldProps) {
+  const localized = useFieldKitLocalization({ locale: field.locale, dir: field.dir });
+  const monthFormat = new Intl.DateTimeFormat(localized.locale ?? "en-US", {
+    month: "short",
+    calendar: "gregory",
+    timeZone: "UTC",
+  });
+  const numberFormat = new Intl.NumberFormat(localized.locale ?? "en-US", { useGrouping: false });
+  function quarterLabel(quarter: Quarter) {
+    const month = (index: number) => monthFormat.format(new Date(Date.UTC(2024, index, 1)));
+    return localized.message("field.quarter.option", {
+      quarter: numberFormat.format(quarter),
+      start: month((quarter - 1) * 3),
+      end: month((quarter - 1) * 3 + 2),
+    });
+  }
   const [internal, setInternal] = useState<QuarterValue>(
     () => defaultValue ?? { year: null, quarter: null },
   );
@@ -71,13 +82,14 @@ export function QuarterField({
         >
           <div className="space-y-1.5">
             <FieldLabel id={`${id}-year-label`} htmlFor={`${id}-year`}>
-              Year
+              {localized.message("field.quarter.year")}
             </FieldLabel>
             <Input
               id={`${id}-year`}
               ref={ref}
               name={field.name === undefined ? undefined : `${field.name}.year`}
               type="number"
+              lang={localized.locale}
               min={minYear}
               max={maxYear}
               step={1}
@@ -96,7 +108,7 @@ export function QuarterField({
           </div>
           <div className="space-y-1.5">
             <div id={`${id}-quarter-label`} className="text-xs font-medium">
-              Quarter
+              {localized.message("field.quarter.label")}
             </div>
             <RadioGroup
               name={field.name === undefined ? undefined : `${field.name}.quarter`}
@@ -114,12 +126,12 @@ export function QuarterField({
               required={field.required}
               className="grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2"
             >
-              {quarters.map(({ value: quarter, label }) => {
+              {quarters.map((quarter) => {
                 const optionId = `${id}-quarter-${quarter}`;
                 return (
                   <div key={quarter} className="flex items-center gap-2">
                     <RadioGroupItem id={optionId} value={String(quarter)} />
-                    <FieldLabel htmlFor={optionId}>{label}</FieldLabel>
+                    <FieldLabel htmlFor={optionId}>{quarterLabel(quarter)}</FieldLabel>
                   </div>
                 );
               })}

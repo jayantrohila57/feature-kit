@@ -1,11 +1,35 @@
 ## Summary
 
-<!-- What does this PR change and why? -->
+<!-- What changed, why, and how does it affect consumers? -->
 
-Fixes #
+Related issue:
 
-## Checklist
+## Scope
 
-- [ ] Lint, type-check and tests pass locally
-- [ ] No secrets or real `.env` files committed
-- [ ] Docs/README updated if needed
+- [ ] Packages
+- [ ] Features / registry
+- [ ] Modules
+- [ ] App / documentation
+
+List affected kit names, registry items or documentation routes.
+
+## Validation
+
+Describe actual checks and results; note anything not run.
+
+- [ ] Biome, type checks and existing tests
+- [ ] Registry validation and generated artifact checks (if affected)
+- [ ] Production build (if affected)
+- [ ] Native CLI consumer install and build in applicable layouts (if affected)
+- [ ] Browser, keyboard, narrow viewport and theme checks (if affected)
+
+Consumer layout(s), package manager(s), Base UI configuration and exact install command, where relevant:
+
+## Source and docs
+
+- [ ] Source is canonical; dependencies, aliases, file targets and variants are accurate.
+- [ ] Examples and public API documentation match the real implementation.
+- [ ] User-visible changes are recorded under Unreleased where appropriate.
+- [ ] No secrets, personal data or product-specific business rules are included.
+
+<!-- Add before/after screenshots, reproduction or verification evidence when useful. Mark inapplicable checks in your validation notes. Target dev for development changes. -->

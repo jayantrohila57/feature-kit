@@ -1,16 +1,40 @@
 ---
-title: Introduction
+title: Form Kit
 description: Independently installable form orchestration for React and Next.js.
 icon: BookOpen
 ---
 
 Form Kit coordinates validation and submission with React Hook Form and Zod. It works with ordinary shadcn inputs, custom controls and optional Field Kit controls.
 
+## Find the right documentation
+
+<DocsLinkCards>
+  <DocsLinkCard icon="kit" title="Form fields" description="See 18 shared field controls in typed forms with errors, reset and parsed payloads." href="/docs/kits/form-kit/fields" />
+  <DocsLinkCard icon="kit" title="Core concepts" description="Understand editable values, parsed outputs and the form lifecycle." href="/docs/kits/form-kit/concepts" />
+  <DocsLinkCard icon="kit" title="API reference" description="Find FormKit props, compound components and exported hooks." href="/docs/kits/form-kit/api" />
+  <DocsLinkCard icon="kit" title="Typed configuration" description="Build a form from descriptors or combine configuration with direct JSX." href="/docs/kits/form-kit/configuration" />
+  <DocsLinkCard icon="kit" title="Form layout" description="Compose sections, headers, body and actions with native form semantics." href="/docs/kits/form-kit/layout" />
+  <DocsLinkCard icon="kit" title="Localization" description="Translate shared actions and messages, including RTL support." href="/docs/kits/form-kit/localization" />
+  <DocsLinkCard icon="kit" title="Production patterns" description="Handle submission, errors and recovery using application-owned mutations." href="/docs/kits/form-kit/patterns" />
+  <DocsLinkCard icon="kit" title="Blocks" description="Install complete generic forms composed from the same kits and field plugins." href="/docs/blocks" />
+</DocsLinkCards>
+
+## Form workflow examples
+
+- [Conditional fields](/docs/kits/form-kit/conditional-fields): show, clear or unregister dependent values.
+- [Repeatable rows](/docs/kits/form-kit/repeatable-rows): add and remove rows with stable IDs and list validation.
+- [Edit a record](/docs/kits/form-kit/edit-record): preserve dirty values, reset and handle revision conflicts.
+- [Dependent options](/docs/kits/form-kit/dependent-options): load options asynchronously and ignore stale results.
+- [Multi-step forms](/docs/kits/form-kit/multi-step): validate steps and preserve inputs during navigation.
+- [Asynchronous validation](/docs/kits/form-kit/async-validation): pending cross-field checks and path-specific feedback.
+
+[Browse all examples](/docs/examples) · [Installation guide](/docs/installation)
+
 ## Installation
 
 <RegistryCards names={["form-kit"]} />
 
-See [installation](/docs/installation) for registry setup and dependency choices. Form Kit does not automatically install Field Kit.
+See [installation](/docs/installation) for registry setup and dependency choices. Form Kit does not automatically install Field Kit. For optional controls, install the individual Field Kit plugin or the full Field Kit. Configuration and layout are separate optional entries, not bundled into Form Kit core.
 
 ## Try a form
 
@@ -38,19 +62,6 @@ Form Kit coordinates a native form, React Hook Form state and Zod parsing. It pr
 - Use a native shadcn Input with React Hook Form register when the input forwards native events and refs.
 - Use FormKit.Field for controlled controls, including Field Kit, date pickers or special adapters.
 - Use React Hook Form context/hooks inside child sections of the same form instead of nesting forms.
-
-<DocsLinkCards>
-  <DocsLinkCard icon="kit" title="Core concepts" description="Understand input/output schemas, ownership and the complete form lifecycle." href="/docs/kits/form-kit/concepts" />
-  <DocsLinkCard icon="kit" title="API reference" description="Exact public props, compound controls and re-exported hooks." href="/docs/kits/form-kit/api" />
-  <DocsLinkCard icon="kit" title="Production patterns" description="Server mutations, dynamic arrays, edit forms, pending states and recovery." href="/docs/kits/form-kit/patterns" />
-  <DocsLinkCard icon="kit" title="Conditional fields" description="Render, unregister and validate dependent fields intentionally." href="/docs/kits/form-kit/conditional-fields" />
-  <DocsLinkCard icon="kit" title="Repeatable rows" description="Add and remove rows with duplicate checks and list boundaries." href="/docs/kits/form-kit/repeatable-rows" />
-  <DocsLinkCard icon="kit" title="Edit an existing record" description="Keep unsaved edits safe and accept new persisted values intentionally." href="/docs/kits/form-kit/edit-record" />
-  <DocsLinkCard icon="kit" title="Dependent options" description="Load options, clear invalid selections and recover from failed requests." href="/docs/kits/form-kit/dependent-options" />
-  <DocsLinkCard icon="kit" title="Multi-step forms" description="Validate each step and preserve values through Back and Finish." href="/docs/kits/form-kit/multi-step" />
-  <DocsLinkCard icon="kit" title="Asynchronous validation" description="Await cross-field checks and display pending and path-specific feedback." href="/docs/kits/form-kit/async-validation" />
-  <DocsLinkCard icon="kit" title="Field Kit" description="Install optional reusable field controls independently." href="/docs/kits/field-kit" />
-</DocsLinkCards>
 
 ## Supported environment
 

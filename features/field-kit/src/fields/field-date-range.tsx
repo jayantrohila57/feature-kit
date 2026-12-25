@@ -3,6 +3,7 @@
 import { type Ref, useRef, useState } from "react";
 import { FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -21,13 +22,14 @@ export function DateRangeField({
   value,
   defaultValue,
   onValueChange,
-  startLabel = "Start date",
-  endLabel = "End date",
+  startLabel,
+  endLabel,
   min,
   max,
   ref,
   ...field
 }: DateRangeFieldProps) {
+  const localized = useFieldKitLocalization({ locale: field.locale, dir: field.dir });
   const [internal, setInternal] = useState<DateRangeValue>(
     () => defaultValue ?? { start: null, end: null },
   );
@@ -66,8 +68,8 @@ export function DateRangeField({
         >
           {(
             [
-              { key: "start", label: startLabel },
-              { key: "end", label: endLabel },
+              { key: "start", label: startLabel ?? localized.message("field.dateRange.start") },
+              { key: "end", label: endLabel ?? localized.message("field.dateRange.end") },
             ] as const
           ).map(({ key, label }) => {
             const inputId = `${id}-${key}`;
@@ -81,6 +83,7 @@ export function DateRangeField({
                   ref={key === "start" ? ref : undefined}
                   name={field.name === undefined ? undefined : `${field.name}.${key}`}
                   type="date"
+                  lang={localized.locale}
                   min={min}
                   max={max}
                   value={current[key] ?? ""}

@@ -1,23 +1,36 @@
-import { getRegisteredItems } from "@modules/registry";
+import {
+  getRegisteredItems,
+  getRegistryDependencyNames,
+  getRegistryItemRole,
+} from "@modules/registry";
 import { ArrowRight, BookOpen, Layers3, PackageOpen, Terminal } from "lucide-react";
 import Link from "next/link";
 import { ImportBuilder } from "./install.builder";
 
 const steps = [
   { href: "#builder-project-heading", label: "Project configuration", icon: Layers3 },
-  { href: "#builder-entries-heading", label: "Published features", icon: PackageOpen },
+  { href: "#builder-entries-heading", label: "Published kits and plugins", icon: PackageOpen },
   { href: "#builder-output-heading", label: "Installation output", icon: Terminal },
 ] as const;
 
 export default function ImportBuilderPage() {
-  const entries = getRegisteredItems().map(({ name, title, description, type, meta }) => ({
-    name,
-    ...(title ? { title } : {}),
-    ...(description ? { description } : {}),
-    type,
-    kit: meta?.featureKit?.kit ?? name,
-    layout: meta?.featureKit?.layout ?? "both",
-  }));
+  const registry = getRegisteredItems();
+  const entries = registry.map((item) => {
+    const { name, title, description, type, meta } = item;
+    return {
+      name,
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      type,
+      role: getRegistryItemRole(item),
+      includedDependencies: getRegistryDependencyNames(item, registry),
+      kit: meta?.featureKit?.kit ?? name,
+      layout: meta?.featureKit?.layout ?? "both",
+      ...(meta?.workspacePrerequisites?.length
+        ? { workspacePrerequisites: meta.workspacePrerequisites }
+        : {}),
+    };
+  });
   return (
     <main id="main-content" className="min-w-0 flex-1">
       <div
@@ -80,7 +93,7 @@ export default function ImportBuilderPage() {
             </div>
             <p className="border-t border-border px-3 py-3 text-base leading-relaxed text-muted-foreground">
               Configure a source-code installation for your existing application. Choose the layout,
-              select capabilities, and generate commands for your workflow.{" "}
+              select kits, plugins or blocks, and generate commands for your workflow.{" "}
               <strong className="font-medium text-foreground">No files are changed here.</strong>
             </p>
           </header>

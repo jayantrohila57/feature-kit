@@ -1,0 +1,42 @@
+---
+title: Textarea
+description: Edit multi-line text with native textarea behavior and explicit length limits.
+icon: TextCursorInput
+---
+
+**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
+
+Textarea is a plain text control, not a rich text editor. The caller owns state, validation and persistence. The preview shows an explicit character limit and count; validate the accepted length separately at the application boundary.
+
+## Preview
+
+<ComponentPreview kind="textarea" />
+
+## Installation
+
+Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+
+```bash
+pnpm dlx shadcn@latest add textarea --dry-run
+pnpm dlx shadcn@latest add textarea
+```
+
+**Native registry item:** `textarea`. **Example items:** textarea. The local preview implementation uses shared cn utility only; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+
+## API and integration
+
+| Prop or contract | Type or value | Notes |
+| --- | --- | --- |
+| rows | number | Sets the native initial row count. |
+| maxLength | number | Constrains the native editable text length. |
+| value / defaultValue | string | Choose controlled state or an initial value. |
+| onChange | native textarea change event | Use currentTarget.value to preserve text and newlines. |
+
+The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+
+## Source and related capabilities
+
+- [Official shadcn Base UI documentation](https://ui.shadcn.com/docs/components/base/textarea): full upstream API, installation and examples.
+- [Local preview primitive source](https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/textarea.tsx): the site's themed wrapper at the reviewed revision.
+- [Textarea field](/docs/kits/field-kit/basic-fields/textarea): related reusable behavior in Feature Kit.
+- [Components index](/docs/components): ownership and installation boundaries.

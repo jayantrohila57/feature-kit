@@ -6,6 +6,15 @@ icon: BookOpen
 
 Feature Kit brings the source-code ownership model of shadcn to application features. Rather than rebuild the same form behaviors, table controls or other workflows in every project, install the generic implementation and connect it to your own domain.
 
+## Choose a kit
+
+<DocsLinkCards>
+  <DocsLinkCard icon="kit" title="Field Kit" description="Reusable controls for a single input, standalone filters or larger forms. Browse individually installable field plugins." href="/docs/kits/field-kit" />
+  <DocsLinkCard icon="kit" title="Form Kit" description="Compose fields into validated forms with submission, reset and recovery. Browse real interactive form workflows." href="/docs/kits/form-kit" />
+  <DocsLinkCard icon="installation" title="Installation" description="Prepare a single application or a monorepo and install source-owned capabilities." href="/docs/installation" />
+  <DocsLinkCard icon="kit" title="Examples" description="Find the right interactive field, form workflow or ready-to-use block." href="/docs/examples" />
+</DocsLinkCards>
+
 <DocsCallout variant="note" title="Source ownership">
 
 Every capability declares its dependencies explicitly. Installing a feature copies the reusable source into your project; it does not introduce a separate UI framework.
@@ -15,18 +24,19 @@ Every capability declares its dependencies explicitly. Installing a feature copi
 ## How it fits into a project
 
 - **UI primitives:** your project's own shadcn components, theme and styling.
-- **Features:** reusable application capabilities with explicit dependencies.
+- **Features:** reusable application capabilities with explicit dependencies. Kits share core source, and optional plugins provide installable capabilities across kits.
 - **Modules:** your product-specific rules, data access and workflows.
 - **Apps:** the routes and composition that connect everything.
 
 The installed source belongs to your project. You can read it, adapt it and review changes before updating.
 
-## Start here
+## Explore the ecosystem
 
 <DocsLinkCards>
-  <DocsLinkCard href="/docs/installation" title="Installation" description="Prepare a single application or monorepo and install your first capability." icon="installation" />
-  <DocsLinkCard href="/docs/ai-agents" title="AI agents" description="Give your coding assistant the documentation, registry and safe installation workflow." icon="import" />
-  <DocsLinkCard href="/import" title="Import Builder" description="Choose registry entries and generate a layout-aware installation plan." icon="import" />
-  <DocsLinkCard href="/docs/contributing" title="Contributing" description="Understand the architecture and author independently installable features." icon="contributing" />
-  <DocsLinkCard href="/docs/changelog" title="Changelog" description="Follow verified development milestones and improvements." icon="changelog" />
+  <DocsLinkCard icon="kit" title="Components" description="Explore the upstream UI primitives used by the kits." href="/docs/components" />
+  <DocsLinkCard icon="kit" title="Blocks" description="Install complete, generic compositions using existing kits and plugins." href="/docs/blocks" />
+  <DocsLinkCard icon="import" title="AI agents" description="Give your coding assistant the documentation, registry and safe installation workflow." href="/docs/ai-agents" />
+  <DocsLinkCard icon="import" title="Import Builder" description="Choose registry entries and generate a layout-aware installation plan." href="/import" />
+  <DocsLinkCard icon="contributing" title="Contributing" description="Understand the architecture and author independently installable features." href="/docs/contributing" />
+  <DocsLinkCard icon="changelog" title="Changelog" description="Follow verified development milestones and improvements." href="/docs/changelog" />
 </DocsLinkCards>

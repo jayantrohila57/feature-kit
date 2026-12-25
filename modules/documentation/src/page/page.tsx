@@ -1,4 +1,5 @@
 import { cn } from "@packages/ui/lib/utils";
+import { ArrowDown } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDocumentationSections, source } from "../content/index";
@@ -14,6 +15,11 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
   const page = source.getPage(slug);
   if (!page) notFound();
   const { body: MDX, toc } = await page.data.load();
+  const firstPreview = toc.find(
+    (item) =>
+      typeof item.title === "string" &&
+      /^(preview|examples?|try|live examples?|interactive examples?)\b/i.test(item.title),
+  );
   const { previous, next } = getDocsFooterItems(slug);
   const section = getDocumentationSections(page.url).find((group) =>
     group.links.some((link) => link.url === page.url),
@@ -47,9 +53,19 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
             <h1 className="site-container content-space border-b border-border text-3xl font-semibold tracking-tight sm:text-4xl">
               {page.data.title}
             </h1>
-            <p className="site-container py-4 text-base text-muted-foreground">
-              {page.data.description}
-            </p>
+            <div className="site-container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4">
+              <p className="min-w-0 flex-1 basis-full text-base text-muted-foreground sm:basis-0">
+                {page.data.description}
+              </p>
+              {firstPreview && (
+                <a
+                  href={firstPreview.url}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-secondary/40 px-2.5 py-1.5 text-xs font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring xl:hidden"
+                >
+                  <ArrowDown aria-hidden className="size-3.5" /> Jump to live preview
+                </a>
+              )}
+            </div>
           </header>
           <DocsToc toc={toc} mobile />
           <div className="mdx-content">

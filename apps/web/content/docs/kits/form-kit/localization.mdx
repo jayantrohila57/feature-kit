@@ -1,0 +1,61 @@
+---
+title: Localization
+description: Localize default form actions and error recovery without coupling form logic to a particular i18n library.
+icon: Languages
+---
+
+Form Kit is independent of Field Kit and any i18n library. The default form controls and recovery messages are English. Opt into localization using FormKitProvider around forms or the localization prop for an individual FormKit.
+
+## Try English and Arabic
+
+<FormLocalizationPreview />
+
+The preview uses a plain shadcn Input, switches locale/direction without discarding values, and deliberately simulates a local failed submission. Default pending, reset, submit and fallback error text update through the configured adapter.
+
+## Configuration
+
+```tsx
+const messages: Record<string, string> = {
+  "form.submit": "إرسال",
+  "form.submitting": "جارٍ الإرسال…",
+  "form.reset": "إعادة تعيين",
+  "form.error": "حدث خطأ. حاول مرة أخرى.",
+};
+
+<FormKit
+  schema={schema}
+  defaultValues={defaults}
+  onSubmit={save}
+  localization={{
+    locale: "ar-EG",
+    dir: "rtl",
+    translate: (key) => messages[key],
+  }}
+>
+  <FormKit.Actions>
+    <FormKit.Reset />
+    <FormKit.Submit />
+  </FormKit.Actions>
+</FormKit>
+```
+
+| Key | English default |
+| --- | --- |
+| form.submit | Submit |
+| form.submitting | Submitting… |
+| form.reset | Reset |
+| form.error | Something went wrong. Please try again. |
+
+The formKitMessages export contains built-in keys. useFormKitLocalization exposes t(key, fallback, values) if the caller wants to resolve other application content through the same adapter. Return undefined to preserve the default text.
+
+Explicit children, pendingChildren, fallbackError, and mapped server errors take precedence and are treated as caller-owned content, rather than translation keys. Schema-generated messages and domain validation still belong to the caller, which can create schemas with localized messages.
+
+A form applies explicit HTML dir and lang to its root. Ordinary controls inherit the DOM presentation; Base UI direction gets the same explicit setting. If you compose Field Kit inputs, configure their separate provider with the same locale, direction, and translator as needed. Form Kit does not require Field Kit or mutate a Field Kit provider.
+
+Locale and direction are presentation decisions. They must not change the typed payload, reset values, or silently discard in-progress input.
+
+## Global documentation preview settings
+
+The documentation toolbar saves its translation, example language and independent direction preferences in this browser. They apply to live previews as you navigate between controls, workflows and blocks. English remains the fallback for demo strings without a supplied translation. The installed kits do not persist these settings.
+
+An optional `translateCopy` callback can translate caller-provided string copy when the application explicitly chooses that mode. If omitted, literal labels, descriptions and errors remain unchanged. The provider never translates stored values, identifiers or credentials.

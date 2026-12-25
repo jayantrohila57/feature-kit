@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, useId } from "react";
+import { DirectionProvider } from "@base-ui/react/direction-provider";
+import { type ReactNode, useId, useRef } from "react";
 import {
   Field,
   FieldContent,
@@ -10,11 +11,14 @@ import {
   FieldTitle,
 } from "@/components/ui/field";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useFieldDirection, useFieldKitLocalization } from "./field.localization";
 import type { FieldBaseProps } from "./field.types";
 
 type ControlProps = {
   id: string;
   disabled: boolean;
+  dir: "ltr" | "rtl";
+  lang: string | undefined;
   "aria-invalid": boolean | undefined;
   "aria-describedby": string | undefined;
   "aria-labelledby": string;
@@ -29,6 +33,8 @@ type FieldShellProps = FieldBaseProps & {
 
 export function FieldShell({
   id: propId,
+  dir,
+  locale,
   label,
   description,
   error,
@@ -43,6 +49,9 @@ export function FieldShell({
   children,
 }: FieldShellProps) {
   const generatedId = useId();
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const localized = useFieldKitLocalization({ dir, locale });
+  const direction = useFieldDirection(fieldRef, localized.dir, hidden);
   const id = propId ?? generatedId;
   if (hidden) return null;
   const inactive = Boolean(disabled || loading);
@@ -55,7 +64,7 @@ export function FieldShell({
     undefined;
   const labelContent = (
     <>
-      {label}
+      {localized.text(label)}
       {required ? (
         <span aria-hidden="true" className="text-destructive">
           *
@@ -69,13 +78,22 @@ export function FieldShell({
         {children({
           id,
           disabled: inactive,
+          dir: direction,
+          lang: localized.locale,
           "aria-invalid": invalid || undefined,
           "aria-describedby": describedBy,
           "aria-labelledby": labelId,
           "aria-required": required || undefined,
         })}
       </div>
-      {loading ? <Skeleton aria-hidden="true" className="absolute inset-0 rounded-md" /> : null}
+      {loading ? (
+        <>
+          <Skeleton aria-hidden="true" className="absolute inset-0 rounded-md" />
+          <span className="sr-only" role="status">
+            {localized.message("field.loading")}
+          </span>
+        </>
+      ) : null}
     </div>
   );
   const copy = (
@@ -90,26 +108,33 @@ export function FieldShell({
         </FieldLabel>
       )}
       {horizontal ? null : control}
-      {description ? <FieldDescription id={descriptionId}>{description}</FieldDescription> : null}
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      {description ? (
+        <FieldDescription id={descriptionId}>{localized.text(description)}</FieldDescription>
+      ) : null}
+      {error ? <FieldError id={errorId}>{localized.text(error)}</FieldError> : null}
     </>
   );
   return (
-    <Field
-      orientation={horizontal ? "horizontal" : "vertical"}
-      data-disabled={inactive || undefined}
-      data-invalid={invalid || undefined}
-      aria-busy={loading || undefined}
-      className={className}
-    >
-      {horizontal ? (
-        <>
-          {control}
-          <FieldContent>{copy}</FieldContent>
-        </>
-      ) : (
-        copy
-      )}
-    </Field>
+    <DirectionProvider direction={direction}>
+      <Field
+        ref={fieldRef}
+        dir={localized.dir ?? (direction === "rtl" ? "rtl" : undefined)}
+        lang={localized.locale}
+        orientation={horizontal ? "horizontal" : "vertical"}
+        data-disabled={inactive || undefined}
+        data-invalid={invalid || undefined}
+        aria-busy={loading || undefined}
+        className={className}
+      >
+        {horizontal ? (
+          <>
+            {control}
+            <FieldContent>{copy}</FieldContent>
+          </>
+        ) : (
+          copy
+        )}
+      </Field>
+    </DirectionProvider>
   );
 }

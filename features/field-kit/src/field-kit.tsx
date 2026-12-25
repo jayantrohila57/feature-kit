@@ -2,14 +2,35 @@
 
 import { type ComponentProps, useRef, useState } from "react";
 import { FieldGroup } from "@/components/ui/field";
+import {
+  type FieldKitLocalizationOptions,
+  FieldKitProvider,
+  useFieldKitLocalization,
+} from "./field.localization";
 
 type FieldKitStateProps<T extends Record<string, unknown>> =
   | { values: T; defaultValues?: never; onValuesChange: (values: T) => void }
   | { values?: never; defaultValues: T; onValuesChange?: (values: T) => void };
 
 /** A group of independent fields, not a native form. */
-export function FieldKit(props: ComponentProps<typeof FieldGroup>) {
-  return <FieldGroup {...props} />;
+export function FieldKit({
+  localization,
+  dir,
+  lang,
+  ...props
+}: ComponentProps<typeof FieldGroup> & {
+  localization?: FieldKitLocalizationOptions | undefined;
+}) {
+  const options = useFieldKitLocalization({
+    ...localization,
+    dir: dir === "ltr" || dir === "rtl" ? dir : localization?.dir,
+    locale: lang ?? localization?.locale,
+  });
+  return (
+    <FieldKitProvider locale={options.locale} dir={options.dir} translate={options.translate}>
+      <FieldGroup {...props} dir={dir ?? options.dir} lang={lang ?? options.locale} />
+    </FieldKitProvider>
+  );
 }
 
 /** Optional shallow field-group state for filters and small editors. */

@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
     "@modules/registry",
     "@features/field-kit",
     "@features/form-kit",
+    "@features/blocks",
   ],
 };
 

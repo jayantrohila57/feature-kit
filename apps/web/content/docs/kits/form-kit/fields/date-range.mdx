@@ -1,0 +1,51 @@
+---
+title: Date range
+description: Bind date range to Form Kit with typed schema validation, native field feedback, and reset.
+icon: CalendarRange
+---
+
+Use the existing [Field Kit date range](/docs/kits/field-kit/basic-fields/date-range) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+
+## Installation
+
+<RegistryCards names={["form-kit", "field-date-range"]} />
+
+Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+
+## Date range preview
+
+Treat both dates as one composite editable value and validate their relationship together.
+
+Submit the empty range, choose a reversed interval, then choose an ascending interval. Reset clears both dates. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="date-range" />
+
+### Value contract
+
+Editable and submitted `{ start: string | null, end: string | null }`. Attach a composite-level error so the single controller can display it and focus the group's first input.
+
+```tsx
+const schema = z.object({
+  value: z.object({ start: z.string().nullable(), end: z.string().nullable() }).superRefine(({ start, end }, context) => {
+  if (!start || !end) {
+    context.addIssue({ code: "custom", message: "Choose both dates." });
+  } else if (!z.iso.date().safeParse(start).success || !z.iso.date().safeParse(end).success) {
+    context.addIssue({ code: "custom", message: "Enter valid calendar dates." });
+  } else if (start > end) {
+    context.addIssue({ code: "custom", message: "End must not be before start." });
+  }
+}),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Controller behavior
+
+Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+
+Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
+
+Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

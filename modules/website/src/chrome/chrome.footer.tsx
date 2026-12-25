@@ -37,6 +37,9 @@ const footerGroups = [
       { title: "Field Kit", href: "/docs/kits/field-kit", icon: Layers },
       { title: "Form Kit", href: "/docs/kits/form-kit", icon: ListChecks },
       { title: "Feature catalog", href: siteRoutes.kits.href, icon: Package },
+      { title: "Components", href: siteRoutes.components.href, icon: ListChecks },
+      { title: "Blocks", href: siteRoutes.blocks.href, icon: Layers },
+      { title: "Examples", href: "/docs/examples", icon: Braces },
     ],
   },
   {

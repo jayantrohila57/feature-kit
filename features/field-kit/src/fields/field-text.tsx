@@ -2,6 +2,7 @@
 
 import type { ComponentProps, Ref } from "react";
 import { Input } from "@/components/ui/input";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -27,6 +28,7 @@ export function TextField({
   ref,
   ...field
 }: TextFieldProps) {
+  const localized = useFieldKitLocalization();
   return (
     <FieldShell {...field}>
       {(control) => (
@@ -41,7 +43,7 @@ export function TextField({
           onBlur={field.onBlur}
           required={field.required}
           readOnly={field.readOnly}
-          placeholder={placeholder}
+          placeholder={localized.text(placeholder)}
           autoComplete={autoComplete}
           maxLength={maxLength}
           inputMode={inputMode}

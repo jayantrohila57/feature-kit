@@ -1,0 +1,65 @@
+---
+title: Segmented and toggle groups
+description: Bind segmented and toggle groups to Form Kit with typed schema validation, native field feedback, and reset.
+icon: PanelTop
+---
+
+Use the existing [Field Kit segmented and toggle groups](/docs/kits/field-kit/basic-fields/toggle-group) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+
+## Installation
+
+<RegistryCards names={["form-kit", "field-toggle-group"]} />
+
+Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+
+## Segmented choice preview
+
+Bind one selected toggle ID, while allowing its empty state until validated.
+
+Submit the unselected state, pick a density and submit. Reset returns null. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="segmented" />
+
+### Value contract
+
+Editable string ID or null; schema rejects incomplete selection. Segmented item buttons do not submit the form.
+
+```tsx
+const schema = z.object({
+  value: z.enum(["compact", "comfortable"]).nullable().refine((value) => value !== null, "Choose a density."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Toggle group preview
+
+Bind independent toggles as an array of selected IDs; the form validates the complete group.
+
+Submit without choices, choose one or more decorations and submit. Reset restores []. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="toggle-group" />
+
+### Value contract
+
+Editable and submitted array of string IDs. Use the group controller ref for focus recovery. Wrap and keyboard behavior are provided by the existing Field Kit control.
+
+```tsx
+const schema = z.object({
+  value: z.array(z.enum(["bold", "italic", "underline"])).min(1, "Choose at least one decoration."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Controller behavior
+
+Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+
+Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
+
+Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

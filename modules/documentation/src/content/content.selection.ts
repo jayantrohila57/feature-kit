@@ -6,10 +6,34 @@ export function normalizeDocumentationPath(pathname: string) {
 
 export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: string) {
   pathname = normalizeDocumentationPath(pathname);
+  const matched = spaces.find((space) =>
+    space.sections.some((section) => section.links.some((link) => link.url === pathname)),
+  );
+  if (matched?.href === "/kits" && pathname.startsWith("/kits/")) {
+    const installation = matched.sections.find((section) =>
+      section.links.some((link) => link.url === pathname),
+    );
+    const docs = installation?.kit
+      ? spaces.find((space) => space.href === `/docs/kits/${installation.kit}`)
+      : undefined;
+    if (docs && installation) {
+      // Keep the catalog route context for breadcrumbs, but give installation pages
+      // the same documentation sidebar as the selected kit (and no unrelated kit).
+      return {
+        ...matched,
+        title: `${docs.title} installation`,
+        sections: [
+          ...matched.sections
+            .filter((section) => !section.kit)
+            .map((section) => ({ ...section, title: "Catalog" })),
+          ...docs.sections,
+          installation,
+        ],
+      };
+    }
+  }
   return (
-    spaces.find((space) =>
-      space.sections.some((section) => section.links.some((link) => link.url === pathname)),
-    ) ??
+    matched ??
     spaces.find((space) => space.href !== "/docs" && pathname.startsWith(`${space.href}/`)) ??
     spaces[0]
   );
@@ -34,7 +58,8 @@ export function getDocumentationBreadcrumbs(
   const space = getDocumentationSpace(spaces, pathname);
   const crumbs: Crumb[] = [{ title: "Documentation", href: "/docs" }];
   if (!space) return crumbs;
-  if (space.href !== "/docs") crumbs.push({ title: space.title, href: space.href });
+  if (space.href !== "/docs")
+    crumbs.push({ title: space.href === "/kits" ? "Kit catalog" : space.title, href: space.href });
   if (pathname === space.href)
     return crumbs.map((crumb, index) =>
       index === crumbs.length - 1 ? { title: crumb.title } : crumb,

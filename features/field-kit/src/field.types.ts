@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 export type FieldBaseProps = {
   id?: string | undefined;
+  locale?: string | undefined;
+  dir?: "ltr" | "rtl" | undefined;
   name?: string | undefined;
   label: ReactNode;
   description?: ReactNode;

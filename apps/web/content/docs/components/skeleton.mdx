@@ -1,0 +1,41 @@
+---
+title: Skeleton
+description: Preserve the layout of a field while its data is temporarily unavailable.
+icon: Box
+---
+
+**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
+
+A skeleton is presentation only. It does not load data or prevent interaction by itself. FieldShell keeps its control layout while showing a skeleton and disables editing while loading. Keep meaningful labels and status outside decorative shapes; do not replace loading with a fake result.
+
+## Preview
+
+<ComponentPreview kind="skeleton" />
+
+## Installation
+
+Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+
+```bash
+pnpm dlx shadcn@latest add skeleton button --dry-run
+pnpm dlx shadcn@latest add skeleton button
+```
+
+**Native registry item:** `skeleton`. **Example items:** skeleton, button. The local preview implementation uses shared cn utility only; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+
+## API and integration
+
+| Prop or contract | Type or value | Notes |
+| --- | --- | --- |
+| className | string | Set dimensions to match the content being loaded. |
+| aria-hidden | boolean | Hide decorative placeholder shapes from assistive technology. |
+| aria-busy | boolean | Set on the owning content region while work remains pending. |
+
+The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+
+## Source and related capabilities
+
+- [Official shadcn Base UI documentation](https://ui.shadcn.com/docs/components/base/skeleton): full upstream API, installation and examples.
+- [Local preview primitive source](https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/skeleton.tsx): the site's themed wrapper at the reviewed revision.
+- [Field Kit shared states](/docs/kits/field-kit/concepts): related reusable behavior in Feature Kit.
+- [Components index](/docs/components): ownership and installation boundaries.

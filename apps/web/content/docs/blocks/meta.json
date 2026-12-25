@@ -1,0 +1,7 @@
+{
+  "title": "Blocks",
+  "description": "Ready-to-use compositions of field and form capabilities.",
+  "icon": "Boxes",
+  "root": true,
+  "pages": ["index", "account-settings", "sign-in", "sign-up", "password-reset", "workspace-setup"]
+}

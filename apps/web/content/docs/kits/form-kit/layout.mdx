@@ -1,0 +1,63 @@
+---
+title: Form layout
+description: Compose accessible shell, headers, sections, body and actions without imposing the form lifecycle.
+icon: PanelTop
+---
+
+Use the optional Form Layout components to give a form a consistent semantic structure. They do not create another native form, add a card, or prescribe scroll behavior. Place them inside Form Kit, a conventional HTML form, or any other appropriate container.
+
+## Sectioned preferences
+
+The preview uses one Form Kit instance. The Content and Display sections share that form state. Try saving with an empty label, then enter it, choose a density, and submit or reset.
+
+<RegistryCards names={["form-kit", "form-kit-layout", "field-text", "field-radio", "field-checkbox"]} />
+
+<FormLayoutPreview />
+
+## Layout pieces
+
+| Component | Purpose |
+| --- | --- |
+| FormShell | A flexible vertical wrapper that keeps the form's visual sections together. |
+| FormHeader | Title, description, optional actions and an adjustable heading level. |
+| FormBody | Responsive-safe content flow for the form's sections. |
+| FormSection | Named section with an associated heading and description, optional actions, and editable children. |
+| FormFooter | Wraps action controls without creating another form or imposing scroll. |
+
+Use the heading prop to choose the level that fits the page's existing heading hierarchy. Use ordinary className overrides to adapt spacing and borders to your design. A FormSection provides a named section, not a fieldset; use native fieldset and legend when controls need a shared group label.
+
+## Compose with a native form
+
+```tsx
+<FormKit schema={schema} defaultValues={defaultValues} onSubmit={save}>
+  <FormShell>
+    <FormHeader title="Preferences" />
+    <FormBody>
+      <FormSection title="Appearance" description="Display preferences.">
+        {/* FormKit.Field or ordinary controls */}
+      </FormSection>
+    </FormBody>
+    <FormFooter>
+      <FormKit.Reset />
+      <FormKit.Submit>Save</FormKit.Submit>
+    </FormFooter>
+  </FormShell>
+</FormKit>
+```
+
+FormKit.Submit and FormKit.Reset use native button semantics inside the existing form and reflect its pending status. A layout footer is not an alternate form controller and does not create its own submit or reset logic.
+
+## Choose scroll behavior explicitly
+
+A page form often needs natural scrolling. If the surrounding container is intentionally scrollable and the actions should remain visible, style the footer yourself:
+
+```tsx
+<FormFooter className="sticky bottom-0 border-t bg-background pt-3">
+  <FormKit.Reset />
+  <FormKit.Submit>Save</FormKit.Submit>
+</FormFooter>
+```
+
+Keep the actions inside the form and its provider. If a custom portal places native controls outside the form, set their form attribute to the native form ID and preserve the appropriate context and pending state. The layout kit does not automatically make a panel sticky, create scroll containers, or move buttons out of the form.
+
+See [configuration](/docs/kits/form-kit/configuration) for mixing declarative and direct fields in the same layout.

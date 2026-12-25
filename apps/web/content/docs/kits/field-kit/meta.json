@@ -3,5 +3,15 @@
   "description": "Composable inputs and field-level behavior.",
   "icon": "TextCursorInput",
   "root": true,
-  "pages": ["index", "concepts", "integration", "basic-fields"]
+  "pages": [
+    "---Overview---",
+    "index",
+    "concepts",
+    "---Field plugins---",
+    "basic-fields",
+    "---Configuration and integration---",
+    "configuration",
+    "localization",
+    "integration"
+  ]
 }

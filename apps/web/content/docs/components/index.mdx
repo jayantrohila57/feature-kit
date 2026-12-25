@@ -1,0 +1,59 @@
+---
+title: Components
+description: The Base UI shadcn primitives used by Field Kit and Form Kit, with original examples and exact installation dependencies.
+icon: Component
+---
+
+Components are the visual and interaction building blocks beneath Feature Kit. They come from the existing shadcn design system; Feature Kit owns reusable behavior and composition, not a replacement UI framework.
+
+## Availability and ownership
+
+Every item listed below is available from the official shadcn Base UI registry. The website previews the repository's compact Mira-style versions, with its own theme and classes. Install from the native upstream registry in your project, rather than copying the site's styling or inventing an @feature-kit component address.
+
+| Component | Native CLI item | Used for |
+| --- | --- | --- |
+| [Field](/docs/components/field) | field | Associate a control with its label, description and validation feedback. |
+| [Input](/docs/components/input) | input | Edit a native value using the existing shadcn input and browser semantics. |
+| [Textarea](/docs/components/textarea) | textarea | Edit multi-line text with native textarea behavior and explicit length limits. |
+| [Checkbox](/docs/components/checkbox) | checkbox | Represent a binary choice with a labelled Base UI checkbox. |
+| [Switch](/docs/components/switch) | switch | Change an enabled or disabled setting using a labelled switch. |
+| [Radio Group](/docs/components/radio-group) | radio-group | Choose a single visible option from a mutually exclusive set. |
+| [Select](/docs/components/select) | select | Choose one option from a finite list with a trigger and pop-up options. |
+| [Combobox](/docs/components/combobox) | combobox | Search a finite option list using a Base UI input, popup and collection. |
+| [Toggle Group](/docs/components/toggle-group) | toggle-group | Choose one or more pressed options with reusable toggle item styling. |
+| [Button](/docs/components/button) | button | Trigger an explicit action while retaining button semantics and application state ownership. |
+| [Skeleton](/docs/components/skeleton) | skeleton | Preserve the layout of a field while its data is temporarily unavailable. |
+
+The native dependency graph also includes supporting components such as Label and Separator (for Field), Input Group (for Combobox), and Toggle (for Toggle Group). The native CLI resolves them. These supporting items are not separately republished by Feature Kit.
+
+## Custom reusable building blocks
+
+These are not stock shadcn components. Install them through their actual Feature Kit entries rather than inventing a native UI item. The stock UI remains separate from the behavior layer.
+
+| Building block | Availability | Purpose |
+| --- | --- | --- |
+| [FieldShell](/docs/kits/field-kit/concepts#shared-field-contract) | `@feature-kit/field-kit-core` | Consistent label, description, error, loading and direction. |
+| [FormShell, Header, Body, Section, Footer](/docs/kits/form-kit/layout) | `@feature-kit/form-kit-layout` | Accessible composition without a second form owner. |
+| [Typed FieldConfig](/docs/kits/field-kit/configuration) | `@feature-kit/field-kit-config` | Reuse all eighteen field controls from validated data. |
+| [ConfiguredForm and ConfiguredFields](/docs/kits/form-kit/configuration) | `@feature-kit/form-kit-config` | Add declarative rendering to the existing form lifecycle. |
+| [Field and Form providers](/docs/kits/field-kit/localization) | Core entries, optional at runtime | Optional language and direction configuration. |
+
+Individual fields and form actions remain in their respective kits. Other shadcn primitives are intentionally not cataloged until used by a kit.
+
+## Installation workflow
+
+Inspect the existing project configuration and UI location. Native UI components belong in the configured shadcn UI workspace, while features are installed separately into their own selected target.
+
+```bash
+pnpm dlx shadcn@latest info
+pnpm dlx shadcn@latest add input --dry-run
+pnpm dlx shadcn@latest add input
+```
+
+Use the project's package manager. Review any proposed changes, use the components already present, and install only missing primitives. Never replace a customized UI component merely to match these previews.
+
+## Component, block or kit?
+
+A component renders one interaction or structural building block. A block composes components into a reusable example or layout. A kit provides application behavior with explicit state, types and feature installation boundaries. For example, Input is a component; NumberField in Field Kit adapts it to a nullable numeric contract.
+
+Read the [installation guide](/docs/installation) or use the [AI agent workflow](/docs/ai-agents) to inspect and install the capability you need.

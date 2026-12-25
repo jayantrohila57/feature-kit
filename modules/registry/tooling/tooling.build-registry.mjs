@@ -33,7 +33,9 @@ function validateFeatureGraph(registry) {
       metadata &&
       (typeof metadata.kit !== "string" ||
         !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(metadata.kit) ||
-        !["single", "monorepo", "both"].includes(metadata.layout))
+        !["single", "monorepo", "both"].includes(metadata.layout) ||
+        (metadata.role !== undefined &&
+          !["kit", "core", "plugin", "block"].includes(metadata.role)))
     )
       throw new Error(`Invalid Feature Kit metadata: ${item.name}`);
     byName.set(item.name, item);
@@ -65,6 +67,18 @@ function validateFeatureGraph(registry) {
         const dependencyLayout = byName.get(internal)?.meta?.featureKit?.layout ?? "both";
         if (dependencyLayout !== "both" && dependencyLayout !== parentLayout) {
           throw new Error(`Incompatible installation layouts: ${name} -> ${internal}`);
+        }
+        const parentKit = item.meta?.featureKit?.kit;
+        const dependencyKit = byName.get(internal)?.meta?.featureKit?.kit;
+        if (
+          parentLayout === "monorepo" &&
+          parentKit &&
+          dependencyKit &&
+          parentKit !== dependencyKit
+        ) {
+          throw new Error(
+            `Cross-kit workspace dependency must use a separately installed package: ${name} -> ${internal}`,
+          );
         }
         visit(internal, [...chain, name]);
       }

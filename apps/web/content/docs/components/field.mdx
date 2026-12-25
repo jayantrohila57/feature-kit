@@ -1,0 +1,42 @@
+---
+title: Field
+description: Associate a control with its label, description and validation feedback.
+icon: Layers
+---
+
+**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
+
+Field is a visual and semantic composition primitive. It does not generate IDs, validate, own editable values or create a form provider. Field Kit adds those common field contracts and a loading shell. Make errors meaningful and associate them with the actual focusable control rather than using color alone.
+
+## Preview
+
+<ComponentPreview kind="field" />
+
+## Installation
+
+Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+
+```bash
+pnpm dlx shadcn@latest add field input --dry-run
+pnpm dlx shadcn@latest add field input
+```
+
+**Native registry item:** `field`. **Example items:** field, input. The local preview implementation uses label, separator, class-variance-authority; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+
+## API and integration
+
+| Prop or contract | Type or value | Notes |
+| --- | --- | --- |
+| Field orientation | vertical, horizontal or responsive | Controls composition layout; vertical is the default. |
+| FieldLabel htmlFor | string | Must match the actual control ID. |
+| FieldDescription / FieldError id | string | Reference the IDs from the control's aria-describedby. |
+| Field data-invalid | boolean-like state | Styles the group; use aria-invalid on the actual control as well. |
+
+The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+
+## Source and related capabilities
+
+- [Official shadcn Base UI documentation](https://ui.shadcn.com/docs/components/base/field): full upstream API, installation and examples.
+- [Local preview primitive source](https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/field.tsx): the site's themed wrapper at the reviewed revision.
+- [Field Kit core](/docs/kits/field-kit/concepts): related reusable behavior in Feature Kit.
+- [Components index](/docs/components): ownership and installation boundaries.

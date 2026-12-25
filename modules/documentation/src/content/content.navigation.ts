@@ -1,4 +1,9 @@
-import { getRegisteredItems } from "@modules/registry";
+import {
+  getRegisteredItems,
+  getRegistryDependencyNames,
+  getRegistryItemRole,
+  type RegistryCatalogItem,
+} from "@modules/registry";
 import type { ReactNode } from "react";
 import { getDocumentationSpace } from "./content.selection";
 import { source } from "./content.source";
@@ -15,6 +20,8 @@ export type DocumentationItem = {
 };
 export type DocumentationSection = {
   title: string;
+  /** Owner for registry catalog sections; used to surface the matching docs sidebar. */
+  kit?: string;
   icon?: ReactNode;
   items: DocumentationItem[];
   links: DocumentationLink[];
@@ -102,17 +109,17 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
     },
   ];
 
-  const registry = getRegisteredItems();
+  const registry = getRegisteredItems().filter((item) => getRegistryItemRole(item) !== "block");
   const canonical = registry.filter(
     (item) =>
       item.meta?.featureKit?.layout !== "monorepo" ||
       !registry.some((other) => other.name === item.name.replace(/-workspace$/, "")),
   );
-  const groups = new Map<string, DocumentationItem[]>();
+  const groups = new Map<string, RegistryCatalogItem[]>();
   for (const item of canonical) {
     const kit = item.meta?.featureKit?.kit ?? item.name;
     const items = groups.get(kit) ?? [];
-    items.push({ title: item.title ?? item.name, url: `/kits/${item.name}`, children: [] });
+    items.push(item);
     groups.set(kit, items);
   }
   const catalogOverview: DocumentationItem[] = [{ title: "All kits", url: "/kits", children: [] }];
@@ -123,15 +130,27 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
     sections: [
       { title: "Overview", items: catalogOverview, links: flatten(catalogOverview) },
       ...Array.from(groups, ([kit, items]) => {
-        const full = items.find((item) => item.url === `/kits/${kit}`);
-        const children = items.filter((item) => item !== full);
-        const tree = full
-          ? [
-              { ...full, title: "Full kit" },
-              ...(children.length ? [{ title: "Subcomponents", children }] : []),
-            ]
-          : items;
-        return { title: full?.title ?? kit, items: tree, links: flatten(tree) };
+        const full = items.find((item) => getRegistryItemRole(item) === "kit");
+        const included = new Set(full ? getRegistryDependencyNames(full) : []);
+        const link = (item: RegistryCatalogItem): DocumentationItem => ({
+          title: item.title ?? item.name,
+          url: `/kits/${item.name}`,
+          children: [],
+        });
+        const shared = items.filter((item) => getRegistryItemRole(item) === "core").map(link);
+        const bundled = items
+          .filter((item) => getRegistryItemRole(item) === "plugin" && included.has(item.name))
+          .map(link);
+        const optional = items
+          .filter((item) => getRegistryItemRole(item) === "plugin" && !included.has(item.name))
+          .map(link);
+        const tree: DocumentationItem[] = [
+          ...(full ? [{ ...link(full), title: "Full kit" }] : []),
+          ...(shared.length ? [{ title: "Shared core", children: shared }] : []),
+          ...(bundled.length ? [{ title: "Bundled plugins", children: bundled }] : []),
+          ...(optional.length ? [{ title: "Optional plugins", children: optional }] : []),
+        ];
+        return { title: full?.title ?? kit, kit, items: tree, links: flatten(tree) };
       }),
     ],
   });
