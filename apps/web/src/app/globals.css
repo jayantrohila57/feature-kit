@@ -41,14 +41,47 @@ html {
 /* Plotter drafting standard. One monochrome ink, one unit stroke, semantic opacities. */
 .plotter-frame {
   --plotter-ink: var(--foreground);
+  --plotter-scale: 1;
+  --plotter-radius-sm: calc(var(--radius) * 0.6 / var(--plotter-scale));
+  --plotter-radius-md: calc(var(--radius) * 0.8 / var(--plotter-scale));
+  --plotter-radius-lg: calc(var(--radius) / var(--plotter-scale));
+}
+.plotter-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 20%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse at center, black 10%, rgb(0 0 0 / 65%) 44%, transparent 78%);
 }
 .plotter-drawing {
+  position: relative;
+  z-index: 1;
   color: var(--plotter-ink);
   font-family: var(--font-sans), sans-serif;
   font-optical-sizing: auto;
   font-synthesis: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+/* Keep physical stroke weight consistent as the responsive SVG scales. */
+.plotter-drawing :is(path, rect, circle, ellipse, line, polyline, polygon) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 0.75px;
+}
+.plotter-drawing [data-plotter-radius="sm"] {
+  rx: var(--plotter-radius-sm);
+}
+.plotter-drawing [data-plotter-radius="md"] {
+  rx: var(--plotter-radius-md);
+}
+.plotter-drawing [data-plotter-radius="lg"] {
+  rx: var(--plotter-radius-lg);
 }
 .plotter-drawing [data-plotter-role="primary"] {
   opacity: 1;
