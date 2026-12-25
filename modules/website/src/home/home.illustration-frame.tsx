@@ -1,13 +1,14 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, RotateCcw } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
 export function IllustrationFrame({ children, caption }: { children: ReactNode; caption: string }) {
   const [paused, setPaused] = useState(false);
+  const [replay, setReplay] = useState(0);
   return (
     <figure className="hairline-frame mx-auto w-full min-w-0 max-w-3xl" data-paused={paused}>
-      <div className="relative isolate">
+      <div className="relative isolate" key={replay}>
         <div aria-hidden className="dot-grid-fade -z-10" />
         {children}
       </div>
@@ -25,6 +26,18 @@ export function IllustrationFrame({ children, caption }: { children: ReactNode; 
             <Pause aria-hidden className="size-3" />
           )}
           {paused ? "Resume" : "Pause"}
+        </button>
+        <button
+          type="button"
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:hidden"
+          aria-label="Replay illustration flow"
+          onClick={() => {
+            setPaused(false);
+            setReplay((previous) => previous + 1);
+          }}
+        >
+          <RotateCcw aria-hidden className="size-3" />
+          Replay
         </button>
       </figcaption>
     </figure>

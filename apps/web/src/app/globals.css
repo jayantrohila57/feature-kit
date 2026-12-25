@@ -53,10 +53,15 @@ html {
 
 /* Stable neutral structure and one moving primary signal. */
 .hairline-frame {
-  --art-outline: color-mix(in oklab, var(--foreground) 59%, var(--background));
-  --art-detail: color-mix(in oklab, var(--foreground) 39%, var(--background));
+  --art-outline: color-mix(in oklab, var(--foreground) 48%, var(--background));
+  --art-detail: color-mix(in oklab, var(--foreground) 34%, var(--background));
   --art-surface: color-mix(in oklab, var(--secondary) 65%, var(--background));
   --art-selected: color-mix(in oklab, var(--foreground) 12%, var(--secondary));
+}
+/* Keep both themes balanced with medium-contrast neutral strokes. */
+.dark .hairline-frame {
+  --art-outline: color-mix(in oklab, var(--foreground) 71%, var(--background));
+  --art-detail: color-mix(in oklab, var(--foreground) 51%, var(--background));
 }
 .hairline-art {
   color: var(--art-outline);
@@ -71,8 +76,24 @@ html {
   fill: var(--art-surface);
   stroke: var(--art-outline);
 }
-.hairline-art .hairline-label {
-  color: var(--secondary-foreground);
+/* Color roles are shared by icons, labels, and structural geometry. */
+.hairline-art .hairline-foreground {
+  color: var(--foreground);
+}
+.hairline-art .hairline-icon.hairline-foreground {
+  color: var(--art-outline);
+}
+.hairline-art .hairline-muted {
+  color: var(--muted-foreground);
+}
+.hairline-art .hairline-accent {
+  color: var(--link);
+}
+.hairline-art .hairline-detail {
+  stroke: var(--art-detail);
+}
+.hairline-art .hairline-flow-track {
+  stroke: var(--art-detail);
 }
 .hairline-art .hairline-signal {
   stroke: var(--art-detail);
@@ -121,6 +142,7 @@ html {
     stroke-linecap: round;
     stroke-dasharray: 6 114;
     animation: hairline-particle 4.8s linear infinite;
+    animation-delay: var(--flow-delay, 0s);
   }
   .hairline-frame[data-paused="true"] .hairline-art * {
     animation-play-state: paused;
