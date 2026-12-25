@@ -118,10 +118,7 @@ const techStack: readonly { title: string; technologies: readonly Technology[] }
 function TechnologyIcon({ technology }: { technology: Technology }) {
   const { logo, dark } = technology;
   return (
-    <span
-      aria-hidden
-      className="flex size-[var(--chrome-row-height)] shrink-0 self-start items-center justify-center border-e border-b border-border"
-    >
+    <span aria-hidden className="chrome-icon-cell border-e border-b border-border">
       {logo ? (
         <>
           <Image
@@ -243,7 +240,7 @@ function SectionAction({
       <span
         aria-hidden
         className={cn(
-          "flex h-full w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-s",
+          "chrome-icon-cell border-s",
           primary ? "border-primary-foreground/25" : "border-border",
         )}
       >
@@ -340,11 +337,8 @@ export default function HomePage() {
             </p>
             <dl className="divide-y divide-border">
               {principles.map(({ icon: Icon, title, description }) => (
-                <div key={title} className="flex items-stretch">
-                  <span
-                    aria-hidden
-                    className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border text-link"
-                  >
+                <div key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
+                  <span aria-hidden className="chrome-icon-cell border-e border-border text-link">
                     <Icon className="size-5" strokeWidth={1.5} />
                   </span>
                   <div className="min-w-0 flex-1 px-4 py-4">
@@ -386,13 +380,13 @@ export default function HomePage() {
                     className="group flex min-w-0 cursor-pointer flex-col transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                   >
                     <div className="flex h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/25">
-                      <span className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border text-link">
+                      <span className="chrome-icon-cell border-e border-border text-link">
                         <Icon aria-hidden className="size-5" />
                       </span>
                       <h3 className="flex min-w-0 flex-1 items-center px-3 font-semibold group-hover:text-link">
                         {item.title ?? item.name}
                       </h3>
-                      <span className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-s border-border">
+                      <span className="chrome-icon-cell border-s border-border">
                         <ArrowRight
                           aria-hidden
                           className="size-4 text-muted-foreground group-hover:text-link"
@@ -515,8 +509,8 @@ export default function HomePage() {
                   text: "Get preview and install commands, along with optional guidance for your coding agent.",
                 },
               ].map(({ icon: Icon, title, text }, index) => (
-                <li key={title} className="flex items-stretch">
-                  <span className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border bg-secondary/30 font-mono text-xs text-link">
+                <li key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
+                  <span className="chrome-icon-cell border-e border-b border-border bg-secondary/30 font-mono text-xs text-link">
                     0{index + 1}
                   </span>
                   <div className="min-w-0 flex-1 px-4 py-4">
@@ -570,11 +564,8 @@ export default function HomePage() {
                 "Choose your project structure and register the namespace.",
                 "Browse published features and install only what you need.",
               ].map((step) => (
-                <li key={step} className="flex items-stretch">
-                  <span
-                    aria-hidden
-                    className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border"
-                  >
+                <li key={step} className="flex min-h-[var(--chrome-row-height)] items-stretch">
+                  <span aria-hidden className="chrome-icon-cell border-e border-border">
                     <Check className="size-4 text-link" />
                   </span>
                   <span className="flex min-w-0 flex-1 items-center px-4 py-3">{step}</span>
@@ -654,19 +645,13 @@ export default function HomePage() {
             {faq.map(({ icon: Icon, question, answer }, index) => (
               <details key={question} className="group" open={index === 0}>
                 <summary className="flex min-h-[var(--chrome-row-height)] cursor-pointer list-none items-stretch font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                  <span
-                    aria-hidden
-                    className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border text-link"
-                  >
+                  <span aria-hidden className="chrome-icon-cell border-e border-border text-link">
                     <Icon className="size-4" />
                   </span>
                   <span className="flex min-w-0 flex-1 items-center px-3 py-3 text-sm">
                     {question}
                   </span>
-                  <span
-                    aria-hidden
-                    className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-s border-border"
-                  >
+                  <span aria-hidden className="chrome-icon-cell border-s border-border">
                     <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
                   </span>
                 </summary>

@@ -47,6 +47,18 @@ html:has([data-docs-layout]) {
   }
 }
 
+/* Structural icon cells stay square even when adjacent text wraps. */
+@utility chrome-icon-cell {
+  display: flex;
+  inline-size: var(--chrome-row-height);
+  block-size: var(--chrome-row-height);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: center;
+}
+
 /* A shared square icon enclosure for application chrome, not field primitives. */
 @utility icon-box {
   display: inline-flex;

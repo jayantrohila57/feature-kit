@@ -55,10 +55,7 @@ const linkStyle =
 
 function FooterGroupIcon({ children }: { children: ReactNode }) {
   return (
-    <span
-      className="flex h-full w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-e border-border"
-      aria-hidden
-    >
+    <span className="chrome-icon-cell border-e border-border" aria-hidden>
       <span className="icon-box icon-box-ghost">{children}</span>
     </span>
   );
