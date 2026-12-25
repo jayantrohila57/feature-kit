@@ -29,6 +29,7 @@
   "exports": {
     "./page": "./src/page/index.ts",
     "./layout": "./src/layout/index.ts",
-    "./server": "./src/server/index.ts"
+    "./server": "./src/server/index.ts",
+    "./search/client": "./src/search/client/index.ts"
   }
 }

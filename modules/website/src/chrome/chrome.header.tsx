@@ -1,9 +1,9 @@
-import { Button } from "@packages/ui/components/button";
+import { type Button, buttonVariants } from "@packages/ui/components/button";
 import { cn } from "@packages/ui/lib/utils";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { LambdaIcon } from "../brand/index";
-import { GitHubIcon, githubUrl, siteLinks } from "../navigation/index";
+import { GitHubIcon, githubUrl, SiteNavigationLinks } from "../navigation/index";
 import { ThemeToggle } from "../theme/index";
 
 export function FeatureKitBrandLink({
@@ -41,24 +41,17 @@ export function GitHubNavLink({
   variant?: ComponentProps<typeof Button>["variant"];
 }) {
   return (
-    <Button
-      render={
-        <a
-          aria-label="GitHub repository"
-          title={tooltip}
-          href={githubUrl}
-          rel="noreferrer"
-          target="_blank"
-        />
-      }
-      nativeButton={false}
-      className={className}
-      size={size}
-      variant={variant}
+    <a
+      aria-label="GitHub repository"
+      title={tooltip}
+      href={githubUrl}
+      rel="noreferrer"
+      target="_blank"
+      className={cn(buttonVariants({ size, variant }), className)}
     >
       <GitHubIcon className="size-4" />
       {!iconOnly && size !== "icon" ? "GitHub" : null}
-    </Button>
+    </a>
   );
 }
 
@@ -75,22 +68,20 @@ export function FeatureKitHeader({
 }) {
   return (
     <header className={cn("sticky top-0 z-50 w-full border-b bg-background", className)}>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded-md focus:border focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
+      >
+        Skip to content
+      </a>
       <nav
         aria-label="Main"
         className="flex h-14 w-full items-center justify-between gap-3 px-4 lg:px-6"
       >
-        <div className="flex min-w-0 items-center gap-5">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-5">
           {leading}
           <FeatureKitBrandLink />
-          {siteLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground"
-            >
-              {link.title}
-            </Link>
-          ))}
+          <SiteNavigationLinks />
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {actions ?? (

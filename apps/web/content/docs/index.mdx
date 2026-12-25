@@ -1,8 +1,30 @@
 ---
 title: Introduction
-description: Reusable feature kits for React and Next.js.
+description: A reusable feature system for React and Next.js.
 ---
 
-Feature Kits is a collection of independently installable application features built on shared UI primitives.
 
-The registry is currently empty. New kits will have documented APIs, working examples, and installation instructions.
+Feature Kit brings the source-code ownership model of shadcn to application features. Rather than rebuild the same form behaviors, table controls or other workflows in every project, install the generic implementation and connect it to your own domain.
+
+<DocsCallout title="Project status">
+
+The documentation and distribution foundation is being prepared. No kits have been published yet. The [kit catalog](/kits) is the authoritative place to check what is available.
+
+</DocsCallout>
+
+## How it fits into a project
+
+- **UI primitives:** your project's own shadcn components, theme and styling.
+- **Features:** reusable application capabilities with explicit dependencies.
+- **Modules:** your product-specific rules, data access and workflows.
+- **Apps:** the routes and composition that connect everything.
+
+The installed source belongs to your project. You can read it, adapt it and review changes before updating.
+
+## Choose your setup
+
+Start with the [requirements](/docs/getting-started/requirements), then choose the [single app](/docs/getting-started/single-app) or [monorepo](/docs/getting-started/monorepo) guide.
+
+## Learn the system
+
+Understand the [registry](/docs/using-kits/registry), [dependency model](/docs/using-kits/dependencies) and [update workflow](/docs/using-kits/updates). If you want to contribute, read the [architecture](/docs/contributing/architecture) first.

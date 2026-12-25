@@ -1,0 +1,41 @@
+---
+title: Architecture
+description: Four explicit layers, with one direction of dependency.
+---
+
+
+Feature Kit is organized into four pillars. Each has a distinct responsibility.
+
+| Layer | Role |
+| --- | --- |
+| Packages | Shared UI primitives, SDK adapters and configuration |
+| Features | Reusable, business-independent, installable capabilities |
+| Modules | Product-specific site, catalog, registry and documentation logic |
+| Apps | Routes, content and application composition |
+
+## Dependency direction
+
+Apps consume modules, features and packages. Modules may use other modules, features and packages. Features may use packages or other reusable features. Packages never depend upward.
+
+Use public workspace exports between layers and keep private implementation inside its owner. Avoid dependency cycles and cross-app imports.
+
+## Source conventions
+
+Use concern-based folders and dot-prefixed filenames where applicable. For example:
+
+```text
+feature/
+  src/
+    field/
+      field.tsx
+      field.types.ts
+      index.ts
+```
+
+Use a public entry point and keep private implementation in that concern. Required Next.js route conventions and shadcn's generated file names are exceptions.
+
+## Repository today
+
+The web app renders the website and documentation. Packages provide shared UI and the Fumadocs adapter. Modules own the website, docs and registry logic. The features directory is intentionally empty while we prepare the foundation.
+
+Read the [authoring guide](/docs/contributing/authoring) before proposing a new capability.
