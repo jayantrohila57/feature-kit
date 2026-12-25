@@ -30,20 +30,22 @@ function NavItem({
   item,
   pathname,
   onNavigate,
+  depth = 0,
 }: {
   item: DocumentationItem;
   pathname: string;
   onNavigate: () => void;
+  depth?: number;
 }) {
   const active = item.url === pathname;
   const within = containsPath(item, pathname);
   const isParent = item.children.length > 0;
   const row = cn(
-    "flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm transition-colors",
+    "relative flex h-8 min-w-0 items-center gap-2 border-b border-border px-3 text-sm transition-colors",
     within ? "text-foreground" : "text-muted-foreground",
-    active && "bg-primary/10 font-medium text-link",
+    active && "bg-secondary/70 font-medium text-link",
     item.url &&
-      "hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+      "hover:bg-secondary/40 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   );
   const icon = (
     <span className={cn("icon-box icon-box-ghost", active && "text-link")} aria-hidden>
@@ -53,8 +55,7 @@ function NavItem({
   const content = (
     <>
       {icon}
-      <span className="min-w-0 flex-1">{item.title}</span>
-      {active && <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />}
+      <span className="min-w-0 flex-1 truncate">{item.title}</span>
     </>
   );
   return (
@@ -65,25 +66,24 @@ function NavItem({
           aria-current={active ? "page" : undefined}
           onClick={onNavigate}
           className={row}
+          style={{ paddingInlineStart: `${12 + depth * 12}px` }}
         >
           {content}
         </Link>
       ) : (
-        <div className={row}>{content}</div>
+        <div className={row} style={{ paddingInlineStart: `${12 + depth * 12}px` }}>
+          {content}
+        </div>
       )}
       {isParent && (
-        <ul
-          className={cn(
-            "ms-[18px] mt-0.5 space-y-0.5 border-s border-border ps-2",
-            within && "border-primary/40",
-          )}
-        >
+        <ul className="m-0">
           {item.children.map((child) => (
             <NavItem
               key={child.url ?? child.title}
               item={child}
               pathname={pathname}
               onNavigate={onNavigate}
+              depth={depth + 1}
             />
           ))}
         </ul>
@@ -177,14 +177,14 @@ export function DocsNavigation({
   const selected = getDocumentationSpace(spaces, pathname);
   if (!selected) return null;
   const links = (
-    <div className="space-y-5">
+    <div>
       {selected.sections.map((section) => {
         const active = section.links.some((link) => link.url === pathname);
         return (
           <section key={section.title}>
             <p
               className={cn(
-                "mb-1.5 flex items-center gap-2 px-2.5 text-xs font-semibold text-muted-foreground",
+                "flex h-8 items-center gap-2 border-b border-border bg-secondary/35 px-3 text-xs font-semibold text-muted-foreground",
                 active && "text-foreground",
               )}
             >
@@ -195,7 +195,7 @@ export function DocsNavigation({
               )}
               {section.title}
             </p>
-            <ul className="ms-2 space-y-0.5 border-s border-border ps-1.5">
+            <ul>
               {section.items.map((item) => (
                 <NavItem
                   key={item.url ?? item.title}
@@ -210,13 +210,13 @@ export function DocsNavigation({
       })}
       {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
         <section aria-label="Kits">
-          <p className="mb-1.5 flex items-center gap-2 px-2.5 text-xs font-semibold text-muted-foreground">
+          <p className="flex h-8 items-center gap-2 border-b border-border bg-secondary/35 px-3 text-xs font-semibold text-muted-foreground">
             <span className="icon-box icon-box-ghost" aria-hidden>
               <Box />
             </span>
             Kits
           </p>
-          <ul className="ms-2 space-y-0.5 border-s border-border ps-1.5">
+          <ul>
             {spaces
               .filter((space) => space.href.startsWith("/docs/kits/"))
               .map((space) => (
@@ -226,17 +226,14 @@ export function DocsNavigation({
                     onClick={onNavigate}
                     aria-current={selected.href === space.href ? "location" : undefined}
                     className={cn(
-                      "flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
-                      selected.href === space.href && "bg-primary/10 font-medium text-link",
+                      "relative flex h-8 min-w-0 items-center gap-2 border-b border-border px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary/40 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                      selected.href === space.href && "bg-secondary/70 font-medium text-link",
                     )}
                   >
                     <span className="icon-box icon-box-ghost" aria-hidden>
                       {space.icon ?? <Box />}
                     </span>
-                    <span className="min-w-0 flex-1">{space.title}</span>
-                    {selected.href === space.href && (
-                      <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
-                    )}
+                    <span className="min-w-0 flex-1 truncate">{space.title}</span>
                   </Link>
                 </li>
               ))}
@@ -261,10 +258,7 @@ export function DocsNavigation({
           >
             <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
           </div>
-          <div
-            className="min-h-0 overflow-y-auto overscroll-contain py-5 ps-[var(--site-gutter)] pe-4"
-            data-lenis-prevent
-          >
+          <div className="min-h-0 overflow-y-auto overscroll-contain" data-lenis-prevent>
             {links}
           </div>
         </nav>
@@ -288,7 +282,7 @@ export function DocsNavigation({
           <div className="h-[var(--docs-bar-height)] shrink-0 border-b border-border bg-background">
             <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4" data-lenis-prevent>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-lenis-prevent>
             {links}
           </div>
         </nav>
