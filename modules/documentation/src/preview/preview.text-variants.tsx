@@ -1,9 +1,13 @@
 "use client";
 
-import { FieldKit, TextField } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit/core";
+import { TextField } from "@features/field-kit/fields/text";
 import { DocsPreview } from "./preview.panel";
 
-const example = `import { FieldKit, TextField } from "@/src/features/field-kit";
+const example = `"use client";
+
+import { FieldKit } from "@/src/features/field-kit/field-kit";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
 
 export function ContactFields() {
   return (
@@ -29,7 +33,9 @@ export function TextVariantsPreview() {
   return (
     <DocsPreview
       mobileFirst
-      registryItems={["field-kit"]}
+      registryItems={["field-text"]}
+      consumerAliases
+      sourceHref="/examples/text-variants.tsx.txt"
       title="Native text input variants"
       code={example}
     >

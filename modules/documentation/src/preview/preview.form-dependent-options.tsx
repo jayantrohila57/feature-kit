@@ -1,11 +1,14 @@
 "use client";
 
-import { FieldKit, type FieldOption, SelectField } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit/core";
+import { SelectField, type SelectFieldProps } from "@features/field-kit/fields/select";
 import { FormKit, useFormContext, useFormKitPending, useWatch } from "@features/form-kit";
 import { Button } from "@packages/ui/components/button";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { DocsPreview } from "./preview.panel";
+
+type FieldOption = SelectFieldProps["options"][number];
 
 const groups = [
   { value: "warm", label: "Warm colors" },
@@ -205,16 +208,21 @@ export function DependentPaletteForm() {
 export function FormDependentOptionsPreview() {
   return (
     <DocsPreview
-      registryItems={["field-kit", "form-kit"]}
+      registryItems={["form-kit", "field-select"]}
+      consumerAliases
+      sourceHref="/examples/form-dependent-options.tsx.txt"
       title="Async dependent palette options"
       filename="dependent-options.tsx"
       code={`"use client";
 
-import { FieldKit, type FieldOption, SelectField } from "@/src/features/field-kit";
+import { FieldKit } from "@/src/features/field-kit/field-kit";
+import { SelectField, type SelectFieldProps } from "@/src/features/field-kit/fields/field-select";
 import { FormKit, useFormContext, useFormKitPending, useWatch } from "@/src/features/form-kit";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { z } from "zod";
+
+type FieldOption = SelectFieldProps["options"][number];
 
 const groups = [
   { value: "warm", label: "Warm colors" },

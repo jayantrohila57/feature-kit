@@ -1,6 +1,9 @@
 "use client";
 
-import { CheckboxField, FieldKit, RadioField, TextField } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit/core";
+import { CheckboxField } from "@features/field-kit/fields/checkbox";
+import { RadioField } from "@features/field-kit/fields/radio";
+import { TextField } from "@features/field-kit/fields/text";
 import { type FieldPath, FormKit, useFormContext, useFormKitPending } from "@features/form-kit";
 import { Button } from "@packages/ui/components/button";
 import { useRef, useState } from "react";
@@ -183,12 +186,17 @@ export function PreferenceStepsForm() {
 export function FormStepsPreview() {
   return (
     <DocsPreview
-      registryItems={["field-kit", "form-kit"]}
+      registryItems={["form-kit", "field-text", "field-radio", "field-checkbox"]}
+      consumerAliases
+      sourceHref="/examples/form-steps.tsx.txt"
       title="Three-step preference form"
       filename="preference-steps.tsx"
       code={`"use client";
 
-import { CheckboxField, FieldKit, RadioField, TextField } from "@/src/features/field-kit";
+import { CheckboxField } from "@/src/features/field-kit/fields/field-checkbox";
+import { FieldKit } from "@/src/features/field-kit/field-kit";
+import { RadioField } from "@/src/features/field-kit/fields/field-radio";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
 import { type FieldPath, FormKit, useFormContext, useFormKitPending } from "@/src/features/form-kit";
 import { Button } from "@/components/ui/button";
 import { useRef, useState } from "react";
