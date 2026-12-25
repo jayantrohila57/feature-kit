@@ -1,45 +1,85 @@
-"use client"
+"use client";
 
-import { useSearchContext } from "fumadocs-ui/contexts/search"
-import { Search } from "lucide-react"
-
-import { cn } from "@/packages/ui/lib/utils"
-
-const docsHeaderSearchClassName = cn(
-	"inline-flex h-7 w-auto min-w-[10rem] shrink-0 items-center justify-between gap-1.5 rounded-md border border-border bg-secondary px-3 text-secondary-foreground shadow-xs",
-	"text-xs/relaxed font-normal leading-none hover:bg-secondary/80 hover:text-secondary-foreground",
-	"max-sm:px-2 max-sm:[&_kbd]:hidden",
-)
+import { useFetchSearch } from "fumadocs-core/search/client";
+import { Search } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Button } from "@/packages/ui/components/button";
+import { Command, CommandInput, CommandItem, CommandList } from "@/packages/ui/components/command";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/packages/ui/components/dialog";
 
 export function DocsHeaderSearch() {
-	const { enabled, hotKey, setOpenSearch } = useSearchContext()
-
-	if (!enabled) {
-		return null
-	}
-
-	return (
-		<button
-			type="button"
-			aria-label="Open search"
-			className={docsHeaderSearchClassName}
-			data-search-full=""
-			onClick={() => {
-				setOpenSearch(true)
-			}}>
-			<span className="inline-flex items-center gap-1.5">
-				<Search className="size-4 shrink-0" />
-				Search
-			</span>
-			<div className="inline-flex flex-1 justify-end gap-0.5">
-				{hotKey.map((key, index) => (
-					<kbd
-						className="rounded-sm border bg-background px-1 py-px text-[0.625rem] leading-none"
-						key={index}>
-						{key.display}
-					</kbd>
-				))}
-			</div>
-		</button>
-	)
+  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const { search, onSearchChange, data, isLoading, error } = useFetchSearch({ api: "/api/search" });
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen((value) => !value);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+  const items =
+    data?.query === search
+      ? data.items.flatMap((item) => (item.type === "table" ? item.rows : [item]))
+      : [];
+  function select(url: string) {
+    if (!url.startsWith("/docs")) return;
+    setOpen(false);
+    router.push(url);
+  }
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger
+        render={<Button variant="outline" aria-label="Search documentation" className="gap-2" />}
+      >
+        <Search className="size-4" aria-hidden />
+        <span className="hidden sm:inline">Search</span>
+      </DialogTrigger>
+      <DialogContent
+        className="top-[20%] max-h-[75dvh] translate-y-0 overflow-y-auto p-2 sm:max-w-lg"
+        showCloseButton={false}
+      >
+        <DialogTitle className="sr-only">Search documentation</DialogTitle>
+        <DialogDescription className="sr-only">Search pages and headings.</DialogDescription>
+        <Command shouldFilter={false} label="Search documentation">
+          <CommandInput
+            value={search}
+            onValueChange={onSearchChange}
+            placeholder="Search documentation..."
+          />
+          <CommandList>
+            {isLoading ? (
+              <p role="status" className="p-3 text-sm text-muted-foreground">
+                Searching...
+              </p>
+            ) : error ? (
+              <p role="alert" className="p-3 text-sm text-destructive">
+                Search unavailable.
+              </p>
+            ) : !search.trim() ? (
+              <p className="p-3 text-sm text-muted-foreground">Type to search.</p>
+            ) : items.length === 0 ? (
+              <p className="p-3 text-sm text-muted-foreground">No results.</p>
+            ) : (
+              items.map((item) => (
+                <CommandItem key={item.id} value={item.id} onSelect={() => select(item.url)}>
+                  {item.content}
+                </CommandItem>
+              ))
+            )}
+          </CommandList>
+        </Command>
+      </DialogContent>
+    </Dialog>
+  );
 }

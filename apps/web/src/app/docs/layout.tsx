@@ -1,29 +1,31 @@
-import { DocsLayout } from "fumadocs-ui/layouts/docs"
-import type { ReactNode } from "react"
-
-import { PackageManagerProvider } from "@/components/docs/package-manager-context"
-import { DocsSiteFooter } from "@/components/docs/docs-site-footer"
-import { DocsTocFooterSync } from "@/components/docs/docs-toc-footer-sync"
-import { docsLayoutOptions } from "@/lib/layout.shared"
-import { source } from "@/lib/source"
+import type { ReactNode } from "react";
+import { DocsNavigation } from "@/components/docs/docs-navigation";
+import { DocsHeaderSearch } from "@/components/site/docs-header-search";
+import { FeatureKitHeader, GitHubNavLink } from "@/components/site/feature-kit-header";
+import { LandingFooter } from "@/components/site/landing-footer";
+import { ThemeToggle } from "@/components/site/theme-toggle";
+import { source } from "@/lib/source";
 
 export default function Layout({ children }: { children: ReactNode }) {
-	// Row 3 = article + TOC only; row 4 = site footer so the TOC scrolls away before the footer.
-	const docsGridTemplate = `"header header header header header"
-"sidebar sidebar toc-popover toc toc"
-"sidebar sidebar main toc toc" auto
-"sidebar sidebar site-footer site-footer site-footer" auto / minmax(0, 0fr) var(--fd-sidebar-col) minmax(0, 1fr) var(--fd-toc-width) minmax(0, 0fr)`
-
-	return (
-		<PackageManagerProvider>
-			<DocsLayout
-				{...docsLayoutOptions()}
-				containerProps={{ style: { gridTemplate: docsGridTemplate } }}
-				tree={source.getPageTree()}>
-				{children}
-				<DocsSiteFooter />
-				<DocsTocFooterSync />
-			</DocsLayout>
-		</PackageManagerProvider>
-	)
+  const pages = source.getPages().map((page) => ({ title: page.data.title, url: page.url }));
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <FeatureKitHeader
+        actions={
+          <>
+            <DocsHeaderSearch />
+            <ThemeToggle />
+            <GitHubNavLink iconOnly />
+          </>
+        }
+      />
+      <div className="mx-auto grid w-full max-w-[100rem] flex-1 min-w-0 lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <DocsNavigation pages={pages} />
+        <main id="docs-main" className="min-w-0">
+          {children}
+        </main>
+      </div>
+      <LandingFooter />
+    </div>
+  );
 }

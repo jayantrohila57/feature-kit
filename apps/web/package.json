@@ -1,49 +1,36 @@
 {
-	"name": "web",
-	"version": "0.1.0",
-	"private": true,
-	"scripts": {
-		"dev": "next dev --port 3000",
-		"dev:webpack": "next dev --port 3000 --webpack",
-		"build": "cd ../.. && pnpm registry:build && cd apps/web && next build",
-		"start": "next start",
-		"lint": "eslint",
-		"check-types": "tsc --noEmit"
-	},
-	"dependencies": {
-		"@tanstack/react-query": "catalog:",
-		"@tanstack/react-table": "catalog:",
-		"auth": "workspace:*",
-		"better-auth": "catalog:",
-		"data-table": "workspace:*",
-		"form": "workspace:*",
-		"fumadocs-core": "^16.16.2",
-		"fumadocs-mdx": "^15.4.6",
-		"fumadocs-ui": "^16.16.2",
-		"layout": "workspace:*",
-		"lucide-react": "catalog:",
-		"next": "catalog:",
-		"next-intl": "catalog:",
-		"next-themes": "catalog:",
-		"nuqs": "catalog:",
-		"react": "catalog:",
-		"react-dom": "catalog:",
-		"preferences": "workspace:*",
-		"sonner": "catalog:",
-		"theme": "workspace:*",
-		"ui": "workspace:*",
-		"uploader": "workspace:*",
-		"zod": "catalog:"
-	},
-	"devDependencies": {
-		"@tailwindcss/postcss": "catalog:",
-		"@types/mdx": "^2.0.14",
-		"@types/node": "catalog:",
-		"@types/react": "catalog:",
-		"@types/react-dom": "catalog:",
-		"eslint": "^9",
-		"eslint-config-next": "16.3.0",
-		"tailwindcss": "catalog:",
-		"typescript": "catalog:"
-	}
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "cd ../.. && pnpm registry:build && cd apps/web && next build",
+    "start": "next start",
+    "lint": "biome lint --error-on-warnings .",
+    "check-types": "next typegen && tsc --noEmit",
+    "format": "biome format --write .",
+    "check": "biome check --error-on-warnings .",
+    "test": "node --test src/lib/*.test.ts"
+  },
+  "dependencies": {
+    "fumadocs-core": "17.0.6",
+    "fumadocs-mdx": "16.1.6",
+    "lucide-react": "catalog:",
+    "next": "catalog:",
+    "next-themes": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sonner": "catalog:",
+    "ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "catalog:",
+    "@types/mdx": "2.0.14",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  },
+  "type": "module"
 }

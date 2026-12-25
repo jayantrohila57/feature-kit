@@ -1,120 +1,23 @@
 @import "ui/globals.css";
-@import "fumadocs-ui/css/shadcn.css";
-@import "fumadocs-ui/css/preset.css";
 
-@source "../../**/*.{ts,tsx}";
-@source "../../../feature/**/*.{ts,tsx}";
-@source "../../../packages/ui/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
 @source "../../content/**/*.{md,mdx}";
-@source "../../../../node_modules/fumadocs-ui/dist/**/*.js";
 
 html {
-	scrollbar-gutter: stable;
+  scrollbar-gutter: stable;
+  scroll-padding-top: 4.5rem;
 }
 
-/* Fumadocs search: opaque modal surface (Tailwind fd tokens + shadcn bridge) */
-.bg-fd-popover,
-[data-fd-search-dialog] {
-	background-color: var(--color-fd-popover, var(--popover)) !important;
-	color: var(--color-fd-popover-foreground, var(--popover-foreground));
+.mdx-content pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  white-space: pre;
 }
-
-.bg-fd-overlay {
-	background-color: var(--color-fd-overlay, rgb(0 0 0 / 0.45)) !important;
+.mdx-content pre,
+.mdx-content pre code {
+  font-family: var(--font-mono);
 }
-
-/* Docs chrome: full-width main column; sidebar + TOC keep fixed tracks */
-#nd-docs-layout main[data-layout-main] {
-	justify-items: stretch;
-}
-
-/* Full-width header row: sticky sidebar/TOC must offset below Feature Kits header (h-14) */
-#nd-docs-layout {
-	--fd-header-height: 3.5rem;
-}
-
-/* Search lives in Feature Kits docs header; hide Fumadocs sidebar chrome triggers */
-#nd-docs-layout #nd-sidebar [data-search-full],
-#nd-docs-layout #nd-sidebar [data-search],
-#nd-docs-layout [data-sidebar-panel] [data-search] {
-	display: none !important;
-}
-
-/* Left nav: sticky full viewport height (does not scroll with article) */
-#nd-docs-layout [data-sidebar-placeholder] {
-	top: var(--fd-docs-row-2) !important;
-	z-index: 30;
-	height: calc(var(--fd-docs-height) - var(--fd-docs-row-2)) !important;
-	max-height: calc(var(--fd-docs-height) - var(--fd-docs-row-2)) !important;
-}
-
-/*
- * Right TOC: sticky while reading; scrolls away before the site footer.
- * Left border mirrors #nd-sidebar border-e (sidebar-border token).
- */
-#nd-docs-layout #nd-toc {
-	top: var(--fd-docs-row-2) !important;
-	z-index: 30;
-	align-self: start !important;
-	height: auto !important;
-	min-height: calc(var(--fd-docs-height) - var(--fd-docs-row-2));
-	max-height: calc(var(--fd-docs-height) - var(--fd-docs-row-2)) !important;
-	/* Mirror #nd-sidebar aside border-e (1px sidebar-border) */
-	border-inline-start-width: 1px;
-	border-inline-start-style: solid;
-	border-inline-start-color: var(--sidebar-border);
-	padding-inline-start: 1rem;
-}
-
-#nd-docs-layout [grid-area="site-footer"] {
-	justify-self: stretch;
-}
-
-#nd-docs-layout #nd-toc.docs-toc--site-footer-visible {
-	visibility: hidden;
-	opacity: 0;
-	pointer-events: none;
-}
-
-#nd-page {
-	max-width: none;
-}
-
-@media (min-width: 768px) {
-	#nd-docs-layout {
-		--fd-sidebar-width: 15rem;
-	}
-}
-
-@media (max-width: 1279px) {
-	#nd-docs-layout {
-		--fd-toc-width: 0px;
-	}
-
-	#nd-docs-layout [grid-area="toc"] {
-		display: none;
-	}
-}
-
-@media (min-width: 1280px) {
-	#nd-docs-layout {
-		--fd-toc-width: 13rem;
-	}
-}
-
-/* Fumadocs Shiki blocks: wrap long lines instead of forcing horizontal scroll */
-figure.shiki .fd-scroll-container {
-	overflow-x: auto;
-}
-
-figure.shiki pre {
-	min-width: 0 !important;
-	width: 100% !important;
-	white-space: pre-wrap;
-	overflow-wrap: anywhere;
-	word-break: break-word;
-}
-
-figure.shiki pre code {
-	white-space: inherit;
+.dark .mdx-content pre span {
+  color: var(--shiki-dark, inherit);
 }

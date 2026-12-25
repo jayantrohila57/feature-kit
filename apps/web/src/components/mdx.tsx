@@ -1,104 +1,100 @@
-import defaultMdxComponents from "fumadocs-ui/mdx"
-import type { MDXComponents } from "mdx/types"
+import type { MDXComponents } from "mdx/types";
+import type { ComponentProps } from "react";
+import { DocsCallout } from "@/components/docs/docs-callout";
+import { MdxCodeBlock } from "@/components/docs/mdx-code-block";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/packages/ui/components/table";
+import { cn } from "@/packages/ui/lib/utils";
 
-import { BreadcrumbsDemo } from "@/components/docs/breadcrumbs-demo"
-import { ChangelogRssLink } from "@/components/docs/changelog-rss-link"
-import { DocsCallout } from "@/components/docs/docs-callout"
-import { ExamplesGrid } from "@/components/docs/examples-grid"
-import { DocsInstall } from "@/components/docs/docs-install"
-import { DocsKitInstall } from "@/components/docs/docs-kit-install"
-import { DocsPackageInstall } from "@/components/docs/docs-package-install"
-import { DocsRegistrySetup } from "@/components/docs/docs-registry-setup"
-import { BlockPreview } from "@/components/docs/block-preview"
-import { BlocksGallery } from "@/components/docs/blocks-gallery"
-import { ComponentPreview } from "@/components/docs/component-preview"
-import { PlaygroundLink } from "@/components/docs/playground-link"
-import { PropsTable } from "@/components/docs/props-table"
-import { FormKitBasicExample } from "@/components/examples/form/form-kit-basic-example"
-import { FieldKitFiltersExample } from "@/components/examples/form/field-kit-filters-example"
-import { FormKitFieldTypesExample } from "@/components/examples/form/form-kit-field-types-example"
-import { FormKitValidationExample } from "@/components/examples/form/form-kit-validation-example"
-import { TableBasicExample } from "@/components/examples/table/table-basic-example"
-import { TableBulkActionsExample } from "@/components/examples/table/table-bulk-actions-example"
-import { TableEmptyExample } from "@/components/examples/table/table-empty-example"
-import { TableFiltersExample } from "@/components/examples/table/table-filters-example"
-import { TableLoadingExample } from "@/components/examples/table/table-loading-example"
-import { TableRowActionsExample } from "@/components/examples/table/table-row-actions-example"
-import { TableUrlSyncExample } from "@/components/examples/table/table-url-sync-example"
-import { AuthForgotPasswordExample } from "@/components/examples/auth/auth-forgot-password-example"
-import { AuthHubExample } from "@/components/examples/auth/auth-hub-example"
-import { AuthResetPasswordExample } from "@/components/examples/auth/auth-reset-password-example"
-import { AuthSignInExample } from "@/components/examples/auth/auth-sign-in-example"
-import { AuthSignUpExample } from "@/components/examples/auth/auth-sign-up-example"
-import { AuthVerifyEmailExample } from "@/components/examples/auth/auth-verify-email-example"
-import { LayoutShellAccountExample } from "@/components/examples/layout/shell/layout-shell-account-example"
-import { LayoutShellAuthSplitExample } from "@/components/examples/layout/shell/layout-shell-auth-split-example"
-import { LayoutShellBasicExample } from "@/components/examples/layout/shell/layout-shell-basic-example"
-import { LayoutShellContentExample } from "@/components/examples/layout/shell/layout-shell-content-example"
-import { LayoutShellIconSidebarExample } from "@/components/examples/layout/shell/layout-shell-icon-sidebar-example"
-import { LayoutShellMobileExample } from "@/components/examples/layout/shell/layout-shell-mobile-example"
-import { LayoutShellNestedNavExample } from "@/components/examples/layout/shell/layout-shell-nested-nav-example"
-import { LayoutShellSettingsExample } from "@/components/examples/layout/shell/layout-shell-settings-example"
-import { LayoutShellSkeletonExample } from "@/components/examples/layout/shell/layout-shell-skeleton-example"
-import { LayoutShellTableExample } from "@/components/examples/layout/shell/layout-shell-table-example"
-import { LayoutShellTopNavExample } from "@/components/examples/layout/shell/layout-shell-top-nav-example"
-import { ThemeKitExample } from "@/components/examples/theme/theme-kit-example"
-import { UtilityButtonsDemo } from "@/components/examples/utility-buttons-demo"
-import { UploaderBasicExample } from "@/components/examples/uploader/uploader-basic-example"
-
-export function getMDXComponents(components?: MDXComponents) {
-	return {
-		...defaultMdxComponents,
-		PlaygroundLink,
-		BlockPreview,
-		BlocksGallery,
-		ComponentPreview,
-		PropsTable,
-		DocsInstall,
-		DocsPackageInstall,
-		DocsKitInstall,
-		DocsRegistrySetup,
-		DocsCallout,
-		ExamplesGrid,
-		ChangelogRssLink,
-		BreadcrumbsDemo,
-		FormKitBasicExample,
-		FormKitFieldTypesExample,
-		FormKitValidationExample,
-		FieldKitFiltersExample,
-		TableBasicExample,
-		TableEmptyExample,
-		TableLoadingExample,
-		TableFiltersExample,
-		TableBulkActionsExample,
-		TableRowActionsExample,
-		TableUrlSyncExample,
-		UtilityButtonsDemo,
-		UploaderBasicExample,
-		LayoutShellBasicExample,
-		LayoutShellIconSidebarExample,
-		LayoutShellNestedNavExample,
-		LayoutShellMobileExample,
-		LayoutShellAccountExample,
-		LayoutShellTopNavExample,
-		LayoutShellAuthSplitExample,
-		LayoutShellSettingsExample,
-		LayoutShellContentExample,
-		LayoutShellSkeletonExample,
-		LayoutShellTableExample,
-		AuthHubExample,
-		AuthSignInExample,
-		AuthSignUpExample,
-		AuthForgotPasswordExample,
-		AuthResetPasswordExample,
-		AuthVerifyEmailExample,
-		ThemeKitExample,
-		...components,
-	} satisfies MDXComponents
+export function MdxLink({ href, className, ...props }: ComponentProps<"a">) {
+  const styles = cn(
+    "font-medium text-primary underline underline-offset-4 hover:no-underline",
+    className,
+  );
+  return <a href={href} className={styles} {...props} />;
 }
 
-export const useMDXComponents = getMDXComponents
+function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6", classes: string) {
+  return function Heading({ className, id, children, ...props }: ComponentProps<"h2">) {
+    return (
+      <Tag
+        id={id}
+        className={cn("group scroll-mt-20 font-semibold tracking-tight", classes, className)}
+        {...props}
+      >
+        {children}
+        {id && (
+          <a
+            href={`#${id}`}
+            aria-label="Link to heading"
+            className="ms-2 text-muted-foreground opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+          >
+            #
+          </a>
+        )}
+      </Tag>
+    );
+  };
+}
 
+export function getMDXComponents(components?: MDXComponents) {
+  return {
+    h1: heading("h1", "mt-8 mb-4 text-3xl"),
+    h2: heading("h2", "mt-8 mb-3 text-2xl"),
+    h3: heading("h3", "mt-6 mb-2 text-xl"),
+    h4: heading("h4", "mt-5 mb-2 text-lg"),
+    h5: heading("h5", "mt-4 mb-2 text-base"),
+    h6: heading("h6", "mt-4 mb-2 text-sm"),
+    p: ({ className, ...props }: ComponentProps<"p">) => (
+      <p className={cn("my-4 text-base leading-relaxed text-foreground", className)} {...props} />
+    ),
+    a: MdxLink,
+    ul: ({ className, ...props }: ComponentProps<"ul">) => (
+      <ul className={cn("my-4 ms-6 list-disc space-y-1", className)} {...props} />
+    ),
+    ol: ({ className, ...props }: ComponentProps<"ol">) => (
+      <ol className={cn("my-4 ms-6 list-decimal space-y-1", className)} {...props} />
+    ),
+    li: ({ className, ...props }: ComponentProps<"li">) => (
+      <li className={cn("ps-1 leading-relaxed", className)} {...props} />
+    ),
+    blockquote: ({ className, ...props }: ComponentProps<"blockquote">) => (
+      <blockquote
+        className={cn("my-5 border-s-2 ps-4 text-muted-foreground", className)}
+        {...props}
+      />
+    ),
+    hr: (props: ComponentProps<"hr">) => <hr className="my-8 border-border" {...props} />,
+    code: ({ className, ...props }: ComponentProps<"code">) => (
+      <code
+        className={cn("rounded border bg-muted px-1.5 py-0.5 font-mono text-sm", className)}
+        {...props}
+      />
+    ),
+    pre: MdxCodeBlock,
+    table: Table,
+    thead: TableHeader,
+    tbody: TableBody,
+    tr: TableRow,
+    th: TableHead,
+    td: TableCell,
+    img: ({ className, alt = "", ...props }: ComponentProps<"img">) => {
+      return (
+        // biome-ignore lint/performance/noImgElement: Authored MDX images may not supply intrinsic dimensions.
+        <img alt={alt} className={cn("my-5 max-w-full rounded-md border", className)} {...props} />
+      );
+    },
+    DocsCallout,
+    ...components,
+  } satisfies MDXComponents;
+}
+export const useMDXComponents = getMDXComponents;
 declare global {
-	type MDXProvidedComponents = ReturnType<typeof getMDXComponents>
+  type MDXProvidedComponents = ReturnType<typeof getMDXComponents>;
 }

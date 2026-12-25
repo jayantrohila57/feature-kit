@@ -1,20 +1,3 @@
 {
-	"pages": [
-		"---Get started---",
-		"index",
-		"getting-started",
-		"installation",
-		"architecture",
-		"providers",
-		"changelog",
-		"foundations",
-		"---Kits---",
-		"kits/form",
-		"kits/table",
-		"kits/layout",
-		"kits/auth",
-		"kits/uploader",
-		"---Blocks---",
-		"blocks"
-	]
+  "pages": ["index"]
 }

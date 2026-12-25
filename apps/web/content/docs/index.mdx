@@ -1,55 +1,8 @@
 ---
 title: Introduction
-description: Open-source UI kits for forms, tables, layout, and import flows in React and Next.js.
+description: Reusable feature kits for React and Next.js.
 ---
 
-**Feature Kits** is a collection of opinionated, composable building blocks for real product workflows. It helps product engineers build forms, data listings, application layout, and spreadsheet imports without rebuilding the same state and interaction patterns for every screen.
+Feature Kits is a collection of independently installable application features built on shared UI primitives.
 
-The repository is a pnpm monorepo. The `ui` package provides primitives and tokens; `feature/*` packages compose those primitives into workflow-level APIs. The host application still owns domain data, API calls, permissions, and business rules.
-
-## The composition model
-
-```text
-UI primitives
-    ↓
-Feature-level composition
-    ↓
-Workflow patterns
-    ↓
-Production application screens
-```
-
-Choose a lower-level UI component for a local control. Choose a feature kit when the screen needs behavior such as validation, URL state, selection, import validation, or confirmation flows.
-
-## How to read these docs
-
-Pages follow a consistent structure (similar to shadcn/ui app docs):
-
-1. **When to use** — choose the right kit or API
-2. **Installation** — workspace dependency + import
-3. **Preview + code** — toggle between live UI and sample source
-4. **Recipes** — common combinations (URL sync, server errors, bulk actions)
-5. **API reference** — props and exports aligned with source types
-6. **Troubleshooting** — practical integration pitfalls
-7. **Examples** — focused previews under `/docs/examples`
-
-## Kits at a glance
-
-| Package | Use for |
-| --- | --- |
-| [Form](/docs/form) | Schema-driven forms (`FormKit`) and inline filters (`FieldKit`) |
-| [Data table](/docs/data-table) | Sortable, filterable lists with selection and bulk actions |
-| [Layout](/docs/layout) | Breadcrumbs, back button, form sections, confirm dialogs |
-| [Uploader](/docs/uploader) | CSV/XLSX import dialog with validation |
-| [UI](/docs/ui) | Shared buttons, fields, tables, and global styles |
-
-## Start here
-
-1. Read [Getting started](/docs/getting-started) to run the playground.
-2. Review [Architecture](/docs/architecture) to understand ownership boundaries.
-3. Follow [Installation](/docs/installation) and [Providers](/docs/providers) for app integration.
-4. Build a [form](/docs/form) or [data table](/docs/data-table).
-
-## Examples index
-
-All runnable previews live under **[Examples](/docs/examples)**—form field matrices, table filters, layout chrome, and uploader configs. Use them as regression fixtures when upgrading kits in your fork.
+The registry is currently empty. New kits will have documented APIs, working examples, and installation instructions.

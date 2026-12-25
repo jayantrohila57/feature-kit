@@ -1,5 +1,0 @@
-{
-	"title": "Layout",
-	"icon": "LayoutGrid",
-	"pages": ["../../layout", "../../dashboard-shell", "../../breadcrumb", "...examples/layout"]
-}

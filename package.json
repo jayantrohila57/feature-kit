@@ -1,20 +1,29 @@
 {
-	"name": "feature-kit",
-	"version": "0.1.0",
-	"private": true,
-	"description": "Composable form and data-table kits for React and Next.js",
-	"license": "MIT",
-	"packageManager": "pnpm@10.12.1",
-	"engines": {
-		"node": ">=24.0.0",
-		"pnpm": ">=9.0.0"
-	},
-	"scripts": {
-		"dev": "pnpm --filter web dev",
-		"dev:webpack": "pnpm --filter web dev:webpack",
-		"registry:build": "node scripts/build-feature-kit-registry.mjs",
-		"build": "pnpm registry:build && pnpm --filter web build",
-		"check-types": "pnpm -r run check-types",
-		"lint": "pnpm --filter web lint"
-	}
+  "name": "feature-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable features and shared UI for React and Next.js",
+  "license": "MIT",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "registry:build": "node scripts/build-feature-kit-registry.mjs",
+    "build": "pnpm --filter web build",
+    "check-types": "pnpm -r run check-types",
+    "lint": "biome lint --error-on-warnings .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "sort-imports": "biome check --formatter-enabled=false --linter-enabled=false --write .",
+    "check": "biome check --error-on-warnings .",
+    "check:fix": "biome check --write --error-on-warnings .",
+    "validate": "pnpm check && pnpm check-types && pnpm test",
+    "test": "pnpm --filter web test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12"
+  }
 }
