@@ -38,132 +38,78 @@ html {
     padding-block: clamp(2rem, 5vh, 3.5rem);
   }
 }
-@utility dot-grid-fade {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--foreground) 19%, transparent) 0.75px,
-    transparent 0.75px
-  );
-  background-size: 18px 18px;
-  background-position: center;
-  mask-image: radial-gradient(ellipse at center, black 12%, rgb(0 0 0 / 70%) 42%, transparent 78%);
-}
-
-/* Plotter-inspired drafting roles; theme ink is balanced independently. */
-.hairline-frame {
-  --plotter-ink: color-mix(in oklab, var(--foreground) 48%, var(--background));
-  --plotter-stroke: 1;
-  --plotter-opacity-secondary: 0.45;
-  --plotter-opacity-guide: 0.17;
-  --plotter-opacity-transfer: 0.55;
-  --plotter-opacity-highlight: 0.055;
-}
-.dark .hairline-frame {
-  --plotter-ink: color-mix(in oklab, var(--foreground) 71%, var(--background));
+/* Plotter drafting standard. One monochrome ink, one unit stroke, semantic opacities. */
+.plotter-frame {
+  --plotter-ink: var(--foreground);
 }
 .plotter-drawing {
   color: var(--plotter-ink);
-  pointer-events: none;
+  font-family: var(--font-sans), sans-serif;
   font-optical-sizing: auto;
   font-synthesis: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.plotter-drawing :is(path, rect, circle, ellipse) {
-  stroke-width: var(--plotter-stroke);
-  vector-effect: non-scaling-stroke;
-}
 .plotter-drawing [data-plotter-role="primary"] {
   opacity: 1;
-  fill: none;
 }
-.plotter-drawing [data-plotter-role="secondary"] {
-  opacity: var(--plotter-opacity-secondary);
+.plotter-drawing
+  :is(
+    [data-plotter-role="secondary"],
+    [data-plotter-role="dimension"],
+    [data-plotter-role="transfer"],
+    [data-plotter-role="proposed"]
+  ) {
+  opacity: 0.32;
 }
 .plotter-drawing [data-plotter-role="guide"] {
-  opacity: var(--plotter-opacity-guide);
+  opacity: 0.14;
 }
-.plotter-drawing [data-plotter-role="transfer"] {
-  opacity: var(--plotter-opacity-transfer);
-}
-.plotter-drawing .plotter-label {
-  color: var(--foreground);
-}
-.plotter-drawing .plotter-note {
-  color: var(--foreground);
-}
-.plotter-drawing .plotter-accent {
-  color: var(--link);
-}
-.plotter-drawing .plotter-glyph {
-  color: var(--plotter-ink);
-}
-.plotter-drawing .plotter-glyph.plotter-accent {
-  color: var(--link);
-}
-.plotter-drawing .plotter-region {
-  color: var(--foreground);
-  fill-opacity: var(--plotter-opacity-highlight);
-  transition: fill-opacity 320ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .hairline-frame:hover .plotter-region {
-    fill-opacity: 0.1;
-  }
-}
-.plotter-drawing .hairline-particle {
+.plotter-packet {
   display: none;
 }
-@keyframes plotter-transfer {
+@keyframes plotter-copy {
   0% {
+    opacity: 0;
     stroke-dashoffset: 100;
-    opacity: 0;
   }
-  8% {
-    opacity: 1;
+  10% {
+    opacity: 0.75;
   }
-  55% {
+  56% {
+    opacity: 0.75;
     stroke-dashoffset: 0;
-    opacity: 1;
   }
-  70%,
+  66%,
   100% {
-    stroke-dashoffset: 0;
     opacity: 0;
+    stroke-dashoffset: 0;
   }
 }
-@keyframes plotter-result {
+@keyframes plotter-seat {
   0%,
+  25%,
   100% {
     fill-opacity: 0.055;
   }
-  38%,
-  58% {
-    fill-opacity: 0.17;
+  51%,
+  72% {
+    fill-opacity: 0.105;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .plotter-drawing .hairline-particle {
+  .plotter-packet {
     display: inline;
-    stroke: var(--link);
     stroke-dasharray: 8 92;
-    animation: plotter-transfer 7s ease-in-out infinite;
-    animation-delay: var(--flow-delay, 0s);
+    animation: plotter-copy 7s linear infinite;
+    animation-delay: var(--beat, 0s);
   }
-  .plotter-drawing .plotter-region {
-    animation: plotter-result 7s ease-in-out infinite;
-    animation-delay: var(--beat-delay, 0s);
+  .plotter-result {
+    animation: plotter-seat 7s ease-in-out infinite;
+    animation-delay: var(--beat, 0s);
   }
-  .hairline-frame[data-paused="true"] .plotter-drawing *,
-  .hairline-frame[data-visible="false"] .plotter-drawing * {
+  .plotter-frame[data-visible="false"] .plotter-drawing * {
     animation-play-state: paused;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .plotter-drawing .plotter-region {
-    transition: none;
   }
 }
 

@@ -1,37 +1,53 @@
-import {
-  AppWindow,
-  Braces,
-  Check,
-  Code2,
-  Database,
-  FileCode2,
-  FileText,
-  Folder,
-  Layers3,
-  type LucideIcon,
-  Package,
-  Palette,
-  SlidersHorizontal,
-  Table2,
-  TextCursorInput,
-} from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { IllustrationFrame } from "./home.illustration-frame";
 
-// Original constructions using Plotter's mark grammar: primary, detail, guide,
-// transfer and named highlight. Coordinates are in native drawing units.
-type Tone = "ink" | "note" | "accent";
+// Native Plotter construction roles. Each drawing has one focal relationship;
+// no pictograms, perspective, decorative hatching, or duplicate stroke owners.
+function Drawing({
+  id,
+  title,
+  description,
+  children,
+}: {
+  id: string;
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  return (
+    <IllustrationFrame caption={description}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        data-plotter=""
+        className="plotter-drawing block h-auto w-full"
+        viewBox="0 0 560 440"
+        width="560"
+        height="440"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        role="img"
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-description`}
+      >
+        <title id={`${id}-title`}>{title}</title>
+        <desc id={`${id}-description`}>{description}</desc>
+        {children}
+      </svg>
+    </IllustrationFrame>
+  );
+}
 function Text({
   x,
   y,
   children,
-  tone = "ink",
+  note = false,
   center = false,
 }: {
   x: number;
   y: number;
   children: ReactNode;
-  tone?: Tone;
+  note?: boolean;
   center?: boolean;
 }) {
   return (
@@ -39,58 +55,58 @@ function Text({
       x={x}
       y={y}
       textAnchor={center ? "middle" : "start"}
-      fontSize={tone === "note" ? 10 : 12}
+      fontSize={note ? 10 : 12}
       fontWeight="400"
-      fill="currentColor"
-      fillOpacity={tone === "note" ? 0.5 : 0.72}
       stroke="none"
-      className={`plotter-label plotter-${tone}`}
+      fill="currentColor"
+      fillOpacity={note ? 0.5 : 0.72}
     >
       {children}
     </text>
   );
 }
-function Glyph({
-  icon: Icon,
-  x,
-  y,
-  size = 16,
-  tone = "ink",
-}: {
-  icon: LucideIcon;
-  x: number;
-  y: number;
-  size?: number;
-  tone?: Tone;
-}) {
-  return (
-    <Icon
-      x={x}
-      y={y}
-      size={size}
-      strokeWidth={1}
-      className={`plotter-glyph plotter-${tone}`}
-      aria-hidden
-      focusable="false"
-    />
-  );
-}
-function Outline({
+function Rect({
   x,
   y,
   w,
   h,
   r = 3,
+  mark = "primary",
 }: {
   x: number;
   y: number;
   w: number;
   h: number;
   r?: number;
+  mark?: "primary" | "secondary" | "proposed";
 }) {
-  return <rect x={x} y={y} width={w} height={h} rx={r} fill="none" data-plotter-role="primary" />;
+  return (
+    <rect
+      x={x}
+      y={y}
+      width={w}
+      height={h}
+      rx={r}
+      data-plotter-role={mark}
+      strokeDasharray={mark === "proposed" ? "3 5" : undefined}
+    />
+  );
 }
-function Highlight({
+function Transfer({ d, head, delay = 0 }: { d: string; head: string; delay?: number }) {
+  return (
+    <g>
+      <path d={d} data-plotter-role="transfer" strokeDasharray="4 6" />
+      <path d={head} data-plotter-role="transfer" strokeDasharray="none" />
+      <path
+        d={d}
+        pathLength="100"
+        className="plotter-packet"
+        style={{ "--beat": `${delay}s` } as CSSProperties}
+      />
+    </g>
+  );
+}
+function Region({
   x,
   y,
   w,
@@ -109,427 +125,325 @@ function Highlight({
       y={y}
       width={w}
       height={h}
-      rx={3}
-      stroke="none"
+      rx="3"
       fill="currentColor"
+      stroke="none"
       fillOpacity=".055"
       data-plotter-fill="highlight"
-      className="plotter-region"
-      style={{ "--beat-delay": `${delay}s` } as CSSProperties}
+      className="plotter-result"
+      style={{ "--beat": `${delay}s` } as CSSProperties}
     />
-  );
-}
-function Arrow({ d, head, delay = 0 }: { d: string; head: string; delay?: number }) {
-  return (
-    <g>
-      <path d={d} data-plotter-role="transfer" strokeDasharray="4 6" />
-      <path d={head} data-plotter-role="transfer" strokeDasharray="none" />
-      <path
-        d={d}
-        pathLength="100"
-        className="hairline-particle"
-        style={{ "--flow-delay": `${delay}s` } as CSSProperties}
-      />
-    </g>
-  );
-}
-function Draft({
-  id,
-  title,
-  description,
-  caption,
-  children,
-}: {
-  id: string;
-  title: string;
-  description: string;
-  caption: string;
-  children: ReactNode;
-}) {
-  return (
-    <IllustrationFrame caption={caption}>
-      <svg
-        data-plotter=""
-        viewBox="0 0 560 440"
-        width="560"
-        height="440"
-        role="img"
-        aria-labelledby={`${id}-title`}
-        aria-describedby={`${id}-description`}
-        className="hairline-art plotter-drawing block h-auto w-full"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1"
-        fontFamily="inherit"
-      >
-        <title id={`${id}-title`}>{title}</title>
-        <desc id={`${id}-description`}>{description}</desc>
-        {children}
-      </svg>
-    </IllustrationFrame>
   );
 }
 
 export function FeatureCompositionIllustration() {
-  // Relationship: the same field, check and action fit into a feature, and that feature occupies a real application slot.
+  // INT-02 / SRV-08: separate components retain their sizes when inserted into corresponding slots.
   return (
-    <Draft
-      id="composition"
-      title="From parts to an application"
-      description="A field, checkbox, and action align with a reusable feature. The assembled feature fits into the matching slot in an application."
-      caption="Composition · from primitives to product"
+    <Drawing
+      id="assembly"
+      title="A feature assembled from its parts"
+      description="Three independent UI fragments align with the three matching positions in a reusable feature inside an application."
     >
-      <Text x={66} y={39} tone="note">
-        Independent elements
+      <Text x={54} y={79} note>
+        Independent controls
       </Text>
-      <Outline x={66} y={51} w={172} h={36} />
-      <Glyph icon={TextCursorInput} x={77} y={61} />
-      <Text x={101} y={74}>
-        Field
+      <Text x={312} y={61} note>
+        Application
       </Text>
-      <Outline x={248} y={51} w={116} h={36} />
-      <Glyph icon={Check} x={259} y={61} />
-      <Text x={283} y={74}>
-        Check
-      </Text>
-      <Outline x={374} y={51} w={120} h={36} />
-      <Glyph icon={Code2} x={385} y={61} />
-      <Text x={409} y={74}>
-        Action
-      </Text>
-      <g data-plotter-role="guide">
-        <path d="M66 95V139M238 95V139M248 95V139M364 95V139M374 95V139M494 95V139" />
-      </g>
-      <Arrow d="M152 98V130" head="M148 126L152 130L156 126" delay={0} />
-      <Arrow d="M306 98V130" head="M302 126L306 130L310 126" delay={0.7} />
-      <Arrow d="M434 98V130" head="M430 126L434 130L438 126" delay={1.4} />
-      <Text x={66} y={144} tone="accent">
+      <path
+        d="M296 73H502Q506 73 506 77V357Q506 361 502 361H296Q292 361 292 357V286M292 274V234M292 222V182M292 170V77Q292 73 296 73"
+        data-plotter-role="primary"
+      />
+      <path d="M292 103H506" data-plotter-role="secondary" />
+      <circle cx="305" cy="88" r="2" data-plotter-role="secondary" />
+      <path d="M317 88H367" data-plotter-role="secondary" />
+      <path
+        d="M312 118H486Q489 118 489 121V317Q489 320 486 320H312Q309 320 309 317V286M309 274V234M309 222V182M309 170V121Q309 118 312 118"
+        data-plotter-role="secondary"
+      />
+      <Text x={324} y={139}>
         Reusable feature
       </Text>
-      <Highlight x={66} y={156} w={428} h={72} delay={1.6} />
-      <Outline x={66} y={156} w={428} h={72} />
-      <path d="M66 179H494M237 179V228M365 179V228" data-plotter-role="secondary" />
-      <Glyph icon={Layers3} x={78} y={160} />
-      <Text x={103} y={173}>
-        Feature logic
+      {/* Identical dimensions and positions for each corresponding control. */}
+      {([160, 212, 264] as const).map((y, i) => (
+        <g key={y}>
+          <Rect x={54} y={y} w={148} h={32} />
+          <path d={`M210 ${y}H284M210 ${y + 32}H284`} data-plotter-role="guide" />
+          <Transfer
+            d={`M202 ${y + 16}H325`}
+            head={`M321 ${y + 12}L325 ${y + 16}L321 ${y + 20}`}
+            delay={i * 1.1}
+          />
+          <Region x={325} y={y} w={148} h={32} delay={i * 1.1 + 1.4} />
+          <Rect x={325} y={y} w={148} h={32} />
+        </g>
+      ))}
+      {/* Field, checkbox and action are actual UI fragments, not metaphoric icons. */}
+      <Text x={65} y={180} note>
+        Field value
       </Text>
-      <Glyph icon={TextCursorInput} x={80} y={195} />
-      <Text x={104} y={208}>
-        Field
+      <Text x={336} y={180} note>
+        Field value
       </Text>
-      <Glyph icon={Check} x={250} y={195} />
-      <Text x={274} y={208}>
-        Check
+      <Rect x={66} y={222} w={12} h={12} r={2} />
+      <path d="M68 228L71 231L76 225" />
+      <Text x={86} y={233}>
+        Option
       </Text>
-      <Glyph icon={Code2} x={378} y={195} />
-      <Text x={402} y={208}>
-        Action
+      <Rect x={337} y={222} w={12} h={12} r={2} />
+      <path d="M339 228L342 231L347 225" />
+      <Text x={357} y={233}>
+        Option
       </Text>
-      <Arrow d="M280 237V277" head="M276 273L280 277L284 273" delay={2.2} />
-      <path d="M66 237V277M494 237V277" data-plotter-role="guide" />
-      <Outline x={48} y={286} w={464} h={126} />
-      <path d="M48 310H512" data-plotter-role="secondary" />
-      <Glyph icon={AppWindow} x={59} y={290} />
-      <Text x={83} y={303}>
-        Your application
+      <Text x={128} y={284} center>
+        Submit
       </Text>
-      <Highlight x={66} y={325} w={428} h={72} delay={3.7} />
-      <rect x={66} y={325} width={428} height={72} rx={3} data-plotter-role="primary" fill="none" />
-      <path d="M66 348H494M237 348V397M365 348V397" data-plotter-role="secondary" />
-      <Glyph icon={Layers3} x={78} y={329} />
-      <Text x={103} y={342} tone="accent">
-        Feature integrated
+      <Text x={399} y={284} center>
+        Submit
       </Text>
-      <Glyph icon={TextCursorInput} x={80} y={364} />
-      <Text x={104} y={377}>
-        Field
+      <path
+        d="M54 306V326M202 306V326M54 319H202M50 323L58 315M198 323L206 315"
+        data-plotter-role="dimension"
+      />
+      <Text x={128} y={342} center note>
+        148u
       </Text>
-      <Glyph icon={Check} x={250} y={364} />
-      <Text x={274} y={377}>
-        Check
+      <path
+        d="M325 304V334M473 304V334M325 327H473M321 331L329 323M469 331L477 323"
+        data-plotter-role="dimension"
+      />
+      <Text x={399} y={348} center note>
+        148u
       </Text>
-      <Glyph icon={Code2} x={378} y={364} />
-      <Text x={402} y={377}>
-        Action
+      <Text x={280} y={397} center note>
+        Matching widths preserve the composition
       </Text>
-    </Draft>
+    </Drawing>
   );
 }
 
 export function OwnershipIllustration() {
-  // Relationship: three stable adapter ports align with the existing app's UI, data and rules, while the source remains owned.
-  const rows = [
-    {
-      y: 91,
-      caption: "UI",
-      icon: Palette,
-      source: "Component adapter",
-      host: "Local component",
-      example: "Button · field",
-    },
-    {
-      y: 183,
-      caption: "Data",
-      icon: Database,
-      source: "Data adapter",
-      host: "Your data",
-      example: "API · storage",
-    },
-    {
-      y: 275,
-      caption: "Rules",
-      icon: SlidersHorizontal,
-      source: "Rules callback",
-      host: "Domain rules",
-      example: "Validation",
-    },
+  // SRV-09: matching contract ports permit integration without replacing local implementation.
+  const ports = [
+    { y: 142, left: "render(ui)", right: "Local components" },
+    { y: 218, left: "read(data)", right: "Application API" },
+    { y: 294, left: "validate(rule)", right: "Domain rules" },
   ] as const;
   return (
-    <Draft
+    <Drawing
       id="ownership"
-      title="The feature connects to your application"
-      description="Three independent adapters connect feature source to local UI components, data, and domain rules without replacing them."
-      caption="Ownership · integrate without replacing"
+      title="Defined interfaces keep the source yours"
+      description="The feature has three explicit interfaces that connect to local application components, an API, and business rules. All three can be adapted independently."
     >
-      <Text x={38} y={38}>
+      <Text x={47} y={83}>
         Feature source
       </Text>
-      <Text x={324} y={38}>
-        Existing application
+      <Text x={330} y={83}>
+        Your application
       </Text>
-      <Glyph icon={Braces} x={183} y={25} />
-      <Glyph icon={AppWindow} x={486} y={25} />
-      <Outline x={38} y={52} w={198} h={350} />
-      <Outline x={324} y={52} w={198} h={350} />
-      {rows.map(({ y, caption, icon, source, host, example }, i) => (
-        <g key={caption}>
-          <Highlight x={55} y={y} w={164} h={54} delay={i * 1.6} />
-          <Outline x={55} y={y} w={164} h={54} />
-          <Glyph icon={icon} x={65} y={y + 10} />
-          <Text x={89} y={y + 23}>
-            {source}
+      <path
+        d="M51 99H226Q230 99 230 103V138M230 146V214M230 222V290M230 298V339Q230 343 226 343H51Q47 343 47 339V103Q47 99 51 99"
+        data-plotter-role="primary"
+      />
+      <path
+        d="M334 99H509Q513 99 513 103V339Q513 343 509 343H334Q330 343 330 339V298M330 290V222M330 214V146M330 138V103Q330 99 334 99"
+        data-plotter-role="primary"
+      />
+      {ports.map(({ y, left, right }, i) => (
+        <g key={left}>
+          <path d={`M47 ${y + 32}H230M330 ${y + 32}H513`} data-plotter-role="secondary" />
+          <Text x={64} y={y + 6}>
+            {left}
           </Text>
-          <Text x={89} y={y + 40} tone="note">
-            {caption} contract
+          <Text x={347} y={y + 6}>
+            {right}
           </Text>
-          <Arrow
-            d={`M236 ${y + 27}H324`}
-            head={`M320 ${y + 23}L324 ${y + 27}L320 ${y + 31}`}
-            delay={i * 1.6}
+          <Transfer
+            d={`M235 ${y}H325`}
+            head={`M321 ${y - 4}L325 ${y}L321 ${y + 4}`}
+            delay={i * 1.4}
           />
-          <circle cx={236} cy={y + 27} r={2.5} fill="currentColor" stroke="none" />
-          <circle cx={324} cy={y + 27} r={2.5} fill="currentColor" stroke="none" />
-          <Highlight x={341} y={y} w={164} h={54} delay={i * 1.6 + 0.9} />
-          <Outline x={341} y={y} w={164} h={54} />
-          <Glyph icon={icon} x={351} y={y + 10} />
-          <Text x={375} y={y + 23}>
-            {host}
-          </Text>
-          <Text x={375} y={y + 40} tone="note">
-            {example}
-          </Text>
+          <circle cx={230} cy={y} r={4} fill="none" />
+          <circle cx={330} cy={y} r={4} fill="none" />
+          <Region x={347} y={y + 12} w={147} h={12} delay={i * 1.4 + 1.2} />
+          <path d={`M347 ${y + 18}H494`} data-plotter-role="secondary" />
         </g>
       ))}
-      <Text x={55} y={381} tone="note">
-        You own this source
+      <Text x={280} y={376} center note>
+        Interface alignment, independent implementations
       </Text>
-      <Text x={341} y={381} tone="note">
-        Your implementation stays intact
-      </Text>
-    </Draft>
+    </Drawing>
   );
 }
 
 export function InstallationIllustration() {
-  // Relationship: the same registry source occupies differently located but equivalent feature folders.
+  // Identical source folders occupy distinct container hierarchies, with a single routing branch.
   return (
-    <Draft
+    <Drawing
       id="installation"
-      title="One source in two project structures"
-      description="The same registry source routes into a feature folder in a standalone app or an independent monorepo feature workspace."
-      caption="Installation · one source, two structures"
+      title="Same source, two workspace structures"
+      description="One source directory is routed into a standalone app or into a separate feature workspace. The installed source keeps its identity in both locations."
     >
-      <Outline x={205} y={26} w={150} h={60} />
-      <Glyph icon={FileCode2} x={217} y={36} size={20} tone="accent" />
-      <Text x={246} y={49} tone="accent">
-        Registry item
+      <Rect x={223} y={33} w={114} h={53} />
+      <path d="M223 53H337" data-plotter-role="secondary" />
+      <Text x={280} y={47} center note>
+        Registry source
       </Text>
-      <Text x={246} y={68} tone="note">
-        Files + deps
+      <Text x={280} y={72} center>
+        features/
       </Text>
-      <Arrow d="M280 87V110H146V140" head="M142 136L146 140L150 136" />
-      <Arrow d="M280 110H414V140" head="M410 136L414 140L418 136" delay={1.6} />
-      {(
-        [
-          {
-            x: 38,
-            title: "Standalone app",
-            icon: AppWindow,
-            root: "src/",
-            rows: ["app/", "components/", "features/"],
-            index: 2,
-            note: "Inside the app",
-          },
-          {
-            x: 306,
-            title: "Monorepo",
-            icon: Layers3,
-            root: "workspace/",
-            rows: ["apps/", "packages/", "features/"],
-            index: 2,
-            note: "Feature workspace",
-          },
-        ] as const
-      ).map(({ x, title, icon, root, rows, index, note }, i) => (
-        <g key={title}>
-          <Glyph icon={icon} x={x} y={145} />
-          <Text x={x + 26} y={158}>
-            {title}
-          </Text>
-          <Outline x={x} y={172} w={216} h={220} />
-          <Glyph icon={Folder} x={x + 14} y={186} />
-          <Text x={x + 42} y={199}>
-            {root}
-          </Text>
-          <path
-            d={`M${x + 22} 209V318M${x + 22} 238H${x + 41}M${x + 22} 278H${x + 41}M${x + 22} 318H${x + 41}`}
-            data-plotter-role="secondary"
-          />
-          {rows.map((name, n) => (
-            <g key={name}>
-              {n === index && (
-                <>
-                  <Highlight x={x + 42} y={302} w={159} h={32} delay={i * 1.6 + 1.5} />
-                  <rect
-                    x={x + 42}
-                    y={302}
-                    width={159}
-                    height={32}
-                    rx={3}
-                    fill="none"
-                    data-plotter-role="primary"
-                  />
-                </>
-              )}
-              <Glyph
-                icon={Folder}
-                x={x + 50}
-                y={230 + n * 40}
-                tone={n === index ? "accent" : "note"}
-              />
-              <Text x={x + 77} y={243 + n * 40} tone={n === index ? "accent" : "ink"}>
-                {name}
-              </Text>
-            </g>
-          ))}
-          <Text x={x + 14} y={372} tone="note">
-            {note}
-          </Text>
-        </g>
-      ))}
-      <path d="M146 400V414H414V400" data-plotter-role="guide" />
-      <Text x={280} y={429} center tone="note">
-        Same feature source
+      <Transfer d="M280 87V110H151V132" head="M147 128L151 132L155 128" />
+      <Transfer d="M280 110H409V132" head="M405 128L409 132L413 128" delay={1.8} />
+      <Text x={47} y={151}>
+        Standalone application
       </Text>
-    </Draft>
+      <Text x={305} y={151}>
+        Monorepo
+      </Text>
+      <Rect x={47} y={165} w={208} h={188} />
+      <Text x={62} y={185}>
+        App root
+      </Text>
+      <path d="M47 196H255" data-plotter-role="secondary" />
+      <Rect x={65} y={210} w={172} h={124} />
+      <Text x={80} y={230}>
+        src/
+      </Text>
+      <Text x={80} y={256} note>
+        app/
+      </Text>
+      <Text x={80} y={275} note>
+        components/
+      </Text>
+      <Region x={79} y={287} w={144} h={32} delay={1.9} />
+      <Rect x={79} y={287} w={144} h={32} />
+      <Text x={151} y={307} center>
+        features/
+      </Text>
+      <Rect x={305} y={165} w={208} h={188} />
+      <Text x={320} y={185}>
+        Workspace root
+      </Text>
+      <path d="M305 196H513" data-plotter-role="secondary" />
+      <Rect x={323} y={210} w={172} h={30} />
+      <Text x={338} y={229}>
+        apps/
+      </Text>
+      <Rect x={323} y={249} w={172} h={30} />
+      <Text x={338} y={268}>
+        packages/
+      </Text>
+      <Region x={337} y={287} w={144} h={32} delay={3.6} />
+      <Rect x={337} y={287} w={144} h={32} />
+      <Text x={409} y={307} center>
+        features/
+      </Text>
+      <path
+        d="M231 287H247M263 287H297M313 287H329M231 319H247M263 319H297M313 319H329"
+        data-plotter-role="guide"
+      />
+      <path
+        d="M79 362V386M223 362V386M79 379H223M75 383L83 375M219 383L227 375"
+        data-plotter-role="dimension"
+      />
+      <Text x={151} y={400} center note>
+        144u
+      </Text>
+      <path
+        d="M337 362V386M481 362V386M337 379H481M333 383L341 375M477 383L485 375"
+        data-plotter-role="dimension"
+      />
+      <Text x={409} y={400} center note>
+        144u
+      </Text>
+    </Drawing>
   );
 }
 
 export function RegistryIllustration() {
-  // Relationship: a documented registry item transfers its files into the user's project, not a black-box runtime.
+  // One declared source file is copied into a matching slot in the developer's project.
   return (
-    <Draft
-      id="registry"
-      title="The registry carries source into your project"
-      description="Documentation identifies the registry item, then declared source and dependencies travel into a developer-owned codebase."
-      caption="Workflow · learn, configure, own"
+    <Drawing
+      id="registry-transfer"
+      title="The registry transfers editable source"
+      description="A registry declaration identifies a source file and its dependencies. The source is copied into a matching file slot inside a local project."
     >
-      <Text x={36} y={49} tone="note">
-        1 · Learn
+      <Text x={55} y={84}>
+        Registry definition
       </Text>
-      <Text x={206} y={49} tone="note">
-        2 · Configure
+      <Text x={335} y={84}>
+        Local codebase
       </Text>
-      <Text x={376} y={49} tone="note">
-        3 · Own
+      <path
+        d="M59 100H221Q225 100 225 104V206M225 218V344Q225 348 221 348H59Q55 348 55 344V104Q55 100 59 100"
+        data-plotter-role="primary"
+      />
+      <path
+        d="M339 100H501Q505 100 505 104V344Q505 348 501 348H339Q335 348 335 344V218M335 206V104Q335 100 339 100"
+        data-plotter-role="primary"
+      />
+      <Text x={69} y={124} note>
+        Metadata
       </Text>
-      <Outline x={36} y={63} w={148} h={286} />
-      <Glyph icon={FileText} x={48} y={77} size={20} />
-      <Text x={78} y={91}>
-        Documentation
+      <path d="M55 136H225" data-plotter-role="secondary" />
+      <Text x={69} y={155} note>
+        Name
       </Text>
-      <path d="M36 106H184" data-plotter-role="secondary" />
-      <Text x={48} y={134} tone="note">
-        Requirements
+      <path d="M69 166H209" data-plotter-role="secondary" />
+      <Rect x={69} y={185} w={142} h={54} />
+      <Text x={83} y={206}>
+        Source file
       </Text>
-      <path d="M48 147H167M48 159H145M48 171H159" data-plotter-role="secondary" />
-      <Text x={48} y={206} tone="note">
-        Usage
-      </Text>
-      <path d="M48 219H163M48 231H140M48 243H153" data-plotter-role="secondary" />
-      <Highlight x={48} y={294} w={124} h={32} delay={0} />
-      <Glyph icon={Check} x={56} y={302} tone="accent" />
-      <Text x={80} y={315} tone="accent">
-        Ready to start
-      </Text>
-      <Arrow d="M184 191H206" head="M202 187L206 191L202 195" delay={0.8} />
-      <Outline x={206} y={63} w={148} h={286} />
-      <Glyph icon={Package} x={218} y={77} size={20} tone="accent" />
-      <Text x={248} y={91} tone="accent">
-        Registry item
-      </Text>
-      <path d="M206 106H354" data-plotter-role="secondary" />
-      <Glyph icon={FileCode2} x={219} y={127} />
-      <Text x={244} y={140}>
-        Source files
-      </Text>
-      <Glyph icon={Layers3} x={219} y={168} />
-      <Text x={244} y={181}>
+      <path d="M83 219H173M83 228H157" data-plotter-role="secondary" />
+      <Text x={69} y={263} note>
         Dependencies
       </Text>
-      <Glyph icon={Folder} x={219} y={209} />
-      <Text x={244} y={222}>
-        Destination
+      <path d="M69 275H209M69 287H191" data-plotter-role="secondary" />
+      <Text x={69} y={323} note>
+        Install target
       </Text>
-      <Highlight x={218} y={294} w={124} h={32} delay={2.1} />
-      <Glyph icon={Code2} x={226} y={302} tone="accent" />
-      <Text x={250} y={315} tone="accent">
-        Install source
+      <Text x={349} y={124} note>
+        Project files
       </Text>
-      <Arrow d="M354 191H376" head="M372 187L376 191L372 195" delay={2.5} />
-      <Outline x={376} y={63} w={148} h={286} />
-      <Glyph icon={AppWindow} x={388} y={77} size={20} />
-      <Text x={418} y={91}>
-        Codebase
-      </Text>
-      <path d="M376 106H524" data-plotter-role="secondary" />
-      <Glyph icon={Folder} x={388} y={127} />
-      <Text x={413} y={140}>
-        Your project
-      </Text>
-      <path d="M396 150V247M396 181H407M396 207H407M396 233H407" data-plotter-role="secondary" />
-      <Highlight x={408} y={166} w={104} h={29} delay={3.5} />
-      <Glyph icon={Folder} x={414} y={173} tone="accent" />
-      <Text x={437} y={186} tone="accent">
+      <path d="M335 136H505" data-plotter-role="secondary" />
+      <Text x={349} y={155}>
         features/
       </Text>
-      <Glyph icon={FileCode2} x={414} y={200} tone="note" />
-      <Text x={437} y={213}>
-        Source
+      <Region x={349} y={185} w={142} h={54} delay={3} />
+      <Rect x={349} y={185} w={142} h={54} />
+      <Text x={363} y={206}>
+        Source file
       </Text>
-      <Glyph icon={Table2} x={414} y={226} tone="note" />
-      <Text x={437} y={239}>
-        Config
+      <path d="M363 219H453M363 228H437" data-plotter-role="secondary" />
+      <Text x={349} y={263} note>
+        Local dependencies
       </Text>
-      <Highlight x={388} y={294} w={124} h={32} delay={4.3} />
-      <Glyph icon={Check} x={396} y={302} tone="accent" />
-      <Text x={420} y={315} tone="accent">
-        Edit + extend
+      <path d="M349 275H489M349 287H471" data-plotter-role="secondary" />
+      <Text x={349} y={323} note>
+        Editable implementation
       </Text>
-      <path d="M110 356V382H450V356" data-plotter-role="guide" />
-      <Text x={280} y={401} center tone="note">
-        From reading to owned source
+      <Transfer d="M211 212H349" head="M345 208L349 212L345 216" />
+      <path d="M233 185H327M233 239H327" data-plotter-role="guide" />
+      <Text x={280} y={201} center note>
+        Copy
       </Text>
-    </Draft>
+      <path
+        d="M69 356V380M211 356V380M69 373H211M65 377L73 369M207 377L215 369"
+        data-plotter-role="dimension"
+      />
+      <Text x={140} y={394} center note>
+        142u
+      </Text>
+      <path
+        d="M349 356V380M491 356V380M349 373H491M345 377L353 369M487 377L495 369"
+        data-plotter-role="dimension"
+      />
+      <Text x={420} y={394} center note>
+        142u
+      </Text>
+      <Text x={280} y={419} center note>
+        Identical source, now under your control
+      </Text>
+    </Drawing>
   );
 }
