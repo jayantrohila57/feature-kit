@@ -1,0 +1,27 @@
+---
+title: Blocks
+description: Ready-to-use forms that compose Field Kit and Form Kit.
+icon: Boxes
+---
+
+Blocks are complete, source-owned compositions built from reusable Feature Kit controls. Each block has an interactive preview, validation, submission states and an installable registry entry. Keep your application's provider, session, access control, and persistence logic separate.
+
+## Account
+
+- [Account settings](/docs/blocks/account-settings)
+
+## Authentication
+
+- [Sign in](/docs/blocks/sign-in)
+- [Create account](/docs/blocks/sign-up)
+- [Request password reset](/docs/blocks/password-reset)
+
+## Workspace
+
+- [Workspace setup](/docs/blocks/workspace-setup)
+
+## Installation layouts
+
+**Single app:** each block pulls only the necessary fields and Form Kit through registry dependencies. Run the registry setup in [Installation](/docs/installation) first.
+
+**Monorepo:** install Field Kit and Form Kit into their own existing feature workspaces first. Blocks depend on these workspaces and never copy them into a second package. Add each block to a dedicated blocks workspace and declare local dependencies on the feature packages. The block adapters use `@features/field-kit/fields/*` and `@features/form-kit`; if your package names differ, update those small adapter files.

@@ -6,7 +6,12 @@
       "type": "registry:lib",
       "title": "Form Kit",
       "description": "Typed, accessible form lifecycle with React Hook Form and Zod.",
-      "dependencies": ["react-hook-form@7.91.0", "@hookform/resolvers@5.9.2", "zod@4.6.7"],
+      "dependencies": [
+        "react-hook-form@7.91.0",
+        "@hookform/resolvers@5.9.2",
+        "zod@4.6.7",
+        "@base-ui/react@1.10.0"
+      ],
       "registryDependencies": ["button"],
       "files": [
         {
@@ -28,12 +33,18 @@
           "path": "src/form-kit.tsx",
           "type": "registry:component",
           "target": "~/src/features/form-kit/form-kit.tsx"
+        },
+        {
+          "path": "src/form-kit.localization.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/form-kit/form-kit.localization.tsx"
         }
       ],
       "meta": {
         "featureKit": {
           "kit": "form-kit",
-          "layout": "single"
+          "layout": "single",
+          "role": "kit"
         }
       }
     },
@@ -42,7 +53,12 @@
       "type": "registry:lib",
       "title": "Form Kit",
       "description": "Typed, accessible form lifecycle with React Hook Form and Zod.",
-      "dependencies": ["react-hook-form@7.91.0", "@hookform/resolvers@5.9.2", "zod@4.6.7"],
+      "dependencies": [
+        "react-hook-form@7.91.0",
+        "@hookform/resolvers@5.9.2",
+        "zod@4.6.7",
+        "@base-ui/react@1.10.0"
+      ],
       "registryDependencies": ["button"],
       "files": [
         {
@@ -64,12 +80,143 @@
           "path": "src/form-kit.tsx",
           "type": "registry:component",
           "target": "~/src/form-kit.tsx"
+        },
+        {
+          "path": "src/form-kit.localization.tsx",
+          "type": "registry:component",
+          "target": "~/src/form-kit.localization.tsx"
         }
       ],
       "meta": {
         "featureKit": {
           "kit": "form-kit",
-          "layout": "monorepo"
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      }
+    },
+    {
+      "name": "form-kit-config",
+      "type": "registry:block",
+      "title": "Form Kit configuration",
+      "description": "Typed configurable forms composed with Field Kit and the existing Form Kit lifecycle.",
+      "registryDependencies": ["@feature-kit/form-kit", "@feature-kit/field-kit-config"],
+      "files": [
+        {
+          "path": "src/config/form-kit.config.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/form-kit/config/form-kit.config.tsx"
+        },
+        {
+          "path": "src/config/form-kit.config.parse.ts",
+          "type": "registry:file",
+          "target": "~/src/features/form-kit/config/form-kit.config.parse.ts"
+        },
+        {
+          "path": "src/config/form-kit.config.types.ts",
+          "type": "registry:file",
+          "target": "~/src/features/form-kit/config/form-kit.config.types.ts"
+        },
+        {
+          "path": "src/config/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/form-kit/config/index.ts"
+        },
+        {
+          "path": "registry/single/field-config.bridge.ts",
+          "type": "registry:file",
+          "target": "~/src/features/form-kit/config/field-config.bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "form-kit",
+          "layout": "single",
+          "role": "plugin"
+        }
+      }
+    },
+    {
+      "name": "form-kit-layout",
+      "type": "registry:block",
+      "title": "Form Kit layout",
+      "description": "Semantic, optional shell, header, body, sections and footer.",
+      "registryDependencies": ["@feature-kit/form-kit"],
+      "files": [
+        {
+          "path": "src/form-layout.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/form-kit/form-layout.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "form-kit",
+          "layout": "single",
+          "role": "plugin"
+        }
+      }
+    },
+    {
+      "name": "form-kit-config-workspace",
+      "type": "registry:block",
+      "title": "Form Kit configuration",
+      "description": "Typed configurable forms composed with Field Kit and the existing Form Kit lifecycle.",
+      "registryDependencies": ["@feature-kit/form-kit-workspace"],
+      "files": [
+        {
+          "path": "src/config/form-kit.config.tsx",
+          "type": "registry:component",
+          "target": "~/src/config/form-kit.config.tsx"
+        },
+        {
+          "path": "src/config/form-kit.config.parse.ts",
+          "type": "registry:file",
+          "target": "~/src/config/form-kit.config.parse.ts"
+        },
+        {
+          "path": "src/config/form-kit.config.types.ts",
+          "type": "registry:file",
+          "target": "~/src/config/form-kit.config.types.ts"
+        },
+        {
+          "path": "src/config/index.ts",
+          "type": "registry:file",
+          "target": "~/src/config/index.ts"
+        },
+        {
+          "path": "src/config/field-config.bridge.ts",
+          "type": "registry:file",
+          "target": "~/src/config/field-config.bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "form-kit",
+          "layout": "monorepo",
+          "role": "plugin"
+        },
+        "workspacePrerequisites": ["@features/field-kit/config"]
+      }
+    },
+    {
+      "name": "form-kit-layout-workspace",
+      "type": "registry:block",
+      "title": "Form Kit layout",
+      "description": "Semantic, optional shell, header, body, sections and footer.",
+      "registryDependencies": ["@feature-kit/form-kit-workspace"],
+      "files": [
+        {
+          "path": "src/form-layout.tsx",
+          "type": "registry:component",
+          "target": "~/src/form-layout.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "form-kit",
+          "layout": "monorepo",
+          "role": "plugin"
         }
       }
     }

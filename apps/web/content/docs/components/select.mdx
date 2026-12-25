@@ -1,0 +1,42 @@
+---
+title: Select
+description: Choose one option from a finite list with a trigger and pop-up options.
+icon: ListChecks
+---
+
+**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
+
+Select is best when the option set is manageable without a search input. It does not fetch remote data or provide Field Kit error/empty state conventions. Pass consistent items and values, preserve keyboard interaction, and use a labelled trigger.
+
+## Preview
+
+<ComponentPreview kind="select" />
+
+## Installation
+
+Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+
+```bash
+pnpm dlx shadcn@latest add select --dry-run
+pnpm dlx shadcn@latest add select
+```
+
+**Native registry item:** `select`. **Example items:** select. The local preview implementation uses @base-ui/react, lucide-react, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+
+## API and integration
+
+| Prop or contract | Type or value | Notes |
+| --- | --- | --- |
+| items | option collection | Lets the primitive resolve selected labels and values. |
+| value / defaultValue | string or null in this example | Keep stable IDs separate from display labels. |
+| onValueChange | (value, details) => void | Receives the selected item value. |
+| SelectTrigger ref | HTMLButtonElement | Attach focus recovery to the focusable trigger. |
+
+The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+
+## Source and related capabilities
+
+- [Official shadcn Base UI documentation](https://ui.shadcn.com/docs/components/base/select): full upstream API, installation and examples.
+- [Local preview primitive source](https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/select.tsx): the site's themed wrapper at the reviewed revision.
+- [Select field](/docs/kits/field-kit/basic-fields/select): related reusable behavior in Feature Kit.
+- [Components index](/docs/components): ownership and installation boundaries.

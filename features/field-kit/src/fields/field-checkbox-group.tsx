@@ -3,6 +3,7 @@
 import { type Ref, useRef, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FieldLabel } from "@/components/ui/field";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldOption, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -22,6 +23,7 @@ export function CheckboxGroupField({
   ref,
   ...field
 }: CheckboxGroupFieldProps) {
+  const localized = useFieldKitLocalization({ locale: field.locale, dir: field.dir });
   const [internal, setInternal] = useState(() => defaultValue ?? []);
   const selected = value ?? internal;
   // Preserve successive uncontrolled edits before React commits a render.
@@ -64,7 +66,7 @@ export function CheckboxGroupField({
           >
             {requiredId ? (
               <span id={requiredId} className="sr-only">
-                Choose at least one option.
+                {localized.message("field.group.required")}
               </span>
             ) : null}
             {options.map((option, index) => {
@@ -95,10 +97,10 @@ export function CheckboxGroupField({
                     }
                   />
                   <FieldLabel htmlFor={optionId} className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span id={`${optionId}-label`}>{option.label}</span>
+                    <span id={`${optionId}-label`}>{localized.text(option.label)}</span>
                     {optionDescription ? (
                       <span id={optionDescription} className="text-muted-foreground">
-                        {option.description}
+                        {localized.text(option.description)}
                       </span>
                     ) : null}
                   </FieldLabel>

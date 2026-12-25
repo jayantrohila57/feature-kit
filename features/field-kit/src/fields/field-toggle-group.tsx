@@ -2,6 +2,7 @@
 
 import { type Ref, useState } from "react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldOption, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -27,6 +28,7 @@ function ChoiceGroup({
   change: (next: string[]) => void;
   multiple: boolean;
 }) {
+  const localized = useFieldKitLocalization({ locale: field.locale, dir: field.dir });
   const focusIndex = options.findIndex((option) => !option.disabled);
   return (
     <FieldShell {...field} group>
@@ -66,10 +68,10 @@ function ChoiceGroup({
                   }
                   className="min-h-8 whitespace-normal text-center"
                 >
-                  {option.label}
+                  {localized.text(option.label)}
                   {option.description ? (
                     <span id={`${control.id}-option-${index}`} className="sr-only">
-                      {option.description}
+                      {localized.text(option.description)}
                     </span>
                   ) : null}
                 </ToggleGroupItem>
@@ -77,7 +79,7 @@ function ChoiceGroup({
             </ToggleGroup>
             {noteId ? (
               <span id={noteId} className="sr-only">
-                Choose at least one option.
+                {localized.message("field.group.required")}
               </span>
             ) : null}
             {field.name && !disabled

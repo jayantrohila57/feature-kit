@@ -2,6 +2,7 @@
 
 import type { Ref } from "react";
 import { Textarea } from "@/components/ui/textarea";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -23,6 +24,7 @@ export function TextareaField({
   ref,
   ...field
 }: TextareaFieldProps) {
+  const localized = useFieldKitLocalization();
   return (
     <FieldShell {...field}>
       {(control) => (
@@ -34,7 +36,7 @@ export function TextareaField({
           defaultValue={defaultValue}
           rows={rows}
           maxLength={maxLength}
-          placeholder={placeholder}
+          placeholder={localized.text(placeholder)}
           required={field.required}
           readOnly={field.readOnly}
           onChange={(event) => onValueChange?.(event.currentTarget.value)}

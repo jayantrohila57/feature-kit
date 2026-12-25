@@ -13,6 +13,7 @@ import {
   ComboboxLabel,
   ComboboxList,
 } from "@/components/ui/combobox";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldOption, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -41,19 +42,19 @@ export type SearchableMultiSelectFieldProps = SearchableFieldBaseProps & FieldVa
 type Entry = SearchableOption & { pendingCreation?: boolean };
 type OptionGroup = { label: string; items: Entry[] };
 
-function normalize(value: string) {
-  return value.trim().toLowerCase();
+function normalize(value: string, locale?: string) {
+  return value.trim().toLocaleLowerCase(locale);
 }
 
-function includesQuery(option: Entry, query: string) {
-  const term = normalize(query);
+function includesQuery(option: Entry, query: string, locale?: string) {
+  const term = normalize(query, locale);
   return [
     option.label,
     option.value,
     option.description,
     option.group,
     ...(option.keywords ?? []),
-  ].some((part) => part !== undefined && normalize(part).includes(term));
+  ].some((part) => part !== undefined && normalize(part, locale).includes(term));
 }
 
 function groupOptions(options: readonly Entry[]) {
@@ -67,14 +68,23 @@ function groupOptions(options: readonly Entry[]) {
   return [...groups.values()];
 }
 
-function OptionsList({ message }: { message: string }) {
+function OptionsList({
+  message,
+  dir,
+  lang,
+}: {
+  message: string;
+  dir: "ltr" | "rtl";
+  lang: string | undefined;
+}) {
+  const localized = useFieldKitLocalization();
   return (
-    <ComboboxContent>
+    <ComboboxContent dir={dir} lang={lang}>
       <ComboboxEmpty>{message}</ComboboxEmpty>
       <ComboboxList>
         {(group: OptionGroup) => (
           <ComboboxGroup key={group.label} items={group.items}>
-            {group.label ? <ComboboxLabel>{group.label}</ComboboxLabel> : null}
+            {group.label ? <ComboboxLabel>{localized.text(group.label)}</ComboboxLabel> : null}
             <ComboboxCollection>
               {(option: Entry) => (
                 <ComboboxItem
@@ -85,11 +95,13 @@ function OptionsList({ message }: { message: string }) {
                 >
                   <span className="flex min-w-0 flex-col">
                     <span className="break-words">
-                      {option.pendingCreation ? `Create “${option.label}”` : option.label}
+                      {option.pendingCreation
+                        ? localized.message("field.searchable.create", { label: option.label })
+                        : localized.text(option.label)}
                     </span>
                     {option.description ? (
                       <span className="break-words text-xs text-muted-foreground">
-                        {option.description}
+                        {localized.text(option.description)}
                       </span>
                     ) : null}
                   </span>
@@ -108,7 +120,12 @@ function useOptions({
   allowCreate,
   optionsError,
   onCreateOption,
-}: Pick<SearchableFieldBaseProps, "options" | "allowCreate" | "optionsError" | "onCreateOption">) {
+  locale,
+}: Pick<
+  SearchableFieldBaseProps,
+  "options" | "allowCreate" | "optionsError" | "onCreateOption" | "locale"
+>) {
+  const localized = useFieldKitLocalization({ locale });
   const [query, setQuery] = useState("");
   const [created, setCreated] = useState<SearchableOption[]>([]);
   const currentOptions = options.concat(
@@ -121,10 +138,15 @@ function useOptions({
     label &&
     !currentOptions.some(
       (option) =>
-        normalize(option.value) === normalize(label) ||
-        normalize(option.label) === normalize(label),
+        normalize(option.value, localized.locale) === normalize(label, localized.locale) ||
+        normalize(option.label, localized.locale) === normalize(label, localized.locale),
     )
-      ? { value: label, label, group: "New choice", pendingCreation: true }
+      ? {
+          value: label,
+          label,
+          group: localized.message("field.searchable.newChoice"),
+          pendingCreation: true,
+        }
       : null;
 
   function resolve(value: string): Entry {
@@ -179,9 +201,9 @@ function isSameOption(left: Entry, right: Entry) {
 
 export function SearchableSelectField({
   options,
-  placeholder = "Search choices…",
-  emptyMessage = "No choices available.",
-  noResultsMessage = "No matching choices.",
+  placeholder,
+  emptyMessage,
+  noResultsMessage,
   optionsError,
   allowCreate,
   onCreateOption,
@@ -194,9 +216,17 @@ export function SearchableSelectField({
   ref,
   ...field
 }: SearchableSelectFieldProps) {
+  const localized = useFieldKitLocalization({ locale: field.locale, dir: field.dir });
+  const prompt = localized.text(placeholder) ?? localized.message("field.searchable.placeholder");
   const [internal, setInternal] = useState<string | null>(defaultValue ?? null);
   const selection = value !== undefined ? value : internal;
-  const catalog = useOptions({ options, allowCreate, optionsError, onCreateOption });
+  const catalog = useOptions({
+    options,
+    allowCreate,
+    optionsError,
+    onCreateOption,
+    locale: localized.locale,
+  });
 
   function change(next: Entry | null) {
     if (field.readOnly || field.disabled || field.loading) return;
@@ -215,10 +245,14 @@ export function SearchableSelectField({
               name={field.name}
               items={optionsError ? [] : catalog.groups}
               value={selection === null ? null : catalog.resolve(selection)}
-              itemToStringLabel={(item) => item.label}
+              itemToStringLabel={(item) => localized.text(item.label)}
               itemToStringValue={(item) => item.value}
               isItemEqualToValue={isSameOption}
-              filter={filterLocally ? includesQuery : null}
+              filter={
+                filterLocally
+                  ? (option, query) => includesQuery(option, query, localized.locale)
+                  : null
+              }
               disabled={control.disabled}
               readOnly={field.readOnly}
               required={field.required}
@@ -234,15 +268,18 @@ export function SearchableSelectField({
                 {...control}
                 ref={ref}
                 className="w-full"
-                placeholder={placeholder}
+                placeholder={prompt}
                 onBlur={field.onBlur}
               />
               <OptionsList
+                dir={control.dir}
+                lang={control.lang}
                 message={emptyText({
                   optionsError,
                   hasOptions: catalog.hasOptions,
-                  emptyMessage,
-                  noResultsMessage,
+                  emptyMessage: emptyMessage ?? localized.message("field.searchable.empty"),
+                  noResultsMessage:
+                    noResultsMessage ?? localized.message("field.searchable.noResults"),
                 })}
               />
             </Combobox>
@@ -258,7 +295,7 @@ export function SearchableSelectField({
                 onQueryChange?.("");
               }}
             >
-              Clear
+              {localized.message("field.searchable.clear")}
             </Button>
           ) : null}
         </div>
@@ -269,9 +306,9 @@ export function SearchableSelectField({
 
 export function SearchableMultiSelectField({
   options,
-  placeholder = "Search and select…",
-  emptyMessage = "No choices available.",
-  noResultsMessage = "No matching choices.",
+  placeholder,
+  emptyMessage,
+  noResultsMessage,
   optionsError,
   allowCreate,
   onCreateOption,
@@ -284,9 +321,18 @@ export function SearchableMultiSelectField({
   ref,
   ...field
 }: SearchableMultiSelectFieldProps) {
+  const localized = useFieldKitLocalization({ locale: field.locale, dir: field.dir });
+  const prompt =
+    localized.text(placeholder) ?? localized.message("field.searchable.multiPlaceholder");
   const [internal, setInternal] = useState<string[]>(defaultValue ?? []);
   const selection = value ?? internal;
-  const catalog = useOptions({ options, allowCreate, optionsError, onCreateOption });
+  const catalog = useOptions({
+    options,
+    allowCreate,
+    optionsError,
+    onCreateOption,
+    locale: localized.locale,
+  });
   const entries = selection.map(catalog.resolve);
 
   function change(next: Entry[]) {
@@ -308,10 +354,14 @@ export function SearchableMultiSelectField({
                 items={optionsError ? [] : catalog.groups}
                 value={entries}
                 multiple
-                itemToStringLabel={(item) => item.label}
+                itemToStringLabel={(item) => localized.text(item.label)}
                 itemToStringValue={(item) => item.value}
                 isItemEqualToValue={isSameOption}
-                filter={filterLocally ? includesQuery : null}
+                filter={
+                  filterLocally
+                    ? (option, query) => includesQuery(option, query, localized.locale)
+                    : null
+                }
                 disabled={control.disabled}
                 readOnly={field.readOnly}
                 required={field.required}
@@ -327,15 +377,18 @@ export function SearchableMultiSelectField({
                   {...control}
                   ref={ref}
                   className="w-full"
-                  placeholder={placeholder}
+                  placeholder={prompt}
                   onBlur={field.onBlur}
                 />
                 <OptionsList
+                  dir={control.dir}
+                  lang={control.lang}
                   message={emptyText({
                     optionsError,
                     hasOptions: catalog.hasOptions,
-                    emptyMessage,
-                    noResultsMessage,
+                    emptyMessage: emptyMessage ?? localized.message("field.searchable.empty"),
+                    noResultsMessage:
+                      noResultsMessage ?? localized.message("field.searchable.noResults"),
                   })}
                 />
               </Combobox>
@@ -351,13 +404,15 @@ export function SearchableMultiSelectField({
                   onQueryChange?.("");
                 }}
               >
-                Clear all
+                {localized.message("field.searchable.clearAll")}
               </Button>
             ) : null}
           </div>
           <div className="flex min-w-0 flex-wrap items-center gap-1" aria-live="polite">
             {entries.length === 0 ? (
-              <span className="text-xs text-muted-foreground">No choices selected.</span>
+              <span className="text-xs text-muted-foreground">
+                {localized.message("field.searchable.noSelection")}
+              </span>
             ) : (
               entries.map((entry) => (
                 <Button
@@ -365,12 +420,12 @@ export function SearchableMultiSelectField({
                   type="button"
                   variant="outline"
                   size="sm"
-                  aria-label={`Remove ${entry.label}`}
+                  aria-label={localized.message("field.searchable.remove", { label: entry.label })}
                   disabled={control.disabled || field.readOnly}
                   className="max-w-full whitespace-normal"
                   onClick={() => change(entries.filter((option) => option.value !== entry.value))}
                 >
-                  {entry.label} <span aria-hidden="true">×</span>
+                  {localized.text(entry.label)} <span aria-hidden="true">×</span>
                 </Button>
               ))
             )}

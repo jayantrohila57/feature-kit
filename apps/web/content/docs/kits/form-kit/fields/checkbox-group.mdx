@@ -1,0 +1,43 @@
+---
+title: Checkbox group
+description: Bind checkbox group to Form Kit with typed schema validation, native field feedback, and reset.
+icon: ListChecks
+---
+
+Use the existing [Field Kit checkbox group](/docs/kits/field-kit/basic-fields/checkbox-group) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+
+## Installation
+
+<RegistryCards names={["form-kit", "field-checkbox-group"]} />
+
+Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+
+## Checkbox group preview
+
+Bind an array of option IDs and apply group-level selection rules.
+
+Submit without any choices, select all three to trigger the maximum rule, then select one or two. Reset restores an empty array. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="checkbox-group" />
+
+### Value contract
+
+Editable and submitted string array. The schema validates both the known IDs and selection count; the controller binds the entire group, not each checkbox independently.
+
+```tsx
+const schema = z.object({
+  value: z.array(z.enum(["dots", "lines", "labels"])).min(1, "Choose at least one marker.").max(2, "Choose no more than two markers."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Controller behavior
+
+Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+
+Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
+
+Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

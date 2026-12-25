@@ -1,0 +1,42 @@
+---
+title: Checkbox
+description: Represent a binary choice with a labelled Base UI checkbox.
+icon: SquareCheck
+---
+
+**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
+
+Use a checkbox for an independent selection. A set of checkboxes may share the same name but requires application-level array state and minimum/maximum validation. CheckboxGroupField provides this composition. The stock checkbox's indeterminate presentation is not a third data value unless the application models it explicitly.
+
+## Preview
+
+<ComponentPreview kind="checkbox" />
+
+## Installation
+
+Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+
+```bash
+pnpm dlx shadcn@latest add checkbox --dry-run
+pnpm dlx shadcn@latest add checkbox
+```
+
+**Native registry item:** `checkbox`. **Example items:** checkbox. The local preview implementation uses @base-ui/react, lucide-react, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+
+## API and integration
+
+| Prop or contract | Type or value | Notes |
+| --- | --- | --- |
+| checked / defaultChecked | boolean | Controlled or initial unchecked/checked state. |
+| onCheckedChange | (checked: boolean, details) => void | Receive the next checked state. |
+| readOnly / disabled | boolean | Prevent changes or make the choice unavailable. |
+| name / value | string | Native form submission uses the checked enabled values. |
+
+The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+
+## Source and related capabilities
+
+- [Official shadcn Base UI documentation](https://ui.shadcn.com/docs/components/base/checkbox): full upstream API, installation and examples.
+- [Local preview primitive source](https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/checkbox.tsx): the site's themed wrapper at the reviewed revision.
+- [Checkbox group field](/docs/kits/field-kit/basic-fields/checkbox-group): related reusable behavior in Feature Kit.
+- [Components index](/docs/components): ownership and installation boundaries.

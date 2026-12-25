@@ -1,6 +1,6 @@
 "use client";
 
-import type { RegistryInstallLayout } from "@modules/registry";
+import type { RegistryInstallLayout, RegistryItemRole } from "@modules/registry";
 import { Button } from "@packages/ui/components/button";
 import { Checkbox } from "@packages/ui/components/checkbox";
 import { Input } from "@packages/ui/components/input";
@@ -33,8 +33,11 @@ type PublishedEntry = {
   title?: string;
   description?: string;
   type: string;
+  role: RegistryItemRole;
+  includedDependencies: readonly string[];
   kit: string;
   layout: RegistryInstallLayout;
+  workspacePrerequisites?: readonly string[];
 };
 
 export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] }) {
@@ -54,12 +57,8 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
   );
   const groups = [...new Set(filtered.map((entry) => entry.kit))].map((kit) => ({
     kit,
-    full: availableEntries.find(
-      (entry) => entry.kit === kit && entry.name.replace(/-workspace$/, "") === kit,
-    ),
-    children: filtered.filter(
-      (entry) => entry.kit === kit && entry.name.replace(/-workspace$/, "") !== kit,
-    ),
+    full: availableEntries.find((entry) => entry.kit === kit && entry.role === "kit"),
+    children: filtered.filter((entry) => entry.kit === kit && entry.role !== "kit"),
   }));
   const validSelection = availableEntries
     .filter((entry) => selected.includes(entry.name))
@@ -68,11 +67,23 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
     layout === "monorepo"
       ? availableEntries.find((entry) => validSelection.includes(entry.name))?.kit
       : undefined;
+  const included = new Set(
+    availableEntries
+      .filter((entry) => validSelection.includes(entry.name))
+      .flatMap((entry) => entry.includedDependencies),
+  );
+  const prerequisites = [
+    ...new Set(
+      availableEntries
+        .filter((entry) => validSelection.includes(entry.name) || included.has(entry.name))
+        .flatMap((entry) => entry.workspacePrerequisites ?? []),
+    ),
+  ];
   const output = getBuilderOutput({ manager, layout, workspace, source, selected: validSelection });
   const workspaceValid = Boolean(normalizeProjectDirectory(workspace));
   const sourceValid = Boolean(normalizeProjectDirectory(source));
 
-  function toggleEntry(entry: PublishedEntry, checked: boolean, full: boolean) {
+  function toggleEntry(entry: PublishedEntry, checked: boolean) {
     if (checked && layout === "monorepo" && activeKit && activeKit !== entry.kit) return;
     if (
       checked &&
@@ -84,18 +95,25 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
     }
     setSelected((current) => {
       if (!checked) return current.filter((name) => name !== entry.name);
-      const next = full
-        ? current.filter(
-            (name) =>
-              !availableEntries.some((item) => item.kit === entry.kit && item.name === name),
-          )
-        : current;
+      // Install only selected roots; their declared dependencies are included by shadcn.
+      const next = current.filter((name) => !entry.includedDependencies.includes(name));
       return [...new Set([...next, entry.name])];
     });
   }
 
-  function entryRow(entry: PublishedEntry, full: boolean, included = false) {
-    const disabled = Boolean(included || (activeKit && activeKit !== entry.kit));
+  function entryRow(entry: PublishedEntry, bundled = false) {
+    const isIncluded = included.has(entry.name) && !selected.includes(entry.name);
+    const full = entry.role === "kit";
+    const roleLabel = full
+      ? "Full kit"
+      : entry.role === "core"
+        ? "Shared core"
+        : entry.role === "block"
+          ? "Block"
+          : bundled
+            ? "Bundled plugin"
+            : "Optional plugin";
+    const disabled = Boolean(isIncluded || (activeKit && activeKit !== entry.kit));
     return (
       <label
         key={entry.name}
@@ -111,21 +129,21 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
             aria-label={
               full ? `${entry.title ?? entry.name} full kit` : (entry.title ?? entry.name)
             }
-            checked={included || selected.includes(entry.name)}
+            checked={isIncluded || selected.includes(entry.name)}
             disabled={disabled}
-            onCheckedChange={(checked) => toggleEntry(entry, checked, full)}
+            onCheckedChange={(checked) => toggleEntry(entry, checked)}
           />
         </span>
         <span className="min-w-0 flex-1 px-3 py-2">
           <span className="block text-sm font-medium">
             {entry.title ?? entry.name}
-            {full ? " · Full kit" : ""}
+            {` · ${roleLabel}`}
           </span>
           <span className="mt-1 block break-words text-xs text-muted-foreground">
             {entry.description ?? entry.name}
           </span>
         </span>
-        {included ? (
+        {isIncluded ? (
           <span className="shrink-0 pe-3 pt-3 text-xs text-muted-foreground">Included</span>
         ) : null}
       </label>
@@ -300,7 +318,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               <PackageOpen className="size-4 text-link" />
             </span>
             <h2 id="builder-entries-heading" className="min-w-0 flex-1 px-3 text-sm font-semibold">
-              02 · Published features
+              02 · Published kits and plugins
             </h2>
             <span className="border-s border-border px-3 font-mono text-xs text-muted-foreground flex h-full items-center">
               {validSelection.length} selected
@@ -325,15 +343,17 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               </div>
               {layout === "monorepo" ? (
                 <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs text-muted-foreground">
-                  Select one kit per feature workspace. Install the other kit separately to avoid
-                  overwriting its public entry point.
+                  Select one kit per feature workspace. Add its plugins independently or choose the
+                  full kit. Install cross-kit prerequisites in their own workspaces.
                 </p>
               ) : null}
               <div>
                 {groups.length ? (
                   groups.map(({ kit, full, children }) => (
                     <fieldset key={kit} className="min-w-0 border-b border-border bg-background">
-                      <legend className="sr-only">{full?.title ?? kit}</legend>
+                      <legend className="sr-only">
+                        {full?.title ?? (kit === "blocks" ? "Blocks" : kit)}
+                      </legend>
                       <div
                         aria-hidden
                         className="flex h-[var(--chrome-row-height)] items-center border-b border-border bg-secondary/20"
@@ -341,16 +361,21 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                         <span className="chrome-icon-cell border-e border-border">
                           <PackageOpen className="size-4 text-link" />
                         </span>
-                        <span className="px-3 text-sm font-semibold">{full?.title ?? kit}</span>
+                        <span className="px-3 text-sm font-semibold">
+                          {full?.title ?? (kit === "blocks" ? "Blocks" : kit)}
+                        </span>
                       </div>
-                      {full ? entryRow(full, true) : null}
+                      {full ? entryRow(full) : null}
                       {children.length ? (
                         <div className="ms-6 border-s border-border">
                           <p className="border-y border-border bg-secondary/20 px-3 py-2 text-xs font-medium text-muted-foreground">
-                            Subcomponents
+                            {kit === "blocks" ? "Installable blocks" : "Shared core and plugins"}
                           </p>
                           {children.map((entry) =>
-                            entryRow(entry, false, Boolean(full && selected.includes(full.name))),
+                            entryRow(
+                              entry,
+                              Boolean(full?.includedDependencies.includes(entry.name)),
+                            ),
                           )}
                         </div>
                       ) : null}
@@ -403,6 +428,13 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
             Review the generated commands or copy the setup prompt into your coding agent. This
             builder never modifies your repository.
           </p>
+          {prerequisites.length > 0 && (
+            <div role="note" className="border-b border-border bg-secondary/25 px-3 py-3 text-xs">
+              Install and expose these separate workspace packages first: {prerequisites.join(", ")}
+              . See the item documentation for the exact package exports. Do not copy an existing
+              kit into another workspace.
+            </div>
+          )}
           {!output ? (
             <div role="status" className="border-b border-border bg-secondary/35 p-4 text-sm">
               Enter valid project and source directories to generate commands.
@@ -490,7 +522,12 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                 <div className="flex min-h-[var(--chrome-row-height)] items-center justify-between gap-2 border-b border-border px-3">
                   <p className="text-sm font-medium">Copy-ready implementation instructions</p>
                   <CopyButton
-                    text={output.agent}
+                    text={
+                      output.agent +
+                      (prerequisites.length
+                        ? `\nWorkspace prerequisites: ${prerequisites.join(", ")}. Install them separately and expose the documented exports before installing this item.`
+                        : "")
+                    }
                     label="Copy installation prompt"
                     displayLabel="Copy prompt"
                   />
@@ -499,7 +536,10 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                   className="max-h-[32rem] overflow-auto whitespace-pre-wrap break-words border-b border-border bg-secondary/20 p-4 font-mono text-xs leading-relaxed"
                   data-lenis-prevent
                 >
-                  {output.agent}
+                  {output.agent +
+                    (prerequisites.length
+                      ? `\nWorkspace prerequisites: ${prerequisites.join(", ")}. Install them separately and expose the documented exports before installing this item.`
+                      : "")}
                 </pre>
               </TabsContent>
             </Tabs>

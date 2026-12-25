@@ -1,0 +1,50 @@
+---
+title: Decimal
+description: Bind decimal to Form Kit with typed schema validation, native field feedback, and reset.
+icon: CircleDollarSign
+---
+
+Use the existing [Field Kit decimal](/docs/kits/field-kit/basic-fields/decimal) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+
+## Installation
+
+<RegistryCards names={["form-kit", "field-decimal"]} />
+
+Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+
+## Decimal preview
+
+Preserve the locale-dependent raw string and transform it through the exact-decimal parser at submission.
+
+Submit 12, (incomplete), or 12,345 (too precise). Then enter 12,50 to get canonical 12.50. Reset clears the raw draft. All submissions in this preview are local simulations.
+
+<FormFieldPreview family="decimal" />
+
+### Value contract
+
+Editable locale-specific string; submitted canonical decimal string. No floating-point coercion or automatic rounding. Explicit locale is fixed to de-DE for these validation rules.
+
+```tsx
+const schema = z.object({
+  value: z.string().transform((draft, context) => {
+  const parsed = parseDecimalInput(draft, { locale: "de-DE", maxFractionDigits: 2, allowNegative: false });
+  if (parsed.status !== "valid") {
+    context.addIssue({ code: "custom", message: "Enter a nonnegative decimal with at most two fractional digits (e.g. 12,50)." });
+    return z.NEVER;
+  }
+  return parsed.decimal;
+}),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+
+## Controller behavior
+
+Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+
+Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
+
+Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

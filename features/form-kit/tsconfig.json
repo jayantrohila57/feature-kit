@@ -5,7 +5,8 @@
     "jsx": "react-jsx",
     "noEmit": true,
     "paths": {
-      "@/components/ui/*": ["../../packages/ui/src/components/*"]
+      "@/components/ui/*": ["../../packages/ui/src/components/*"],
+      "@/lib/utils": ["../../packages/ui/src/lib/utils.ts"]
     }
   },
   "include": ["src"],

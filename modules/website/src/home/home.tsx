@@ -18,7 +18,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { githubUrl, siteRoutes } from "../navigation/index";
+import { githubUrl, siteRoutes, sponsorUrl } from "../navigation/index";
 import {
   BuilderIllustration,
   FeatureCompositionIllustration,
@@ -699,12 +699,17 @@ export default function HomePage() {
               <p className="text-sm leading-relaxed text-muted-foreground">
                 Review our conventions, report issues, and propose improvements through GitHub.
               </p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                If Feature Kit saves you time, you can also support its ongoing development through
+                GitHub Sponsors.
+              </p>
             </div>
             <div className="divide-y divide-border border-t border-border">
               <SectionAction href={siteRoutes.contributing.href} primary>
                 Contributing guide
               </SectionAction>
               <SectionAction href={githubUrl}>View GitHub repository</SectionAction>
+              <SectionAction href={sponsorUrl}>Sponsor Feature Kit</SectionAction>
             </div>
           </div>
         </div>

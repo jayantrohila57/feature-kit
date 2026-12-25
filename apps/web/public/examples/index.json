@@ -3,11 +3,52 @@
   "items": [
     {
       "components": [
+        "BlockPreview"
+      ],
+      "source": "/examples/blocks.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/blocks/account-settings",
+        "/api/docs/markdown/blocks/password-reset",
+        "/api/docs/markdown/blocks/sign-in",
+        "/api/docs/markdown/blocks/sign-up",
+        "/api/docs/markdown/blocks/workspace-setup"
+      ]
+    },
+    {
+      "components": [
         "ChoiceCardsPreview"
       ],
       "source": "/examples/choice-cards.tsx.txt",
       "documentation": [
         "/api/docs/markdown/kits/field-kit/integration"
+      ]
+    },
+    {
+      "components": [
+        "ComponentPreview"
+      ],
+      "source": "/examples/components.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/components/button",
+        "/api/docs/markdown/components/checkbox",
+        "/api/docs/markdown/components/combobox",
+        "/api/docs/markdown/components/field",
+        "/api/docs/markdown/components/input",
+        "/api/docs/markdown/components/radio-group",
+        "/api/docs/markdown/components/select",
+        "/api/docs/markdown/components/skeleton",
+        "/api/docs/markdown/components/switch",
+        "/api/docs/markdown/components/textarea",
+        "/api/docs/markdown/components/toggle-group"
+      ]
+    },
+    {
+      "components": [
+        "FieldConfigPreview"
+      ],
+      "source": "/examples/field-config.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/configuration"
       ]
     },
     {
@@ -58,6 +99,15 @@
     },
     {
       "components": [
+        "FormConfigPreview"
+      ],
+      "source": "/examples/form-config.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/configuration"
+      ]
+    },
+    {
+      "components": [
         "FormDependentOptionsPreview"
       ],
       "source": "/examples/form-dependent-options.tsx.txt",
@@ -79,6 +129,30 @@
     },
     {
       "components": [
+        "FormFieldPreview"
+      ],
+      "source": "/examples/form-fields.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/fields/checkbox",
+        "/api/docs/markdown/kits/form-kit/fields/checkbox-group",
+        "/api/docs/markdown/kits/form-kit/fields/code",
+        "/api/docs/markdown/kits/form-kit/fields/date-range",
+        "/api/docs/markdown/kits/form-kit/fields/date-time",
+        "/api/docs/markdown/kits/form-kit/fields/decimal",
+        "/api/docs/markdown/kits/form-kit/fields/number",
+        "/api/docs/markdown/kits/form-kit/fields/quarter",
+        "/api/docs/markdown/kits/form-kit/fields/radio",
+        "/api/docs/markdown/kits/form-kit/fields/range",
+        "/api/docs/markdown/kits/form-kit/fields/searchable-select",
+        "/api/docs/markdown/kits/form-kit/fields/select",
+        "/api/docs/markdown/kits/form-kit/fields/switch",
+        "/api/docs/markdown/kits/form-kit/fields/text",
+        "/api/docs/markdown/kits/form-kit/fields/textarea",
+        "/api/docs/markdown/kits/form-kit/fields/toggle-group"
+      ]
+    },
+    {
+      "components": [
         "FormKitPreview",
         "FormRecoveryPreview"
       ],
@@ -86,6 +160,15 @@
       "documentation": [
         "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/patterns"
+      ]
+    },
+    {
+      "components": [
+        "FormLayoutPreview"
+      ],
+      "source": "/examples/form-layout.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/layout"
       ]
     },
     {
@@ -119,6 +202,17 @@
         "/api/docs/markdown/kits/field-kit/basic-fields/decimal",
         "/api/docs/markdown/kits/field-kit/basic-fields/range",
         "/api/docs/markdown/kits/field-kit/basic-fields/text"
+      ]
+    },
+    {
+      "components": [
+        "FieldLocalizationPreview",
+        "FormLocalizationPreview"
+      ],
+      "source": "/examples/localization.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/localization",
+        "/api/docs/markdown/kits/form-kit/localization"
       ]
     },
     {

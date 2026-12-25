@@ -20,6 +20,7 @@ import {
 } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { firstInvalidField, formErrorMessage } from "./form-kit.errors";
+import { FormKitProvider, useFormKitLocalization } from "./form-kit.localization";
 import type { FormKitProps } from "./form-kit.types";
 
 const PendingContext = createContext(false);
@@ -30,6 +31,27 @@ export function useFormKitPending() {
 }
 
 function FormKitRoot<TInput extends FieldValues, TOutput extends FieldValues = TInput>({
+  localization,
+  dir,
+  lang,
+  ...props
+}: FormKitProps<TInput, TOutput>) {
+  return (
+    <FormKitProvider
+      {...localization}
+      dir={dir === "ltr" || dir === "rtl" ? dir : localization?.dir}
+      locale={lang ?? localization?.locale}
+    >
+      <FormKitInner<TInput, TOutput>
+        {...props}
+        {...(dir === undefined ? {} : { dir })}
+        {...(lang === undefined ? {} : { lang })}
+      />
+    </FormKitProvider>
+  );
+}
+
+function FormKitInner<TInput extends FieldValues, TOutput extends FieldValues = TInput>({
   schema,
   defaultValues,
   children,
@@ -37,10 +59,12 @@ function FormKitRoot<TInput extends FieldValues, TOutput extends FieldValues = T
   isPending = false,
   resetOnSuccess = false,
   mapServerError,
-  fallbackError = "Something went wrong. Please try again.",
+  fallbackError: fallbackErrorProp,
   validationMode = "onSubmit",
   ...formProps
 }: FormKitProps<TInput, TOutput>) {
+  const localized = useFormKitLocalization();
+  const fallbackError = fallbackErrorProp ?? localized.message("form.error");
   const form = useForm<TInput, unknown, TOutput>({
     resolver: zodResolver(schema),
     defaultValues,
@@ -52,7 +76,9 @@ function FormKitRoot<TInput extends FieldValues, TOutput extends FieldValues = T
   const [focusPath, setFocusPath] = useState<FieldPath<TInput> | null>(null);
   const { clearErrors, reset, setError, setFocus, formState } = form;
   const pending = isPending || formState.isSubmitting;
-  const rootError = formErrorMessage(formState.errors);
+  const { server } = formState.errors.root ?? {};
+  const rootError =
+    server?.type === "form-kit-fallback" ? fallbackError : formErrorMessage(formState.errors);
 
   useEffect(() => {
     if (pending || focusPath === null) return;
@@ -71,7 +97,10 @@ function FormKitRoot<TInput extends FieldValues, TOutput extends FieldValues = T
     }
     const message = mapped?.form?.trim();
     if (message || first === null) {
-      setError("root.server", { type: "server", message: message || fallbackError });
+      setError("root.server", {
+        type: message ? "server" : "form-kit-fallback",
+        message: message || fallbackError,
+      });
     }
     setFocusPath(first);
   }
@@ -98,7 +127,7 @@ function FormKitRoot<TInput extends FieldValues, TOutput extends FieldValues = T
       if (succeeded && resetOnSuccess) reset();
     } catch {
       // A resolver or a consumer-provided error mapper can fail, too.
-      setError("root.server", { type: "server", message: fallbackError });
+      setError("root.server", { type: "form-kit-fallback", message: fallbackError });
     } finally {
       submitting.current = false;
     }
@@ -109,6 +138,8 @@ function FormKitRoot<TInput extends FieldValues, TOutput extends FieldValues = T
       <PendingContext.Provider value={pending}>
         <form
           {...formProps}
+          dir={formProps.dir ?? localized.dir}
+          lang={formProps.lang ?? localized.locale}
           noValidate
           aria-busy={pending || undefined}
           onSubmit={submit}
@@ -122,7 +153,7 @@ function FormKitRoot<TInput extends FieldValues, TOutput extends FieldValues = T
         >
           {rootError ? (
             <p role="alert" data-slot="form-kit-error" className="text-sm text-destructive">
-              {rootError}
+              {localized.text(rootError)}
             </p>
           ) : null}
           {typeof children === "function" ? children(form) : children}
@@ -137,13 +168,9 @@ type SubmitProps = Omit<ComponentProps<typeof Button>, "type" | "children"> & {
   pendingChildren?: ReactNode;
 };
 
-function FormKitSubmit({
-  children = "Submit",
-  pendingChildren = "Submitting…",
-  disabled,
-  ...props
-}: SubmitProps) {
+function FormKitSubmit({ children, pendingChildren, disabled, ...props }: SubmitProps) {
   const pending = useFormKitPending();
+  const localized = useFormKitLocalization();
   return (
     <Button
       {...props}
@@ -151,18 +178,25 @@ function FormKitSubmit({
       disabled={disabled || pending}
       aria-busy={pending || undefined}
     >
-      {pending ? pendingChildren : children}
+      {pending
+        ? pendingChildren === undefined
+          ? localized.message("form.submitting")
+          : localized.text(pendingChildren)
+        : children === undefined
+          ? localized.message("form.submit")
+          : localized.text(children)}
     </Button>
   );
 }
 
 type ResetProps = Omit<ComponentProps<typeof Button>, "type">;
 
-function FormKitReset({ children = "Reset", disabled, ...props }: ResetProps) {
+function FormKitReset({ children, disabled, ...props }: ResetProps) {
   const pending = useFormKitPending();
+  const localized = useFormKitLocalization();
   return (
     <Button variant="outline" {...props} type="reset" disabled={disabled || pending}>
-      {children}
+      {children === undefined ? localized.message("form.reset") : localized.text(children)}
     </Button>
   );
 }

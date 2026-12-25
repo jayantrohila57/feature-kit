@@ -121,7 +121,7 @@ export function getBuilderOutput({
     ...(preview && install
       ? [
           `Preview the selected registry entries: ${preview}`,
-          "Review all file targets, registry dependencies and npm dependencies. The registry declares file placement; do not blindly relocate files or pass --overwrite. Reconcile the intended source directory with those targets before installation.",
+          "Choose only the required kit/core/plugin/block entries. Full kits bundle their declared dependency graph; optional plugins remain separate. Review all file targets, registry dependencies and npm dependencies. The registry declares file placement; do not blindly relocate files or pass --overwrite. Reconcile the intended source directory with those targets before installation.",
           `After reviewing the preview, install only the selected entries: ${install}`,
         ]
       : [

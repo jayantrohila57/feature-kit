@@ -1,5 +1,6 @@
 "use client";
 
+import { sponsorUrl } from "@modules/website/navigation";
 import {
   AnchorProvider,
   ScrollProvider,
@@ -9,7 +10,7 @@ import {
   useActiveAnchor,
 } from "@packages/fumadocs/toc";
 import { cn } from "@packages/ui/lib/utils";
-import { ChevronDown, Hash, ListTree } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Hash, Heart, ListTree } from "lucide-react";
 import { type ReactNode, useRef } from "react";
 
 import { GroupIcon, navChildren, navLink, navRow } from "../navigation/navigation.cells";
@@ -90,6 +91,32 @@ function TocLinks({
   );
 }
 
+function DocsSponsor() {
+  return (
+    <div className="border-t border-border bg-secondary/20">
+      <div className="space-y-2 px-3 py-4">
+        <p className="flex items-center gap-2 text-xs font-medium text-foreground">
+          <Heart aria-hidden className="size-3.5 shrink-0 text-link" />
+          Support Feature Kit
+        </p>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          If these open-source kits save you time, consider supporting their ongoing development.
+        </p>
+      </div>
+      <a
+        href={sponsorUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="flex min-h-[var(--chrome-row-height)] items-center gap-2 border-t border-border px-3 py-2 text-xs font-medium text-link transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      >
+        <span className="min-w-0 flex-1">Sponsor on GitHub</span>
+        <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  );
+}
+
 export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?: boolean }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDetailsElement>(null);
@@ -117,6 +144,7 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
             }}
           />
         </nav>
+        <DocsSponsor />
       </details>
     );
   }
@@ -140,6 +168,7 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
           <ScrollProvider containerRef={scrollRef}>
             <TocLinks nodes={nodes} />
           </ScrollProvider>
+          <DocsSponsor />
         </div>
       </nav>
     </aside>

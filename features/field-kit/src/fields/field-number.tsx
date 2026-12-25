@@ -2,6 +2,7 @@
 
 import type { Ref } from "react";
 import { Input } from "@/components/ui/input";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -25,6 +26,7 @@ export function NumberField({
   ref,
   ...field
 }: NumberFieldProps) {
+  const localized = useFieldKitLocalization();
   return (
     <FieldShell {...field}>
       {(control) => (
@@ -38,7 +40,7 @@ export function NumberField({
           min={min}
           max={max}
           step={step}
-          placeholder={placeholder}
+          placeholder={localized.text(placeholder)}
           onChange={(event) => {
             const numeric = event.currentTarget.valueAsNumber;
             onValueChange?.(Number.isFinite(numeric) ? numeric : null);

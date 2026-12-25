@@ -1,0 +1,23 @@
+{
+  "title": "Form fields",
+  "icon": "TextCursorInput",
+  "pages": [
+    "index",
+    "text",
+    "number",
+    "textarea",
+    "checkbox",
+    "switch",
+    "select",
+    "radio",
+    "date-time",
+    "checkbox-group",
+    "date-range",
+    "quarter",
+    "decimal",
+    "code",
+    "range",
+    "searchable-select",
+    "toggle-group"
+  ]
+}

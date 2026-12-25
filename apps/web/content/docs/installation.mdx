@@ -197,7 +197,7 @@ The [registry JSON](/r/registry.json) is also available for developers and tools
 <Steps>
   <Step title="Choose the capability">
 
-  Select a full kit or individual required items from the catalog.
+  Select a full kit, shared core, optional plugin or block from the catalog. Install the smallest capability that meets the goal.
 
   </Step>
   <Step title="Choose the project layout">
@@ -233,7 +233,15 @@ Registry entries describe three kinds of dependencies.
 | UI components | Shadcn primitives imported by the feature, resolved in the selected workspace |
 | Registry items | Other required reusable capabilities |
 
-Optional capabilities remain individually installable. A full kit composes its declared dependencies; a smaller capability should not pull unrelated functionality into your project.
+## Kit and plugin composition
+
+Plugins are independently installable source capabilities. A full kit includes only the entries reachable through its declared registry dependencies, so the catalog and Import Builder can show what is already included and what remains optional. Field Kit's full entry includes its shared core and bundled field plugins; its configurable renderer is separate. Form Kit's base entry owns the form lifecycle; its configuration and layout plugins are separate. There is no plugin runtime or second registry.
+
+Choose individual Field Kit controls when you need them in a filter, inline editor or form. A future Table, Filter or Listing Kit should reuse those same controls through their public value and state contracts; these future kits are not currently published. The fields themselves do not depend on Form Kit or require a form provider.
+
+For a single application, the installer can resolve exact cross-kit registry dependencies into the existing app's distinct feature folders. For monorepos, prepare and install each required kit/plugin in its correct feature workspace, expose the relevant package import, then install the consuming plugin or block. Follow documented workspacePrerequisites and declare the project dependency; do not add another kit's workspace entry to the wrong feature or replicate the source.
+
+A partial install does not create the full kit's index. Import the installed file or the dedicated plugin export, and preserve all existing code and the project's design system.
 
 Review package versions, file placement and the selected workspace's UI before applying changes. Features may depend on other reusable features, but the graph must remain acyclic and independent of product-specific business rules. See [Contributing](/docs/contributing#architecture) to understand the layer boundaries.
 

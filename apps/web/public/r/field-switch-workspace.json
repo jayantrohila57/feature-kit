@@ -18,7 +18,8 @@
   "meta": {
     "featureKit": {
       "kit": "field-kit",
-      "layout": "monorepo"
+      "layout": "monorepo",
+      "role": "plugin"
     }
   },
   "type": "registry:block"

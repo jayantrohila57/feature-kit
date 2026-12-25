@@ -1,0 +1,42 @@
+---
+title: Radio Group
+description: Choose a single visible option from a mutually exclusive set.
+icon: CircleDot
+---
+
+**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
+
+A radio group exposes mutually exclusive options and supports movement within the group by keyboard. Keep group and individual labels, don't reuse display text as a database identifier, and forward focus to an enabled option in form error recovery. QuarterField uses the same primitive for its calendar quarter choices.
+
+## Preview
+
+<ComponentPreview kind="radio-group" />
+
+## Installation
+
+Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+
+```bash
+pnpm dlx shadcn@latest add radio-group --dry-run
+pnpm dlx shadcn@latest add radio-group
+```
+
+**Native registry item:** `radio-group`. **Example items:** radio-group. The local preview implementation uses @base-ui/react, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+
+## API and integration
+
+| Prop or contract | Type or value | Notes |
+| --- | --- | --- |
+| RadioGroup value | string or null in Field Kit's adapter | Single selected option. |
+| onValueChange | callback | Reports the next selection. |
+| RadioGroupItem value | string | Use a stable unique value for each option. |
+| RadioGroupItem disabled | boolean | Disables an individual choice. |
+
+The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+
+## Source and related capabilities
+
+- [Official shadcn Base UI documentation](https://ui.shadcn.com/docs/components/base/radio-group): full upstream API, installation and examples.
+- [Local preview primitive source](https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/radio-group.tsx): the site's themed wrapper at the reviewed revision.
+- [Radio field](/docs/kits/field-kit/basic-fields/radio): related reusable behavior in Feature Kit.
+- [Components index](/docs/components): ownership and installation boundaries.

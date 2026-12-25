@@ -5,6 +5,7 @@ import { cn } from "@packages/ui/lib/utils";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import type { DocumentationSpace } from "../content/index";
+import { DocsLocalizationControls } from "../localization/docs-localization";
 import { DocsNavigation } from "../navigation/index";
 import { DocsLayoutHeader } from "./layout.header";
 
@@ -52,6 +53,9 @@ export function DocsLayoutShell({
             desktopOpen={desktopOpen}
             onDesktopOpenChange={setDesktopOpen}
           />
+          <div className="min-w-0 border-b border-border px-3 py-1.5">
+            <DocsLocalizationControls />
+          </div>
           <div className="flex min-w-0 flex-1 flex-col px-[var(--site-gutter)]">{children}</div>
         </main>
       </div>

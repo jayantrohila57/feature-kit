@@ -1,0 +1,42 @@
+---
+title: Switch
+description: Change an enabled or disabled setting using a labelled switch.
+icon: ToggleRight
+---
+
+**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
+
+A switch changes a persistent preference or mode; it does not perform the persistence itself. Keep the setting's label unchanged when toggled. Use a checkbox for selections that are part of a later submit operation if that meaning is clearer.
+
+## Preview
+
+<ComponentPreview kind="switch" />
+
+## Installation
+
+Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+
+```bash
+pnpm dlx shadcn@latest add switch --dry-run
+pnpm dlx shadcn@latest add switch
+```
+
+**Native registry item:** `switch`. **Example items:** switch. The local preview implementation uses @base-ui/react, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+
+## API and integration
+
+| Prop or contract | Type or value | Notes |
+| --- | --- | --- |
+| checked / defaultChecked | boolean | Controlled or initial setting state. |
+| onCheckedChange | (checked: boolean, details) => void | Receive the next state. |
+| disabled / readOnly | boolean | Control whether the setting can be modified. |
+| size | default or sm | Choose the local size variant. |
+
+The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+
+## Source and related capabilities
+
+- [Official shadcn Base UI documentation](https://ui.shadcn.com/docs/components/base/switch): full upstream API, installation and examples.
+- [Local preview primitive source](https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/switch.tsx): the site's themed wrapper at the reviewed revision.
+- [Switch field](/docs/kits/field-kit/basic-fields/switch): related reusable behavior in Feature Kit.
+- [Components index](/docs/components): ownership and installation boundaries.

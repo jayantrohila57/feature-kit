@@ -1,0 +1,42 @@
+---
+title: Combobox
+description: Search a finite option list using a Base UI input, popup and collection.
+icon: ListFilter
+---
+
+**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
+
+Combobox provides type-to-search interaction and selection semantics. It does not supply domain-specific loading, remote query cancellation, keyword search, grouping conventions or selected-ID recovery. Field Kit's search adapter handles common option behavior and lets the owner supply data. Use the native installed component, not an unrelated Command or Popover substitute.
+
+## Preview
+
+<ComponentPreview kind="combobox" />
+
+## Installation
+
+Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+
+```bash
+pnpm dlx shadcn@latest add combobox --dry-run
+pnpm dlx shadcn@latest add combobox
+```
+
+**Native registry item:** `combobox`. **Example items:** combobox. The local preview implementation uses @base-ui/react, lucide-react, input-group, button (and their input / textarea dependencies), shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+
+## API and integration
+
+| Prop or contract | Type or value | Notes |
+| --- | --- | --- |
+| items | option collection | Supplies the list to filter and render. |
+| value / onValueChange | selection and callback | Controls the selected item separately from search input text. |
+| ComboboxInput aria-label | string | Gives the search box a meaningful accessible name. |
+| ComboboxList | collection renderer | Renders matched choices rather than duplicating filter state. |
+
+The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+
+## Source and related capabilities
+
+- [Official shadcn Base UI documentation](https://ui.shadcn.com/docs/components/base/combobox): full upstream API, installation and examples.
+- [Local preview primitive source](https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/combobox.tsx): the site's themed wrapper at the reviewed revision.
+- [Searchable selection field](/docs/kits/field-kit/basic-fields/searchable-select): related reusable behavior in Feature Kit.
+- [Components index](/docs/components): ownership and installation boundaries.

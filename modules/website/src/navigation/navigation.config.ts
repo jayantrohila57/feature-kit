@@ -1,4 +1,5 @@
 export const githubUrl = "https://github.com/jayantrohila57/feature-kit";
+export const sponsorUrl = "https://github.com/sponsors/jayantrohila57";
 
 export const siteRoutes = {
   home: { title: "Home", href: "/" },
@@ -7,7 +8,15 @@ export const siteRoutes = {
   contributing: { title: "Contributing", href: "/docs/contributing" },
   changelog: { title: "Changelog", href: "/docs/changelog" },
   kits: { title: "Kits", href: "/kits" },
+  components: { title: "Components", href: "/docs/components" },
+  blocks: { title: "Blocks", href: "/blocks" },
   importer: { title: "Import Builder", href: "/import" },
 } as const;
 
-export const siteLinks = [siteRoutes.docs, siteRoutes.kits, siteRoutes.importer] as const;
+export const siteLinks = [
+  siteRoutes.docs,
+  siteRoutes.components,
+  siteRoutes.kits,
+  siteRoutes.blocks,
+  siteRoutes.importer,
+] as const;

@@ -1,6 +1,7 @@
 "use client";
 
 import { type Ref, useState } from "react";
+import { useFieldKitLocalization } from "../field.localization";
 import type { FieldBaseProps, FieldValueProps } from "../field.types";
 import { FieldShell } from "../field-shell";
 
@@ -45,7 +46,12 @@ export function RangeField({
 }: RangeFieldProps) {
   const [internal, setInternal] = useState(() => defaultValue ?? min);
   const current = normalizeRange(value ?? internal, min, max, step);
-  const display = formatValue?.(current) ?? String(current);
+  const localized = useFieldKitLocalization({ locale: field.locale, dir: field.dir });
+  const display =
+    formatValue?.(current) ??
+    (localized.locale
+      ? new Intl.NumberFormat(localized.locale, { useGrouping: false }).format(current)
+      : String(current));
 
   return (
     <FieldShell {...field}>
@@ -61,7 +67,7 @@ export function RangeField({
             step={step}
             value={current}
             disabled={control.disabled || field.readOnly}
-            aria-valuetext={formatValue ? display : undefined}
+            aria-valuetext={formatValue || localized.locale ? display : undefined}
             aria-readonly={field.readOnly || undefined}
             onChange={(event) => {
               if (control.disabled || field.readOnly) return;

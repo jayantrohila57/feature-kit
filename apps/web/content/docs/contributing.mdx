@@ -47,13 +47,28 @@ Use a public entry point and keep private implementation in that concern. Requir
 
 ## Authoring a feature
 
-Each kit owns its source and public exports, with a feature-specific registry manifest. Required libraries, UI primitives, source files and other registry dependencies must be explicit. Optional capabilities remain separate installable items; the full kit is a composition of these entries.
+Each kit owns its source and public exports, with a feature-specific registry manifest. Required libraries, UI primitives, source files and other registry dependencies must be explicit. The default extension mechanism is a small, independently installable plugin, rather than a new feature-specific implementation in every kit.
+
+### Registry roles and plugin ownership
+
+| Role | Responsibility |
+| --- | --- |
+| kit | Full entry exposing the kit's public contract and its declared bundled dependencies. |
+| core | Independently installable shared behavior and types used by plugins. |
+| plugin | An individually installable reusable capability; a kit may bundle it or leave it optional. |
+| block | An example composition of real components, kits and plugins with application-owned callbacks. |
+
+Declare role in meta.featureKit.role. A plugin is installed source, not a runtime marketplace, dynamic loader, or dependency-injection system. Bundled membership comes from the full kit's actual transitive registry dependencies, not an additional list or naming convention.
+
+Field Kit owns reusable controls. Form Kit composes them through its controller contract; future table, filter or listing features should compose the same controls rather than copy their implementation. Those future kits are not published yet. Avoid making shared fields depend upward on any consuming kit.
+
+For example, a Field Kit field plugin depends only on its shared core and required UI primitives. Its full kit includes the bundled field plugins and shared core; configuration is an optional plugin. Form Kit's base lifecycle is its full entry; configuration and layout are separately selectable plugins.
 
 Register the manifest once in the root registry's `include` array. Source file paths are relative to the kit manifest. The native shadcn build flattens all includes, so the catalog, installer and served payloads use the same entries.
 
 ### Same implementation, different targets
 
-When file destinations differ between standalone and monorepo projects, define two entries referencing the same source files. Use a standalone target such as `~/src/features/<kit>/...` and a workspace target such as `~/src/...`. Mark each entry with `meta.featureKit.kit` and `meta.featureKit.layout` (`single`, `monorepo`, or `both` only if the same targets work for both). Dependencies must select compatible variants. Use `registry:component` for TSX files that import shadcn primitives, even with explicit targets. The CLI transforms aliases for component files; `registry:file` is copied verbatim and should be reserved for source that does not require alias rewriting (such as type-only files and relative-import barrel exports).
+When file destinations differ between standalone and monorepo projects, define two entries referencing the same source files. Use a standalone target such as `~/src/features/<kit>/...` and a workspace target such as `~/src/...`. Mark each entry with `meta.featureKit.kit`, `meta.featureKit.role` and `meta.featureKit.layout` (`single`, `monorepo`, or `both` only if the same targets work for both). Dependencies must select compatible variants. In a single application, declare cross-kit registry dependencies using the exact @feature-kit entry IDs. A monorepo workspace must not pull a different kit's workspace payload into itself. Install the required kit or plugin in its own workspace, expose the relevant package export, declare that package dependency in the consumer, and record the cross-workspace prerequisite in the existing metadata. Keep the public contracts and dependency graph acyclic. Use `registry:component` for TSX files that import shadcn primitives, even with explicit targets. The CLI transforms aliases for component files; `registry:file` is copied verbatim and should be reserved for source that does not require alias rewriting (such as type-only files and relative-import barrel exports).
 
 For monorepo validation, use a self-contained feature workspace with local `components` and `ui` aliases, plus local CSS and utility paths. The native shadcn CLI uses those aliases to decide where files and dependencies belong. A consuming project can connect a shared UI package manually after installation; do not assume a shared UI alias preserves feature-local placement.
 
@@ -83,7 +98,34 @@ The [Installation guide](/docs/installation) explains the consumer's side of tha
 
 ### Document real behavior
 
-Use interactive previews and code views to explain a behavior without rebuilding the documentation UI for each feature. The preview renders the same implementation that the documentation describes. This example demonstrates the documentation callout itself, not an installable kit.
+Write documentation for the level of abstraction a developer is using. Start with one concise description of the behavior, then show the actual implementation in an interactive preview when available. Keep the title and description in frontmatter; do not repeat the introduction inside the page.
+
+| Page | Recommended order |
+| --- | --- |
+| Kit | Responsibility and representative preview; installation; minimal usage; composition, supported capabilities and API; practical examples and related guides |
+| Plugin / field | Interactive preview and meaningful states; individual installation entry; controlled or uncontrolled usage; value contract, props and accessibility |
+| Component | Upstream or local extension status; preview; correct installation command; anatomy and usage; actual API differences and upstream reference |
+| Block | Complete responsive workflow preview; installation and dependencies; real example code; integration points, callback contracts and relevant states |
+
+Use short, descriptive headings. Keep introductory copy functional rather than promotional. Use steps for instructions, notes for caveats and cards for navigation—not for information that reads more clearly as text or an API table.
+
+#### Keep examples and implementation separate
+
+The Code tab describes the example shown in the preview. Include the imports, values and callbacks necessary to reproduce it, or explicitly identify it as a focused excerpt. Do not repeat a full implementation in documentation when its registry payload already contains the installed source.
+
+The preview links to existing Feature Kit registry payloads for declared registry items. For a native shadcn component or a separately authored example, provide an exact, verified source link only when it exists. Use an explicit agent prompt for native CLI examples rather than directing readers to a nonexistent Feature Kit entry.
+
+#### Be precise about installation and APIs
+
+Use the actual published item and its layout-specific install command. Explain which UI primitives, packages and other capabilities it needs, including optional dependencies when relevant. Native UI primitives use their official installation commands unless a real Feature Kit extension is being distributed.
+
+For public props, use a table with the prop, type, default and behavior; identify required props. Explain controlled values, default values and state transitions where applicable. Cover labeling, errors, keyboard behavior, right-to-left support and reduced motion only when relevant and verified. Examples that simulate server behavior must say so and should never imply a connected backend.
+
+#### Shared documentation components
+
+Use the existing preview, callout, steps, code and link-card components instead of creating a new presentation system for each page. The preview viewport already supports configurable container widths. Check that examples are usable with narrow containers, keyboard navigation and both color themes.
+
+This example demonstrates a documentation callout, not an installable kit.
 
 <DocsPreview title="Documentation callout" filename="guide.mdx" language="mdx" code={'<DocsCallout variant="tip" title="Installation note">\n  Review the generated files before applying a change.\n</DocsCallout>'}>
   <DocsCallout variant="tip" title="Installation note">Review the generated files before applying a change.</DocsCallout>

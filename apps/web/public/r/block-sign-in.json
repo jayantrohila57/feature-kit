@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "block-sign-in",
+  "title": "Sign in",
+  "description": "Email and password credentials with validation and pending state.",
+  "dependencies": [
+    "zod@4.6.7"
+  ],
+  "registryDependencies": [
+    "@feature-kit/form-kit",
+    "@feature-kit/field-text",
+    "@feature-kit/field-checkbox"
+  ],
+  "files": [
+    {
+      "path": "features/blocks/src/block-sign-in.tsx",
+      "content": "\"use client\";\n\nimport { z } from \"zod\";\nimport { CheckboxField } from \"./kit/checkbox\";\nimport { FormKit, type FormKitServerErrors, useFormKitLocalization } from \"./kit/form\";\nimport { TextField } from \"./kit/text\";\n\nconst schema = z.object({\n  email: z.email(\"Enter a valid email address.\"),\n  password: z.string().min(1, \"Enter your password.\"),\n  remember: z.boolean(),\n});\n\nexport type SignInInput = z.input<typeof schema>;\nexport type SignInValues = z.output<typeof schema>;\n\nconst initialValues: SignInInput = {\n  email: \"\",\n  password: \"\",\n  remember: false,\n};\n\nexport type SignInBlockProps = {\n  onSubmit: (values: SignInValues) => void | Promise<void>;\n  isPending?: boolean;\n  mapServerError?: (error: unknown) => FormKitServerErrors<SignInInput>;\n  forgotPasswordHref?: string;\n};\n\nexport function SignInBlock({\n  onSubmit,\n  isPending = false,\n  mapServerError,\n  forgotPasswordHref,\n}: SignInBlockProps) {\n  const localized = useFormKitLocalization();\n  return (\n    <section\n      aria-label=\"Sign in\"\n      className=\"@container/block mx-auto w-full max-w-sm rounded-lg border border-border bg-background p-4\"\n    >\n      <div className=\"mb-5 space-y-1.5\">\n        <h2 className=\"font-heading text-lg font-semibold tracking-tight\">\n          {localized.text(\"Sign in\")}\n        </h2>\n        <p className=\"text-sm text-muted-foreground\">\n          {localized.text(\"Email and password credentials with validation and pending state.\")}\n        </p>\n      </div>\n      <FormKit\n        schema={schema}\n        defaultValues={initialValues}\n        onSubmit={onSubmit}\n        isPending={isPending}\n        {...(mapServerError ? { mapServerError } : {})}\n        resetOnSuccess\n        className=\"space-y-4\"\n      >\n        {({ control, formState }) => (\n          <>\n            <FormKit.Field\n              control={control}\n              name=\"email\"\n              render={({ field, fieldState }) => (\n                <TextField\n                  label=\"Email address\"\n                  name={field.name}\n                  value={field.value}\n                  onValueChange={field.onChange}\n                  onBlur={field.onBlur}\n                  ref={field.ref}\n                  error={fieldState.error?.message}\n                  disabled={formState.isSubmitting || isPending}\n                  type=\"email\"\n                  autoComplete=\"username\"\n                  required\n                />\n              )}\n            />\n            <FormKit.Field\n              control={control}\n              name=\"password\"\n              render={({ field, fieldState }) => (\n                <TextField\n                  label=\"Password\"\n                  name={field.name}\n                  value={field.value}\n                  onValueChange={field.onChange}\n                  onBlur={field.onBlur}\n                  ref={field.ref}\n                  error={fieldState.error?.message}\n                  disabled={formState.isSubmitting || isPending}\n                  type=\"password\"\n                  autoComplete=\"current-password\"\n                  required\n                />\n              )}\n            />\n            <FormKit.Field\n              control={control}\n              name=\"remember\"\n              render={({ field, fieldState }) => (\n                <CheckboxField\n                  label=\"Keep me signed in\"\n                  name={field.name}\n                  value={field.value}\n                  onValueChange={field.onChange}\n                  onBlur={field.onBlur}\n                  ref={field.ref}\n                  error={fieldState.error?.message}\n                  disabled={formState.isSubmitting || isPending}\n                />\n              )}\n            />\n            {forgotPasswordHref && (\n              <a\n                href={forgotPasswordHref}\n                className=\"inline-flex text-sm text-link hover:underline\"\n              >\n                Forgot password?\n              </a>\n            )}\n            <FormKit.Actions className=\"flex flex-wrap items-center justify-end gap-2 border-t border-border pt-4\">\n              <FormKit.Submit pendingChildren=\"Signing in…\" className=\"w-full\">\n                Sign in\n              </FormKit.Submit>\n            </FormKit.Actions>\n          </>\n        )}\n      </FormKit>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/features/blocks/block-sign-in.tsx"
+    },
+    {
+      "path": "features/blocks/registry/single/form.ts",
+      "content": "export { FormKit, useFormKitLocalization } from \"../../form-kit/form-kit\";\nexport type { FormKitServerErrors } from \"../../form-kit/form-kit.types\";\n",
+      "type": "registry:file",
+      "target": "~/src/features/blocks/kit/form.ts"
+    },
+    {
+      "path": "features/blocks/registry/single/text.ts",
+      "content": "export { TextField } from \"../../field-kit/fields/field-text\";\n",
+      "type": "registry:file",
+      "target": "~/src/features/blocks/kit/text.ts"
+    },
+    {
+      "path": "features/blocks/registry/single/checkbox.ts",
+      "content": "export { CheckboxField } from \"../../field-kit/fields/field-checkbox\";\n",
+      "type": "registry:file",
+      "target": "~/src/features/blocks/kit/checkbox.ts"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "blocks",
+      "layout": "single",
+      "role": "block"
+    },
+    "blockCategory": "Authentication"
+  },
+  "type": "registry:block"
+}

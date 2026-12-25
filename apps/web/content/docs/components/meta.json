@@ -1,0 +1,24 @@
+{
+  "title": "Components",
+  "description": "UI primitives used by Feature Kit",
+  "icon": "Component",
+  "root": true,
+  "pages": [
+    "index",
+    "---Field foundation---",
+    "field",
+    "skeleton",
+    "---Inputs---",
+    "input",
+    "textarea",
+    "---Choice controls---",
+    "checkbox",
+    "switch",
+    "radio-group",
+    "select",
+    "combobox",
+    "toggle-group",
+    "---Actions---",
+    "button"
+  ]
+}

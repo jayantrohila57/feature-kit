@@ -37,6 +37,7 @@ export function CodeField({
           name={field.name}
           type="text"
           inputMode="numeric"
+          dir="ltr"
           autoComplete={autoComplete}
           pattern={`[0-9]{${length}}`}
           placeholder={placeholder ?? "0".repeat(length)}

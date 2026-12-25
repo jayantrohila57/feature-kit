@@ -1,0 +1,55 @@
+---
+title: Workspace setup
+description: An organization or workspace setup form with a validated slug.
+icon: Blocks
+---
+
+A workspace creation form for a display name, URL-friendly slug, and optional description. Your application owns uniqueness, permissions and persistence.
+
+## Preview
+
+The local preview only reports submission success after validation. It never calls a service.
+
+<BlockPreview kind="workspace-setup" />
+
+## Install
+
+Choose your workspace layout. Register the namespace first using the [Installation guide](/docs/installation).
+
+<RegistryCards names={["block-workspace-setup"]} />
+
+For a single application, the registry entry includes the required fields and Form Kit. The installed block is exported from `src/features/blocks/block-workspace-setup.tsx`.
+
+For a monorepo, first install and configure the Field Kit and Form Kit workspaces, declare them as workspace dependencies in the blocks workspace, then install the workspace block into that workspace. That variant includes only the new block and its import adapters; it does not duplicate shared kits. The block source lives at `src/block-workspace-setup.tsx`. Adjust adapter package names to your repository's conventions. For pnpm workspaces named `@features/field-kit` and `@features/form-kit`, run `pnpm --filter <your-blocks-package> add @features/field-kit@workspace:* @features/form-kit@workspace:*` before building.
+
+## Integrate
+
+```tsx
+<WorkspaceSetupBlock
+  onSubmit={async (values) => {
+    // Replace with a trusted application handler.
+    await save(values);
+  }}
+/>
+```
+
+The `onSubmit` callback receives validated output. It can return a promise. Add `mapServerError` to turn backend validation failures into field or form errors; do not expose raw internal server errors to users.
+
+Validate permissions and slug uniqueness on the server before creating the workspace.
+
+## API and behavior
+
+| Prop | Type / meaning |
+| --- | --- |
+| onSubmit | Receives validated output (name: string, slug: string, description: string); optionally returns a Promise. |
+| isPending | Optional boolean controlled by the application, defaults to false. |
+| mapServerError | Optional mapping from unknown errors to safe field or form messages. |
+| Additional props | Optional partial initial values. |
+
+WorkspaceSetupBlock uses a single Form Kit lifecycle, with the same Field Kit controls documented elsewhere. The block supports keyboard tab navigation, field descriptions and inline error focus; the caller is responsible for accessible surrounding navigation and server-side validation.
+
+## Edge cases
+
+Try uppercase slug characters, repeated hyphens or a duplicate slug reported by the backend. Confirm membership and uniqueness in the application; this form has no tenant or business permission model.
+
+Next: [Form Kit error handling](/docs/kits/form-kit/patterns) and [all examples](/docs/examples).

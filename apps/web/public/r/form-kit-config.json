@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-kit-config",
+  "title": "Form Kit configuration",
+  "description": "Typed configurable forms composed with Field Kit and the existing Form Kit lifecycle.",
+  "registryDependencies": [
+    "@feature-kit/form-kit",
+    "@feature-kit/field-kit-config"
+  ],
+  "files": [
+    {
+      "path": "features/form-kit/src/config/form-kit.config.tsx",
+      "content": "\"use client\";\n\nimport type { FieldPath, FieldValues, UseFormReturn } from \"react-hook-form\";\nimport { useController } from \"react-hook-form\";\nimport { FormKit, useFormKitPending } from \"../form-kit\";\nimport { FieldConfig, type FieldDescriptor, type FieldValueOf } from \"./field-config.bridge\";\nimport type {\n  ConfiguredFieldsProps,\n  ConfiguredFormProps,\n  FormFieldDefinition,\n} from \"./form-kit.config.types\";\n\nfunction ConfiguredField<TInput extends FieldValues, TOutput extends FieldValues>({\n  control,\n  descriptor,\n}: {\n  control: UseFormReturn<TInput, unknown, TOutput>[\"control\"];\n  descriptor: FormFieldDefinition<TInput>;\n}) {\n  const { field, fieldState } = useController({\n    control,\n    name: descriptor.name as FieldPath<TInput>,\n  });\n  const pending = useFormKitPending();\n\n  // The mapped public descriptor type pairs each legal path with the correct kind.\n  // At the runtime dispatch boundary the discriminated union is erased; RHF remains\n  // the sole owner of editable values, while the shared renderer owns presentation.\n  return (\n    <FieldConfig<FieldDescriptor>\n      field={descriptor as FieldDescriptor}\n      value={field.value as FieldValueOf<FieldDescriptor>}\n      onValueChange={field.onChange}\n      onBlur={field.onBlur}\n      ref={field.ref}\n      {...(pending ? { disabled: true } : {})}\n      {...(fieldState.error?.message ? { error: fieldState.error.message } : {})}\n    />\n  );\n}\n\n/** Render declarative fields into an existing Form Kit owner. */\nexport function ConfiguredFields<TInput extends FieldValues, TOutput extends FieldValues = TInput>({\n  control,\n  fields,\n  className = \"grid min-w-0 gap-3\",\n}: ConfiguredFieldsProps<TInput, TOutput>) {\n  if (new Set(fields.map((field) => field.name)).size !== fields.length) {\n    throw new TypeError(\"Configured form fields must have unique names.\");\n  }\n\n  return (\n    <div data-slot=\"configured-form-fields\" className={className}>\n      {fields.map((descriptor) => (\n        <ConfiguredField<TInput, TOutput>\n          key={descriptor.name}\n          descriptor={descriptor}\n          control={control}\n        />\n      ))}\n    </div>\n  );\n}\n\n/** Optional convenience wrapper; native Form Kit still owns validation and submission. */\nexport function ConfiguredForm<TInput extends FieldValues, TOutput extends FieldValues = TInput>({\n  fields,\n  fieldsClassName,\n  children,\n  ...form\n}: ConfiguredFormProps<TInput, TOutput>) {\n  return (\n    <FormKit<TInput, TOutput> {...form}>\n      {(methods) => (\n        <>\n          <ConfiguredFields<TInput, TOutput>\n            control={methods.control}\n            fields={fields}\n            {...(fieldsClassName !== undefined ? { className: fieldsClassName } : {})}\n          />\n          {typeof children === \"function\" ? children(methods) : children}\n        </>\n      )}\n    </FormKit>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/features/form-kit/config/form-kit.config.tsx"
+    },
+    {
+      "path": "features/form-kit/src/config/form-kit.config.parse.ts",
+      "content": "import type { FieldValues } from \"react-hook-form\";\nimport { type FieldDescriptor, parseFieldDescriptor } from \"./field-config.bridge\";\nimport type { FormFieldDefinition } from \"./form-kit.config.types\";\n\nfunction structure(field: FieldDescriptor) {\n  const rest = Object.fromEntries(\n    Object.entries(field).filter(([key]) => key !== \"label\" && key !== \"description\"),\n  );\n  // Presentation strings may be supplied by validated data, but retain trusted interaction constraints.\n  return JSON.stringify(rest, (_key, value: unknown) => {\n    if (value && typeof value === \"object\" && !Array.isArray(value)) {\n      return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)));\n    }\n    return value;\n  });\n}\n\n/**\n * Validate transported JSON syntax and restrict it to locally approved typed fields.\n * Data may choose their order/subset and replace labels/descriptions, not kinds, paths,\n * options or other interaction constraints.\n */\nexport function parseFormConfig<TInput extends FieldValues>(\n  raw: unknown,\n  allowedFields: readonly FormFieldDefinition<TInput>[],\n): FormFieldDefinition<TInput>[] {\n  if (!Array.isArray(raw)) throw new TypeError(\"Form configuration must be an array.\");\n  const approved = new Map<string, FormFieldDefinition<TInput>>(\n    allowedFields.map((field) => [field.name, field]),\n  );\n  if (approved.size !== allowedFields.length) {\n    throw new TypeError(\"Approved form configuration contains duplicate names.\");\n  }\n  if (raw.length > approved.size) throw new TypeError(\"Too many configured fields.\");\n\n  const seen = new Set<string>();\n  return raw.map((item: unknown) => {\n    const parsed = parseFieldDescriptor(item);\n    if (seen.has(parsed.name)) throw new TypeError(`Duplicate field: ${parsed.name}.`);\n    seen.add(parsed.name);\n    const trusted = approved.get(parsed.name);\n    if (!trusted || structure(parseFieldDescriptor(trusted)) !== structure(parsed)) {\n      throw new TypeError(`Unapproved field or configuration: ${parsed.name}.`);\n    }\n    return {\n      ...trusted,\n      label: parsed.label,\n      ...(parsed.description !== undefined ? { description: parsed.description } : {}),\n    };\n  });\n}\n",
+      "type": "registry:file",
+      "target": "~/src/features/form-kit/config/form-kit.config.parse.ts"
+    },
+    {
+      "path": "features/form-kit/src/config/form-kit.config.types.ts",
+      "content": "import type { ReactNode } from \"react\";\nimport type { FieldPath, FieldPathValue, FieldValues, UseFormReturn } from \"react-hook-form\";\nimport type { FormKitProps } from \"../form-kit.types\";\nimport type { FieldDescriptorFor } from \"./field-config.bridge\";\n\n/** Each descriptor's kind and options must match the editable value at its exact path. */\nexport type FormFieldDefinition<\n  TInput extends FieldValues,\n  Name extends FieldPath<TInput> = FieldPath<TInput>,\n> =\n  Name extends FieldPath<TInput>\n    ? FieldDescriptorFor<FieldPathValue<TInput, Name>> & { name: Name }\n    : never;\n\nexport type ConfiguredFieldsProps<\n  TInput extends FieldValues,\n  TOutput extends FieldValues = TInput,\n> = {\n  control: UseFormReturn<TInput, unknown, TOutput>[\"control\"];\n  fields: readonly FormFieldDefinition<NoInfer<TInput>>[];\n  className?: string;\n};\n\nexport type ConfiguredFormProps<\n  TInput extends FieldValues,\n  TOutput extends FieldValues = TInput,\n> = Omit<FormKitProps<TInput, TOutput>, \"children\"> & {\n  fields: readonly FormFieldDefinition<NoInfer<TInput>>[];\n  fieldsClassName?: string;\n  children?: ReactNode | ((form: UseFormReturn<TInput, unknown, TOutput>) => ReactNode);\n};\n",
+      "type": "registry:file",
+      "target": "~/src/features/form-kit/config/form-kit.config.types.ts"
+    },
+    {
+      "path": "features/form-kit/src/config/index.ts",
+      "content": "\"use client\";\n\nexport { ConfiguredFields, ConfiguredForm } from \"./form-kit.config\";\nexport { parseFormConfig } from \"./form-kit.config.parse\";\nexport type {\n  ConfiguredFieldsProps,\n  ConfiguredFormProps,\n  FormFieldDefinition,\n} from \"./form-kit.config.types\";\n",
+      "type": "registry:file",
+      "target": "~/src/features/form-kit/config/index.ts"
+    },
+    {
+      "path": "features/form-kit/registry/single/field-config.bridge.ts",
+      "content": "export {\n  FieldConfig,\n  type FieldDescriptor,\n  type FieldDescriptorFor,\n  type FieldValueOf,\n  parseFieldDescriptor,\n} from \"../../field-kit/config\";\n",
+      "type": "registry:file",
+      "target": "~/src/features/form-kit/config/field-config.bridge.ts"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "form-kit",
+      "layout": "single",
+      "role": "plugin"
+    }
+  },
+  "type": "registry:block"
+}

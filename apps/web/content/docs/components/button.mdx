@@ -1,0 +1,42 @@
+---
+title: Button
+description: Trigger an explicit action while retaining button semantics and application state ownership.
+icon: MousePointerClick
+---
+
+**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
+
+Button is an action primitive, not a submission lifecycle. FormKit.Submit and FormKit.Reset compose it with form pending state and explicit action types. Even when a button is disabled, the action's trusted owner must guard duplicate submissions and permissions.
+
+## Preview
+
+<ComponentPreview kind="button" />
+
+## Installation
+
+Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+
+```bash
+pnpm dlx shadcn@latest add button --dry-run
+pnpm dlx shadcn@latest add button
+```
+
+**Native registry item:** `button`. **Example items:** button. The local preview implementation uses @base-ui/react, class-variance-authority, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+
+## API and integration
+
+| Prop or contract | Type or value | Notes |
+| --- | --- | --- |
+| type | button, submit or reset | Declare the intended native form behavior explicitly. |
+| variant | local style variant | Choose hierarchy such as default, outline or ghost. |
+| size | local size variant | Keep size appropriate for the interaction target. |
+| disabled | boolean | Disables the action; application state still needs its own guard. |
+
+The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+
+## Source and related capabilities
+
+- [Official shadcn Base UI documentation](https://ui.shadcn.com/docs/components/base/button): full upstream API, installation and examples.
+- [Local preview primitive source](https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/button.tsx): the site's themed wrapper at the reviewed revision.
+- [Form Kit API](/docs/kits/form-kit/api): related reusable behavior in Feature Kit.
+- [Components index](/docs/components): ownership and installation boundaries.
