@@ -55,7 +55,7 @@ function SectionAction({
     <Link
       href={href}
       className={cn(
-        "flex h-[var(--chrome-row-height)] min-w-0 items-center text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        "flex h-[var(--chrome-row-height)] min-w-0 cursor-pointer items-center text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
         primary
           ? "bg-primary text-primary-foreground hover:bg-primary/90"
           : "bg-background text-foreground hover:bg-secondary/40",
@@ -181,7 +181,7 @@ export default function HomePage() {
             <div className="divide-y divide-border">
               <Link
                 href="/docs/installation#single-application"
-                className="site-container group flex items-start justify-between gap-4 py-4 transition-colors hover:bg-secondary/35 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                className="site-container group flex cursor-pointer items-start justify-between gap-4 py-4 transition-colors hover:bg-secondary/35 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
               >
                 <div>
                   <h3 className="font-medium group-hover:text-link">Single application</h3>
@@ -197,7 +197,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/docs/installation#monorepo"
-                className="site-container group flex items-start justify-between gap-4 py-4 transition-colors hover:bg-secondary/35 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                className="site-container group flex cursor-pointer items-start justify-between gap-4 py-4 transition-colors hover:bg-secondary/35 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
               >
                 <div>
                   <h3 className="font-medium group-hover:text-link">Monorepo</h3>
