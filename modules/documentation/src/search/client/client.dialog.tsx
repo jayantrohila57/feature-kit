@@ -54,12 +54,12 @@ export function DocsHeaderSearch() {
           <Button
             variant="ghost"
             aria-label="Search documentation"
-            className="min-w-0 gap-1.5 md:w-full md:justify-start"
+            className="min-w-0 gap-1.5 lg:w-full lg:justify-start"
           />
         }
       >
         <Search className="size-4" aria-hidden />
-        <span className="hidden min-w-0 flex-1 truncate text-start md:inline">Search</span>
+        <span className="hidden min-w-0 flex-1 truncate text-start lg:inline">Search</span>
       </DialogTrigger>
       <DialogContent
         className="top-[12%] max-h-[76dvh] translate-y-0 gap-0 overflow-hidden rounded-md border border-border p-0 sm:max-w-xl"

@@ -1,6 +1,6 @@
 ---
 title: Field plugins
-description: Sixteen individually installable field families with eighteen controls.
+description: Twenty individually installable field plugins with twenty-two controls.
 icon: TextCursorInput
 ---
 
@@ -8,7 +8,7 @@ Each field family is an optional Field Kit plugin, with independently installabl
 
 Choose a field plugin to see its live preview, API and installation. Each preview includes default, disabled, read-only, loading, error and required states.
 
-<RegistryCards names={["field-text", "field-number", "field-textarea", "field-checkbox", "field-switch", "field-select", "field-radio", "field-date-time", "field-checkbox-group", "field-date-range", "field-quarter", "field-decimal", "field-code", "field-range", "field-searchable-select", "field-toggle-group"]} hrefByName={{"field-text": "/docs/kits/field-kit/basic-fields/text", "field-number": "/docs/kits/field-kit/basic-fields/number", "field-textarea": "/docs/kits/field-kit/basic-fields/textarea", "field-checkbox": "/docs/kits/field-kit/basic-fields/checkbox", "field-switch": "/docs/kits/field-kit/basic-fields/switch", "field-select": "/docs/kits/field-kit/basic-fields/select", "field-radio": "/docs/kits/field-kit/basic-fields/radio", "field-date-time": "/docs/kits/field-kit/basic-fields/date-time", "field-checkbox-group": "/docs/kits/field-kit/basic-fields/checkbox-group", "field-date-range": "/docs/kits/field-kit/basic-fields/date-range", "field-quarter": "/docs/kits/field-kit/basic-fields/quarter", "field-decimal": "/docs/kits/field-kit/basic-fields/decimal", "field-code": "/docs/kits/field-kit/basic-fields/code", "field-range": "/docs/kits/field-kit/basic-fields/range", "field-searchable-select": "/docs/kits/field-kit/basic-fields/searchable-select", "field-toggle-group": "/docs/kits/field-kit/basic-fields/toggle-group"}} />
+<RegistryCards names={["field-text", "field-number", "field-textarea", "field-checkbox", "field-switch", "field-select", "field-radio", "field-date-time", "field-checkbox-group", "field-date-range", "field-quarter", "field-decimal", "field-code", "field-range", "field-searchable-select", "field-toggle-group", "field-password", "field-slug", "field-currency", "field-color-palette"]} hrefByName={{"field-text": "/docs/kits/field-kit/basic-fields/text", "field-number": "/docs/kits/field-kit/basic-fields/number", "field-textarea": "/docs/kits/field-kit/basic-fields/textarea", "field-checkbox": "/docs/kits/field-kit/basic-fields/checkbox", "field-switch": "/docs/kits/field-kit/basic-fields/switch", "field-select": "/docs/kits/field-kit/basic-fields/select", "field-radio": "/docs/kits/field-kit/basic-fields/radio", "field-date-time": "/docs/kits/field-kit/basic-fields/date-time", "field-checkbox-group": "/docs/kits/field-kit/basic-fields/checkbox-group", "field-date-range": "/docs/kits/field-kit/basic-fields/date-range", "field-quarter": "/docs/kits/field-kit/basic-fields/quarter", "field-decimal": "/docs/kits/field-kit/basic-fields/decimal", "field-code": "/docs/kits/field-kit/basic-fields/code", "field-range": "/docs/kits/field-kit/basic-fields/range", "field-searchable-select": "/docs/kits/field-kit/basic-fields/searchable-select", "field-toggle-group": "/docs/kits/field-kit/basic-fields/toggle-group", "field-password": "/docs/kits/field-kit/basic-fields/password", "field-slug": "/docs/kits/field-kit/basic-fields/slug", "field-currency": "/docs/kits/field-kit/basic-fields/currency", "field-color-palette": "/docs/kits/field-kit/basic-fields/color-palette"}} />
 
 ## Compare the controls
 
@@ -30,5 +30,9 @@ Choose a field plugin to see its live preview, API and installation. Each previe
 | Range | number | A bounded integer value can be adjusted directly. |
 | Searchable selection | nullable string or string array | Search, group, or choose multiple options. |
 | Segmented/toggle group | nullable string or string array | Compact visible choices should behave as toggles. |
+| Password | string | Masked input and local visibility control. |
+| Slug | string | An editable ASCII path segment with optional blur normalization. |
+| Currency | editable string | A decimal draft plus exact localized currency display. |
+| Color palette | string or null | Choose a named, application-supplied color token. |
 
 Use stable IDs for choices, sensible default values, and shared error semantics. A standalone field never needs a form provider. Read [core concepts](/docs/kits/field-kit/concepts) for the exact common props and [integration patterns](/docs/kits/field-kit/integration) for larger workflows.

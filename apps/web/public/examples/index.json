@@ -173,6 +173,24 @@
     },
     {
       "components": [
+        "FormNestedCollectionsPreview"
+      ],
+      "source": "/examples/form-nested-collections.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/nested-collections"
+      ]
+    },
+    {
+      "components": [
+        "FormOptionalPluginsPreview"
+      ],
+      "source": "/examples/form-optional-plugins.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/form-kit/fields/optional-plugins"
+      ]
+    },
+    {
+      "components": [
         "FormRepeatablePreview"
       ],
       "source": "/examples/form-repeatable.tsx.txt",
@@ -213,6 +231,28 @@
       "documentation": [
         "/api/docs/markdown/kits/field-kit/localization",
         "/api/docs/markdown/kits/form-kit/localization"
+      ]
+    },
+    {
+      "components": [
+        "CurrencyFieldPreview",
+        "ColorPaletteFieldPreview"
+      ],
+      "source": "/examples/optional-field-plugins.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/basic-fields/color-palette",
+        "/api/docs/markdown/kits/field-kit/basic-fields/currency"
+      ]
+    },
+    {
+      "components": [
+        "PasswordFieldPreview",
+        "SlugFieldPreview"
+      ],
+      "source": "/examples/password-slug.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/field-kit/basic-fields/password",
+        "/api/docs/markdown/kits/field-kit/basic-fields/slug"
       ]
     },
     {

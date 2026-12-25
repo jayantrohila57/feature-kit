@@ -28,6 +28,8 @@ import { FormEditPreview } from "../preview/preview.form-edit";
 import { FormFieldPreview } from "../preview/preview.form-fields";
 import { FormKitPreview, FormRecoveryPreview } from "../preview/preview.form-kit";
 import { FormLayoutPreview } from "../preview/preview.form-layout";
+import { FormNestedCollectionsPreview } from "../preview/preview.form-nested-collections";
+import { FormOptionalPluginsPreview } from "../preview/preview.form-optional-plugins";
 import { FormRepeatablePreview } from "../preview/preview.form-repeatable";
 import { FormStepsPreview } from "../preview/preview.form-steps";
 import {
@@ -37,6 +39,11 @@ import {
   TextTransformPreview,
 } from "../preview/preview.input-fields";
 import { FieldLocalizationPreview, FormLocalizationPreview } from "../preview/preview.localization";
+import {
+  ColorPaletteFieldPreview,
+  CurrencyFieldPreview,
+} from "../preview/preview.optional-field-plugins";
+import { PasswordFieldPreview, SlugFieldPreview } from "../preview/preview.password-slug";
 import { PeriodFieldPreview } from "../preview/preview.period-fields";
 import { SelectionFieldPreview } from "../preview/preview.selection-fields";
 import { TextVariantsPreview } from "../preview/preview.text-variants";
@@ -222,11 +229,17 @@ export function getMDXComponents(components?: MDXComponents) {
     TextVariantsPreview,
     FieldGroupPreview,
     FieldFormPreview,
+    PasswordFieldPreview,
+    SlugFieldPreview,
+    CurrencyFieldPreview,
+    ColorPaletteFieldPreview,
     FormFieldPreview,
     FormKitPreview,
     FormRecoveryPreview,
     FormConditionalPreview,
     FormEditPreview,
+    FormOptionalPluginsPreview,
+    FormNestedCollectionsPreview,
     FormRepeatablePreview,
     FormDependentOptionsPreview,
     FormStepsPreview,

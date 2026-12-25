@@ -4,7 +4,13 @@ Track user-visible changes and releases. The [website changelog](https://feature
 
 ## Unreleased
 
-Changes merged into `dev` are not automatically released. Add user-facing changes here as they are accepted, and move them into a release entry when deployment is verified.
+- Four independently installable field plugins: password, slug, exact currency, and named color palette.
+- Typed configuration support, nested collections and optional plugin form examples.
+- Compact mobile/tablet header divider correction, standalone block import bridge fix.
+
+## Expanded registry release (2026-12-25)
+
+Source: [main commit 025d6615](https://github.com/jayantrohila57/feature-kit/commit/025d66152e940d79961f1ebed7a542d0ea6269e0). Verified 54 registry entries, 76 docs and 21 example sources.
 
 - Optional typed field/form configuration and localized, directional composition.
 - Semantic Form Layout, 18 control integration examples, field plugins, and five installable generic blocks.

@@ -18,6 +18,7 @@
     "patterns",
     "conditional-fields",
     "repeatable-rows",
+    "nested-collections",
     "edit-record",
     "dependent-options",
     "multi-step",

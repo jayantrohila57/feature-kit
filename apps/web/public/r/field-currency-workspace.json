@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-currency-workspace",
+  "title": "Currency field",
+  "description": "Exact decimal draft with localized currency display and no floating-point conversion.",
+  "registryDependencies": [
+    "@feature-kit/field-decimal-workspace"
+  ],
+  "files": [
+    {
+      "path": "features/field-kit/src/fields/field-currency.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { useFieldKitLocalization } from \"../field.localization\";\nimport {\n  DecimalField,\n  type DecimalFieldProps,\n  type DecimalParseOptions,\n  type DecimalParseResult,\n  parseDecimalInput,\n} from \"./field-decimal\";\n\nexport type CurrencyDisplayOptions = DecimalParseOptions & {\n  /** ISO-style three-letter currency code; caller owns the allowed currency set. */\n  currency: string;\n};\n\nexport type CurrencyDisplayResult =\n  | Exclude<DecimalParseResult, { status: \"valid\" }>\n  | { status: \"valid\"; decimal: string; formatted: string };\n\n/**\n * Format a valid decimal without rounding or converting its magnitude to Number.\n * Use Intl only to position the currency, sign, group separators and decimal part;\n * localize each fractional digit individually to avoid precision loss.\n */\nexport function formatCurrencyDraft(\n  draft: string,\n  { currency, locale = \"en-US\", maxFractionDigits, allowNegative }: CurrencyDisplayOptions,\n): CurrencyDisplayResult {\n  const parsed = parseDecimalInput(draft, {\n    locale,\n    ...(maxFractionDigits !== undefined ? { maxFractionDigits } : {}),\n    ...(allowNegative !== undefined ? { allowNegative } : {}),\n  });\n  if (parsed.status !== \"valid\") return parsed;\n\n  const negative = parsed.decimal.startsWith(\"-\");\n  const [whole = \"0\", fraction = \"\"] = parsed.decimal.replace(/^-/, \"\").split(\".\");\n  const currencyFormatter = new Intl.NumberFormat(locale, {\n    style: \"currency\",\n    currency,\n    currencyDisplay: \"code\",\n  });\n  const digits = Math.max(\n    fraction.length,\n    currencyFormatter.resolvedOptions().minimumFractionDigits ?? 0,\n  );\n  const formatter = new Intl.NumberFormat(locale, {\n    style: \"currency\",\n    currency,\n    currencyDisplay: \"code\",\n    minimumFractionDigits: digits ? 1 : 0,\n    maximumFractionDigits: digits ? 1 : 0,\n  });\n  const localDigit = new Intl.NumberFormat(locale, { useGrouping: false });\n  const localizedFraction = [...fraction.padEnd(digits, \"0\")]\n    .map((digit) => localDigit.format(Number(digit)))\n    .join(\"\");\n  // The only Number magnitude is signed zero, which preserves a negative\n  // sign for amounts between -1 and 0 when the whole part is zero.\n  const integer = negative && whole === \"0\" ? -0 : BigInt(`${negative ? \"-\" : \"\"}${whole}`);\n  const formatted = formatter\n    .formatToParts(integer)\n    .map((part) => (part.type === \"fraction\" ? localizedFraction : part.value))\n    .join(\"\");\n\n  return { ...parsed, formatted };\n}\n\nexport type CurrencyFieldProps = Omit<DecimalFieldProps, \"currency\"> & {\n  currency: string;\n  maxFractionDigits?: number;\n  allowNegative?: boolean;\n  formattedLabel?: string;\n};\n\n/** Editable decimal string plus a separate, read-only exact monetary display. */\nexport function CurrencyField({\n  value,\n  defaultValue,\n  onValueChange,\n  currency,\n  maxFractionDigits,\n  allowNegative,\n  formattedLabel,\n  label,\n  description,\n  ...props\n}: CurrencyFieldProps) {\n  const [internal, setInternal] = useState(defaultValue ?? \"\");\n  const draft = value ?? internal;\n  const localized = useFieldKitLocalization({ locale: props.locale, dir: props.dir });\n  const result = formatCurrencyDraft(draft, {\n    currency,\n    locale: localized.locale ?? \"en-US\",\n    ...(maxFractionDigits !== undefined ? { maxFractionDigits } : {}),\n    ...(allowNegative !== undefined ? { allowNegative } : {}),\n  });\n\n  return (\n    <DecimalField\n      {...props}\n      currency={currency}\n      label={localized.text(label)}\n      value={draft}\n      onValueChange={(next) => {\n        if (value === undefined) setInternal(next);\n        onValueChange?.(next);\n      }}\n      description={\n        description || (!props.loading && result.status === \"valid\") ? (\n          <>\n            {localized.text(description)}\n            {!props.loading && result.status === \"valid\" ? (\n              <span className=\"mt-1 flex flex-wrap gap-1\">\n                {localized.text(formattedLabel ?? \"Formatted amount\")}:\n                <bdi className=\"font-medium tabular-nums text-foreground\">{result.formatted}</bdi>\n              </span>\n            ) : null}\n          </>\n        ) : undefined\n      }\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/fields/field-currency.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "field-kit",
+      "layout": "monorepo",
+      "role": "plugin"
+    }
+  },
+  "type": "registry:block"
+}

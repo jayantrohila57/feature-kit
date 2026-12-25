@@ -35,7 +35,7 @@ html:has([data-docs-layout]) {
   border-inline-end: 0;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   [data-header-actions] > :nth-last-child(2) {
     border-inline-end: 0;
   }

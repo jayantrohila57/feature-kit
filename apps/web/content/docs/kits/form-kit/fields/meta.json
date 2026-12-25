@@ -18,6 +18,7 @@
     "code",
     "range",
     "searchable-select",
-    "toggle-group"
+    "toggle-group",
+    "optional-plugins"
   ]
 }

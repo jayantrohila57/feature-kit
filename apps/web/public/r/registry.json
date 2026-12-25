@@ -938,7 +938,11 @@
       "title": "Field Kit configuration",
       "description": "Optional typed JSON-safe dispatcher for existing controls.",
       "registryDependencies": [
-        "@feature-kit/field-kit"
+        "@feature-kit/field-kit",
+        "@feature-kit/field-password",
+        "@feature-kit/field-slug",
+        "@feature-kit/field-currency",
+        "@feature-kit/field-color-palette"
       ],
       "files": [
         {
@@ -976,7 +980,11 @@
       "title": "Field Kit configuration",
       "description": "Optional typed JSON-safe dispatcher for existing controls.",
       "registryDependencies": [
-        "@feature-kit/field-kit-workspace"
+        "@feature-kit/field-kit-workspace",
+        "@feature-kit/field-password-workspace",
+        "@feature-kit/field-slug-workspace",
+        "@feature-kit/field-currency-workspace",
+        "@feature-kit/field-color-palette-workspace"
       ],
       "files": [
         {
@@ -998,6 +1006,192 @@
           "path": "features/field-kit/src/config/index.ts",
           "type": "registry:file",
           "target": "~/src/config/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-currency",
+      "title": "Currency field",
+      "description": "Exact decimal draft with localized currency display and no floating-point conversion.",
+      "registryDependencies": [
+        "@feature-kit/field-decimal"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-currency.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-currency.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-currency-workspace",
+      "title": "Currency field",
+      "description": "Exact decimal draft with localized currency display and no floating-point conversion.",
+      "registryDependencies": [
+        "@feature-kit/field-decimal-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-currency.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-currency.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-color-palette",
+      "title": "Color palette field",
+      "description": "Named token selection with decorative swatches and accessible radio labels.",
+      "registryDependencies": [
+        "@feature-kit/field-radio"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-color-palette.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-color-palette.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-color-palette-workspace",
+      "title": "Color palette field",
+      "description": "Named token selection with decorative swatches and accessible radio labels.",
+      "registryDependencies": [
+        "@feature-kit/field-radio-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-color-palette.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-color-palette.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-password",
+      "title": "Password field",
+      "description": "Masked text with accessible local visibility control.",
+      "registryDependencies": [
+        "@feature-kit/field-text",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-password.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-password.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-password-workspace",
+      "title": "Password field",
+      "description": "Masked text with accessible local visibility control.",
+      "registryDependencies": [
+        "@feature-kit/field-text-workspace",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-password.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-password.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-slug",
+      "title": "Slug field",
+      "description": "String path segment with optional blur normalization.",
+      "registryDependencies": [
+        "@feature-kit/field-text"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-slug.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-slug.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-slug-workspace",
+      "title": "Slug field",
+      "description": "String path segment with optional blur normalization.",
+      "registryDependencies": [
+        "@feature-kit/field-text-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/fields/field-slug.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-slug.tsx"
         }
       ],
       "meta": {
