@@ -16,8 +16,56 @@ Use this for immediate on/off preferences. The component reports a boolean chang
 
 Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
 
-## Value and state
+## When to use
 
-The editable value is **boolean**. Use `value` and `onValueChange` for controlled behavior, or `defaultValue` for uncontrolled behavior. Shared field states include label, description, required, disabled, read-only, loading and error.
+Use for binary preferences and reversible settings. Use a checkbox for an explicit selection or consent in a submission.
 
-See [core concepts](/docs/kits/field-kit/concepts) for the shared API.
+## Controlled example
+
+In a client component, import the installed control directly. The following example assumes React state is owned by the parent.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { SwitchField } from "@/features/field-kit/fields/field-switch";
+
+export function Example() {
+  const [notifications, setNotifications] = useState(true);
+  return (
+    <SwitchField
+      label="Email notifications"
+      name="notifications"
+      value={notifications}
+      onValueChange={setNotifications}
+      description="Receive project updates by email."
+    />
+  );
+}
+```
+
+For an uncontrolled field, pass defaultValue instead of value. The initial value is not a reactive reset. See [value ownership](/docs/kits/field-kit/concepts#value-ownership).
+
+## API reference
+
+The editable value is **boolean**. The underlying shadcn primitive is Switch. Shared state and accessibility props are documented in the [common field contract](/docs/kits/field-kit/concepts#shared-field-contract).
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | `boolean` | Uncontrolled when omitted | Current on/off state. |
+| `defaultValue` | `boolean` | Primitive default | Initial state. |
+| `onValueChange` | `(checked: boolean) => void` | None | Reports a user change. |
+| `ref` | `Ref<HTMLElement>` | None | Focusable switch primitive. |
+
+## Behavior and validation
+
+- The switch does not immediately mutate remote settings by itself. Use a save action or an app-owned optimistic mutation with rollback.
+- Represent false explicitly in the typed payload. Do not treat it as missing.
+- For asynchronous settings updates, disable conflicting interaction and show a visible retry or error on failure.
+- Use meaningful labels describing the setting, not an ambiguous “On/Off”.
+
+## Edge cases
+
+Test keyboard toggling, slow network, failed saves, and rapid repeated clicks. Keep the UI aligned with the saved preference.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).

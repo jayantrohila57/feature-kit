@@ -16,8 +16,64 @@ Use `min`, `max` and `step` to constrain the native numeric input. The empty val
 
 Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
 
-## Value and state
+## When to use
 
-The editable value is **number or null**. Use `value` and `onValueChange` for controlled behavior, or `defaultValue` for uncontrolled behavior. Shared field states include label, description, required, disabled, read-only, loading and error.
+Use for seats, quantities, numeric limits and simple measurements. It is a native numeric input, not a currency or formatted decimal editor.
 
-See [core concepts](/docs/kits/field-kit/concepts) for the shared API.
+## Controlled example
+
+In a client component, import the installed control directly. The following example assumes React state is owned by the parent.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { NumberField } from "@/features/field-kit/fields/field-number";
+
+export function Example() {
+  const [seats, setSeats] = useState<number | null>(null);
+  return (
+    <NumberField
+      name="seats"
+      label="Seats"
+      description="Whole numbers from 1 to 50."
+      min={1}
+      max={50}
+      step={1}
+      value={seats}
+      onValueChange={setSeats}
+      required
+    />
+  );
+}
+```
+
+For an uncontrolled field, pass defaultValue instead of value. The initial value is not a reactive reset. See [value ownership](/docs/kits/field-kit/concepts#value-ownership).
+
+## API reference
+
+The editable value is **number or null**. The underlying shadcn primitive is Input. Shared state and accessibility props are documented in the [common field contract](/docs/kits/field-kit/concepts#shared-field-contract).
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `min` | `number` | None | Native minimum constraint. |
+| `max` | `number` | None | Native maximum constraint. |
+| `step` | `number or "any"` | "any" | Native step constraint; use 1 for integers. |
+| `placeholder` | `string` | None | Hint when empty. |
+| `ref` | `Ref<HTMLInputElement>` | None | Focusable input reference. |
+| `value` | `number or null` | Uncontrolled when omitted | Controlled value. |
+| `defaultValue` | `number or null` | Primitive default | Initial uncontrolled value. |
+| `onValueChange` | `(value: number or null) => void` | None | Reports the next editable value. |
+
+## Behavior and validation
+
+- Clearing a field emits null, not 0. Preserve the distinction in defaults and API payloads.
+- The control reads valueAsNumber and emits null for a non-finite value. Native browser parsing and intermediate input behavior vary by locale.
+- Min, max and step do not clamp the emitted value. Validate range, precision and integer constraints in the schema and trusted server.
+- For money, prefer an explicit decimal/string adapter or minor-unit integer representation rather than binary floating-point arithmetic.
+
+## Edge cases
+
+Test boundary values, negative values if allowed, empty input, fractional values and paste. Where intermediate numeric text must be preserved, use a controlled text adapter instead.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).

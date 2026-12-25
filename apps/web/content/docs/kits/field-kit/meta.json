@@ -3,5 +3,5 @@
   "description": "Composable inputs and field-level behavior.",
   "icon": "TextCursorInput",
   "root": true,
-  "pages": ["index", "concepts", "basic-fields"]
+  "pages": ["index", "concepts", "integration", "basic-fields"]
 }

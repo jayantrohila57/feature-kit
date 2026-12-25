@@ -113,3 +113,100 @@ export function FormKitPreview() {
     </DocsPreview>
   );
 }
+
+const recoverySchema = z.object({
+  name: z.string().trim().min(2, "Enter a project name."),
+});
+
+class DemoConflict extends Error {}
+
+export function FormRecoveryPreview() {
+  const [saved, setSaved] = useState("");
+  return (
+    <DocsPreview
+      title="Recover from a failed save"
+      code={`const schema = z.object({ name: z.string().trim().min(2, "Enter a project name.") });
+class DemoConflict extends Error {}
+<FormKit
+  schema={schema}
+  defaultValues={{ name: "existing" }}
+  onSubmit={async ({ name }) => {
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    if (name.toLowerCase() === "existing") throw new DemoConflict();
+    setSaved(name);
+  }}
+  mapServerError={(error) =>
+    error instanceof DemoConflict
+      ? { fields: { name: "This project name is already in use." } }
+      : { form: "Could not save the project. Try again." }
+  }
+>
+  {({ control, formState }) => (
+    <>
+      <FormKit.Field control={control} name="name" render={({ field, fieldState }) => (
+        <TextField label="Project name" name={field.name} value={field.value}
+          onValueChange={field.onChange} onBlur={field.onBlur} ref={field.ref}
+          error={fieldState.error?.message} disabled={formState.isSubmitting} required />
+      )} />
+      <FormKit.Actions>
+        <FormKit.Reset />
+        <FormKit.Submit pendingChildren="Saving…">Save project</FormKit.Submit>
+      </FormKit.Actions>
+    </>
+  )}
+</FormKit>`}
+    >
+      <p className="mb-4 text-xs text-muted-foreground">
+        Local simulation only. Save “existing” to trigger a conflict, then change the name and
+        retry.
+      </p>
+      <FormKit
+        schema={recoverySchema}
+        defaultValues={{ name: "existing" }}
+        className="space-y-4"
+        onSubmit={async ({ name }) => {
+          setSaved("");
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          if (name.toLowerCase() === "existing") throw new DemoConflict();
+          setSaved(name);
+        }}
+        mapServerError={(error) =>
+          error instanceof DemoConflict
+            ? { fields: { name: "This project name is already in use." } }
+            : { form: "Could not save the project. Try again." }
+        }
+      >
+        {({ control, formState }) => (
+          <>
+            <FormKit.Field
+              control={control}
+              name="name"
+              render={({ field, fieldState }) => (
+                <TextField
+                  label="Project name"
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  ref={field.ref}
+                  error={fieldState.error?.message}
+                  disabled={formState.isSubmitting}
+                  required
+                />
+              )}
+            />
+            <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+              <FormKit.Reset onClick={() => setSaved("")} />
+              <FormKit.Submit pendingChildren="Saving…">Save project</FormKit.Submit>
+            </FormKit.Actions>
+          </>
+        )}
+      </FormKit>
+      {saved ? (
+        <p role="status" className="mt-4 border border-border bg-secondary px-3 py-2 text-sm">
+          Project saved: {saved}
+        </p>
+      ) : null}
+    </DocsPreview>
+  );
+}

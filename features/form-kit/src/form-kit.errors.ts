@@ -4,8 +4,11 @@ import type { FieldErrors, FieldPath, FieldValues } from "react-hook-form";
 export function firstInvalidField<TInput extends FieldValues>(
   errors: FieldErrors<TInput>,
 ): FieldPath<TInput> | undefined {
+  const visited = new WeakSet<object>();
   function find(value: unknown, path: string): string | undefined {
     if (!value || typeof value !== "object") return undefined;
+    if (visited.has(value)) return undefined;
+    visited.add(value);
     if (path && "type" in value && typeof value.type === "string") return path;
     for (const [name, entry] of Object.entries(value)) {
       if (name === "root" || name === "") continue;
