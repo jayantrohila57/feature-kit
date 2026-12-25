@@ -31,8 +31,8 @@ const principles = [
 
 function SectionLabel({ number, children }: { number: string; children: string }) {
   return (
-    <div className="lg:absolute lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)]">
-      <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[var(--site-header-height)] lg:h-[var(--chrome-row-height)] lg:gap-0 lg:border-b lg:border-border lg:bg-secondary/35">
+    <div className="lg:absolute lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)] lg:pt-[var(--chrome-row-height)]">
+      <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[calc(var(--site-header-height)+var(--chrome-row-height))] lg:h-[var(--chrome-row-height)] lg:gap-0 lg:border-y lg:border-border lg:bg-secondary/35">
         <span className="shrink-0 text-muted-foreground lg:flex lg:h-full lg:w-[var(--chrome-row-height)] lg:items-center lg:justify-center lg:border-e lg:border-border">
           {number} /
         </span>
