@@ -118,7 +118,7 @@ const techStack: readonly { title: string; technologies: readonly Technology[] }
 function TechnologyIcon({ technology }: { technology: Technology }) {
   const { logo, dark } = technology;
   return (
-    <span aria-hidden className="chrome-icon-cell border-e border-b border-border">
+    <span aria-hidden className="chrome-icon-cell size-20 border-e border-border">
       {logo ? (
         <>
           <Image
@@ -338,7 +338,10 @@ export default function HomePage() {
             <dl className="divide-y divide-border">
               {principles.map(({ icon: Icon, title, description }) => (
                 <div key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                  <span aria-hidden className="chrome-icon-cell border-e border-border text-link">
+                  <span
+                    aria-hidden
+                    className="chrome-icon-cell size-40 border-e border-border text-link lg:size-28"
+                  >
                     <Icon className="size-5" strokeWidth={1.5} />
                   </span>
                   <div className="min-w-0 flex-1 px-4 py-4">
@@ -510,7 +513,7 @@ export default function HomePage() {
                 },
               ].map(({ icon: Icon, title, text }, index) => (
                 <li key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                  <span className="chrome-icon-cell border-e border-b border-border bg-secondary/30 font-mono text-xs text-link">
+                  <span className="chrome-icon-cell size-28 border-e border-border bg-secondary/30 font-mono text-xs text-link">
                     0{index + 1}
                   </span>
                   <div className="min-w-0 flex-1 px-4 py-4">
@@ -565,10 +568,13 @@ export default function HomePage() {
                 "Browse published features and install only what you need.",
               ].map((step) => (
                 <li key={step} className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                  <span aria-hidden className="chrome-icon-cell border-e border-border">
+                  <span
+                    aria-hidden
+                    className="chrome-icon-cell size-16 border-e border-border md:size-12"
+                  >
                     <Check className="size-4 text-link" />
                   </span>
-                  <span className="flex min-w-0 flex-1 items-center px-4 py-3">{step}</span>
+                  <span className="flex min-w-0 flex-1 items-center px-4 py-2">{step}</span>
                 </li>
               ))}
             </ul>
