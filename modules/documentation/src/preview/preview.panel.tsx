@@ -44,7 +44,7 @@ type PreviewMetrics = {
 
 function PreviewViewport({
   children,
-  mobileFirst = false,
+  mobileFirst = true,
 }: {
   children: ReactNode;
   mobileFirst?: boolean;
@@ -234,10 +234,7 @@ function PreviewViewport({
         }
         tabIndex={hasOverflow ? 0 : undefined}
         onScroll={measure}
-        className={cn(
-          "flex min-w-0 overflow-x-auto overscroll-x-contain bg-secondary/25 p-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-4",
-          mobileFirst && "px-2 py-4 sm:p-6",
-        )}
+        className="flex min-w-0 overflow-x-auto overscroll-x-contain bg-secondary/25 px-3 py-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-8"
         data-lenis-prevent
       >
         <div
@@ -246,12 +243,7 @@ function PreviewViewport({
           className="@container/preview relative mx-auto min-w-0 shrink-0 border border-border bg-background"
           style={{ width: mobilePreset ? `min(${mobileWidth}px, 100%)` : (width ?? "100%") }}
         >
-          <div
-            className={cn(
-              "min-w-0 px-3 py-6 @sm/preview:px-6 @sm/preview:py-10 @lg/preview:px-10 @lg/preview:py-12 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-              mobileFirst && "px-4 py-10 @min-[20rem]/preview:px-6 @min-[20rem]/preview:py-12",
-            )}
-          >
+          <div className="min-w-0 px-5 py-14 @min-[20rem]/preview:px-7 @min-[20rem]/preview:py-16 @min-[22rem]/preview:px-8 @lg/preview:px-12 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
             {children}
           </div>
         </div>
@@ -274,7 +266,7 @@ export function DocsPreview({
   agentPrompt,
   sourceHref,
   sourceLabel,
-  mobileFirst = false,
+  mobileFirst = true,
 }: {
   title: string;
   code: string;
@@ -287,7 +279,7 @@ export function DocsPreview({
   /** Optional exact example/implementation link. Otherwise use registered payloads. */
   sourceHref?: string;
   sourceLabel?: string;
-  /** Field examples start at the compact device width; larger presets remain available. */
+  /** Previews start in Mobile by default; larger presets remain available. Set false only for an intentionally wide example. */
   mobileFirst?: boolean;
 }) {
   const pathname = usePathname();
@@ -306,12 +298,12 @@ export function DocsPreview({
       });
   return (
     <section
-      className="my-6 min-w-0 overflow-hidden border-y border-border bg-background"
+      className="@container/preview-panel my-6 min-w-0 overflow-hidden border-y border-border bg-background"
       aria-label={title}
     >
       <Tabs defaultValue="preview" className="gap-0">
         <div className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch border-b border-border bg-secondary/35">
-          <div className="flex min-w-0 flex-1 basis-full items-stretch sm:basis-0">
+          <div className="flex min-w-0 flex-1 basis-full items-stretch @min-[42rem]/preview-panel:basis-0">
             <span className="chrome-icon-cell border-e border-border" aria-hidden>
               <Eye className="size-4 text-link" />
             </span>
@@ -321,26 +313,31 @@ export function DocsPreview({
           </div>
           <TabsList
             aria-label="Example view"
-            className="grid h-[var(--chrome-row-height)] group-data-horizontal/tabs:h-[var(--chrome-row-height)] w-full min-w-0 shrink-0 grid-flow-col auto-cols-fr divide-x divide-border rounded-none border-t border-border bg-transparent p-0 sm:inline-flex sm:w-auto sm:border-s sm:border-t-0"
+            className="grid h-[var(--chrome-row-height)] group-data-horizontal/tabs:h-[var(--chrome-row-height)] w-full min-w-0 shrink-0 grid-flow-col auto-cols-fr divide-x divide-border rounded-none border-t border-border bg-transparent p-0 @min-[42rem]/preview-panel:inline-flex @min-[42rem]/preview-panel:w-auto @min-[42rem]/preview-panel:border-s @min-[42rem]/preview-panel:border-t-0"
           >
             <TabsTrigger
               value="preview"
-              className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface sm:px-3 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+              className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-3 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
             >
-              <Eye aria-hidden /> <span className="truncate">Preview</span>
+              <Eye aria-hidden />{" "}
+              <span className="min-w-0 whitespace-normal text-center leading-tight">Preview</span>
             </TabsTrigger>
             <TabsTrigger
               value="code"
-              className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface sm:px-3 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+              className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-3 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
             >
-              <Code2 aria-hidden /> <span className="truncate">Code</span>
+              <Code2 aria-hidden />{" "}
+              <span className="min-w-0 whitespace-normal text-center leading-tight">Code</span>
             </TabsTrigger>
             {prompt ? (
               <TabsTrigger
                 value="agent-prompt"
-                className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface sm:px-2 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+                className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-3 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
               >
-                <Bot aria-hidden /> <span className="truncate">Agent prompt</span>
+                <Bot aria-hidden />{" "}
+                <span className="min-w-0 whitespace-normal text-center leading-tight">
+                  Agent prompt
+                </span>
               </TabsTrigger>
             ) : null}
           </TabsList>

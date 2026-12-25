@@ -56,13 +56,24 @@ function documentationHref(item: RegistryCatalogItem): string {
   return kit ? `/docs/kits/${kit}` : "/docs";
 }
 
-/** Catalog and documentation share one authored overview. Other registry entries
- * keep their own installation and dependency details without duplicating a kit guide. */
+/** Catalog routes reuse the authored guide and live previews, but install the selected
+ * registry entry and layout. Non-guide entries retain their own installation details. */
 function kitGuideSlug(item: RegistryCatalogItem): string[] | undefined {
   const kit = item.meta?.featureKit?.kit;
-  return getRegistryItemRole(item) === "kit" && (kit === "field-kit" || kit === "form-kit")
-    ? ["kits", kit]
-    : undefined;
+  const baseName = item.name.replace(/-workspace$/, "");
+  if (getRegistryItemRole(item) === "kit" && (kit === "field-kit" || kit === "form-kit")) {
+    return ["kits", kit];
+  }
+  if (
+    getRegistryItemRole(item) === "plugin" &&
+    kit === "field-kit" &&
+    baseName.startsWith("field-") &&
+    !baseName.startsWith("field-kit-")
+  ) {
+    const slug = ["kits", "field-kit", "basic-fields", baseName.slice("field-".length)];
+    return source.getPage(slug) ? slug : undefined;
+  }
+  return undefined;
 }
 
 async function KitOverview({ item }: { item: RegistryCatalogItem }) {
