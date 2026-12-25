@@ -42,17 +42,14 @@ export function DocsHeaderSearch() {
       <DialogTrigger
         render={
           <Button
-            variant="outline"
+            variant="ghost"
             aria-label="Search documentation"
-            className="min-w-0 gap-1.5 md:justify-start xl:flex-1"
+            className="min-w-0 gap-1.5 md:w-full md:justify-start"
           />
         }
       >
         <Search className="size-4" aria-hidden />
         <span className="hidden min-w-0 flex-1 truncate text-start md:inline">Search</span>
-        <kbd className="hidden shrink-0 rounded border px-1 font-mono text-[10px] text-muted-foreground 2xl:inline">
-          Ctrl/⌘ K
-        </kbd>
       </DialogTrigger>
       <DialogContent
         className="top-[20%] max-h-[75dvh] translate-y-0 overflow-y-auto p-2 sm:max-w-lg"

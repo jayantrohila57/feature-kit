@@ -2,6 +2,7 @@ import { DocsHeaderSearch } from "@modules/documentation/search/client";
 import {
   FeatureKitHeader,
   GitHubNavLink,
+  HeaderActionCell,
   LandingFooter,
   ThemeToggle,
 } from "@modules/website/chrome";
@@ -70,9 +71,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <FeatureKitHeader
               actions={
                 <>
-                  <DocsHeaderSearch />
-                  <ThemeToggle />
-                  <GitHubNavLink iconOnly />
+                  <HeaderActionCell kind="search">
+                    <DocsHeaderSearch />
+                  </HeaderActionCell>
+                  <HeaderActionCell>
+                    <ThemeToggle />
+                  </HeaderActionCell>
+                  <HeaderActionCell>
+                    <GitHubNavLink iconOnly />
+                  </HeaderActionCell>
                 </>
               }
             />

@@ -1,5 +1,6 @@
 "use client";
 
+import { HeaderActionCell } from "@modules/website/chrome";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -10,7 +11,7 @@ import {
 } from "@packages/ui/components/breadcrumb";
 import { Button } from "@packages/ui/components/button";
 import { SheetTrigger } from "@packages/ui/components/sheet";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment } from "react";
@@ -29,34 +30,35 @@ export function DocsLayoutHeader({
   const pathname = usePathname();
   const crumbs = getDocumentationBreadcrumbs(spaces, pathname);
   return (
-    <div className="sticky top-[var(--site-header-height)] z-30 flex h-[var(--docs-bar-height)] min-w-0 items-center gap-3 border-b border-border bg-background px-[var(--site-gutter)]">
-      <Button
-        type="button"
-        variant="secondary"
-        size="icon-lg"
-        className="hidden lg:inline-flex"
-        aria-label={desktopOpen ? "Collapse documentation sidebar" : "Expand documentation sidebar"}
-        aria-expanded={desktopOpen}
-        aria-controls="desktop-docs-sidebar"
-        title={desktopOpen ? "Collapse sidebar" : "Expand sidebar"}
-        onClick={() => onDesktopOpenChange(!desktopOpen)}
+    <div className="sticky top-[var(--site-header-height)] z-30 flex h-[var(--docs-bar-height)] min-w-0 shrink-0 items-stretch border-b border-border bg-background">
+      <HeaderActionCell className="hidden lg:flex">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-lg"
+          className="aria-expanded:bg-transparent aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50"
+          aria-label={
+            desktopOpen ? "Collapse documentation sidebar" : "Expand documentation sidebar"
+          }
+          aria-expanded={desktopOpen}
+          aria-controls="desktop-docs-sidebar"
+          title={desktopOpen ? "Collapse sidebar" : "Expand sidebar"}
+          onClick={() => onDesktopOpenChange(!desktopOpen)}
+        >
+          {desktopOpen ? <ChevronsLeft aria-hidden /> : <ChevronsRight aria-hidden />}
+        </Button>
+      </HeaderActionCell>
+      <HeaderActionCell className="lg:hidden">
+        <SheetTrigger
+          render={<Button variant="ghost" size="icon-lg" aria-label="Open documentation sidebar" />}
+        >
+          <ChevronsRight aria-hidden />
+        </SheetTrigger>
+      </HeaderActionCell>
+      <Breadcrumb
+        aria-label="Documentation breadcrumb"
+        className="flex min-w-0 flex-1 items-center px-3 lg:px-[var(--site-gutter)]"
       >
-        {desktopOpen ? <PanelLeftClose aria-hidden /> : <PanelLeftOpen aria-hidden />}
-      </Button>
-      <SheetTrigger
-        render={
-          <Button
-            variant="secondary"
-            size="icon-lg"
-            className="lg:hidden"
-            aria-label="Open documentation sidebar"
-          />
-        }
-      >
-        <PanelLeftOpen aria-hidden />
-      </SheetTrigger>
-      <span className="h-5 w-px shrink-0 bg-border" aria-hidden />
-      <Breadcrumb aria-label="Documentation breadcrumb" className="min-w-0 flex-1">
         <BreadcrumbList className="flex-nowrap gap-1.5 overflow-hidden sm:gap-2">
           {crumbs.map((crumb, index) => (
             <Fragment key={crumb.href ?? crumb.title}>

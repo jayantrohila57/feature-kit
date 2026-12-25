@@ -3,26 +3,48 @@ import { cn } from "@packages/ui/lib/utils";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { LambdaIcon } from "../brand/index";
-import { GitHubIcon, githubUrl, SiteNavigationLinks } from "../navigation/index";
+import { GitHubIcon, githubUrl, SiteMobileMenu, SiteNavigationLinks } from "../navigation/index";
 import { ThemeToggle } from "../theme/index";
 
 export function FeatureKitBrandLink({
   className,
   href = "/",
+  split = false,
   ...props
-}: Omit<ComponentProps<typeof Link>, "href"> & { href?: ComponentProps<typeof Link>["href"] }) {
+}: Omit<ComponentProps<typeof Link>, "href"> & {
+  href?: ComponentProps<typeof Link>["href"];
+  split?: boolean;
+}) {
   return (
     <Link
       aria-label="Feature Kits home"
       href={href}
       className={cn(
-        "inline-flex shrink-0 items-center gap-2 font-semibold text-base tracking-tight",
+        split
+          ? "flex h-full min-w-0 flex-1 items-stretch font-semibold text-base tracking-tight"
+          : "inline-flex shrink-0 items-center gap-2 font-semibold text-base tracking-tight",
         className,
       )}
       {...props}
     >
-      <LambdaIcon className="size-6 shrink-0 text-link" strokeWidth={2.25} />
-      <span>Feature Kits</span>
+      {split ? (
+        <>
+          <span className="flex h-full aspect-square shrink-0 items-center justify-center border-e border-border">
+            <LambdaIcon className="size-5 text-link" strokeWidth={2.25} />
+          </span>
+          <span
+            data-brand-label
+            className="flex min-w-0 flex-1 items-center whitespace-nowrap px-2 sm:px-3"
+          >
+            Feature Kits
+          </span>
+        </>
+      ) : (
+        <>
+          <LambdaIcon className="size-6 shrink-0 text-link" strokeWidth={2.25} />
+          <span>Feature Kits</span>
+        </>
+      )}
     </Link>
   );
 }
@@ -55,6 +77,29 @@ export function GitHubNavLink({
   );
 }
 
+export function HeaderActionCell({
+  children,
+  className,
+  kind = "icon",
+}: {
+  children: ReactNode;
+  className?: string;
+  kind?: "icon" | "search";
+}) {
+  return (
+    <div
+      data-header-action-cell={kind}
+      className={cn(
+        "flex h-full w-auto aspect-square min-w-0 shrink-0 items-center justify-center border-e border-border",
+        kind === "search" && "md:aspect-auto md:w-auto md:px-2 xl:flex-1 xl:shrink",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function FeatureKitHeader({
   className,
   leading,
@@ -69,7 +114,7 @@ export function FeatureKitHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm",
+        "sticky top-0 z-50 h-[var(--site-header-height)] w-full shrink-0 border-b bg-background/95 backdrop-blur-sm",
         className,
       )}
     >
@@ -81,31 +126,30 @@ export function FeatureKitHeader({
       </a>
       <nav
         aria-label="Main"
-        className="grid h-[var(--site-header-row-height)] w-full grid-cols-[auto_minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto] xl:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_calc(var(--docs-toc-width)+var(--site-gutter))]"
+        className="grid h-full w-full grid-cols-[auto_minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto] xl:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_calc(var(--docs-toc-width)+var(--site-gutter))]"
       >
-        <div
-          data-header-brand
-          className="flex min-w-0 items-center gap-2 ps-[var(--site-gutter)] pe-2 sm:pe-4 lg:border-e lg:border-border"
-        >
+        <div data-header-brand className="flex min-w-0 items-stretch border-e border-border">
           {leading}
-          <FeatureKitBrandLink className="gap-1.5 [&_svg]:size-5" />
+          <FeatureKitBrandLink split />
         </div>
-        <div
-          data-header-navigation
-          className="flex min-w-0 items-center justify-start px-1.5 md:px-3 lg:px-[var(--site-gutter)]"
-        >
+        <div data-header-navigation className="flex min-w-0 items-stretch justify-start">
           <SiteNavigationLinks />
         </div>
         <div
           data-header-actions
-          className="flex min-w-0 items-center justify-end gap-1 border-s border-border ps-2 pe-[var(--site-gutter)] sm:gap-1.5 xl:px-3"
+          className="flex min-w-0 items-stretch justify-end border-s border-border"
         >
           {actions ?? (
             <>
-              <ThemeToggle />
-              <GitHubNavLink iconOnly />
+              <HeaderActionCell>
+                <ThemeToggle />
+              </HeaderActionCell>
+              <HeaderActionCell>
+                <GitHubNavLink iconOnly />
+              </HeaderActionCell>
             </>
           )}
+          <SiteMobileMenu />
         </div>
       </nav>
     </header>
