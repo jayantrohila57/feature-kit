@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "$schema": "./schemas/shadcn-registry.json",
   "name": "feature-kit",
   "homepage": "https://feature-kits.vercel.app",
   "items": []

@@ -1,3 +1,3 @@
 # Feature kits
 
-New kits belong here. Each kit will have an independent implementation, documentation, and registry entry. The previous implementations are preserved in Git history.
+Each kit owns its independently installable implementation and registry entries. Documentation and demos live on the website, not inside the installed feature. Previous implementations remain in Git history.

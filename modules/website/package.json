@@ -22,9 +22,11 @@
     "@types/react-dom": "catalog:"
   },
   "exports": {
-    "./chrome": "./src/chrome.ts",
-    "./brand": "./src/brand.ts",
-    "./home": "./src/home-page.tsx",
-    "./providers": "./src/providers.tsx"
+    "./chrome": "./src/chrome/index.ts",
+    "./brand": "./src/brand/index.ts",
+    "./origin": "./src/origin/index.ts",
+    "./home": "./src/home/index.ts",
+    "./providers": "./src/providers/index.ts",
+    "./theme": "./src/theme/index.ts"
   }
 }

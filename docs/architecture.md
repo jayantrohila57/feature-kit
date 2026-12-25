@@ -9,7 +9,7 @@ Feature Kit is a source-code registry for reusable application capabilities, ana
 | `modules/`  | Feature Kit product logic: website, documentation, registry | Packages, features and modules |
 | `apps/`     | Next.js routes, metadata, content and composition           | Packages, features and modules |
 
-Use public package exports (`@packages/*`, `@features/*`, `@modules/*`) between workspaces. Private implementation stays inside the owning workspace. Do not create placeholder packages or cross-app dependencies. The manifest graph and Biome import restrictions enforce dependency direction and prohibit cycles.
+Use public package exports (`@packages/*`, `@features/*`, `@modules/*`) between workspaces. Private implementation stays inside the owning workspace. Do not create placeholder packages or cross-app dependencies. Biome import restrictions enforce dependency direction. Keep the workspace dependency graph acyclic and verify it before merging.
 
 ## Active workspaces
 
@@ -35,3 +35,9 @@ Use public package exports (`@packages/*`, `@features/*`, `@modules/*`) between 
 ## Workflow
 
 One small branch per change; `pnpm check`, `pnpm check-types`, `pnpm build`, and smoke-test affected routes before merge. Keep main deployable.
+
+## Source naming and folder conventions
+
+Follow the proven concern-folder convention from the other repositories: one folder per independent responsibility. Use kebab-case for folders and words. For custom files, prefix the responsibility with its immediate parent folder and separate them with a dot: `<parent>.<responsibility>.<extension>`. A single main implementation may use the parent name alone. For example: `page/page.actions.tsx`, `markdown/markdown.path.ts`, `brand/brand.icon.tsx`, and `markdown/markdown.path.test.ts`. Cross-concern imports go through `index.ts` entry points; barrels re-export only. Private implementation stays inside the concern. Hooks may use the conventional `use-*` prefix. Do not create empty folders or split files arbitrarily.
+
+Retain the externally mandated filenames for Next.js routes, configs, registry manifests, and shadcn's generated UI components and hooks. Changing those names would break tool compatibility and the consuming projects' UI contract. Existing tests remain colocated until automated feature testing is planned.

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-import { getMetadataBase, SITE_DESCRIPTION, SITE_NAME } from "@modules/website/brand";
+import { SITE_DESCRIPTION, SITE_NAME } from "@modules/website/brand";
+import { getMetadataBase } from "@modules/website/origin";
 import { Providers } from "@modules/website/providers";
 
 export const metadata: Metadata = {
