@@ -38,30 +38,6 @@ function SectionLabel({ number, children }: { number: string; children: string }
   );
 }
 
-function SectionNotes({
-  label,
-  entries,
-}: {
-  label: string;
-  entries: readonly { label: string; text: string }[];
-}) {
-  return (
-    <>
-      <SectionSeparator />
-      <section aria-label={label} className="border-b border-border">
-        <dl className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {entries.map(({ label, text }) => (
-            <div key={label} className="site-container py-4">
-              <dt className="font-mono text-xs uppercase tracking-wide text-link">{label}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-    </>
-  );
-}
-
 function SectionSeparator() {
   return (
     <div
@@ -109,14 +85,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionNotes
-        label="Feature Kit foundations"
-        entries={[
-          { label: "Distribution", text: "Source files instead of an opaque runtime." },
-          { label: "Compatibility", text: "React, Next.js and Base UI-compatible shadcn." },
-          { label: "License", text: "Open source, MIT licensed." },
-        ]}
-      />
       <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="principles-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
