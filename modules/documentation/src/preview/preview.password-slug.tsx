@@ -72,6 +72,7 @@ const slugCode =
 export function PasswordFieldPreview() {
   return (
     <DocsPreview
+      mobileFirst
       title="Reveal a practice password"
       registryItems={["field-password"]}
       code={passwordCode}
@@ -84,6 +85,7 @@ export function PasswordFieldPreview() {
 export function SlugFieldPreview() {
   return (
     <DocsPreview
+      mobileFirst
       title="Opt in to ASCII slug normalization"
       registryItems={["field-slug"]}
       code={slugCode}

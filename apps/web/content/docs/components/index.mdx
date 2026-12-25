@@ -10,19 +10,19 @@ Components are the visual and interaction building blocks beneath Feature Kit. T
 
 Every item listed below is available from the official shadcn Base UI registry. The website previews the repository's compact Mira-style versions, with its own theme and classes. Install from the native upstream registry in your project, rather than copying the site's styling or inventing an @feature-kit component address.
 
-| Component | Native CLI item | Used for |
-| --- | --- | --- |
-| [Field](/docs/components/field) | field | Associate a control with its label, description and validation feedback. |
-| [Input](/docs/components/input) | input | Edit a native value using the existing shadcn input and browser semantics. |
-| [Textarea](/docs/components/textarea) | textarea | Edit multi-line text with native textarea behavior and explicit length limits. |
-| [Checkbox](/docs/components/checkbox) | checkbox | Represent a binary choice with a labelled Base UI checkbox. |
-| [Switch](/docs/components/switch) | switch | Change an enabled or disabled setting using a labelled switch. |
-| [Radio Group](/docs/components/radio-group) | radio-group | Choose a single visible option from a mutually exclusive set. |
-| [Select](/docs/components/select) | select | Choose one option from a finite list with a trigger and pop-up options. |
-| [Combobox](/docs/components/combobox) | combobox | Search a finite option list using a Base UI input, popup and collection. |
-| [Toggle Group](/docs/components/toggle-group) | toggle-group | Choose one or more pressed options with reusable toggle item styling. |
-| [Button](/docs/components/button) | button | Trigger an explicit action while retaining button semantics and application state ownership. |
-| [Skeleton](/docs/components/skeleton) | skeleton | Preserve the layout of a field while its data is temporarily unavailable. |
+<DocsLinkCards>
+  <DocsLinkCard icon="component" title="Field" href="/docs/components/field" meta="shadcn add field" illustration="field-kit-core" description="Associate a control with its label, description and validation feedback." />
+  <DocsLinkCard icon="component" title="Input" href="/docs/components/input" meta="shadcn add input" illustration="field-text" description="Edit a native value using the existing shadcn input and browser semantics." />
+  <DocsLinkCard icon="component" title="Textarea" href="/docs/components/textarea" meta="shadcn add textarea" illustration="field-textarea" description="Edit multi-line text with native textarea behavior and explicit length limits." />
+  <DocsLinkCard icon="component" title="Checkbox" href="/docs/components/checkbox" meta="shadcn add checkbox" illustration="field-checkbox" description="Represent a binary choice with a labelled Base UI checkbox." />
+  <DocsLinkCard icon="component" title="Switch" href="/docs/components/switch" meta="shadcn add switch" illustration="field-switch" description="Change an enabled or disabled setting using a labelled switch." />
+  <DocsLinkCard icon="component" title="Radio Group" href="/docs/components/radio-group" meta="shadcn add radio-group" illustration="field-radio" description="Choose a single visible option from a mutually exclusive set." />
+  <DocsLinkCard icon="component" title="Select" href="/docs/components/select" meta="shadcn add select" illustration="field-select" description="Choose one option from a finite list with a trigger and pop-up options." />
+  <DocsLinkCard icon="component" title="Combobox" href="/docs/components/combobox" meta="shadcn add combobox" illustration="field-searchable-select" description="Search a finite option list using a Base UI input, popup and collection." />
+  <DocsLinkCard icon="component" title="Toggle Group" href="/docs/components/toggle-group" meta="shadcn add toggle-group" illustration="field-toggle-group" description="Choose one or more pressed options with reusable toggle item styling." />
+  <DocsLinkCard icon="component" title="Button" href="/docs/components/button" meta="shadcn add button" illustration="component-button" description="Trigger an explicit action while retaining button semantics and application state ownership." />
+  <DocsLinkCard icon="component" title="Skeleton" href="/docs/components/skeleton" meta="shadcn add skeleton" illustration="component-skeleton" description="Preserve the layout of a field while its data is temporarily unavailable." />
+</DocsLinkCards>
 
 The native dependency graph also includes supporting components such as Label and Separator (for Field), Input Group (for Combobox), and Toggle (for Toggle Group). The native CLI resolves them. These supporting items are not separately republished by Feature Kit.
 
@@ -30,13 +30,13 @@ The native dependency graph also includes supporting components such as Label an
 
 These are not stock shadcn components. Install them through their actual Feature Kit entries rather than inventing a native UI item. The stock UI remains separate from the behavior layer.
 
-| Building block | Availability | Purpose |
-| --- | --- | --- |
-| [FieldShell](/docs/kits/field-kit/concepts#shared-field-contract) | `@feature-kit/field-kit-core` | Consistent label, description, error, loading and direction. |
-| [FormShell, Header, Body, Section, Footer](/docs/kits/form-kit/layout) | `@feature-kit/form-kit-layout` | Accessible composition without a second form owner. |
-| [Typed FieldConfig](/docs/kits/field-kit/configuration) | `@feature-kit/field-kit-config` | Reuse all twenty-two field controls from validated data. |
-| [ConfiguredForm and ConfiguredFields](/docs/kits/form-kit/configuration) | `@feature-kit/form-kit-config` | Add declarative rendering to the existing form lifecycle. |
-| [Field and Form providers](/docs/kits/field-kit/localization) | Core entries, optional at runtime | Optional language and direction configuration. |
+<DocsLinkCards>
+  <DocsLinkCard icon="kit" title="FieldShell" href="/docs/kits/field-kit/concepts#shared-field-contract" meta="@feature-kit/field-kit-core" illustration="field-kit-core" description="Consistent label, description, error, loading and direction." />
+  <DocsLinkCard icon="kit" title="FormShell, Header, Body, Section, Footer" href="/docs/kits/form-kit/layout" meta="@feature-kit/form-kit-layout" illustration="form-kit-layout" description="Accessible composition without a second form owner." />
+  <DocsLinkCard icon="kit" title="Typed FieldConfig" href="/docs/kits/field-kit/configuration" meta="@feature-kit/field-kit-config" illustration="field-kit-config" description="Reuse all twenty-two field controls from validated data." />
+  <DocsLinkCard icon="kit" title="ConfiguredForm and ConfiguredFields" href="/docs/kits/form-kit/configuration" meta="@feature-kit/form-kit-config" illustration="form-kit-config" description="Add declarative rendering to the existing form lifecycle." />
+  <DocsLinkCard icon="kit" title="Field and Form providers" href="/docs/kits/field-kit/localization" meta="Core entries, optional at runtime" illustration="component-provider" description="Optional language and direction configuration." />
+</DocsLinkCards>
 
 Individual fields and form actions remain in their respective kits. Other shadcn primitives are intentionally not cataloged until used by a kit.
 

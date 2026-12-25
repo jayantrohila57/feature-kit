@@ -373,6 +373,7 @@ export function ComponentPreview({ kind }: { kind: keyof typeof examples }) {
   ].join("\n");
   return (
     <DocsPreview
+      mobileFirst
       title={entry.title}
       code={entry.code}
       agentPrompt={agentPrompt}

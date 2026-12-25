@@ -4,6 +4,10 @@ Track user-visible changes and releases. The [website changelog](https://feature
 
 ## Unreleased
 
+- Inline Form Kit and Field Kit landing guides with live examples, API/field contracts and exact layout-specific installation.
+- Object-based ConfiguredForm reference examples for all five blocks, alongside their existing JSX previews.
+- Illustrated component/block catalogs and compact source links, mobile-first field preview sizing, and persistent localization controls in the preview toolbar.
+- Full-height compact navigation and table-of-contents sheets; corrected narrow-screen documentation overflow.
 - Four independently installable field plugins: password, slug, exact currency, and named color palette.
 - Typed configuration support, nested collections and optional plugin form examples.
 - Compact mobile/tablet header divider correction, standalone block import bridge fix.

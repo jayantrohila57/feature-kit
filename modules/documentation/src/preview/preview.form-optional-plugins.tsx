@@ -162,6 +162,7 @@ export function OptionalPluginsForm() {
 export function FormOptionalPluginsPreview() {
   return (
     <DocsPreview
+      mobileFirst
       title="Optional field plugins with typed form values"
       filename="optional-plugins.tsx"
       registryItems={[

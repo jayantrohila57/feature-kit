@@ -1,3 +1,3 @@
 export { default } from "./catalog";
 
-export { RegistryCards } from "./catalog.card";
+export { RegistryCards, RegistryIllustration } from "./catalog.card";
