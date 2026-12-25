@@ -103,7 +103,7 @@ function NavItem({
 function SpaceIcon({ space }: { space: DocumentationSpace }) {
   return (
     <span
-      className="flex size-8 shrink-0 items-center justify-center rounded-md border bg-muted/45 text-link [&_svg]:size-4"
+      className="flex size-8 shrink-0 items-center justify-center rounded-md border bg-background text-link [&_svg]:size-4"
       aria-hidden
     >
       {space.icon ?? (space.href === "/docs" ? <BookOpen /> : <Box />)}
@@ -144,7 +144,7 @@ function SpaceSwitcher({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Switch documentation section"
-        className="flex w-full min-w-0 items-center gap-2.5 rounded-md border bg-background p-2 text-start transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-ring"
+        className="flex w-full min-w-0 items-center gap-2.5 rounded-md border bg-secondary p-2 text-start text-secondary-foreground transition-colors hover:bg-secondary/75 focus-visible:outline-2 focus-visible:outline-ring"
       >
         <SpaceIcon space={selected} />
         <span className="min-w-0 flex-1">

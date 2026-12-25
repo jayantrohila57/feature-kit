@@ -9,8 +9,14 @@ export function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Documentation has its own nested scrolling, search and keyboard navigation.
-    if (pathname !== "/" && pathname !== "/kits" && !pathname.startsWith("/kits/")) return;
+    const isDocumentation = pathname === "/docs" || pathname.startsWith("/docs/");
+    if (
+      !isDocumentation &&
+      pathname !== "/" &&
+      pathname !== "/kits" &&
+      !pathname.startsWith("/kits/")
+    )
+      return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = window.matchMedia("(pointer: fine)");
     let lenis: Lenis | undefined;
@@ -22,7 +28,7 @@ export function SmoothScroll() {
       lenis = new Lenis({
         autoRaf: true,
         lerp: 0.11,
-        anchors: false,
+        anchors: isDocumentation,
         stopInertiaOnNavigate: true,
         allowNestedScroll: true,
         prevent: (element) =>

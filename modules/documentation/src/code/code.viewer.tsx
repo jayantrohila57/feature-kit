@@ -27,8 +27,8 @@ export function CodeViewer({
   const name = dataTitle ?? title;
 
   return (
-    <figure className="my-5 min-w-0 overflow-hidden rounded-xl border bg-background">
-      <figcaption className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-3 py-1.5">
+    <figure className="my-5 min-w-0 overflow-hidden rounded-lg border bg-secondary/55">
+      <figcaption className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b bg-secondary px-3 py-1.5">
         <div className="flex min-w-0 items-center gap-2 text-xs font-medium">
           {name ? (
             <FileCode className="size-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -37,7 +37,7 @@ export function CodeViewer({
           )}
           <span className="min-w-0 truncate">{name ?? language ?? "Code"}</span>
           {name && language ? (
-            <span className="rounded border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+            <span className="rounded border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
               {language}
             </span>
           ) : null}
