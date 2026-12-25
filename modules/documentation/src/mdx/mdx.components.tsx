@@ -14,7 +14,7 @@ import { MdxCodeBlock } from "./mdx.code-block";
 
 export function MdxLink({ href, className, ...props }: ComponentProps<"a">) {
   const styles = cn(
-    "font-medium text-primary underline underline-offset-4 hover:no-underline",
+    "font-medium text-link underline underline-offset-4 hover:no-underline",
     className,
   );
   return <a href={href} className={styles} {...props} />;

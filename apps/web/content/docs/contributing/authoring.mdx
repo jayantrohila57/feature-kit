@@ -1,0 +1,31 @@
+---
+title: Authoring a feature
+description: The contract for a future independently installable capability.
+---
+
+
+Before creating a feature, establish that it is genuinely reusable across different projects. A feature must have a clear responsibility and must not contain domain-specific application rules.
+
+## Source and registry contract
+
+Each kit will own its source and public exports, with a feature-specific registry manifest. Required libraries, UI primitives, source files and other registry dependencies must be explicit. Optional capabilities remain separate installable items; the full kit is a composition of these entries.
+
+Website documentation and examples explain the API and expected behavior. They should not be copied into a consuming project as installation files.
+
+## Installation validation
+
+Before publishing a kit, verify that the same source works in a standalone app and a feature workspace in a monorepo. Confirm correct file placement, dependency ownership, UI imports and build compatibility. Automated feature test suites are deferred for now; validate the working examples and actual installation workflow.
+
+## Local development
+
+Work on short-lived branches from `dev`, then merge validated changes into `dev`. Keep `main` stable for production releases.
+
+```bash
+pnpm install
+pnpm dev
+pnpm check
+pnpm check-types
+pnpm build
+```
+
+The repository is available on [GitHub](https://github.com/jayantrohila57/feature-kit). No feature kits are being added until the surrounding foundation is complete.

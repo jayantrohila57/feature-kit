@@ -1,0 +1,30 @@
+---
+title: Requirements
+description: Prepare the UI and tooling before installing a feature.
+---
+
+
+Feature Kit is designed for React applications, including Next.js. The initial UI contract is shadcn using Base UI primitives. The consuming project's theme, layout and styling remain its own.
+
+## Before installing
+
+- A React or Next.js project using TypeScript.
+- A working package manager and an existing shadcn configuration.
+- Base UI-compatible shadcn components and a Tailwind setup.
+- A clean Git worktree so installation changes are easy to review.
+
+Each published capability will state its exact dependencies and supported runtime. Do not assume that every kit supports every version until its documentation is published.
+
+## Check your UI configuration
+
+In the consumer project, inspect the existing shadcn setup:
+
+```bash
+pnpm dlx shadcn@latest info
+```
+
+If the project does not already use shadcn, follow the [official installation guide](https://ui.shadcn.com/docs/installation). Keep the project's existing configuration instead of reinitializing a customized UI system.
+
+## Next step
+
+Choose the [single app](/docs/getting-started/single-app) or [monorepo](/docs/getting-started/monorepo) setup. At present, the registry is empty, so there is no feature installation command to execute.

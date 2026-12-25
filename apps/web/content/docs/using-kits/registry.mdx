@@ -1,0 +1,29 @@
+---
+title: Registry
+description: How the shadcn-compatible distribution system is organized.
+---
+
+
+Feature Kit uses the shadcn registry format to distribute source files rather than hide implementation inside an opaque component library.
+
+## Available entries
+
+The [kit catalog](/kits) lists the published registry entries. Developers and tools can inspect the [registry JSON](/r/registry.json) directly. The registry is empty while the foundation is under development.
+
+## The source and published registry
+
+The repository's root registry manifest describes what is available. The registry build publishes installable JSON resources under the site's `/r/` path. Published entries will declare their source files, dependencies and placement rules.
+
+The planned authoring model is one canonical implementation per feature, separate registry entries for optional capabilities, and a complete kit preset composed of the required entries.
+
+## Register the namespace
+
+The shadcn CLI supports adding a registry namespace:
+
+```bash
+pnpm dlx shadcn@latest registry add '@feature-kit=https://feature-kits.vercel.app/r/{name}.json'
+```
+
+This command configures the registry namespace; it does not install a kit. See the [official registry documentation](https://ui.shadcn.com/docs/registry/namespace).
+
+Once entries exist, each capability's page will explain its exact install command and target layout. The [single app](/docs/getting-started/single-app) and [monorepo](/docs/getting-started/monorepo) guides describe the intended structure.

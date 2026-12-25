@@ -27,6 +27,8 @@
     "./origin": "./src/origin/index.ts",
     "./home": "./src/home/index.ts",
     "./providers": "./src/providers/index.ts",
-    "./theme": "./src/theme/index.ts"
+    "./theme": "./src/theme/index.ts",
+    "./navigation": "./src/navigation/index.ts",
+    "./catalog": "./src/catalog/index.ts"
   }
 }

@@ -1,1 +1,5 @@
-export { getRegisteredKitCount } from "./catalog/index";
+export {
+  getRegisteredItems,
+  getRegisteredKitCount,
+  type RegistryCatalogItem,
+} from "./catalog/index";

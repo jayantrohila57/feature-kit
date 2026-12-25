@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@packages/ui/components/button";
+import { Button, buttonVariants } from "@packages/ui/components/button";
 import { Copy, Link2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -38,13 +38,14 @@ export function DocsPageActions({
       <Button variant="ghost" size="icon" aria-label="Copy link" onClick={copyLink}>
         <Link2 aria-hidden />
       </Button>
-      <Button
-        variant="ghost"
-        render={<a href={markdownUrl} target="_blank" rel="noreferrer" />}
-        nativeButton={false}
+      <a
+        href={markdownUrl}
+        target="_blank"
+        rel="noreferrer"
+        className={buttonVariants({ variant: "ghost" })}
       >
         Markdown
-      </Button>
+      </a>
     </div>
   );
 }
