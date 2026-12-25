@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@packages/ui/components/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@packages/ui/components/tabs";
 import { cn } from "@packages/ui/lib/utils";
 import {
   Bot,
@@ -13,6 +12,7 @@ import {
   Package,
   Terminal,
 } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { CodeViewer, CopyButton } from "../code/index";
 import {
@@ -29,9 +29,11 @@ import {
 export function InstallPanel({
   itemName,
   supportedLayout,
+  layoutLinks,
 }: {
   itemName?: string;
   supportedLayout?: InstallLayout;
+  layoutLinks?: Record<InstallLayout, string>;
 }) {
   const [chosenLayout, setLayout] = useState<InstallLayout>("single");
   const layout = supportedLayout ?? chosenLayout;
@@ -62,66 +64,75 @@ export function InstallPanel({
           <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             01 · Project layout
           </p>
-          <Tabs
-            value={layout}
-            className="gap-0"
-            onValueChange={(value) => {
-              if (value === "single" || value === "monorepo") setLayout(value);
-            }}
-          >
-            <TabsList
-              aria-label="Project layout"
-              className="grid w-full grid-cols-2 divide-x divide-border rounded-none border-b border-border bg-background p-0 group-data-horizontal/tabs:h-[var(--chrome-row-height)]"
+          {layoutLinks ? (
+            <nav
+              aria-label="Installation layout"
+              className="grid grid-cols-2 divide-x divide-border border-b border-border"
             >
-              <TabsTrigger
-                className="h-full cursor-pointer rounded-none border-0 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
-                value="single"
-                disabled={supportedLayout === "monorepo"}
-              >
-                Single app
-              </TabsTrigger>
-              <TabsTrigger
-                className="h-full cursor-pointer rounded-none border-0 hover:bg-hover-surface data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
-                value="monorepo"
-                disabled={supportedLayout === "single"}
-              >
-                Monorepo
-              </TabsTrigger>
-            </TabsList>
-            {(["single", "monorepo"] as const).map((value) => (
-              <TabsContent value={value} key={value} className="bg-secondary/15 text-sm">
-                <p className="border-b border-border px-3 py-3 font-medium">
-                  {installLayouts[value].context}
-                </p>
-                <div className="divide-y divide-border font-mono text-xs text-muted-foreground">
-                  <div className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                    <span className="chrome-icon-cell border-e border-border" aria-hidden>
-                      <Folder className="size-4 shrink-0 text-link" aria-hidden />
-                    </span>
-                    <span className="flex min-w-0 flex-1 items-center break-all px-3 py-2">
-                      {installLayouts[value].source}
-                    </span>
-                  </div>
-                  <div className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                    <span className="chrome-icon-cell border-e border-border" aria-hidden>
-                      <Package className="size-4 shrink-0" aria-hidden />
-                    </span>
-                    <span className="flex min-w-0 flex-1 items-center break-all px-3 py-2">
-                      {installLayouts[value].dependencies}
-                    </span>
-                  </div>
-                  <div className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                    <span className="chrome-icon-cell border-e border-border" aria-hidden>
-                      <Link2 className="size-4 shrink-0" aria-hidden />
-                    </span>
-                    <span className="flex min-w-0 flex-1 items-center break-words px-3 py-2">
-                      {installLayouts[value].ui}
-                    </span>
-                  </div>
-                </div>
-              </TabsContent>
-            ))}
-          </Tabs>
+              {(["single", "monorepo"] as const).map((value) => (
+                <Link
+                  key={value}
+                  href={layoutLinks[value]}
+                  aria-current={layout === value ? "page" : undefined}
+                  className={cn(
+                    "flex h-[var(--chrome-row-height)] items-center justify-center text-sm font-medium transition-colors hover:bg-hover-surface",
+                    layout === value && "bg-primary/10 text-link",
+                  )}
+                >
+                  {installLayouts[value].label}
+                </Link>
+              ))}
+            </nav>
+          ) : (
+            <fieldset className="grid grid-cols-2 divide-x divide-border border-b border-border">
+              <legend className="sr-only">Project layout</legend>
+              {(["single", "monorepo"] as const).map((value) => (
+                <Button
+                  key={value}
+                  type="button"
+                  variant="ghost"
+                  aria-pressed={layout === value}
+                  disabled={Boolean(supportedLayout && supportedLayout !== value)}
+                  className={cn(
+                    "h-[var(--chrome-row-height)] rounded-none",
+                    layout === value && "bg-primary/10 text-link",
+                  )}
+                  onClick={() => setLayout(value)}
+                >
+                  {installLayouts[value].label}
+                </Button>
+              ))}
+            </fieldset>
+          )}
+          <div className="bg-secondary/15 text-sm">
+            <p className="border-b border-border px-3 py-3 font-medium">{selected.context}</p>
+            <div className="divide-y divide-border font-mono text-xs text-muted-foreground">
+              <div className="flex min-h-[var(--chrome-row-height)] items-stretch">
+                <span className="chrome-icon-cell border-e border-border" aria-hidden>
+                  <Folder className="size-4 shrink-0 text-link" aria-hidden />
+                </span>
+                <span className="flex min-w-0 flex-1 items-center break-all px-3 py-2">
+                  {selected.source}
+                </span>
+              </div>
+              <div className="flex min-h-[var(--chrome-row-height)] items-stretch">
+                <span className="chrome-icon-cell border-e border-border" aria-hidden>
+                  <Package className="size-4 shrink-0" aria-hidden />
+                </span>
+                <span className="flex min-w-0 flex-1 items-center break-all px-3 py-2">
+                  {selected.dependencies}
+                </span>
+              </div>
+              <div className="flex min-h-[var(--chrome-row-height)] items-stretch">
+                <span className="chrome-icon-cell border-e border-border" aria-hidden>
+                  <Link2 className="size-4 shrink-0" aria-hidden />
+                </span>
+                <span className="flex min-w-0 flex-1 items-center break-words px-3 py-2">
+                  {selected.ui}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
         <fieldset className="min-w-0">
           <legend className="sr-only">Package manager</legend>
@@ -166,7 +177,10 @@ export function InstallPanel({
             <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               04 · Install this entry
             </p>
-            <CodeViewer defaultWrap title={selected.label} data-language="Shell">
+            <CodeViewer defaultWrap title="Preview changes" data-language="Shell">
+              <code>{getInstallCommand(manager, itemName)} --dry-run</code>
+            </CodeViewer>
+            <CodeViewer defaultWrap title={`Install · ${selected.label}`} data-language="Shell">
               <code>{getInstallCommand(manager, itemName)}</code>
             </CodeViewer>
             <p className="px-3 pb-3 text-xs text-muted-foreground">

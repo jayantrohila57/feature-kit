@@ -59,11 +59,23 @@ export function DocsLayoutHeader({
         aria-label="Documentation breadcrumb"
         className="flex min-w-0 flex-1 items-center px-3 lg:px-[var(--site-gutter)]"
       >
-        <BreadcrumbList className="flex-nowrap gap-1.5 overflow-hidden sm:gap-2">
+        <BreadcrumbList className="min-w-0 flex-nowrap gap-1.5 overflow-hidden sm:gap-2">
           {crumbs.map((crumb, index) => (
             <Fragment key={crumb.href ?? crumb.title}>
-              {index > 0 && <BreadcrumbSeparator className="shrink-0" />}
-              <BreadcrumbItem className="min-w-0">
+              {index > 0 && (
+                <BreadcrumbSeparator
+                  className={index < crumbs.length - 1 ? "hidden shrink-0 sm:flex" : "shrink-0"}
+                />
+              )}
+              <BreadcrumbItem
+                className={
+                  index === crumbs.length - 1
+                    ? "min-w-0 flex-1"
+                    : index === 0
+                      ? "min-w-0 shrink-0"
+                      : "hidden min-w-0 sm:inline-flex"
+                }
+              >
                 {index === crumbs.length - 1 ? (
                   <BreadcrumbPage className="truncate font-medium" title={crumb.title}>
                     {crumb.title}
