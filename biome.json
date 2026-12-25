@@ -20,7 +20,9 @@
       "!!apps/web/public/r",
       "!!modules/registry/src/catalog/catalog.generated.json",
       "!!apps/web/public/examples",
-      "!!modules/documentation/src/preview/preview.blocks.source.generated.ts"
+      "!!modules/documentation/src/preview/preview.blocks.source.generated.ts",
+      "!!modules/documentation/src/markdown/markdown.generated.json",
+      "!!modules/documentation/src/search/search.generated.json"
     ]
   },
   "formatter": {

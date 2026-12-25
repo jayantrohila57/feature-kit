@@ -97,7 +97,7 @@ export async function generateMetadata(props: {
     title: page.data.title,
     description: page.data.description,
     alternates: {
-      types: { "text/plain": [{ url: docsMarkdownApiPath(slug), title: "Markdown source" }] },
+      types: { "text/plain": [{ url: docsMarkdownApiPath(slug), title: "Readable Markdown" }] },
     },
   };
 }

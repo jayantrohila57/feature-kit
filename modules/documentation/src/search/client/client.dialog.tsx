@@ -1,8 +1,13 @@
 "use client";
 
-import { useFetchSearch } from "@packages/fumadocs/search/client";
 import { Button } from "@packages/ui/components/button";
-import { Command, CommandInput, CommandItem, CommandList } from "@packages/ui/components/command";
+import {
+  Command,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@packages/ui/components/command";
 import {
   Dialog,
   DialogClose,
@@ -11,14 +16,43 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@packages/ui/components/dialog";
-import { ArrowRight, FileText, Hash, Search, Text, X } from "lucide-react";
+import { ArrowRight, FileText, Hash, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { SearchResponse } from "../search.types";
 
 export function DocsHeaderSearch() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
-  const { search, onSearchChange, data, isLoading, error } = useFetchSearch({ api: "/api/search" });
+  const [search, onSearchChange] = useState("");
+  const [result, setResult] = useState<SearchResponse>();
+  const [failedQuery, setFailedQuery] = useState<string>();
+  const items = result?.query === search ? result.items : [];
+  const error = failedQuery === search;
+  const isLoading = Boolean(search.trim() && result?.query !== search && !error);
+  useEffect(() => {
+    if (!open || !search.trim()) return;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/search?query=${encodeURIComponent(search)}`, {
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Search unavailable");
+        const data: SearchResponse = await response.json();
+        if (!controller.signal.aborted) {
+          setResult(data);
+          setFailedQuery(undefined);
+        }
+      } catch {
+        if (!controller.signal.aborted) setFailedQuery(search);
+      }
+    }, 120);
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [open, search]);
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -29,21 +63,8 @@ export function DocsHeaderSearch() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-  const items =
-    data?.query === search
-      ? data.items.flatMap((item) => (item.type === "table" ? item.rows : [item]))
-      : [];
-  const pages = new Map(
-    items
-      .filter((item) => item.type === "page")
-      .map((item) => {
-        const context =
-          item.breadcrumbs?.filter((part) => !["Docs", "Extra", "Kits"].includes(part)) ?? [];
-        return [item.url, [...context, item.content].join(" / ")];
-      }),
-  );
   function select(url: string) {
-    if (!url.startsWith("/docs")) return;
+    if (!/^\/docs(?:\/|#|$)/.test(url)) return;
     setOpen(false);
     router.push(url);
   }
@@ -88,6 +109,7 @@ export function DocsHeaderSearch() {
             value={search}
             onValueChange={onSearchChange}
             placeholder="Search documentation..."
+            maxLength={200}
           />
           <CommandList
             className="mt-2 max-h-[56dvh] divide-y divide-border border-t border-border"
@@ -106,15 +128,15 @@ export function DocsHeaderSearch() {
             ) : items.length === 0 ? (
               <p className="p-3 text-sm text-muted-foreground">No results.</p>
             ) : (
-              items.map((item) => {
-                const pageUrl = item.url.split("#")[0] ?? item.url;
-                const context = pages.get(pageUrl);
-                const Icon =
-                  item.type === "page" ? FileText : item.type === "heading" ? Hash : Text;
-                return (
+              items.map((item) => (
+                <CommandGroup
+                  key={item.url}
+                  className="p-0"
+                  aria-label={`${item.context}: ${item.title}`}
+                >
                   <CommandItem
-                    key={item.id}
-                    value={item.id}
+                    value={item.url}
+                    data-search-page={item.url}
                     onSelect={() => select(item.url)}
                     className="min-h-[var(--chrome-row-height)] gap-0 rounded-none p-0 in-data-[slot=dialog-content]:rounded-none [&>svg:last-child]:hidden"
                   >
@@ -122,17 +144,16 @@ export function DocsHeaderSearch() {
                       className="chrome-icon-cell border-e border-border text-muted-foreground"
                       aria-hidden
                     >
-                      <Icon className="size-4" />
+                      <FileText className="size-4" />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5 px-3 py-2">
-                      {context && (
-                        <span className="truncate text-[11px] font-medium text-link">
-                          {context}
-                        </span>
-                      )}
-                      {item.type !== "page" || !context ? (
-                        <span className="line-clamp-2 break-words">{item.content}</span>
-                      ) : null}
+                      <span className="truncate text-[11px] font-medium text-link">
+                        {item.context}
+                      </span>
+                      <span className="font-medium">{item.title}</span>
+                      <span className="line-clamp-2 break-words text-xs text-muted-foreground">
+                        {item.excerpt}
+                      </span>
                     </span>
                     <span
                       aria-hidden
@@ -141,8 +162,27 @@ export function DocsHeaderSearch() {
                       <ArrowRight className="size-3.5" />
                     </span>
                   </CommandItem>
-                );
-              })
+                  {item.headings.map((heading) => (
+                    <CommandItem
+                      key={heading.url}
+                      value={heading.url}
+                      data-search-heading={heading.url}
+                      onSelect={() => select(heading.url)}
+                      className="min-h-9 gap-2 rounded-none border-t border-border/50 ps-8 pe-3 py-2 text-xs [&>svg:last-child]:hidden"
+                    >
+                      <Hash className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="font-medium">{heading.title}</span>
+                        {heading.excerpt && (
+                          <span className="line-clamp-1 break-words text-muted-foreground">
+                            {heading.excerpt}
+                          </span>
+                        )}
+                      </span>
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
+              ))
             )}
           </CommandList>
         </Command>
