@@ -159,6 +159,10 @@ function InlineLink({ href, children }: { href: string; children: ReactNode }) {
       className="cursor-pointer font-medium text-link underline decoration-link/40 underline-offset-4 hover:bg-hover-surface hover:decoration-link"
     >
       {children}
+      {external && (
+        <ArrowUpRight aria-hidden className="ms-0.5 inline-block size-3 align-baseline" />
+      )}
+      {external && <span className="sr-only"> (opens in a new tab)</span>}
     </Link>
   );
 }
@@ -389,7 +393,7 @@ export default function HomePage() {
                         {item.title ?? item.name}
                       </h3>
                       <span className="flex w-[var(--chrome-row-height)] shrink-0 items-center justify-center border-s border-border">
-                        <ArrowUpRight
+                        <ArrowRight
                           aria-hidden
                           className="size-4 text-muted-foreground group-hover:text-link"
                         />
@@ -460,7 +464,7 @@ export default function HomePage() {
                   <div className="flex h-[var(--chrome-row-height)] items-center gap-2 border-b border-border px-4">
                     <Icon aria-hidden className="size-4 shrink-0 text-link" />
                     <h3 className="min-w-0 flex-1 font-medium group-hover:text-link">{title}</h3>
-                    <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+                    <ArrowRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                   </div>
                   <p className="flex-1 p-4 text-sm leading-relaxed text-muted-foreground">
                     {description}

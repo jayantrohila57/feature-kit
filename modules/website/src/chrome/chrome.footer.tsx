@@ -158,7 +158,7 @@ export function LandingFooter() {
             <span className="icon-box icon-box-ghost" aria-hidden>
               <Scale />
             </span>
-            MIT License
+            MIT License <ArrowUpRight aria-hidden className="size-3 shrink-0" />
           </a>
           <HeaderActionCell className="border-e-0 border-border">
             <GitHubNavLink iconOnly />

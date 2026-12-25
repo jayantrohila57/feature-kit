@@ -1,5 +1,6 @@
 import { type Button, buttonVariants } from "@packages/ui/components/button";
 import { cn } from "@packages/ui/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { LambdaIcon } from "../brand/index";
@@ -72,7 +73,11 @@ export function GitHubNavLink({
       className={cn(buttonVariants({ size, variant }), className)}
     >
       <GitHubIcon className="size-4" />
-      {!iconOnly && size !== "icon" ? "GitHub" : null}
+      {!iconOnly && size !== "icon" ? (
+        <>
+          GitHub <ArrowUpRight aria-hidden className="size-3.5" />
+        </>
+      ) : null}
     </a>
   );
 }
