@@ -32,26 +32,29 @@ export function CodeViewer({
   const highlighted = useSyntaxHighlight(source, language);
 
   return (
-    <figure className="my-5 min-w-0 overflow-hidden border-y border-border bg-background">
-      <figcaption className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch border-b border-border bg-secondary/35">
+    <figure className="my-5 min-w-0 overflow-hidden rounded-lg bg-secondary/20">
+      <figcaption className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch bg-secondary/35">
         <div className="flex min-w-0 flex-1 items-stretch">
-          <span className="chrome-icon-cell border-e border-border" aria-hidden>
+          <span
+            className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+            aria-hidden
+          >
             {name ? (
               <FileCode className="size-4 text-muted-foreground" />
             ) : (
               <Code2 className="size-4 text-muted-foreground" />
             )}
           </span>
-          <span className="flex min-w-0 flex-1 items-center gap-2 px-3 text-xs font-medium">
+          <span className="flex min-w-0 flex-1 items-center gap-2 px-1 text-xs font-medium">
             <span className="min-w-0 truncate">{name ?? language ?? "Code"}</span>
             {name && language ? (
-              <span className="hidden shrink-0 border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline">
+              <span className="hidden shrink-0 font-mono text-[10px] text-muted-foreground sm:inline">
                 {language}
               </span>
             ) : null}
           </span>
         </div>
-        <div className="flex h-[var(--chrome-row-height)] shrink-0 items-stretch divide-x divide-border border-s border-border">
+        <div className="flex h-[var(--chrome-row-height)] shrink-0 items-stretch">
           <div className="flex items-center px-2">
             <Button
               type="button"
@@ -79,7 +82,7 @@ export function CodeViewer({
         data-wrap={wrap}
         data-language={language}
         className={cn(
-          "min-w-0 overflow-x-auto bg-background p-4 font-mono text-sm leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+          "min-w-0 overflow-x-auto bg-transparent p-4 font-mono text-sm leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-ring",
           "[&.shiki_span]:[color:var(--shiki-light,inherit)] dark:[&.shiki_span]:[color:var(--shiki-dark,inherit)]",
           wrap
             ? "whitespace-pre-wrap break-words [&>code]:whitespace-pre-wrap [&>code]:break-words"

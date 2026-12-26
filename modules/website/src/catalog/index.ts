@@ -1,5 +1,5 @@
 export { default } from "./catalog";
 
-export { RegistryCards, RegistryIllustration } from "./catalog.card";
+export { RegistryCard, RegistryCards, RegistryIllustration } from "./catalog.card";
 
-export { SiteLinkCard } from "./catalog.link-card";
+export { SiteLinkCard, SiteLinkCardGroup } from "./catalog.link-card";

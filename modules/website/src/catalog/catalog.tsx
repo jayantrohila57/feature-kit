@@ -8,6 +8,7 @@ import { cn } from "@packages/ui/lib/utils";
 import { ArrowDownToLine, BookOpen, PackageOpen } from "lucide-react";
 import Link from "next/link";
 import { getCatalogCards, RegistryCard } from "./catalog.card";
+import { SiteLinkCardGroup } from "./catalog.link-card";
 
 export default function CatalogPage() {
   const items = getCatalogCards();
@@ -18,15 +19,13 @@ export default function CatalogPage() {
   function capabilityGroup(title: string, capabilities: RegistryCatalogItem[]) {
     if (capabilities.length === 0) return null;
     return (
-      <div className="space-y-3 border-s border-border ps-4 sm:ps-6">
+      <div className="space-y-3">
         <h4 className="text-sm font-semibold text-muted-foreground">{title}</h4>
-        <div
-          className={cn("grid gap-3 bg-secondary/30", capabilities.length > 1 && "sm:grid-cols-2")}
-        >
+        <SiteLinkCardGroup columns={capabilities.length > 1 ? 2 : 1}>
           {capabilities.map((item) => (
             <RegistryCard key={item.name} item={item} />
           ))}
-        </div>
+        </SiteLinkCardGroup>
       </div>
     );
   }
@@ -87,7 +86,9 @@ export default function CatalogPage() {
                       </Link>
                     </div>
                   </div>
-                  <RegistryCard item={kit} href={`/docs/kits/${owner}`} />
+                  <SiteLinkCardGroup columns={1}>
+                    <RegistryCard item={kit} href={`/docs/kits/${owner}`} />
+                  </SiteLinkCardGroup>
                   {capabilityGroup("Shared core", shared)}
                   {capabilityGroup("Bundled plugins · included in full kit", bundled)}
                   {capabilityGroup("Optional plugins · install separately", optional)}
@@ -96,11 +97,8 @@ export default function CatalogPage() {
             })}
           </div>
         ) : (
-          <section
-            className="rounded-xl border border-dashed bg-secondary/65 px-6 py-14 text-center"
-            aria-labelledby="empty-title"
-          >
-            <div className="icon-box mx-auto mb-4 [--icon-box-size:3rem] [--icon-glyph-size:1.5rem] text-link">
+          <section className="bg-secondary/30 px-6 py-14 text-center" aria-labelledby="empty-title">
+            <div className="mx-auto mb-4 flex size-12 items-center justify-center text-link">
               <PackageOpen aria-hidden className="size-6" strokeWidth={1.25} />
             </div>
             <h3 id="empty-title" className="text-xl font-semibold">

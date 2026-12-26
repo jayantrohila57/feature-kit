@@ -20,10 +20,10 @@ import {
   SheetTrigger,
 } from "@packages/ui/components/sheet";
 import { cn } from "@packages/ui/lib/utils";
-import { ArrowUpRight, ChevronDown, Hash, Heart, ListTree, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Heart, ListTree, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { GroupIcon, navChildren, navLink, navRow } from "../navigation/navigation.cells";
+import { navChildren, navLink, navRow } from "../navigation/navigation.cells";
 
 type TocNode = TOCItemType & { children: TocNode[] };
 
@@ -84,7 +84,6 @@ function TocLinks({
                 active && "bg-secondary/70 font-medium text-link",
               )}
             >
-              <GroupIcon>{hasChildren ? <ListTree /> : <Hash />}</GroupIcon>
               <span className="min-w-0 flex-1 line-clamp-2 px-3 leading-4">{node.title}</span>
             </TOCItem>
             {hasChildren && (
@@ -117,7 +116,7 @@ function DocsSponsor() {
         href={sponsorUrl}
         target="_blank"
         rel="noreferrer"
-        className="flex min-h-[var(--chrome-row-height)] items-center gap-2 border-t border-border px-3 py-2 text-xs font-medium text-link transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="flex min-h-[var(--chrome-row-height)] items-center gap-2 px-3 py-2 text-xs font-medium text-link transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         <span className="min-w-0 flex-1">Sponsor on GitHub</span>
         <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
@@ -162,10 +161,7 @@ function MobileDocsToc({ toc, nodes }: { toc: TableOfContents; nodes: TocNode[] 
             />
           }
         >
-          <span
-            className="chrome-icon-cell h-full shrink-0 border-e border-border text-link"
-            aria-hidden
-          >
+          <span className="chrome-icon-cell h-full shrink-0 text-link" aria-hidden>
             <ListTree className="size-4" />
           </span>
           <span className="min-w-0 flex-1 px-3">
@@ -177,7 +173,7 @@ function MobileDocsToc({ toc, nodes }: { toc: TableOfContents; nodes: TocNode[] 
             ) : null}
           </span>
           <span
-            className="shrink-0 rounded-sm border border-border bg-background px-1.5 text-[10px] tabular-nums text-muted-foreground"
+            className="shrink-0 px-1.5 text-[10px] tabular-nums text-muted-foreground"
             aria-hidden
           >
             {toc.length}
@@ -247,7 +243,7 @@ export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?
       >
         <div className={cn(navRow, "shrink-0 bg-secondary/35")}>
           {title}
-          <span className="me-3 rounded-sm border bg-background px-1.5 text-[10px] tabular-nums text-muted-foreground">
+          <span className="me-3 px-1.5 text-[10px] tabular-nums text-muted-foreground">
             {toc.length}
           </span>
         </div>

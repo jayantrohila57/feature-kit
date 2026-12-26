@@ -30,7 +30,7 @@ export function FeatureKitBrandLink({
     >
       {split ? (
         <>
-          <span className="flex h-full aspect-square shrink-0 items-center justify-center border-e border-border">
+          <span className="flex h-full aspect-square shrink-0 items-center justify-center">
             <LambdaIcon className="size-5 text-link" strokeWidth={2.25} />
           </span>
           <span
@@ -95,7 +95,7 @@ export function HeaderActionCell({
     <div
       data-header-action-cell={kind}
       className={cn(
-        "flex h-full w-auto aspect-square min-w-0 shrink-0 items-center justify-center border-e border-border",
+        "flex h-full w-auto aspect-square min-w-0 shrink-0 items-center justify-center",
         kind === "search" && "lg:aspect-auto lg:w-auto lg:px-2 xl:flex-1 xl:shrink",
         className,
       )}

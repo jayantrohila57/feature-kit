@@ -41,7 +41,7 @@ export function SiteNavigationLinks() {
           href={link.href}
           aria-current={isActive(link.href) ? "page" : undefined}
           className={cn(
-            "inline-flex h-full shrink-0 items-center border-e border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:px-[var(--site-gutter)]",
+            "inline-flex h-full shrink-0 items-center px-3 text-sm font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:px-[var(--site-gutter)]",
             isActive(link.href) && "bg-secondary/70 text-link",
           )}
         >
@@ -107,7 +107,7 @@ export function SiteMobileMenu() {
   return (
     <div
       data-header-mobile-menu
-      className="flex h-full aspect-square w-auto shrink-0 items-center justify-center border-e border-border lg:hidden"
+      className="flex h-full aspect-square w-auto shrink-0 items-center justify-center lg:hidden"
     >
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
@@ -149,13 +149,13 @@ export function SiteMobileMenu() {
             data-lenis-prevent
           >
             {mobileLinkGroups.map((group) => (
-              <section key={group.title} aria-label={group.title} className="mb-4 last:mb-0">
+              <section key={group.title} aria-label={group.title} className="mb-5 last:mb-0">
                 <h2 className="px-4 pb-2 text-xs font-semibold text-muted-foreground">
                   {group.title}
                 </h2>
-                <ul className="mx-3 overflow-hidden rounded-md border border-border bg-background">
+                <ul className="mx-3 divide-y divide-border">
                   {group.links.map(({ href, title, icon: Icon }) => (
-                    <li key={href} className="border-b border-border last:border-b-0">
+                    <li key={href}>
                       <Link
                         href={href}
                         onClick={() => setOpen(false)}
@@ -172,7 +172,7 @@ export function SiteMobileMenu() {
                         )}
                       >
                         <span
-                          className="flex size-7 shrink-0 items-center justify-center rounded-sm border border-border bg-background"
+                          className="flex size-7 shrink-0 items-center justify-center text-muted-foreground"
                           aria-hidden
                         >
                           <Icon className="size-4" />

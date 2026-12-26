@@ -51,13 +51,7 @@ function NavGroupHeading({
   active?: boolean;
 }) {
   return (
-    <p
-      className={cn(
-        navRow,
-        "bg-secondary/35 font-semibold text-muted-foreground",
-        active && "text-foreground",
-      )}
-    >
+    <p className={cn(navRow, "font-semibold text-muted-foreground", active && "text-foreground")}>
       <GroupIcon>{icon ?? <FolderOpen />}</GroupIcon>
       <span className={navLabel}>{title}</span>
     </p>
@@ -89,7 +83,7 @@ function NavItem({
   const row = cn(
     navRow,
     within ? "text-foreground" : "text-muted-foreground",
-    group && "bg-secondary/35 font-semibold",
+    group && "font-semibold",
     active && "bg-secondary/70 font-medium text-link",
   );
   const content = isParent ? (
@@ -125,7 +119,7 @@ function NavItem({
             type="button"
             variant="ghost"
             size="icon"
-            className="h-full aspect-square shrink-0 rounded-none border-s border-border hover:bg-hover-surface"
+            className="h-full aspect-square shrink-0 hover:bg-hover-surface"
             aria-label={`${expanded ? "Collapse" : "Expand"} ${item.title}`}
             aria-expanded={expanded}
             aria-controls={id}
@@ -269,11 +263,7 @@ export function DocsNavigation({
     .map((crumb) => crumb.title)
     .join(" / ");
   const links = (
-    <div>
-      <div
-        aria-hidden
-        className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/20"
-      />
+    <div className="py-2 [&>*+*]:mt-2 [&>*+*]:border-t [&>*+*]:border-border [&>*+*]:pt-2">
       {selected.sections.map((section) => {
         const active = section.links.some((link) => link.url === pathname);
         const branchKey = `${selected.href}:${section.title}`;

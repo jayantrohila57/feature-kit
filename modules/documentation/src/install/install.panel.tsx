@@ -56,14 +56,17 @@ export function InstallPanel({
       className="my-6 min-w-0 overflow-hidden border-y border-border bg-background"
       aria-label="Installation setup"
     >
-      <header className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch border-b border-border bg-secondary/35">
-        <span className="chrome-icon-cell border-e border-border" aria-hidden>
+      <header className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch bg-secondary/35">
+        <span
+          className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+          aria-hidden
+        >
           <Terminal className="size-4 text-link" />
         </span>
-        <h3 className="flex min-w-0 flex-1 items-center px-3 font-semibold text-sm">
+        <h3 className="flex min-w-0 flex-1 items-center px-1 font-semibold text-sm">
           Installation setup
         </h3>
-        <span className="flex items-center gap-1.5 border-s border-border px-3 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1.5 px-3 text-xs text-muted-foreground">
           <span className="size-1.5 rounded-full bg-primary" aria-hidden />
           {quickStart
             ? "Text field quick start"
@@ -74,21 +77,18 @@ export function InstallPanel({
       </header>
       <div className="divide-y divide-border">
         <div>
-          <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="px-3 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             01 · Project layout
           </p>
           {layoutLinks ? (
-            <nav
-              aria-label="Installation layout"
-              className="grid grid-cols-2 divide-x divide-border border-b border-border"
-            >
+            <nav aria-label="Installation layout" className="grid grid-cols-2 gap-1 px-3 pb-3">
               {(["single", "monorepo"] as const).map((value) => (
                 <Link
                   key={value}
                   href={layoutLinks[value]}
                   aria-current={layout === value ? "page" : undefined}
                   className={cn(
-                    "flex h-[var(--chrome-row-height)] items-center justify-center text-sm font-medium transition-colors hover:bg-hover-surface",
+                    "flex h-[var(--chrome-row-height)] items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring",
                     layout === value && "bg-primary/10 text-link",
                   )}
                 >
@@ -97,7 +97,7 @@ export function InstallPanel({
               ))}
             </nav>
           ) : (
-            <fieldset className="grid grid-cols-2 divide-x divide-border border-b border-border">
+            <fieldset className="grid grid-cols-2 gap-1 px-3 pb-3">
               <legend className="sr-only">Project layout</legend>
               {(["single", "monorepo"] as const).map((value) => (
                 <Button
@@ -107,7 +107,7 @@ export function InstallPanel({
                   aria-pressed={layout === value}
                   disabled={Boolean(supportedLayout && supportedLayout !== value)}
                   className={cn(
-                    "h-[var(--chrome-row-height)] rounded-none",
+                    "h-[var(--chrome-row-height)]",
                     layout === value && "bg-primary/10 text-link",
                   )}
                   onClick={() => setLayout(value)}
@@ -118,29 +118,38 @@ export function InstallPanel({
             </fieldset>
           )}
           <div className="bg-secondary/15 text-sm">
-            <p className="border-b border-border px-3 py-3 font-medium">{selected.context}</p>
-            <div className="divide-y divide-border font-mono text-xs text-muted-foreground">
-              <div className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                <span className="chrome-icon-cell border-e border-border" aria-hidden>
+            <p className="px-3 pt-3 pb-1 font-medium">{selected.context}</p>
+            <div className="font-mono text-xs text-muted-foreground">
+              <div className="flex min-h-9 items-center">
+                <span
+                  className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+                  aria-hidden
+                >
                   <Folder className="size-4 shrink-0 text-link" aria-hidden />
                 </span>
-                <span className="flex min-w-0 flex-1 items-center break-all px-3 py-2">
+                <span className="flex min-w-0 flex-1 items-center break-all px-1 py-2">
                   {selected.source}
                 </span>
               </div>
-              <div className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                <span className="chrome-icon-cell border-e border-border" aria-hidden>
+              <div className="flex min-h-9 items-center">
+                <span
+                  className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+                  aria-hidden
+                >
                   <Package className="size-4 shrink-0" aria-hidden />
                 </span>
-                <span className="flex min-w-0 flex-1 items-center break-all px-3 py-2">
+                <span className="flex min-w-0 flex-1 items-center break-all px-1 py-2">
                   {selected.dependencies}
                 </span>
               </div>
-              <div className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                <span className="chrome-icon-cell border-e border-border" aria-hidden>
+              <div className="flex min-h-9 items-center">
+                <span
+                  className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+                  aria-hidden
+                >
                   <Link2 className="size-4 shrink-0" aria-hidden />
                 </span>
-                <span className="flex min-w-0 flex-1 items-center break-words px-3 py-2">
+                <span className="flex min-w-0 flex-1 items-center break-words px-1 py-2">
                   {selected.ui}
                 </span>
               </div>
@@ -151,11 +160,11 @@ export function InstallPanel({
           <legend className="sr-only">Package manager</legend>
           <p
             aria-hidden
-            className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            className="px-3 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
           >
             02 · Package manager
           </p>
-          <div className="grid grid-cols-4 divide-x divide-border">
+          <div className="grid grid-cols-4 gap-1 px-3 pb-3">
             {packageManagers.map((option) => (
               <Button
                 key={option.id}
@@ -163,7 +172,7 @@ export function InstallPanel({
                 size="default"
                 aria-pressed={manager === option.id}
                 className={cn(
-                  "h-[var(--chrome-row-height)] min-w-0 cursor-pointer rounded-none font-mono text-xs",
+                  "h-[var(--chrome-row-height)] min-w-0 cursor-pointer font-mono text-xs",
                   manager === option.id && "bg-primary/10 text-link",
                 )}
                 onClick={() => setManager(option.id)}
@@ -175,7 +184,7 @@ export function InstallPanel({
         </fieldset>
         {quickStart ? (
           <div className="min-w-0">
-            <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="px-3 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Prepare and inspect · {selected.label}
             </p>
             <div className="grid gap-2 p-3 text-sm">
@@ -215,7 +224,7 @@ export function InstallPanel({
           </div>
         ) : null}
         <div>
-          <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="px-3 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             03 · Registry namespace
           </p>
           <CodeViewer defaultWrap title={registryNamespace} data-language="Shell">
@@ -228,7 +237,7 @@ export function InstallPanel({
         </div>
         {selectedItem ? (
           <div>
-            <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="px-3 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               04 · Install this entry
             </p>
             <CodeViewer defaultWrap title="Preview changes" data-language="Shell">
@@ -243,7 +252,7 @@ export function InstallPanel({
             </p>
             {quickStart ? (
               <>
-                <p className="border-y border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <p className="border-t border-border px-3 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   05 · Verify the installed control
                 </p>
                 <div className="grid gap-2 p-3 text-sm">
@@ -294,17 +303,23 @@ export function InstallPanel({
         )}
         <details className="group">
           <summary className="flex min-h-[var(--chrome-row-height)] cursor-pointer list-none items-stretch transition-colors hover:bg-hover-surface [&::-webkit-details-marker]:hidden">
-            <span className="chrome-icon-cell border-e border-border" aria-hidden>
+            <span
+              className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+              aria-hidden
+            >
               <Bot className="size-4 text-link" />
             </span>
-            <span className="flex min-w-0 flex-1 items-center px-3 text-sm font-medium">
+            <span className="flex min-w-0 flex-1 items-center px-1 text-sm font-medium">
               Optional agent guidance
             </span>
-            <span className="chrome-icon-cell border-s border-border" aria-hidden>
+            <span
+              className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+              aria-hidden
+            >
               <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
             </span>
           </summary>
-          <div className="border-t border-border p-3">
+          <div className="p-3">
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                 <FileCode className="size-4" aria-hidden /> Copy-ready prompt
@@ -312,7 +327,7 @@ export function InstallPanel({
               <CopyButton text={guidance} label="Copy agent guidance" />
             </div>
             <pre
-              className="max-h-72 overflow-y-auto whitespace-pre-wrap break-words border border-border bg-secondary/25 p-3 font-mono text-xs leading-relaxed"
+              className="max-h-72 overflow-y-auto whitespace-pre-wrap break-words bg-secondary/25 p-3 font-mono text-xs leading-relaxed"
               data-lenis-prevent
             >
               {guidance}

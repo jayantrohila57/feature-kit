@@ -188,7 +188,7 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
                         key={cell.key}
                         role="rowheader"
                         scope="row"
-                        className="h-auto whitespace-normal break-words border-e border-border p-3 text-start align-top font-normal"
+                        className="h-auto whitespace-normal break-words p-3 text-start align-top font-normal"
                       >
                         <span className="min-w-0">{cell.props.children}</span>
                       </TableHead>
@@ -252,7 +252,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     hr: (props: ComponentProps<"hr">) => <hr className="my-8 border-border" {...props} />,
     code: ({ className, ...props }: ComponentProps<"code">) => (
       <code
-        className={cn("rounded border bg-secondary px-1.5 py-0.5 font-mono text-sm", className)}
+        className={cn("rounded-sm bg-secondary px-1.5 py-0.5 font-mono text-sm", className)}
         {...props}
       />
     ),
@@ -271,17 +271,14 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
       <TableHead
         role="columnheader"
         scope="col"
-        className={cn("whitespace-normal border-e border-border p-3 last:border-e-0", className)}
+        className={cn("whitespace-normal p-3", className)}
         {...props}
       />
     ),
     td: ({ className, ...props }: ComponentProps<"td">) => (
       <TableCell
         role="cell"
-        className={cn(
-          "whitespace-normal break-words border-e border-border p-3 align-top last:border-e-0",
-          className,
-        )}
+        className={cn("whitespace-normal break-words p-3 align-top", className)}
         {...props}
       />
     ),

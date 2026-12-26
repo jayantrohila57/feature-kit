@@ -1,5 +1,4 @@
-import { RegistryIllustration, SiteLinkCard } from "@modules/website/catalog";
-import { cn } from "@packages/ui/lib/utils";
+import { RegistryIllustration, SiteLinkCard, SiteLinkCardGroup } from "@modules/website/catalog";
 import { BookOpen, CodeXml, Download, History, PackagePlus } from "lucide-react";
 import { Children, type ReactNode } from "react";
 
@@ -15,15 +14,13 @@ const icons = {
 
 export function DocsLinkCards({ children }: { children: ReactNode }) {
   return (
-    <div
+    <SiteLinkCardGroup
       data-slot="docs-link-cards"
-      className={cn(
-        "my-5 grid min-w-0 gap-3 bg-secondary/30",
-        Children.count(children) > 1 && "sm:grid-cols-2",
-      )}
+      className="my-5"
+      columns={Children.count(children) > 1 ? 2 : 1}
     >
       {children}
-    </div>
+    </SiteLinkCardGroup>
   );
 }
 

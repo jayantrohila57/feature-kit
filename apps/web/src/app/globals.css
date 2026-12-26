@@ -58,17 +58,6 @@ html:has([data-docs-layout]) {
   }
 }
 
-/* Structural dividers belong to the outer cell, not its ghost control. */
-[data-header-actions] > :last-child {
-  border-inline-end: 0;
-}
-
-@media (min-width: 1024px) {
-  [data-header-actions] > :nth-last-child(2) {
-    border-inline-end: 0;
-  }
-}
-
 @media (max-width: 360px) {
   [data-header-brand] [data-brand-label] {
     display: none;
@@ -87,7 +76,7 @@ html:has([data-docs-layout]) {
   justify-content: center;
 }
 
-/* A shared square icon enclosure for application chrome, not field primitives. */
+/* Consistent icon alignment in application chrome, not field primitives. */
 @utility icon-box {
   display: inline-flex;
   inline-size: var(--icon-box-size, 1.25rem);
@@ -95,9 +84,6 @@ html:has([data-docs-layout]) {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 0.8);
-  background: var(--background);
   padding: 2px;
   & > svg {
     inline-size: var(--icon-glyph-size, 0.875rem);
@@ -107,7 +93,6 @@ html:has([data-docs-layout]) {
 }
 
 @utility icon-box-ghost {
-  border-color: transparent;
   background: transparent;
 }
 
@@ -314,19 +299,7 @@ html:has([data-docs-layout]) {
 }
 .mdx-content > h3 {
   margin-block-start: 1.5rem;
-  border-inline-start: 2px solid var(--link);
-  padding-inline-start: 0.75rem;
   padding-block: 0.375rem;
-}
-.mdx-content > :is(h4, h5, h6) {
-  padding-inline-start: 0.75rem;
-  border-inline-start: 1px solid var(--border);
-}
-.mdx-content > :is(figure, section, [data-slot="docs-steps"], [role="note"]) {
-  border-inline-width: 1px;
-}
-.mdx-content > [data-slot="table-container"] {
-  border: 1px solid var(--border);
 }
 
 /* API tables stay readable at narrow widths instead of hiding off-screen columns. */
@@ -355,9 +328,6 @@ html:has([data-docs-layout]) {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 0.75rem;
     border-inline-end: 0;
-    border-block-end: 1px solid var(--border);
-  }
-  .docs-table-stacked td:last-child {
     border-block-end: 0;
   }
   .docs-table-stacked td::before {
@@ -366,6 +336,6 @@ html:has([data-docs-layout]) {
     font-weight: 600;
   }
   .docs-table-stacked tr:not(:last-child) {
-    border-block-end: 2px solid var(--border);
+    border-block-end: 1px solid var(--border);
   }
 }
