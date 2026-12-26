@@ -7,7 +7,9 @@ import { Input } from "@packages/ui/components/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@packages/ui/components/tabs";
 import { cn } from "@packages/ui/lib/utils";
 import {
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
   Folder,
   Layers3,
   PackageOpen,
@@ -35,6 +37,7 @@ type PublishedEntry = {
   type: string;
   role: RegistryItemRole;
   includedDependencies: readonly string[];
+  targetDirectories: readonly string[];
   kit: string;
   layout: RegistryInstallLayout;
   workspacePrerequisites?: readonly string[];
@@ -47,6 +50,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
   const [source, setSource] = useState("src/features");
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState("");
+  const [lastActiveEntry, setLastActiveEntry] = useState<string>();
   const availableEntries = entries.filter(
     (entry) => entry.layout === "both" || entry.layout === layout,
   );
@@ -79,12 +83,34 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
         .flatMap((entry) => entry.workspacePrerequisites ?? []),
     ),
   ];
+  const targetDirectories = [
+    ...new Set(
+      availableEntries
+        .filter((entry) => validSelection.includes(entry.name) || included.has(entry.name))
+        .flatMap((entry) => entry.targetDirectories),
+    ),
+  ].sort();
+  const visibleEntries = groups.flatMap(({ full, children }) =>
+    full ? [full, ...children] : children,
+  );
+  const returnableEntries = visibleEntries.filter(
+    (entry) =>
+      (!included.has(entry.name) || selected.includes(entry.name)) &&
+      (!activeKit || activeKit === entry.kit),
+  );
+  const returnEntry =
+    returnableEntries.find((entry) => entry.name === lastActiveEntry) ??
+    returnableEntries.find((entry) => validSelection.includes(entry.name));
+  const returnHref = returnEntry
+    ? `#builder-selection-${returnEntry.name}`
+    : "#builder-entries-heading";
   const output = getBuilderOutput({ manager, layout, workspace, source, selected: validSelection });
   const workspaceValid = Boolean(normalizeProjectDirectory(workspace));
   const sourceValid = Boolean(normalizeProjectDirectory(source));
 
   function toggleEntry(entry: PublishedEntry, checked: boolean) {
     if (checked && layout === "monorepo" && activeKit && activeKit !== entry.kit) return;
+    setLastActiveEntry(entry.name);
     if (
       checked &&
       layout === "monorepo" &&
@@ -129,6 +155,11 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
             aria-label={
               full ? `${entry.title ?? entry.name} full kit` : (entry.title ?? entry.name)
             }
+            // Base UI's id is assigned to the hidden form input. Give the visible
+            // focusable checkbox its own native fragment target.
+            render={(props) => <span {...props} id={`builder-selection-${entry.name}`} />}
+            className="max-xl:scroll-mt-[calc(var(--chrome-row-height)*3)]"
+            onFocus={() => setLastActiveEntry(entry.name)}
             checked={isIncluded || selected.includes(entry.name)}
             disabled={disabled}
             onCheckedChange={(checked) => toggleEntry(entry, checked)}
@@ -153,6 +184,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
   function chooseLayout(value: InstallLayout) {
     if (value === layout) return;
     setLayout(value);
+    setLastActiveEntry(undefined);
     setSelected((current) =>
       current.filter((name) =>
         entries.some(
@@ -170,6 +202,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
     setSource("src/features");
     setSelected([]);
     setQuery("");
+    setLastActiveEntry(undefined);
   }
 
   return (
@@ -313,16 +346,28 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
           className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/45"
         />
         <section aria-labelledby="builder-entries-heading">
-          <div className="flex h-[var(--chrome-row-height)] items-center border-b border-border bg-secondary/35">
+          <div className="sticky top-[var(--site-header-height)] z-10 flex min-h-[var(--chrome-row-height)] flex-wrap items-center border-b border-border bg-background xl:static xl:flex-nowrap xl:bg-secondary/35">
             <span className="chrome-icon-cell border-e border-border" aria-hidden>
               <PackageOpen className="size-4 text-link" />
             </span>
-            <h2 id="builder-entries-heading" className="min-w-0 flex-1 px-3 text-sm font-semibold">
+            <h2
+              id="builder-entries-heading"
+              tabIndex={-1}
+              className="min-w-0 flex-1 px-3 py-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+            >
               02 · Published kits and plugins
             </h2>
-            <span className="border-s border-border px-3 font-mono text-xs text-muted-foreground flex h-full items-center">
-              {validSelection.length} selected
-            </span>
+            <div className="flex w-full items-center justify-between gap-2 border-t border-border px-3 py-2 xl:h-[var(--chrome-row-height)] xl:w-auto xl:border-s xl:border-t-0">
+              <span aria-live="polite" className="font-mono text-xs text-muted-foreground">
+                {validSelection.length} selected
+              </span>
+              <a
+                href="#builder-output-heading"
+                className="inline-flex min-h-8 items-center gap-1 rounded-sm px-2 text-sm font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring xl:hidden"
+              >
+                View output <ArrowDown className="size-3.5" aria-hidden />
+              </a>
+            </div>
           </div>
           {entries.length ? (
             <>
@@ -417,17 +462,77 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
             <span className="chrome-icon-cell border-e border-border" aria-hidden>
               <Terminal className="size-4 text-link" />
             </span>
-            <h2 id="builder-output-heading" className="min-w-0 flex-1 px-3 text-sm font-semibold">
+            <h2
+              id="builder-output-heading"
+              tabIndex={-1}
+              className="min-w-0 flex-1 px-3 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+            >
               03 · Installation output
             </h2>
             <span className="flex h-full shrink-0 items-center border-s border-border px-3 text-xs text-muted-foreground">
               {output?.install ? "Ready to preview" : "Setup only"}
             </span>
           </div>
-          <p className="border-b border-border px-3 py-4 text-sm leading-relaxed text-muted-foreground">
-            Review the generated commands or copy the setup prompt into your coding agent. This
-            builder never modifies your repository.
-          </p>
+          <div className="space-y-2 border-b border-border px-3 py-4 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              Review the generated commands or copy the setup prompt into your coding agent. This
+              builder never modifies your repository.
+            </p>
+            <a
+              href={returnHref}
+              className="inline-flex min-h-8 items-center gap-1 rounded-sm px-2 text-sm font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring xl:hidden"
+            >
+              <ArrowUp className="size-3.5" aria-hidden />
+              Return to selection
+            </a>
+          </div>
+          {output ? (
+            <dl className="grid min-w-0 gap-3 border-b border-border px-3 py-4 text-sm">
+              <div>
+                <dt className="text-xs font-medium text-muted-foreground">
+                  Layout and target workspace (--cwd)
+                </dt>
+                <dd className="mt-1 break-words font-medium">
+                  {installLayouts[layout].label} · <code className="break-all">{output.cwd}</code>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-muted-foreground">
+                  Intended source (guidance only)
+                </dt>
+                <dd className="mt-1 break-all font-mono text-xs">{output.sourceDirectory}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-muted-foreground">
+                  Registry-declared Feature Kit directories
+                </dt>
+                <dd className="mt-1">
+                  {targetDirectories.length ? (
+                    <ul className="space-y-1 font-mono text-xs">
+                      {targetDirectories.map((directory) => (
+                        <li key={directory} className="break-all">
+                          {output.cwd === "."
+                            ? directory
+                            : directory === "."
+                              ? output.cwd
+                              : `${output.cwd}/${directory}`}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">
+                      No entries selected; no Feature Kit source targets.
+                    </p>
+                  )}
+                </dd>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Paths are relative to the repository root and include declared Feature Kit
+                  dependencies. Native UI primitive paths depend on your shadcn aliases; review the
+                  CLI dry run for all resolved files.
+                </p>
+              </div>
+            </dl>
+          ) : null}
           {prerequisites.length > 0 && (
             <div role="note" className="border-b border-border bg-secondary/25 px-3 py-3 text-xs">
               Install and expose these separate workspace packages first: {prerequisites.join(", ")}

@@ -105,7 +105,7 @@ function LocalizedFields() {
       <output
         lang="en"
         dir="ltr"
-        className="rounded-md bg-secondary p-3 text-xs font-mono"
+        className="break-all rounded-md bg-secondary p-3 text-xs font-mono"
         aria-live="polite"
       >
         {JSON.stringify({ single, multiple, amount })}

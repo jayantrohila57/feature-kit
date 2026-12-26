@@ -1,0 +1,37 @@
+/* Keep native table / row-header semantics. Only the compact visual layout of
+   authored Prop + Type reference tables changes; generic tables keep their
+   existing responsive layout. */
+@media (max-width: 639px) {
+  .docs-table-api.docs-table-stacked tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .docs-table-api.docs-table-stacked tbody > tr > :is(th, td) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    border-block-end: 0;
+  }
+
+  .docs-table-api.docs-table-stacked tbody > tr > th[scope="row"] {
+    grid-column: 1;
+    border-inline-end: 0;
+    font-weight: 600;
+  }
+
+  .docs-table-api.docs-table-stacked tbody > tr > td:nth-child(2) {
+    grid-column: 2;
+    display: block;
+    color: var(--foreground);
+  }
+
+  .docs-table-api.docs-table-stacked tbody > tr > td:nth-child(2)::before {
+    content: none;
+  }
+
+  .docs-table-api.docs-table-stacked tbody > tr > td:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 0.5rem;
+  }
+}

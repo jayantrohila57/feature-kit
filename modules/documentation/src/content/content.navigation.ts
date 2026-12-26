@@ -52,7 +52,14 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
   function toItem(node: TreeNode): DocumentationItem | undefined {
     if (node.type === "page") {
       const title = pages.get(node.url);
-      return title ? { title, url: node.url, icon: node.icon, children: [] } : undefined;
+      return title
+        ? {
+            title: node.url.endsWith("/toggle-group") ? "Toggle group" : title,
+            url: node.url,
+            icon: node.icon,
+            children: [],
+          }
+        : undefined;
     }
     if (node.type !== "folder" || node.root) return undefined;
     const children = node.children.flatMap((child) => {

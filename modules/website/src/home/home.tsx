@@ -18,6 +18,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SiteLinkCard } from "../catalog/catalog.link-card";
 import { githubUrl, siteRoutes, sponsorUrl } from "../navigation/index";
 import {
   BuilderIllustration,
@@ -374,33 +375,22 @@ export default function HomePage() {
               </strong>
               .
             </p>
-            <div className="grid divide-y divide-border border-b border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="site-container grid gap-3 bg-secondary/30 py-3 sm:grid-cols-2">
               {kitEntries.map(({ item, icon: Icon, detail }) =>
                 item ? (
-                  <Link
+                  <SiteLinkCard
                     key={item.name}
                     href={`/docs/kits/${item.name}`}
-                    className="group flex min-w-0 cursor-pointer flex-col transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-                  >
-                    <div className="flex h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/25">
-                      <span className="chrome-icon-cell border-e border-border text-link">
-                        <Icon aria-hidden className="size-5" />
-                      </span>
-                      <h3 className="flex min-w-0 flex-1 items-center px-3 font-semibold group-hover:text-link">
-                        {item.title ?? item.name}
-                      </h3>
-                      <span className="chrome-icon-cell border-s border-border">
-                        <ArrowRight
-                          aria-hidden
-                          className="size-4 text-muted-foreground group-hover:text-link"
-                        />
-                      </span>
-                    </div>
-                    <p className="p-4 text-sm leading-relaxed text-muted-foreground">
-                      {item.description}{" "}
-                      <strong className="font-medium text-foreground">{detail}</strong>
-                    </p>
-                  </Link>
+                    title={item.title ?? item.name}
+                    description={
+                      <>
+                        {item.description}{" "}
+                        <strong className="font-medium text-foreground">{detail}</strong>
+                      </>
+                    }
+                    icon={<Icon className="size-5" />}
+                    heading
+                  />
                 ) : null,
               )}
             </div>
@@ -434,7 +424,7 @@ export default function HomePage() {
               <InlineLink href="https://ui.shadcn.com/docs/cli">shadcn CLI</InlineLink> handles the
               installation.
             </p>
-            <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="site-container grid gap-3 bg-secondary/30 py-3 sm:grid-cols-2">
               {[
                 {
                   title: "Single application",
@@ -453,23 +443,15 @@ export default function HomePage() {
                   Icon: Package,
                 },
               ].map(({ title, href, description, path, Icon }) => (
-                <Link
+                <SiteLinkCard
                   key={href}
                   href={href}
-                  className="group flex min-w-0 cursor-pointer flex-col transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-                >
-                  <div className="flex h-[var(--chrome-row-height)] items-center gap-2 border-b border-border px-4">
-                    <Icon aria-hidden className="size-4 shrink-0 text-link" />
-                    <h3 className="min-w-0 flex-1 font-medium group-hover:text-link">{title}</h3>
-                    <ArrowRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-                  </div>
-                  <p className="flex-1 p-4 text-sm leading-relaxed text-muted-foreground">
-                    {description}
-                  </p>
-                  <code className="block border-t border-border bg-background px-4 py-3 font-mono text-xs text-link">
-                    {path}
-                  </code>
-                </Link>
+                  title={title}
+                  description={description}
+                  icon={<Icon className="size-4" />}
+                  heading
+                  footer={<code className="break-words font-mono text-xs text-link">{path}</code>}
+                />
               ))}
             </div>
           </div>

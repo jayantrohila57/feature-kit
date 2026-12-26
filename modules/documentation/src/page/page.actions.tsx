@@ -30,17 +30,17 @@ export function DocsPageActions({
     }
   }
   return (
-    <div className="flex h-[var(--chrome-row-height)] shrink-0 items-stretch divide-x divide-border border-s border-border">
-      <div className="flex items-center px-2">
-        <Button variant="ghost" aria-label="Copy page" onClick={copyPage}>
+    <div className="flex min-w-0 shrink-0 items-center gap-1">
+      <div className="flex items-center">
+        <Button variant="ghost" size="sm" aria-label="Copy page" onClick={copyPage}>
           <Copy aria-hidden />
           <span className="hidden sm:inline">Copy page</span>
         </Button>
       </div>
-      <div className="chrome-icon-cell">
+      <div className="flex items-center">
         <Button
           variant="ghost"
-          size="icon-lg"
+          size="icon-sm"
           aria-label="Copy link"
           title="Copy link"
           onClick={copyLink}
@@ -48,13 +48,13 @@ export function DocsPageActions({
           <Link2 aria-hidden />
         </Button>
       </div>
-      <div className="flex items-center px-2">
+      <div className="flex items-center">
         <a
           href={markdownUrl}
           target="_blank"
           rel="noreferrer"
           aria-label="Open Markdown in a new tab"
-          className={buttonVariants({ variant: "ghost" })}
+          className={buttonVariants({ variant: "ghost", size: "sm" })}
         >
           <span className="hidden sm:inline">Markdown</span>
           <ExternalLink aria-hidden className="size-3.5" />
