@@ -18,6 +18,7 @@
       "!!**/coverage",
       "!!**/next-env.d.ts",
       "!!apps/web/public/r",
+      "!!features/field-kit/src/registry.json",
       "!!modules/registry/src/catalog/catalog.generated.json",
       "!!apps/web/public/examples",
       "!!modules/documentation/src/preview/preview.blocks.source.generated.ts",

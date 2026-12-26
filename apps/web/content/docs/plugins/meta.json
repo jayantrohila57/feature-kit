@@ -1,0 +1,7 @@
+{
+  "title": "Plugins",
+  "description": "Optional fields for either kit",
+  "icon": "Puzzle",
+  "root": true,
+  "pages": ["index", "integration", "custom"]
+}

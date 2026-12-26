@@ -2,6 +2,7 @@
  * navigation labels, or the search index's owner-aware titles. */
 export function documentationTitle(title: string, slugs: readonly string[]): string {
   const [section, kit, group, detail] = slugs;
+  if (section === "plugins" && kit) return `${title} · Plugins`;
   if (section === "components" && kit) return `${title} · Components`;
   if (section === "blocks" && kit) return `${title} · Block integration`;
   if (section !== "kits" || !kit) return title;

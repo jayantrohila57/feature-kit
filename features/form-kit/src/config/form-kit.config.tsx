@@ -21,22 +21,15 @@ function ConfiguredField<TInput extends FieldValues, TOutput extends FieldValues
     control,
     name: descriptor.name as FieldPath<TInput>,
   });
-  const pending = useFormKitPending();
+  const binding = FormKit.bindField<FieldValueOf<FieldDescriptor>>(
+    { field: { ...field, value: field.value as FieldValueOf<FieldDescriptor> }, fieldState },
+    useFormKitPending(),
+  );
 
   // The mapped public descriptor type pairs each legal path with the correct kind.
   // At the runtime dispatch boundary the discriminated union is erased; RHF remains
   // the sole owner of editable values, while the shared renderer owns presentation.
-  return (
-    <FieldConfig<FieldDescriptor>
-      field={descriptor as FieldDescriptor}
-      value={field.value as FieldValueOf<FieldDescriptor>}
-      onValueChange={field.onChange}
-      onBlur={field.onBlur}
-      ref={field.ref}
-      {...(pending ? { disabled: true } : {})}
-      {...(fieldState.error?.message ? { error: fieldState.error.message } : {})}
-    />
-  );
+  return <FieldConfig<FieldDescriptor> field={descriptor as FieldDescriptor} {...binding} />;
 }
 
 /** Render declarative fields into an existing Form Kit owner. */

@@ -132,6 +132,7 @@ function previewText(descriptor, url, symbols) {
   return result.join("\n\n");
 }
 function contextFor(slug) {
+  if (slug === "plugins" || slug.startsWith("plugins/")) return "Plugins";
   if (slug === "components" || slug.startsWith("components/")) return "Components";
   if (slug === "blocks" || slug.startsWith("blocks/")) return "Blocks";
   if (slug.startsWith("kits/field-kit"))
@@ -175,6 +176,13 @@ async function renderDocument(filename) {
     if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") {
       const props = attributes(node);
       switch (node.name) {
+        case "PluginCatalog":
+          return [...registry.values()]
+            .filter(
+              (item) => item.meta?.featureKit?.pluginId && item.meta.featureKit.layout === "single",
+            )
+            .map((item) => card(item.name))
+            .join("\n\n");
         case "RegistryCards":
           stats.cards++;
           return [

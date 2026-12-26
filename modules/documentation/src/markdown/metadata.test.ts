@@ -33,9 +33,12 @@ test("every documentation title and registry variant describes its own public ro
     title: documentationTitle(page.title, toSourceDocumentationPath(page.url).split("/").slice(2)),
     description: page.description,
   }));
-  assert.equal(docs.length, 82);
+  assert.equal(docs.length, 85);
   const registry = items.items.map(registryMetadataText);
-  assert.equal(registry.length, 62);
+  assert.equal(
+    registry.length,
+    54 + items.items.filter((item) => item.meta?.featureKit?.pluginId).length,
+  );
   for (const item of items.items) {
     const text = registryMetadataText(item);
     assert.ok(

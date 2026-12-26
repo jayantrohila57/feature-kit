@@ -73,6 +73,7 @@ export function getDocumentationBreadcrumbs(
   const peer =
     kitScope ||
     space?.href === "/components" ||
+    space?.href === "/plugins" ||
     space?.href === "/docs/blocks" ||
     space?.href === "/import";
   const crumbs: Crumb[] =
@@ -143,13 +144,15 @@ export function getCompactDocumentationBreadcrumbs(
     ? "Form Kit"
     : pathname.startsWith("/kits/field-kit/guide")
       ? "Field Kit"
-      : pathname.startsWith("/components")
-        ? "Components"
-        : pathname.startsWith("/docs/blocks")
-          ? "Block integration"
-          : pathname.startsWith("/kits/")
-            ? crumbs[1]?.title
-            : undefined;
+      : pathname.startsWith("/plugins")
+        ? "Plugins"
+        : pathname.startsWith("/components")
+          ? "Components"
+          : pathname.startsWith("/docs/blocks")
+            ? "Block integration"
+            : pathname.startsWith("/kits/")
+              ? crumbs[1]?.title
+              : undefined;
   const owner = crumbs.slice(0, -1).find((crumb) => crumb.title === ownerLabel);
   if (ownerLabel === leaf.title) return pathname.startsWith("/kits/") ? [first, leaf] : [leaf];
   return [owner ?? first, leaf];

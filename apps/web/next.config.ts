@@ -15,6 +15,7 @@ const legacyDocumentationRoutes = {
 const nextConfig: NextConfig = {
   redirects() {
     return [
+      { source: "/docs/plugins/:path*", destination: "/plugins/:path*", permanent: true },
       { source: "/docs/components/:path*", destination: "/components/:path*", permanent: true },
       {
         source: "/docs/kits/field-kit/:path*",

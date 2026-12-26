@@ -34,6 +34,11 @@
           "path": "features/field-kit/src/field.localization.tsx",
           "type": "registry:component",
           "target": "~/src/features/field-kit/field.localization.tsx"
+        },
+        {
+          "path": "features/field-kit/src/plugins/contract.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/plugins/contract.ts"
         }
       ],
       "meta": {
@@ -499,6 +504,11 @@
           "path": "features/field-kit/src/field.localization.tsx",
           "type": "registry:component",
           "target": "~/src/field.localization.tsx"
+        },
+        {
+          "path": "features/field-kit/src/plugins/contract.ts",
+          "type": "registry:file",
+          "target": "~/src/plugins/contract.ts"
         }
       ],
       "meta": {
@@ -1006,192 +1016,6 @@
           "path": "features/field-kit/src/config/index.ts",
           "type": "registry:file",
           "target": "~/src/config/index.ts"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-currency",
-      "title": "Currency field",
-      "description": "Enter exact amounts and display them in local currency format.",
-      "registryDependencies": [
-        "@feature-kit/field-decimal"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-currency.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-currency.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-currency-workspace",
-      "title": "Currency field",
-      "description": "Enter exact amounts and display them in local currency format.",
-      "registryDependencies": [
-        "@feature-kit/field-decimal-workspace"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-currency.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-currency.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-color-palette",
-      "title": "Color palette field",
-      "description": "Choose a color by name or swatch.",
-      "registryDependencies": [
-        "@feature-kit/field-radio"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-color-palette.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-color-palette.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-color-palette-workspace",
-      "title": "Color palette field",
-      "description": "Choose a color by name or swatch.",
-      "registryDependencies": [
-        "@feature-kit/field-radio-workspace"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-color-palette.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-color-palette.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-password",
-      "title": "Password field",
-      "description": "Show or hide a password.",
-      "registryDependencies": [
-        "@feature-kit/field-text",
-        "button"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-password.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-password.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-password-workspace",
-      "title": "Password field",
-      "description": "Show or hide a password.",
-      "registryDependencies": [
-        "@feature-kit/field-text-workspace",
-        "button"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-password.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-password.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-slug",
-      "title": "Slug field",
-      "description": "Edit a URL slug and optionally format it on blur.",
-      "registryDependencies": [
-        "@feature-kit/field-text"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-slug.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-slug.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-slug-workspace",
-      "title": "Slug field",
-      "description": "Edit a URL slug and optionally format it on blur.",
-      "registryDependencies": [
-        "@feature-kit/field-text-workspace"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-slug.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-slug.tsx"
         }
       ],
       "meta": {
@@ -1847,6 +1671,240 @@
           "@features/field-kit",
           "@features/form-kit"
         ]
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-currency",
+      "title": "Currency field",
+      "description": "Enter exact amounts and display them in local currency format.",
+      "registryDependencies": [
+        "@feature-kit/field-decimal"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/plugins/currency.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/plugins/currency.tsx"
+        },
+        {
+          "path": "features/field-kit/src/fields/field-currency.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-currency.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "currency"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-currency-workspace",
+      "title": "Currency field",
+      "description": "Enter exact amounts and display them in local currency format.",
+      "registryDependencies": [
+        "@feature-kit/field-decimal-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/plugins/currency.tsx",
+          "type": "registry:component",
+          "target": "~/src/plugins/currency.tsx"
+        },
+        {
+          "path": "features/field-kit/src/fields/field-currency.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-currency.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "currency"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-color-palette",
+      "title": "Color palette field",
+      "description": "Choose a color by name or swatch.",
+      "registryDependencies": [
+        "@feature-kit/field-radio"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/plugins/color-palette.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/plugins/color-palette.tsx"
+        },
+        {
+          "path": "features/field-kit/src/fields/field-color-palette.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-color-palette.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "color-palette"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-color-palette-workspace",
+      "title": "Color palette field",
+      "description": "Choose a color by name or swatch.",
+      "registryDependencies": [
+        "@feature-kit/field-radio-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/plugins/color-palette.tsx",
+          "type": "registry:component",
+          "target": "~/src/plugins/color-palette.tsx"
+        },
+        {
+          "path": "features/field-kit/src/fields/field-color-palette.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-color-palette.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "color-palette"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-password",
+      "title": "Password field",
+      "description": "Show or hide a password.",
+      "registryDependencies": [
+        "@feature-kit/field-text",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/plugins/password.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/plugins/password.tsx"
+        },
+        {
+          "path": "features/field-kit/src/fields/field-password.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-password.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "password"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-password-workspace",
+      "title": "Password field",
+      "description": "Show or hide a password.",
+      "registryDependencies": [
+        "@feature-kit/field-text-workspace",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/plugins/password.tsx",
+          "type": "registry:component",
+          "target": "~/src/plugins/password.tsx"
+        },
+        {
+          "path": "features/field-kit/src/fields/field-password.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-password.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "password"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-slug",
+      "title": "Slug field",
+      "description": "Edit a URL slug and optionally format it on blur.",
+      "registryDependencies": [
+        "@feature-kit/field-text"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/plugins/slug.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/plugins/slug.tsx"
+        },
+        {
+          "path": "features/field-kit/src/fields/field-slug.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-slug.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "slug"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-slug-workspace",
+      "title": "Slug field",
+      "description": "Edit a URL slug and optionally format it on blur.",
+      "registryDependencies": [
+        "@feature-kit/field-text-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/field-kit/src/plugins/slug.tsx",
+          "type": "registry:component",
+          "target": "~/src/plugins/slug.tsx"
+        },
+        {
+          "path": "features/field-kit/src/fields/field-slug.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-slug.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "slug"
+        }
       },
       "type": "registry:block"
     }

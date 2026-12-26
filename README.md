@@ -15,6 +15,10 @@ Try the [examples](https://feature-kits.vercel.app/docs/examples) or start with 
 
 Use TypeScript and Base UI shadcn components. Radix UI is unsupported.
 
+## Plugins
+
+[Browse plugins](https://feature-kits.vercel.app/plugins) or [create one](apps/web/content/docs/plugins/custom.mdx). Each plugin works with local state and Form Kit. Install only its registry entry for standalone use.
+
 ## Install in an existing project
 
 Register the namespace from your project root.

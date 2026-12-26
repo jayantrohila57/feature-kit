@@ -25,7 +25,7 @@ function groupTitle(slug: string) {
 export function getLlmsText(origin: string): string {
   const pages = getDocumentationPages();
   const general = pages.filter(
-    (page) => !["kits", "components", "blocks"].includes(page.slugs[0] ?? ""),
+    (page) => !["kits", "components", "blocks", "plugins"].includes(page.slugs[0] ?? ""),
   );
   const components = pages.filter((page) => page.slugs[0] === "components");
   const blocks = pages.filter((page) => page.slugs[0] === "blocks");
@@ -95,6 +95,10 @@ export function getLlmsText(origin: string): string {
     "## Documentation (readable Markdown)",
     "",
     ...general.map((page) => pageLink(page, origin)),
+    "",
+    "## Plugins (readable Markdown)",
+    "",
+    ...pages.filter((page) => page.slugs[0] === "plugins").map((page) => pageLink(page, origin)),
     "",
     "## Components (readable Markdown)",
     "",

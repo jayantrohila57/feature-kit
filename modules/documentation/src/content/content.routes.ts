@@ -1,5 +1,6 @@
 /** Public guides have peer scopes while their authored MDX paths stay stable. */
 const routePrefixes = [
+  ["/docs/plugins", "/plugins"],
   ["/docs/components", "/components"],
   ["/docs/kits/field-kit", "/kits/field-kit/guide"],
   ["/docs/kits/form-kit", "/kits/form-kit/guide"],

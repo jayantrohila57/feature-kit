@@ -5,6 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { pluginRegistry } from "../../../features/plugins/registry.mjs";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const CLI = fileURLToPath(import.meta.resolve("shadcn"));
 const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
@@ -112,6 +114,15 @@ export async function buildRegistry({ root = ROOT, mode = "build" } = {}) {
   const catalogPath = path.join(root, "modules/registry/src/catalog/catalog.generated.json");
   const staging = await fs.mkdtemp(path.join(os.tmpdir(), "feature-kit-registry-"));
   try {
+    const plugins = JSON.parse(
+      await fs.readFile(path.join(root, "features/plugins/catalog.json"), "utf8"),
+    );
+    const pluginManifest = pluginRegistry(plugins);
+    await syncFile(
+      path.join(root, "features/field-kit/src/registry.json"),
+      `${JSON.stringify(pluginManifest, null, 2)}\n`,
+      mode !== "build",
+    );
     // Let shadcn own its schema, path resolution, include handling, and payload generation.
     runShadcn(root, ["registry", "validate", manifest, "-c", root]);
     runShadcn(root, ["build", manifest, "-o", staging, "-c", root]);

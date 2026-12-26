@@ -15,11 +15,11 @@ const steps = [
   },
   {
     href: "#builder-entries-heading",
-    label: "Select kits",
+    label: "Browse catalog",
   },
   {
     href: "#builder-plugins-heading",
-    label: "Select plugins",
+    label: "Choose entries",
   },
   {
     href: "#builder-output-heading",
@@ -48,6 +48,7 @@ export default function ImportBuilderPage() {
           }),
         ),
       ].sort(),
+      scope: meta?.featureKit?.pluginId ? "plugins" : (meta?.featureKit?.kit ?? name),
       kit: meta?.featureKit?.kit ?? name,
       layout: meta?.featureKit?.layout ?? "both",
       ...(meta?.workspacePrerequisites?.length

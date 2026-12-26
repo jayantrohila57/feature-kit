@@ -1,3 +1,4 @@
+import { getRegisteredItems } from "@modules/registry";
 import {
   LayeredSurface,
   layeredSurfaceBody,
@@ -247,6 +248,13 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
   );
 }
 
+function PluginCatalog() {
+  const plugins = getRegisteredItems().filter(
+    (item) => item.meta?.featureKit?.pluginId && item.meta.featureKit.layout === "single",
+  );
+  return <RegistryCards names={plugins.map((item) => item.name)} />;
+}
+
 function DocsRegistryCards({ hrefByName, ...props }: ComponentProps<typeof RegistryCards>) {
   return (
     <RegistryCards
@@ -350,6 +358,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     Steps,
     InstallPanel,
     DocsPreview,
+    PluginCatalog,
     RegistryCards: DocsRegistryCards,
     BasicFieldPreview,
     TextVariantsPreview,

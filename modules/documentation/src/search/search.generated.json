@@ -1975,7 +1975,7 @@
         "title": "Choose a kit",
         "anchor": "choose-a-kit",
         "paragraphs": [
-          "Field Kit Add a single input or a group of fields. Form Kit Validate, submit, and reset forms. Components Try the shadcn controls. Registry catalog Browse kits and plugins."
+          "Field Kit Add a single input or a group of fields. Form Kit Validate, submit, and reset forms. Plugins Add optional controls to either kit. Components Try the shadcn controls. Registry catalog Browse kits and plugins."
         ]
       },
       {
@@ -2749,7 +2749,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Install just the fields you need. They share labels and error handling and work without a form provider.",
+          "Use any field without a form provider. Browse shared plugins for password, currency, slug, and color controls.",
           "Choose a field plugin to see its live preview, API and installation. Each preview includes default, disabled, read-only, loading, error and required states."
         ]
       },
@@ -5662,7 +5662,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Install each plugin separately. The same Controller setup works for all four fields.",
+          "Install each plugin once. Use FormKit.bindField to connect it to a controller.",
           "PasswordField Show or hide a password. SlugField Edit a URL slug and optionally format it on blur. CurrencyField Enter exact amounts and display them in local currency format. ColorPaletteField Choose a color by name or swatch. Sign in block Sign in with email and password.",
           "Install: Form Kit + the optional plugins · Project setup"
         ]
@@ -5698,8 +5698,6 @@
       "Accent",
       "Blue",
       "Choose",
-      "ColorPaletteField",
-      "CurrencyField",
       "DE",
       "EUR",
       "Enter",
@@ -5710,16 +5708,15 @@
       "FormKit.Field",
       "FormKit.Reset",
       "FormKit.Submit",
+      "FormKit.bindField",
       "Green",
       "Input",
       "JSON.stringify",
       "NEVER",
       "OptionalPluginsForm",
       "Output",
-      "PasswordField",
       "PluginFields",
       "Rose",
-      "SlugField",
       "Test",
       "Use",
       "Validate",
@@ -5728,21 +5725,24 @@
       "allowNegative",
       "autoComplete",
       "className",
+      "colorPalettePlugin",
+      "colorPalettePlugin.Component",
+      "currencyPlugin",
+      "currencyPlugin.Component",
       "defaultValues",
-      "fieldState",
-      "fieldState.error",
       "formatCurrencyDraft",
-      "isValidSlug",
       "maxFractionDigits",
       "normalizeOnBlur",
-      "onBlur",
-      "onChange",
       "onClick",
       "onSubmit",
-      "onValueChange",
+      "passwordPlugin",
+      "passwordPlugin.Component",
       "resetOnSuccess",
       "safeValues",
       "setResult",
+      "slugPlugin",
+      "slugPlugin.Component",
+      "slugPlugin.validate",
       "useFormKitPending",
       "useState"
     ]
@@ -7434,6 +7434,145 @@
       "toLowerCase",
       "useFieldArray",
       "useFormContext",
+      "useFormKitPending",
+      "useState"
+    ]
+  },
+  {
+    "url": "/plugins/custom",
+    "title": "Create a plugin",
+    "description": "Build a custom input and publish it for both project layouts.",
+    "context": "Plugins",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": []
+      },
+      {
+        "title": "Define the field",
+        "anchor": "define-the-field",
+        "paragraphs": [
+          "Install TextField. Save this file as plugins/initials.tsx beside the installed fields directory.",
+          "Use initialsPlugin.Component with local state or FormKit.bindField. No registration is needed for JSX."
+        ]
+      },
+      {
+        "title": "Contract",
+        "anchor": "contract",
+        "paragraphs": [
+          "Give each plugin a unique lowercase ID. Use hyphens between words. Extend FieldBaseProps and FieldValueProps with the same value type as empty. Forward the focus ref, label, error, and state props to the primitive. Keep validation pure. Return undefined for valid drafts or a translation key and fallback for an issue. The host decides when to show it. Use FieldKitProvider for translations and direction. Accept locale and dir overrides on the field. Keep executable code in trusted modules. The JSON renderer accepts only its built-in allowlist."
+        ]
+      },
+      {
+        "title": "Publish to a registry",
+        "anchor": "publish-to-a-registry",
+        "paragraphs": [
+          "In a Feature Kit checkout, put the file in features/field-kit/src/plugins. Add this entry to features/plugins/catalog.json.",
+          "List direct registry dependencies only. Use packages for extra npm dependencies. Run pnpm registry:build and pnpm registry:check. Publish the generated registry and point your project's @feature-kit namespace at that host.",
+          "For a workspace, use @feature-kit/field-initials-workspace in the Field Kit package and export ./plugins/initials from ./src/plugins/initials.tsx. These example IDs exist only after you publish them."
+        ]
+      }
+    ],
+    "symbols": [
+      "Component",
+      "Enter",
+      "Initials",
+      "InitialsProps",
+      "Omit",
+      "TextField",
+      "TextFieldProps",
+      "Za",
+      "defineFieldPlugin",
+      "initialsPlugin",
+      "maxLength"
+    ]
+  },
+  {
+    "url": "/plugins",
+    "title": "Plugins",
+    "description": "Install a field plugin once and use it with either kit.",
+    "context": "Plugins",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": [
+          "Choose a plugin to see its files and install command. The CLI adds its base field and required UI components. Add Form Kit only if you need a form."
+        ]
+      },
+      {
+        "title": "Try a plugin",
+        "anchor": "try-a-plugin",
+        "paragraphs": [
+          "Password adds a visibility button to a text field. Slug can format text on blur. Currency displays amounts without rounding the draft. Color palette adds swatches to radio options.",
+          "Try all four in a form or build your own plugin."
+        ]
+      },
+      {
+        "title": "Installation",
+        "anchor": "installation",
+        "paragraphs": [
+          "Register the namespace first. In the Import Builder, choose Plugins and select just the controls you need.",
+          "For a single app, install the slug plugin with this command.",
+          "For a monorepo, run each command from the repository root. Skip the second command for standalone use.",
+          "Export the field from the Field Kit workspace as ./fields/slug. The app imports @features/field-kit/fields/slug and, if needed, @features/form-kit.",
+          "Existing component imports and registry names still work. The optional JSON configuration bundle includes every supported control. For a smaller install, use JSX."
+        ]
+      }
+    ],
+    "symbols": []
+  },
+  {
+    "url": "/plugins/integration",
+    "title": "Use a plugin",
+    "description": "Connect a plugin to local state or a Form Kit controller.",
+    "context": "Plugins",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": []
+      },
+      {
+        "title": "Standalone",
+        "anchor": "standalone",
+        "paragraphs": [
+          "Install Slug. The plugin exposes its component, initial value, and a validation function. You choose when to validate."
+        ]
+      },
+      {
+        "title": "Form Kit",
+        "anchor": "form-kit",
+        "paragraphs": [
+          "Add Form Kit to validate and submit. The schema decides which plugin checks to apply. FormKit.bindField forwards the name, value, change handler, blur, focus ref, error, and disabled state.",
+          "For translated errors, use pluginMessage with your translator in the schema. Pass the same locale to the field and its validator, especially for decimal separators. Check permissions and uniqueness on your server."
+        ]
+      }
+    ],
+    "symbols": [
+      "Enter",
+      "FormKit",
+      "FormKit.Field",
+      "FormKit.Submit",
+      "FormKit.bindField",
+      "Path",
+      "PathForm",
+      "PathInput",
+      "Promise",
+      "Save",
+      "SlugEditor",
+      "defaultValues",
+      "normalizeOnBlur",
+      "onSubmit",
+      "onValueChange",
+      "pluginMessage",
+      "setValue",
+      "slugPlugin",
+      "slugPlugin.Component",
+      "slugPlugin.empty",
+      "slugPlugin.validate",
+      "useFieldKitLocalization",
       "useFormKitPending",
       "useState"
     ]

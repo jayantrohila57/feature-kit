@@ -1,6 +1,7 @@
 "use client";
 
 import type { RegistryInstallLayout, RegistryItemRole } from "@modules/registry";
+import { installRoots } from "@modules/registry/resolve";
 import {
   LayeredSurface,
   layeredSurfaceBody,
@@ -52,6 +53,7 @@ type PublishedEntry = {
   role: RegistryItemRole;
   includedDependencies: readonly string[];
   targetDirectories: readonly string[];
+  scope: string;
   kit: string;
   layout: RegistryInstallLayout;
   workspacePrerequisites?: readonly string[];
@@ -220,9 +222,11 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
           setSource(requested.layout === "single" ? "src/features" : "src");
         }
       }
-      setScopes((current) => (current.includes(target.kit) ? current : [...current, target.kit]));
+      setScopes((current) =>
+        current.includes(target.scope) ? current : [...current, target.scope],
+      );
       setCollapsedGroups((current) =>
-        current.includes(target.kit) ? current.filter((kit) => kit !== target.kit) : current,
+        current.includes(target.scope) ? current.filter((kit) => kit !== target.scope) : current,
       );
       setPendingFragment({ hash, target: `builder-selection-${target.name}` });
     }
@@ -255,20 +259,20 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
   const availableEntries = entries.filter(
     (entry) => entry.layout === "both" || entry.layout === layout,
   );
-  const kitScopes = [...new Set(availableEntries.map((entry) => entry.kit))].map((kit) => ({
+  const kitScopes = [...new Set(availableEntries.map((entry) => entry.scope))].map((kit) => ({
     kit,
-    full: availableEntries.find((entry) => entry.kit === kit && entry.role === "kit"),
-    count: availableEntries.filter((entry) => entry.kit === kit && entry.role !== "kit").length,
+    full: availableEntries.find((entry) => entry.scope === kit && entry.role === "kit"),
+    count: availableEntries.filter((entry) => entry.scope === kit && entry.role !== "kit").length,
   }));
-  const filtered = availableEntries.filter((entry) => scopes.includes(entry.kit));
-  const groups = [...new Set(filtered.map((entry) => entry.kit))].map((kit) => ({
+  const filtered = availableEntries.filter((entry) => scopes.includes(entry.scope));
+  const groups = [...new Set(filtered.map((entry) => entry.scope))].map((kit) => ({
     kit,
-    full: availableEntries.find((entry) => entry.kit === kit && entry.role === "kit"),
-    children: filtered.filter((entry) => entry.kit === kit && entry.role !== "kit"),
+    full: availableEntries.find((entry) => entry.scope === kit && entry.role === "kit"),
+    children: filtered.filter((entry) => entry.scope === kit && entry.role !== "kit"),
   }));
-  const validSelection = availableEntries
-    .filter((entry) => selected.includes(entry.name))
-    .map((entry) => entry.name);
+  const validSelection = installRoots(
+    availableEntries.filter((entry) => selected.includes(entry.name)),
+  );
   const activeKit =
     layout === "monorepo"
       ? availableEntries.find((entry) => validSelection.includes(entry.name))?.kit
@@ -565,10 +569,10 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               className="relative min-w-0 w-full break-words text-xl font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:text-2xl"
             >
               <StepMarker number="02" />
-              <span className="sr-only">Step 2: </span>Select kits
+              <span className="sr-only">Step 2: </span>Browse catalog
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Pick kits to see their plugins.
+              Browse plugins on their own or alongside a kit.
             </p>
           </div>
           <LayeredSurface className="my-0">
@@ -580,16 +584,19 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                   layeredSurfaceHeaderBoundary,
                 )}
               >
-                <Layers3 className="size-4 text-muted-foreground" aria-hidden /> Kits
+                <Layers3 className="size-4 text-muted-foreground" aria-hidden /> Kits, plugins, and
+                blocks
               </div>
               <fieldset className="@container/builder-scopes min-w-0">
-                <legend className="sr-only">Kit scopes</legend>
+                <legend className="sr-only">Catalog sections</legend>
                 <div className="grid grid-cols-1">
                   {kitScopes.map(({ kit, full, count }) => {
                     const hasSelection = availableEntries.some(
-                      (entry) => entry.kit === kit && validSelection.includes(entry.name),
+                      (entry) => entry.scope === kit && validSelection.includes(entry.name),
                     );
-                    const title = full?.title ?? (kit === "blocks" ? "Blocks" : kit);
+                    const title =
+                      full?.title ??
+                      (kit === "blocks" ? "Blocks" : kit === "plugins" ? "Plugins" : kit);
                     return (
                       <div
                         key={kit}
@@ -629,7 +636,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                         <BuilderChoiceInfo
                           id={`builder-scope-info-${kit}`}
                           title={title}
-                          description={`${full?.description ?? "Browse published installable compositions."} ${hasSelection ? "Deselect its install entries to hide." : `${count} available entries.`}`}
+                          description={`${full?.description ?? "Browse individual entries."} ${hasSelection ? "Deselect its install entries to hide." : `${count} available entries.`}`}
                         />
                       </div>
                     );
@@ -650,10 +657,10 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               className="relative min-w-0 w-full break-words text-xl font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:text-2xl"
             >
               <StepMarker number="03" />
-              <span className="sr-only">Step 3: </span>Select plugins
+              <span className="sr-only">Step 3: </span>Choose entries
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Choose a full kit or individual plugins.
+              Choose what to install. Required dependencies are included.
               {layout === "monorepo"
                 ? " Select one kit per feature workspace and install cross-kit prerequisites separately."
                 : null}
@@ -694,12 +701,14 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                             aria-hidden
                           />
                           <span className="min-w-0 flex-1">
-                            {full?.title ?? (kit === "blocks" ? "Blocks" : kit)}
+                            {full?.title ??
+                              (kit === "blocks" ? "Blocks" : kit === "plugins" ? "Plugins" : kit)}
                           </span>
                           <span className="shrink-0 text-xs text-muted-foreground">
                             {
                               availableEntries.filter(
-                                (entry) => entry.kit === kit && validSelection.includes(entry.name),
+                                (entry) =>
+                                  entry.scope === kit && validSelection.includes(entry.name),
                               ).length
                             }{" "}
                             selected
@@ -739,7 +748,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                     </LayeredSurface>
                   ))
                 ) : (
-                  <p className="p-4 text-sm text-muted-foreground">Select a kit in step 2.</p>
+                  <p className="p-4 text-sm text-muted-foreground">Select a section in step 2.</p>
                 )}
               </div>
             ) : (
@@ -830,7 +839,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                       onClick={() => {
                         if (!returnEntry) return;
                         setCollapsedGroups((current) =>
-                          current.filter((kit) => kit !== returnEntry.kit),
+                          current.filter((kit) => kit !== returnEntry.scope),
                         );
                         // A collapsed native details target may open after the native
                         // hash navigation attempts focus. Restore focus after React

@@ -1,0 +1,59 @@
+---
+title: Create a plugin
+description: Build a custom input and publish it for both project layouts.
+icon: Puzzle
+---
+
+## Define the field
+
+Install [TextField](/kits/field-text). Save this file as `plugins/initials.tsx` beside the installed `fields` directory.
+
+```tsx
+"use client";
+
+import { TextField, type TextFieldProps } from "../fields/field-text";
+import { defineFieldPlugin } from "./contract";
+
+type InitialsProps = Omit<TextFieldProps, "type" | "maxLength">;
+
+export const initialsPlugin = defineFieldPlugin<string, InitialsProps>({
+  id: "initials",
+  empty: "",
+  Component: props => <TextField {...props} maxLength={2} />,
+  validate: (value, { required }) =>
+    (!value && !required) || /^[A-Za-z]{1,2}$/.test(value)
+      ? undefined
+      : { key: "initials.invalid", fallback: "Enter one or two letters." },
+});
+```
+
+Use `initialsPlugin.Component` with [local state or FormKit.bindField](/plugins/integration). No registration is needed for JSX.
+
+## Contract
+
+- Give each plugin a unique lowercase ID. Use hyphens between words.
+- Extend FieldBaseProps and FieldValueProps with the same value type as `empty`. Forward the focus ref, label, error, and state props to the primitive.
+- Keep validation pure. Return undefined for valid drafts or a translation key and fallback for an issue. The host decides when to show it.
+- Use FieldKitProvider for translations and direction. Accept locale and dir overrides on the field.
+- Keep executable code in trusted modules. The JSON renderer accepts only its built-in allowlist.
+
+## Publish to a registry
+
+In a Feature Kit checkout, put the file in `features/field-kit/src/plugins`. Add this entry to `features/plugins/catalog.json`.
+
+```json
+{
+  "id": "initials",
+  "title": "Initials",
+  "description": "Enter up to two letters.",
+  "dependencies": ["@feature-kit/field-text"]
+}
+```
+
+List direct registry dependencies only. Use `packages` for extra npm dependencies. Run `pnpm registry:build` and `pnpm registry:check`. Publish the generated registry and point your project's @feature-kit namespace at that host.
+
+```sh
+pnpm dlx shadcn@4.24.1 add @feature-kit/field-initials
+```
+
+For a workspace, use `@feature-kit/field-initials-workspace` in the Field Kit package and export `./plugins/initials` from `./src/plugins/initials.tsx`. These example IDs exist only after you publish them.

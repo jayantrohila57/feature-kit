@@ -8,6 +8,7 @@ export const siteRoutes = {
   contributing: { title: "Contributing", href: "/docs/contributing" },
   changelog: { title: "Changelog", href: "/docs/changelog" },
   kits: { title: "Kits", href: "/kits" },
+  plugins: { title: "Plugins", href: "/plugins" },
   components: { title: "Components", href: "/components" },
   blocks: { title: "Browse blocks", href: "/blocks" },
   importer: { title: "Import Builder", href: "/import" },
@@ -18,6 +19,7 @@ export const siteLinks = [
   siteRoutes.docs,
   siteRoutes.components,
   siteRoutes.kits,
+  siteRoutes.plugins,
   siteRoutes.importer,
   siteRoutes.pricing,
 ] as const;

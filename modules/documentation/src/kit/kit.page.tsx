@@ -39,6 +39,7 @@ export async function getKitMetadata({ params }: KitPageProps): Promise<Metadata
 function documentationHref(item: RegistryCatalogItem): string {
   const kit = item.meta?.featureKit?.kit;
   const baseName = item.name.replace(/-workspace$/, "");
+  if (item.meta?.featureKit?.pluginId && !kitGuideSlug(item)) return "/plugins/integration";
   if (kit === "blocks") return `/docs/blocks/${baseName.replace(/^block-/, "")}`;
   if (baseName === "field-kit-core") return "/docs/kits/field-kit/concepts";
   if (baseName === "field-kit-config") return "/docs/kits/field-kit/configuration";
