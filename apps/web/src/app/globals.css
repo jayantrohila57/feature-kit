@@ -1,5 +1,10 @@
 @import "@packages/ui/globals.css";
 @import "./docs-api-tables.css";
+@import "./docs-disclosures.css";
+@import "./docs-scroll-fade.css";
+@import "./docs-code-scroll-fade.css";
+@import "./preview-theme.css";
+@import "./preview-expansion.css";
 
 @source "../**/*.{ts,tsx}";
 @source "../../content/**/*.{md,mdx}";
@@ -14,6 +19,8 @@ html {
   scroll-padding-top: calc(var(--site-header-height) + 0.75rem);
   --site-max-width: 90rem;
   --site-gutter: clamp(1rem, 2.5vw, 2rem);
+  --site-panel-header: var(--background);
+  --site-panel-body: color-mix(in oklab, var(--secondary) 65%, var(--background));
   --section-y: clamp(3rem, 5.5vw, 5rem);
   --content-y: clamp(1.5rem, 3vw, 2.75rem);
   --hero-y: clamp(3.5rem, 7vw, 6rem);
@@ -196,6 +203,15 @@ html:has([data-builder-secondary-header]) {
   background-position: center;
   background-size: 18px 18px;
 }
+/* Responsive decorative remainder: its surface is independent of dot opacity. */
+.plotter-grid-soft {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 8%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 18px 18px;
+}
 .plotter-drawing {
   position: relative;
   z-index: 1;
@@ -309,10 +325,10 @@ html:has([data-builder-secondary-header]) {
 }
 /* Keep the existing token hues, but improve contrast against the site's
    slightly differentiated code body background rather than changing code. */
-[data-site-code-viewer] pre.shiki span[style] {
+pre[data-site-code-content].shiki span[style] {
   color: color-mix(in oklab, var(--shiki-light, var(--foreground)) 80%, var(--foreground));
 }
-.dark [data-site-code-viewer] pre.shiki span[style] {
+.dark pre[data-site-code-content].shiki span[style] {
   color: color-mix(in oklab, var(--shiki-dark, var(--foreground)) 80%, var(--foreground));
 }
 .mdx-content pre[data-wrap="true"] code {
@@ -481,6 +497,11 @@ html:has([data-builder-secondary-header]) {
   min-inline-size: 0;
   max-inline-size: calc(100% - 2 * var(--docs-content-inset, 1rem));
 }
+/* Reading cards use the same surrounding block and inline inset; nested
+   step bodies keep their own established content spacing instead. */
+.mdx-content > :is([data-layered-surface], .docs-setup-disclosure) {
+  margin-block: var(--docs-content-inset, 1rem);
+}
 .mdx-content > :is(ul, ol):not([data-slot="docs-steps"]) {
   margin-inline-start: calc(var(--docs-content-inset, 1rem) + 1.5rem);
   max-inline-size: calc(100% - 2 * var(--docs-content-inset, 1rem) - 1.5rem);
@@ -557,4 +578,37 @@ nav[aria-label="Mobile table of contents"] .site-nav-item {
   .docs-table-stacked tr:not(:last-child) {
     border-block-end: 1px solid var(--border);
   }
+}
+
+/* Compiled MDX tokens cross a server-component boundary. Number their actual
+   syntax lines without changing text, and omit the generated gutter from speech. */
+pre[data-site-code-content] {
+  counter-reset: site-code-line;
+}
+pre[data-site-code-content] :is(.line, .site-code-line) {
+  counter-increment: site-code-line;
+}
+pre[data-site-code-content] .line:not(.site-code-line) {
+  position: relative;
+  display: inline-block;
+  min-height: 1lh;
+  min-width: 100%;
+  padding-inline-start: var(--site-code-gutter);
+  vertical-align: top;
+  width: max-content;
+}
+pre[data-site-code-content][data-wrap="true"] .line:not(.site-code-line) {
+  width: 100%;
+}
+pre[data-site-code-content] .line:not(.site-code-line)::before {
+  content: counter(site-code-line) / "";
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: calc(var(--site-code-gutter) - 1ch);
+  text-align: end;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
 }

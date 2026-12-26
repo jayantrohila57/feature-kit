@@ -148,3 +148,25 @@ export function getBuilderOutput({
     names,
   };
 }
+
+/**
+ * Opt-in conversion for an authored shell card consisting exclusively of the
+ * supported, canonical shadcn CLI commands. Other shell scripts and arbitrary
+ * source never enter this path. Preserve the exact command tail and spacing.
+ */
+export function getAuthoredInstallCommandSource(source: string, manager: PackageManager) {
+  const lines = source.split("\n");
+  const nonempty = lines.filter((line) => line.trim());
+  if (
+    !nonempty.length ||
+    !nonempty.every((line) =>
+      /^pnpm dlx shadcn@(?:latest|\d+(?:\.\d+)+) (?:add|info|registry add|search|view|init)(?: |$)/.test(
+        line,
+      ),
+    )
+  ) {
+    return undefined;
+  }
+  const runner = packageManagers.find((option) => option.id === manager)?.runner ?? "pnpm dlx";
+  return lines.map((line) => line.replace(/^pnpm dlx (?=shadcn@)/, `${runner} `)).join("\n");
+}

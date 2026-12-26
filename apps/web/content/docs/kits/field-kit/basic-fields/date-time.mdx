@@ -6,7 +6,13 @@ icon: Calendar
 
 Use the browser's date and time controls for a calendar date, a reporting month, a wall-clock time or an appointment in local time. Clearing the input yields null. The component never constructs a Date or converts the value to UTC.
 
-**Choose the right layer:** [Native Input supplies date and time editing](/docs/components/input). DateTimeField preserves local calendar strings; [Form Kit binding](/docs/kits/form-kit/fields/date-time) owns schema validation, submission and reset. [Compare date range](/docs/kits/field-kit/basic-fields/date-range).
+**Choose the right layer:** DateTimeField preserves local calendar strings.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Supplies date and time editing." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/date-time" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare DateRangeField" href="/docs/kits/field-kit/basic-fields/date-range" description="Combines two editable dates." />
+</DocsLinkCards>
 
 **Install:** [field-date-time](#installation) · [Project setup](/docs/installation)
 
@@ -14,7 +20,17 @@ Use the browser's date and time controls for a calendar date, a reporting month,
 
 ### Date
 
-<BasicFieldPreview kind="date-time" />
+<BasicFieldPreview kind="date-time" state="default" />
+
+<BasicFieldPreview kind="date-time" state="disabled" />
+
+<BasicFieldPreview kind="date-time" state="readOnly" />
+
+<BasicFieldPreview kind="date-time" state="loading" />
+
+<BasicFieldPreview kind="date-time" state="error" />
+
+<BasicFieldPreview kind="date-time" state="required" />
 
 ## Installation
 
@@ -94,12 +110,42 @@ Use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit
 
 ### Month
 
-<PeriodFieldPreview kind="month" />
+<PeriodFieldPreview kind="month" state="default" />
+
+<PeriodFieldPreview kind="month" state="disabled" />
+
+<PeriodFieldPreview kind="month" state="readOnly" />
+
+<PeriodFieldPreview kind="month" state="loading" />
+
+<PeriodFieldPreview kind="month" state="error" />
+
+<PeriodFieldPreview kind="month" state="required" />
 
 ### Time
 
-<BasicFieldPreview kind="time" />
+<BasicFieldPreview kind="time" state="default" />
+
+<BasicFieldPreview kind="time" state="disabled" />
+
+<BasicFieldPreview kind="time" state="readOnly" />
+
+<BasicFieldPreview kind="time" state="loading" />
+
+<BasicFieldPreview kind="time" state="error" />
+
+<BasicFieldPreview kind="time" state="required" />
 
 ### Local date and time
 
-<BasicFieldPreview kind="datetime-local" />
+<BasicFieldPreview kind="datetime-local" state="default" />
+
+<BasicFieldPreview kind="datetime-local" state="disabled" />
+
+<BasicFieldPreview kind="datetime-local" state="readOnly" />
+
+<BasicFieldPreview kind="datetime-local" state="loading" />
+
+<BasicFieldPreview kind="datetime-local" state="error" />
+
+<BasicFieldPreview kind="datetime-local" state="required" />

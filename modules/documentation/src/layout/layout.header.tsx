@@ -53,13 +53,13 @@ export function DocsLayoutHeader({
                   index === items.length - 1
                     ? "min-w-0 flex-1"
                     : index === 0
-                      ? "min-w-0 shrink-0"
+                      ? "min-w-0 shrink-0 max-[359px]:max-w-[40%]"
                       : "min-w-0"
                 }
               >
                 {index === items.length - 1 ? (
                   <BreadcrumbPage
-                    className="min-w-0 break-words font-medium leading-tight"
+                    className="block min-w-0 truncate font-medium leading-tight"
                     title={crumb.title}
                   >
                     {crumb.title}

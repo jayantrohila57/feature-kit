@@ -6,13 +6,29 @@ icon: TextCursorInput
 
 Use `min`, `max` and `step` to constrain the native numeric input. The empty value is `null`, not zero. Supply stricter business or financial validation in your consuming schema.
 
-**Choose the right layer:** [Native Input exposes number-input browser events](/docs/components/input). NumberField keeps an editable number or null; [Form Kit binding](/docs/kits/form-kit/fields/number) owns schema validation, submission and reset. [Compare decimal](/docs/kits/field-kit/basic-fields/decimal).
+**Choose the right layer:** NumberField keeps an editable number or null.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Exposes number-input browser events." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/number" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare DecimalField" href="/docs/kits/field-kit/basic-fields/decimal" description="Preserves an exact decimal draft." />
+</DocsLinkCards>
 
 **Install:** [field-number](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
-<BasicFieldPreview kind="number" />
+<BasicFieldPreview kind="number" state="default" />
+
+<BasicFieldPreview kind="number" state="disabled" />
+
+<BasicFieldPreview kind="number" state="readOnly" />
+
+<BasicFieldPreview kind="number" state="loading" />
+
+<BasicFieldPreview kind="number" state="error" />
+
+<BasicFieldPreview kind="number" state="required" />
 
 ## Installation
 

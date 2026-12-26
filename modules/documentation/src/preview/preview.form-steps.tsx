@@ -8,6 +8,7 @@ import { type FieldPath, FormKit, useFormContext, useFormKitPending } from "@fea
 import { Button } from "@packages/ui/components/button";
 import { useRef, useState } from "react";
 import { z } from "zod";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
 const schema = z.object({
@@ -50,84 +51,86 @@ function StepControls({ step, setStep }: { step: number; setStep: (step: number)
 
   return (
     <>
-      <div className="space-y-2">
-        <p role="status" className="text-sm font-medium">
-          Step {step + 1} of {steps.length} · {steps[step]?.title}
-        </p>
-        <ol className="grid grid-cols-3 gap-1 text-xs text-muted-foreground">
-          {steps.map((item, index) => (
-            <li
-              key={item.title}
-              aria-current={index === step ? "step" : undefined}
-              className="min-w-0 border-t-2 border-border pt-2 aria-current:border-primary aria-current:text-foreground"
-            >
-              {item.title}
-            </li>
-          ))}
-        </ol>
-      </div>
-      <FieldKit>
-        {step === 0 ? (
-          <FormKit.Field
-            control={control}
-            name="label"
-            render={({ field, fieldState }) => (
-              <TextField
-                label="Preference label"
-                name={field.name}
-                value={field.value}
-                onValueChange={field.onChange}
-                onBlur={field.onBlur}
-                ref={field.ref}
-                error={fieldState.error?.message}
-                disabled={pending}
-                required
-              />
-            )}
-          />
-        ) : null}
-        {step === 1 ? (
-          <FormKit.Field
-            control={control}
-            name="density"
-            render={({ field, fieldState }) => (
-              <RadioField
-                label="Display density"
-                name={field.name}
-                value={field.value}
-                onValueChange={field.onChange}
-                onBlur={field.onBlur}
-                ref={field.ref}
-                error={fieldState.error?.message}
-                options={[
-                  { value: "compact", label: "Compact" },
-                  { value: "comfortable", label: "Comfortable" },
-                ]}
-                disabled={pending}
-                required
-              />
-            )}
-          />
-        ) : null}
-        {step === 2 ? (
-          <FormKit.Field
-            control={control}
-            name="hints"
-            render={({ field }) => (
-              <CheckboxField
-                label="Show hints"
-                name={field.name}
-                value={field.value}
-                onValueChange={field.onChange}
-                onBlur={field.onBlur}
-                ref={field.ref}
-                disabled={pending}
-              />
-            )}
-          />
-        ) : null}
-      </FieldKit>
-      <FormKit.Actions className="flex flex-wrap justify-between gap-2">
+      <PreviewFormContent>
+        <div className="space-y-2">
+          <p role="status" className="text-sm font-medium">
+            Step {step + 1} of {steps.length} · {steps[step]?.title}
+          </p>
+          <ol className="grid grid-cols-3 gap-1 text-xs text-muted-foreground">
+            {steps.map((item, index) => (
+              <li
+                key={item.title}
+                aria-current={index === step ? "step" : undefined}
+                className="min-w-0 border-t-2 border-border pt-2 aria-current:border-primary aria-current:text-foreground"
+              >
+                {item.title}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <FieldKit>
+          {step === 0 ? (
+            <FormKit.Field
+              control={control}
+              name="label"
+              render={({ field, fieldState }) => (
+                <TextField
+                  label="Preference label"
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  ref={field.ref}
+                  error={fieldState.error?.message}
+                  disabled={pending}
+                  required
+                />
+              )}
+            />
+          ) : null}
+          {step === 1 ? (
+            <FormKit.Field
+              control={control}
+              name="density"
+              render={({ field, fieldState }) => (
+                <RadioField
+                  label="Display density"
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  ref={field.ref}
+                  error={fieldState.error?.message}
+                  options={[
+                    { value: "compact", label: "Compact" },
+                    { value: "comfortable", label: "Comfortable" },
+                  ]}
+                  disabled={pending}
+                  required
+                />
+              )}
+            />
+          ) : null}
+          {step === 2 ? (
+            <FormKit.Field
+              control={control}
+              name="hints"
+              render={({ field }) => (
+                <CheckboxField
+                  label="Show hints"
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  ref={field.ref}
+                  disabled={pending}
+                />
+              )}
+            />
+          ) : null}
+        </FieldKit>
+      </PreviewFormContent>
+      <PreviewFormFooter className="flex flex-wrap justify-between gap-2">
         <Button
           type="button"
           variant="outline"
@@ -143,7 +146,7 @@ function StepControls({ step, setStep }: { step: number; setStep: (step: number)
             {checking ? "Checking…" : "Next"}
           </Button>
         )}
-      </FormKit.Actions>
+      </PreviewFormFooter>
     </>
   );
 }
@@ -157,7 +160,7 @@ export function PreferenceStepsForm() {
       <FormKit
         schema={schema}
         defaultValues={{ label: "", density: null, hints: false }}
-        className="space-y-4"
+        className="space-y-4 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
         onSubmitCapture={(event) => {
           // Block implicit native submit (e.g. Enter) before the final step.
           if (step !== steps.length - 1) {
@@ -172,12 +175,14 @@ export function PreferenceStepsForm() {
         <StepControls step={step} setStep={setStep} />
       </FormKit>
       {submitted ? (
-        <output
-          aria-live="polite"
-          className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
-        >
-          {JSON.stringify(submitted, null, 2)}
-        </output>
+        <PreviewFormContent>
+          <output
+            aria-live="polite"
+            className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
+          >
+            {JSON.stringify(submitted, null, 2)}
+          </output>
+        </PreviewFormContent>
       ) : null}
     </div>
   );
@@ -186,6 +191,7 @@ export function PreferenceStepsForm() {
 export function FormStepsPreview() {
   return (
     <DocsPreview
+      contentLayout="form"
       registryItems={["form-kit", "field-text", "field-radio", "field-checkbox"]}
       consumerAliases
       sourceHref="/examples/form-steps.tsx.txt"

@@ -134,9 +134,15 @@ export function FeatureKitHeader({
         aria-label="Main"
         className="grid h-full w-full grid-cols-[minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto]"
       >
-        <div data-header-brand className="flex min-w-0 items-stretch border-border lg:border-e">
+        <div
+          data-header-brand
+          className="flex min-w-0 items-stretch border-border bg-primary text-primary-foreground lg:border-e"
+        >
           {leading}
-          <FeatureKitBrandLink split />
+          <FeatureKitBrandLink
+            split
+            className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-foreground [&_svg]:text-primary-foreground"
+          />
         </div>
         <div data-header-navigation className="hidden min-w-0 items-stretch justify-start lg:flex">
           <SiteNavigationLinks />

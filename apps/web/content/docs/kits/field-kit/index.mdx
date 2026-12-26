@@ -36,7 +36,17 @@ The full kit bundles its actual dependency graph, and additional specialist plug
 
 Choose controlled `value` and `onValueChange`, or provide `defaultValue` for an uncontrolled field. Native focus and blur behavior remains available to the parent. A meaningful label, stable ID, description and accessible error association make standalone and form-integrated fields behave consistently.
 
-<BasicFieldPreview kind="text" />
+<BasicFieldPreview kind="text" state="default" />
+
+<BasicFieldPreview kind="text" state="disabled" />
+
+<BasicFieldPreview kind="text" state="readOnly" />
+
+<BasicFieldPreview kind="text" state="loading" />
+
+<BasicFieldPreview kind="text" state="error" />
+
+<BasicFieldPreview kind="text" state="required" />
 
 | Shared prop or hook | Behavior |
 | --- | --- |
@@ -80,21 +90,55 @@ Each of the 20 field plugins is independently installable. The 22 controls share
 
 A selected value is an ID, not the search query or displayed option label. Supply resolved options and explicit loading or error states. Stable IDs make the same field reusable across filters and forms.
 
-<SelectionFieldPreview kind="searchable" />
+<SelectionFieldPreview kind="searchable" state="Default" />
+
+<SelectionFieldPreview kind="searchable" state="Disabled" />
+
+<SelectionFieldPreview kind="searchable" state="Read only" />
+
+<SelectionFieldPreview kind="searchable" state="Loading" />
+
+<SelectionFieldPreview kind="searchable" state="Error" />
+
+<SelectionFieldPreview kind="searchable" state="Required" />
+
+<SelectionFieldPreview kind="searchable" state="Empty options" />
+
+<SelectionFieldPreview kind="searchable" state="Options error" />
 
 ### Dates and periods
 
 Local date and time values remain calendar strings. A date-range control combines two editable dates; the consuming application owns business rules for their relationship.
 
-<PeriodFieldPreview kind="date-range" />
+<PeriodFieldPreview kind="date-range" state="default" />
+
+<PeriodFieldPreview kind="date-range" state="disabled" />
+
+<PeriodFieldPreview kind="date-range" state="readOnly" />
+
+<PeriodFieldPreview kind="date-range" state="loading" />
+
+<PeriodFieldPreview kind="date-range" state="error" />
+
+<PeriodFieldPreview kind="date-range" state="required" />
 
 ### Optional specialist fields
 
 Install the password, slug, currency and named color palette plugins only as needed. Password values remain local to your app; exact currency values use string drafts, not floating-point conversion or implicit rounding.
 
-<PasswordFieldPreview />
+<PasswordFieldPreview state="default" />
 
-<CurrencyFieldPreview />
+<PasswordFieldPreview state="readOnly" />
+
+<CurrencyFieldPreview state="Default" />
+
+<CurrencyFieldPreview state="Disabled" />
+
+<CurrencyFieldPreview state="Read only" />
+
+<CurrencyFieldPreview state="Loading" />
+
+<CurrencyFieldPreview state="Error" />
 
 Every individual plugin has its own [field reference](/docs/kits/field-kit/basic-fields), with installation entries, full props and supported states.
 
@@ -102,7 +146,9 @@ Every individual plugin has its own [field reference](/docs/kits/field-kit/basic
 
 Render the same fields from typed descriptors when a group has repeated definitions. The descriptor describes the UI and serializable field settings; values, handlers, validation and permissions stay with the application. Use direct JSX for custom callbacks or arbitrary React content.
 
-<FieldConfigPreview kind="typed" />
+<FieldConfigPreview kind="typed" state="default" />
+
+<FieldConfigPreview kind="typed" state="readOnly" />
 
 <FieldConfigPreview kind="json" />
 

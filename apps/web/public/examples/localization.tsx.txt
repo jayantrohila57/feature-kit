@@ -17,54 +17,33 @@ import { FormKit, FormKitProvider } from "@features/form-kit";
 import { Input } from "@packages/ui/components/input";
 import { useId, useState } from "react";
 import { z } from "zod";
-import { useDocsLocalization } from "../localization/docs-localization";
+import { translateUrdu, useDocsLocalization } from "../localization/docs-localization";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
-const dictionary: Readonly<Record<string, string>> = {
-  "demo.choice": "الخيار",
-  "demo.choices": "خيارات متعددة",
-  "demo.mint": "نعناع",
-  "demo.rose": "ورد",
-  "demo.dates": "نطاق التاريخ",
-  "demo.period": "الفترة",
-  "demo.amount": "المبلغ",
-  "demo.level": "المستوى",
-  "field.select.placeholder": "اختر…",
-  "field.select.empty": "لا توجد خيارات.",
-  "field.searchable.placeholder": "ابحث عن خيار…",
-  "field.searchable.multiPlaceholder": "ابحث واختر…",
-  "field.searchable.empty": "لا توجد خيارات.",
-  "field.searchable.noResults": "لا توجد نتائج مطابقة.",
-  "field.searchable.noSelection": "لم تُحدَّد خيارات.",
-  "field.searchable.create": "أنشئ «{label}»",
-  "field.searchable.newChoice": "خيار جديد",
-  "field.searchable.clear": "مسح",
-  "field.searchable.clearAll": "مسح الكل",
-  "field.searchable.remove": "إزالة {label}",
-  "field.group.required": "اختر خيارًا واحدًا على الأقل.",
-  "field.dateRange.start": "تاريخ البدء",
-  "field.dateRange.end": "تاريخ الانتهاء",
-  "field.quarter.year": "السنة",
-  "field.quarter.label": "الربع",
-  "field.quarter.option": "الربع {quarter} · {start}–{end}",
-  "field.loading": "جارٍ التحميل…",
-  "form.submit": "إرسال",
-  "form.submitting": "جارٍ الإرسال…",
-  "form.reset": "إعادة تعيين",
-  "form.error": "حدث خطأ. حاول مرة أخرى.",
+const demoUrdu: Readonly<Record<string, string>> = {
+  "demo.choice": "آپشن",
+  "demo.choices": "متعدد آپشنز",
+  "demo.mint": "پودینہ",
+  "demo.rose": "گلاب",
+  "demo.dates": "تاریخوں کی حد",
+  "demo.period": "مدت",
+  "demo.amount": "رقم",
+  "demo.level": "سطح",
 };
 
-const translateArabic: FieldKitTranslator = (key) => dictionary[key];
+const translatePreviewUrdu: FieldKitTranslator = (key, fallback, values) =>
+  demoUrdu[key] ?? translateUrdu(key, fallback, values);
 
 function usePreviewLocalization() {
   const { settings } = useDocsLocalization();
-  const locale = settings.enabled ? settings.locale : "en-US";
-  const dir =
-    settings.direction === "inherit" ? (locale === "ar-EG" ? "rtl" : "ltr") : settings.direction;
+  const { locale } = settings;
+  const dir = locale === "ur-PK" ? ("rtl" as const) : ("ltr" as const);
   return {
     locale,
     dir,
-    translate: locale === "ar-EG" ? translateArabic : (_key: string, fallback: string) => fallback,
+    translate:
+      locale === "ur-PK" ? translatePreviewUrdu : (_key: string, fallback: string) => fallback,
   };
 }
 
@@ -167,20 +146,22 @@ function LocalizedForm({
           await new Promise((resolve) => setTimeout(resolve, 600));
           throw new Error("The local preview intentionally fails.");
         }}
-        className="space-y-4"
+        className="space-y-4 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
       >
         {({ register, formState }) => (
           <>
-            <div className="space-y-1">
-              <label htmlFor={inputId} className="text-sm font-medium">
-                {locale === "ar-EG" ? "الاسم" : "Name"}
-              </label>
-              <Input id={inputId} {...register("name")} disabled={formState.isSubmitting} />
-            </div>
-            <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+            <PreviewFormContent>
+              <div className="space-y-1">
+                <label htmlFor={inputId} className="text-sm font-medium">
+                  {locale === "ur-PK" ? "نام" : "Name"}
+                </label>
+                <Input id={inputId} {...register("name")} disabled={formState.isSubmitting} />
+              </div>
+            </PreviewFormContent>
+            <PreviewFormFooter className="flex flex-wrap justify-end gap-2">
               <FormKit.Reset />
               <FormKit.Submit />
-            </FormKit.Actions>
+            </PreviewFormFooter>
           </>
         )}
       </FormKit>
@@ -219,15 +200,18 @@ export function FormLocalizationPreview() {
   const settings = usePreviewLocalization();
   return (
     <DocsPreview
+      contentLayout="form"
       title="Localized default form actions and failure"
       code={formExample}
       registryItems={["form-kit"]}
       sourceHref="/examples/localization.tsx.txt"
     >
-      <p className="mb-3 text-xs text-muted-foreground">
-        Submitting deliberately fails in this local example. Switch language during or after the
-        error to see translated fallback text; no service is contacted.
-      </p>
+      <PreviewFormContent>
+        <p className="mb-3 text-xs text-muted-foreground">
+          Submitting deliberately fails in this local example. Switch language during or after the
+          error to see translated fallback text; no service is contacted.
+        </p>
+      </PreviewFormContent>
       <LocalizedForm locale={settings.locale} dir={settings.dir} translate={settings.translate} />
     </DocsPreview>
   );

@@ -2,6 +2,41 @@ import index from "./search.generated.json" with { type: "json" };
 import type { SearchPage, SearchResponse } from "./search.types.ts";
 
 type Document = (typeof index)[number];
+
+// Public site pages can be searched without changing the 82 authored MDX entries.
+const publicPages: Document[] = [
+  {
+    url: "/pricing",
+    title: "Pricing",
+    context: "Project",
+    description:
+      "Feature Kit is free forever. Install, customize and use open-source kits without a Feature Kit subscription or license fee.",
+    symbols: [],
+    sections: [
+      {
+        title: "What’s included",
+        anchor: "pricing-included",
+        paragraphs: [
+          "All published kits, components and plugins; editable source; single-app and monorepo installation.",
+        ],
+      },
+      {
+        title: "Open-source license",
+        anchor: "pricing-license",
+        paragraphs: [
+          "MIT license. Free to use, modify and distribute, including commercial projects; third-party terms and costs still apply.",
+        ],
+      },
+      {
+        title: "Optional support",
+        anchor: "pricing-funding",
+        paragraphs: [
+          "Voluntary GitHub sponsorship; every published capability is available to all.",
+        ],
+      },
+    ],
+  },
+];
 const installationAliases = ["install", "setup", "registry", "project setup", "getting started"];
 const namedAliases: Record<string, string[]> = {
   "/docs/blocks/sign-in": ["login", "log in", "signin"],
@@ -14,6 +49,7 @@ const namedAliases: Record<string, string[]> = {
     "checkbox binding",
   ],
   "/docs/blocks": ["blocks", "block integration"],
+  "/pricing": ["price", "cost", "free", "free forever", "pricing", "sponsorship"],
 };
 
 function normalize(value: string) {
@@ -97,7 +133,7 @@ export function searchDocs(raw: string): SearchResponse {
   const query = normalize(raw);
   if (!query) return { query: raw, items: [] };
   const words = query.split(" ");
-  const items: SearchPage[] = index
+  const items: SearchPage[] = [...index, ...publicPages]
     .map((document) => ({ document, score: rank(document, query, words, raw.trim()) }))
     .filter(({ score }) => score > 0)
     .sort(

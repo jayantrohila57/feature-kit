@@ -5,6 +5,7 @@ import { NumberField } from "@features/field-kit/fields/number";
 import { FormKit, useFormContext, useFormKitPending, useFormState } from "@features/form-kit";
 import { useState } from "react";
 import { z } from "zod";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
 const schema = z
@@ -47,42 +48,44 @@ function IntervalFields() {
 
   return (
     <>
-      <FieldKit>
-        {(["start", "end"] as const).map((name) => (
-          <FormKit.Field
-            key={name}
-            control={control}
-            name={name}
-            render={({ field, fieldState }) => (
-              <NumberField
-                label={name === "start" ? "Start" : "End"}
-                name={field.name}
-                value={field.value}
-                onValueChange={field.onChange}
-                onBlur={field.onBlur}
-                ref={field.ref}
-                error={fieldState.error?.message}
-                min={0}
-                max={100}
-                step={1}
-                disabled={pending}
-                required
-              />
-            )}
-          />
-        ))}
-        <p role="status" className="text-xs text-muted-foreground">
-          {isValidating
-            ? "Checking the interval…"
-            : "The interval must be positive and at most 30 units."}
-        </p>
-      </FieldKit>
-      <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+      <PreviewFormContent>
+        <FieldKit>
+          {(["start", "end"] as const).map((name) => (
+            <FormKit.Field
+              key={name}
+              control={control}
+              name={name}
+              render={({ field, fieldState }) => (
+                <NumberField
+                  label={name === "start" ? "Start" : "End"}
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  ref={field.ref}
+                  error={fieldState.error?.message}
+                  min={0}
+                  max={100}
+                  step={1}
+                  disabled={pending}
+                  required
+                />
+              )}
+            />
+          ))}
+          <p role="status" className="text-xs text-muted-foreground">
+            {isValidating
+              ? "Checking the interval…"
+              : "The interval must be positive and at most 30 units."}
+          </p>
+        </FieldKit>
+      </PreviewFormContent>
+      <PreviewFormFooter className="flex flex-wrap justify-end gap-2">
         <FormKit.Reset disabled={isValidating} />
         <FormKit.Submit disabled={isValidating} pendingChildren="Checking…">
           Validate interval
         </FormKit.Submit>
-      </FormKit.Actions>
+      </PreviewFormFooter>
     </>
   );
 }
@@ -95,18 +98,20 @@ export function AsyncIntervalForm() {
       <FormKit
         schema={schema}
         defaultValues={{ start: 20, end: 10 }}
-        className="space-y-4"
+        className="space-y-4 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
         onSubmit={(values) => setSubmitted(values)}
       >
         <IntervalFields />
       </FormKit>
       {submitted ? (
-        <output
-          aria-live="polite"
-          className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
-        >
-          {JSON.stringify(submitted, null, 2)}
-        </output>
+        <PreviewFormContent>
+          <output
+            aria-live="polite"
+            className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
+          >
+            {JSON.stringify(submitted, null, 2)}
+          </output>
+        </PreviewFormContent>
       ) : null}
     </div>
   );
@@ -115,6 +120,7 @@ export function AsyncIntervalForm() {
 export function FormAsyncValidationPreview() {
   return (
     <DocsPreview
+      contentLayout="form"
       registryItems={["form-kit", "field-number"]}
       consumerAliases
       sourceHref="/examples/form-async-validation.tsx.txt"

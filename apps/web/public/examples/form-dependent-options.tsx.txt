@@ -6,6 +6,7 @@ import { FormKit, useFormContext, useFormKitPending, useWatch } from "@features/
 import { Button } from "@packages/ui/components/button";
 import { useEffect, useState } from "react";
 import { z } from "zod";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
 type FieldOption = SelectFieldProps["options"][number];
@@ -97,78 +98,80 @@ function DependentFields() {
 
   return (
     <>
-      <FieldKit>
-        <FormKit.Field
-          control={control}
-          name="group"
-          render={({ field, fieldState }) => (
-            <SelectField
-              label="Palette group"
-              name={field.name}
-              value={field.value}
-              onValueChange={(next) => {
-                if (next === field.value) return;
-                field.onChange(next);
-                setValue("color", null, { shouldDirty: true });
-                clearErrors("color");
-                setResult(null);
-                setAttempt(0);
-              }}
-              onBlur={field.onBlur}
-              ref={field.ref}
-              error={fieldState.error?.message}
-              options={groups}
+      <PreviewFormContent>
+        <FieldKit>
+          <FormKit.Field
+            control={control}
+            name="group"
+            render={({ field, fieldState }) => (
+              <SelectField
+                label="Palette group"
+                name={field.name}
+                value={field.value}
+                onValueChange={(next) => {
+                  if (next === field.value) return;
+                  field.onChange(next);
+                  setValue("color", null, { shouldDirty: true });
+                  clearErrors("color");
+                  setResult(null);
+                  setAttempt(0);
+                }}
+                onBlur={field.onBlur}
+                ref={field.ref}
+                error={fieldState.error?.message}
+                options={groups}
+                disabled={pending}
+                required
+              />
+            )}
+          />
+          <FormKit.Field
+            control={control}
+            name="color"
+            render={({ field, fieldState }) => (
+              <SelectField
+                label="Color"
+                name={field.name}
+                value={field.value}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                ref={field.ref}
+                error={fieldState.error?.message}
+                options={ready ? current.options : []}
+                {...(current?.status === "error" ? { optionsError: current.message } : {})}
+                placeholder={group ? "Choose a color…" : "Choose a group first"}
+                loading={loading}
+                disabled={pending || !ready}
+                required
+              />
+            )}
+          />
+          <p role="status" className="text-xs text-muted-foreground">
+            {!group
+              ? "Waiting for a group."
+              : loading
+                ? "Loading colors…"
+                : ready
+                  ? "Colors ready."
+                  : "Loading failed."}
+          </p>
+          {current?.status === "error" ? (
+            <Button
+              type="button"
+              variant="outline"
+              className="w-fit"
               disabled={pending}
-              required
-            />
-          )}
-        />
-        <FormKit.Field
-          control={control}
-          name="color"
-          render={({ field, fieldState }) => (
-            <SelectField
-              label="Color"
-              name={field.name}
-              value={field.value}
-              onValueChange={field.onChange}
-              onBlur={field.onBlur}
-              ref={field.ref}
-              error={fieldState.error?.message}
-              options={ready ? current.options : []}
-              {...(current?.status === "error" ? { optionsError: current.message } : {})}
-              placeholder={group ? "Choose a color…" : "Choose a group first"}
-              loading={loading}
-              disabled={pending || !ready}
-              required
-            />
-          )}
-        />
-        <p role="status" className="text-xs text-muted-foreground">
-          {!group
-            ? "Waiting for a group."
-            : loading
-              ? "Loading colors…"
-              : ready
-                ? "Colors ready."
-                : "Loading failed."}
-        </p>
-        {current?.status === "error" ? (
-          <Button
-            type="button"
-            variant="outline"
-            className="w-fit"
-            disabled={pending}
-            onClick={() => {
-              setResult(null);
-              setAttempt((value) => value + 1);
-            }}
-          >
-            Retry loading colors
-          </Button>
-        ) : null}
-      </FieldKit>
-      <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+              onClick={() => {
+                setResult(null);
+                setAttempt((value) => value + 1);
+              }}
+            >
+              Retry loading colors
+            </Button>
+          ) : null}
+        </FieldKit>
+      </PreviewFormContent>
+      <PreviewFormFooter className="flex flex-wrap justify-end gap-2">
         <FormKit.Reset
           onClick={() => {
             setResult(null);
@@ -176,7 +179,7 @@ function DependentFields() {
           }}
         />
         <FormKit.Submit disabled={!ready}>Save palette</FormKit.Submit>
-      </FormKit.Actions>
+      </PreviewFormFooter>
     </>
   );
 }
@@ -188,18 +191,20 @@ export function DependentPaletteForm() {
       <FormKit
         schema={schema}
         defaultValues={{ group: null, color: null }}
-        className="space-y-4"
+        className="space-y-4 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
         onSubmit={setSubmitted}
       >
         <DependentFields />
       </FormKit>
       {submitted ? (
-        <output
-          aria-live="polite"
-          className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
-        >
-          {JSON.stringify(submitted, null, 2)}
-        </output>
+        <PreviewFormContent>
+          <output
+            aria-live="polite"
+            className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
+          >
+            {JSON.stringify(submitted, null, 2)}
+          </output>
+        </PreviewFormContent>
       ) : null}
     </div>
   );
@@ -208,6 +213,7 @@ export function DependentPaletteForm() {
 export function FormDependentOptionsPreview() {
   return (
     <DocsPreview
+      contentLayout="form"
       registryItems={["form-kit", "field-select"]}
       consumerAliases
       sourceHref="/examples/form-dependent-options.tsx.txt"

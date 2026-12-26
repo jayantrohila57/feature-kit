@@ -1,4 +1,10 @@
-import { RegistryCards } from "@modules/website/catalog";
+import {
+  LayeredSurface,
+  layeredSurfaceBody,
+  layeredSurfaceHeader,
+  layeredSurfaceInner,
+  RegistryCards,
+} from "@modules/website/catalog";
 import {
   Table,
   TableBody,
@@ -123,6 +129,9 @@ function heading(
 /** Existing inbound links are kept as invisible aliases, never as duplicate TOC headings. */
 export function getDocHeadingAliases(pathname: string): HeadingAliases | undefined {
   pathname = toSourceDocumentationPath(pathname);
+  if (pathname === "/docs/kits/form-kit/localization") {
+    return { "try-english-and-urdu": ["try-english-and-arabic"] };
+  }
   if (
     pathname === "/docs/kits/form-kit/fields/searchable-select" ||
     pathname === "/docs/kits/form-kit/fields/toggle-group"
@@ -211,19 +220,30 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
         })
       : children;
   return (
-    <Table
-      {...props}
-      role="table"
-      className={cn(
-        "docs-table",
-        stacked && "docs-table-stacked",
-        api && "docs-table-api",
-        pluginCatalog && "docs-table-plugin-catalog",
-        className,
-      )}
-    >
-      {sections}
-    </Table>
+    <LayeredSurface>
+      <div
+        className={cn(
+          layeredSurfaceInner,
+          layeredSurfaceBody,
+          "supports-[animation-timeline:scroll()]:[&>[data-slot=table-container]]:scroll-fade-x [&>[data-slot=table-container]]:scroll-fade-3 [&>[data-slot=table-container]]:[--scroll-fade-reveal:32px] [&>[data-slot=table-container]:focus-within]:scroll-fade-none forced-colors:[&>[data-slot=table-container]]:scroll-fade-none",
+        )}
+        data-slot="docs-table-card"
+      >
+        <Table
+          {...props}
+          role="table"
+          className={cn(
+            "docs-table",
+            stacked && "docs-table-stacked",
+            api && "docs-table-api",
+            pluginCatalog && "docs-table-plugin-catalog",
+            className,
+          )}
+        >
+          {sections}
+        </Table>
+      </div>
+    </LayeredSurface>
   );
 }
 
@@ -296,7 +316,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     thead: ({ className, ...props }: ComponentProps<"thead">) => (
       <TableHeader
         role="rowgroup"
-        className={cn("bg-secondary text-secondary-foreground", className)}
+        className={cn(layeredSurfaceHeader, "text-foreground", className)}
         {...props}
       />
     ),

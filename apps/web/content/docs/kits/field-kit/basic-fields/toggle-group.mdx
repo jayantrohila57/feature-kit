@@ -6,13 +6,29 @@ icon: Rows3
 
 A segmented control is useful when a small set of alternatives should remain visible. Use a toggle group when independent options can be combined. Both controls share the same local shadcn Toggle Group primitive and are installed together.
 
-**Choose the right layer:** [Native Toggle Group provides pressed options](/docs/components/toggle-group). SegmentedField and ToggleGroupField model single or multiple choices; [Form Kit binding](/docs/kits/form-kit/fields/toggle-group) owns schema validation, submission and reset. [Compare radio](/docs/kits/field-kit/basic-fields/radio).
+**Choose the right layer:** SegmentedField and ToggleGroupField model single or multiple choices.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Toggle Group" href="/docs/components/toggle-group" description="Provides pressed options." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/toggle-group" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare RadioField" href="/docs/kits/field-kit/basic-fields/radio" description="Exposes a nullable selected ID." />
+</DocsLinkCards>
 
 **Install:** [field-toggle-group](#installation) · [Project setup](/docs/installation)
 
 ## Segmented choice
 
-<SelectionFieldPreview kind="segmented" />
+<SelectionFieldPreview kind="segmented" state="Default" />
+
+<SelectionFieldPreview kind="segmented" state="Disabled" />
+
+<SelectionFieldPreview kind="segmented" state="Read only" />
+
+<SelectionFieldPreview kind="segmented" state="Loading" />
+
+<SelectionFieldPreview kind="segmented" state="Error" />
+
+<SelectionFieldPreview kind="segmented" state="Required" />
 
 ## Installation
 
@@ -87,4 +103,14 @@ All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) ap
 
 ## Multiple toggles
 
-<SelectionFieldPreview kind="toggle-group" />
+<SelectionFieldPreview kind="toggle-group" state="Default" />
+
+<SelectionFieldPreview kind="toggle-group" state="Disabled" />
+
+<SelectionFieldPreview kind="toggle-group" state="Read only" />
+
+<SelectionFieldPreview kind="toggle-group" state="Loading" />
+
+<SelectionFieldPreview kind="toggle-group" state="Error" />
+
+<SelectionFieldPreview kind="toggle-group" state="Required" />

@@ -40,7 +40,7 @@ function getServerPreference(): null {
   return null;
 }
 
-function setPreference(value: boolean) {
+export function setCodeWrapPreference(value: boolean) {
   memoryPreference = value;
   if (!storageUnavailable) {
     try {
@@ -55,5 +55,5 @@ function setPreference(value: boolean) {
 export function useCodeWrapPreference(defaultWrap: boolean) {
   const preference = useSyncExternalStore(subscribe, getPreference, getServerPreference);
   const wrap = preference ?? defaultWrap;
-  return [wrap, () => setPreference(!wrap)] as const;
+  return [wrap, () => setCodeWrapPreference(!wrap)] as const;
 }

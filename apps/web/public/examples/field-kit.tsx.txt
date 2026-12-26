@@ -15,8 +15,7 @@ import {
   useFieldKit,
 } from "@features/field-kit";
 import { Button } from "@packages/ui/components/button";
-import { cn } from "@packages/ui/lib/utils";
-import { cloneElement, type ReactElement, useState } from "react";
+import { cloneElement, type ReactElement } from "react";
 import { DocsPreview } from "./preview.panel";
 
 const choices = [
@@ -174,9 +173,14 @@ const demos = {
   },
 } satisfies Record<string, { title: string; code: string; content: ReactElement<FieldBaseProps> }>;
 
-export function BasicFieldPreview({ kind }: { kind: keyof typeof demos }) {
+export function BasicFieldPreview({
+  kind,
+  state = "default",
+}: {
+  kind: keyof typeof demos;
+  state?: (typeof states)[number]["key"];
+}) {
   const entry = demos[kind];
-  const [state, setState] = useState<(typeof states)[number]["key"]>("default");
   const selected = states.find((option) => option.key === state) ?? states[0];
   return (
     <DocsPreview
@@ -184,27 +188,9 @@ export function BasicFieldPreview({ kind }: { kind: keyof typeof demos }) {
       registryItems={[
         kind === "time" || kind === "datetime-local" ? "field-date-time" : `field-${kind}`,
       ]}
-      title={entry.title}
+      title={`${entry.title} · ${selected.label}`}
       code={entry.code.replace(/\s*\/>$/, `${selected.code} />`)}
     >
-      <fieldset className="mb-4 grid grid-cols-2 gap-px border border-border bg-border @lg/preview:grid-cols-3">
-        <legend className="sr-only">Field state</legend>
-        {states.map((option) => (
-          <Button
-            key={option.key}
-            type="button"
-            variant="ghost"
-            className={cn(
-              "min-w-0 rounded-none bg-background",
-              state === option.key && "bg-primary/10 text-link",
-            )}
-            aria-pressed={state === option.key}
-            onClick={() => setState(option.key)}
-          >
-            {option.label}
-          </Button>
-        ))}
-      </fieldset>
       {cloneElement(entry.content, selected.props)}
     </DocsPreview>
   );

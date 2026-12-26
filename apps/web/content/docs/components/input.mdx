@@ -8,7 +8,19 @@ icon: TextCursorInput
 
 Input wraps the native input contract. It does not parse currency, normalize dates or decide how empty numeric values are represented. Field Kit adapters retain native behavior while exposing consistent value and state contracts. Use readOnly when the current value should remain inspectable and disabled when interaction is unavailable.
 
-**Choose the right layer:** Use this primitive for raw UI behavior; choose [TextField adds shared value and feedback contracts](/docs/kits/field-kit/basic-fields/text) ([form binding](/docs/kits/form-kit/fields/text)); [NumberField keeps an editable number or null](/docs/kits/field-kit/basic-fields/number) ([form binding](/docs/kits/form-kit/fields/number)); [DateTimeField preserves local calendar strings](/docs/kits/field-kit/basic-fields/date-time) ([form binding](/docs/kits/form-kit/fields/date-time)); [PasswordField adds a local accessible reveal action](/docs/kits/field-kit/basic-fields/password) ([form binding](/docs/kits/form-kit/fields/optional-plugins)) when you need a reusable value contract or form lifecycle. Use the [Sign in block](/docs/blocks/sign-in) for a complete credential form.
+**Choose the right layer:** Use this primitive for raw UI behavior. Field Kit adds a reusable value contract; Form Kit adds the form lifecycle.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="kit" title="TextField" href="/docs/kits/field-kit/basic-fields/text" description="Adds shared value and feedback contracts." />
+  <DocsLinkCard icon="kit" title="TextField form binding" href="/docs/kits/form-kit/fields/text" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="NumberField" href="/docs/kits/field-kit/basic-fields/number" description="Keeps an editable number or null." />
+  <DocsLinkCard icon="kit" title="NumberField form binding" href="/docs/kits/form-kit/fields/number" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="DateTimeField" href="/docs/kits/field-kit/basic-fields/date-time" description="Preserves local calendar strings." />
+  <DocsLinkCard icon="kit" title="DateTimeField form binding" href="/docs/kits/form-kit/fields/date-time" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="PasswordField" href="/docs/kits/field-kit/basic-fields/password" description="Adds a local accessible reveal action." />
+  <DocsLinkCard icon="kit" title="Password form binding" href="/docs/kits/form-kit/fields/optional-plugins" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Sign in block" href="/docs/blocks/sign-in" description="Complete credential form interaction." />
+</DocsLinkCards>
 
 ## Preview
 

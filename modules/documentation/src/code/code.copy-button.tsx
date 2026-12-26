@@ -10,12 +10,14 @@ export function CopyButton({
   readText,
   label = "Copy code",
   displayLabel = "Copy",
+  iconOnly = false,
   className,
 }: {
   text?: string;
   readText?: () => string;
   label?: string;
   displayLabel?: string;
+  iconOnly?: boolean;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -42,6 +44,7 @@ export function CopyButton({
   return (
     <Button
       aria-label={copied ? "Copied to clipboard" : label}
+      title={copied ? "Copied to clipboard" : label}
       type="button"
       variant="ghost"
       size="sm"
@@ -49,7 +52,9 @@ export function CopyButton({
       onClick={copy}
     >
       {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
-      <span aria-live="polite">{copied ? "Copied" : displayLabel}</span>
+      <span aria-live="polite" className={iconOnly ? "sr-only" : undefined}>
+        {copied ? "Copied" : displayLabel}
+      </span>
     </Button>
   );
 }

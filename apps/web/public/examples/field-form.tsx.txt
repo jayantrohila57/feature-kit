@@ -4,6 +4,7 @@ import { CheckboxGroupField, DateTimeField, FieldKit } from "@features/field-kit
 import { FormKit } from "@features/form-kit";
 import { useState } from "react";
 import { z } from "zod";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
 const schema = z.object({
@@ -58,73 +59,80 @@ export function FieldFormPreview() {
   const [result, setResult] = useState("");
   return (
     <DocsPreview
+      contentLayout="form"
       mobileFirst
       registryItems={["field-kit", "form-kit"]}
       title="Date and multiple choices in a form"
       code={example}
     >
-      <p className="mb-4 text-xs text-muted-foreground">
-        Local preview only. No reminder is scheduled or sent.
-      </p>
+      <PreviewFormContent>
+        <p className="mb-4 text-xs text-muted-foreground">
+          Local preview only. No reminder is scheduled or sent.
+        </p>
+      </PreviewFormContent>
       <FormKit
         schema={schema}
         defaultValues={defaults}
         onSubmit={(values) => setResult(JSON.stringify(values, null, 2))}
-        className="space-y-4"
+        className="space-y-4 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
       >
         {({ control, formState }) => (
           <>
-            <FieldKit>
-              <FormKit.Field
-                control={control}
-                name="date"
-                render={({ field, fieldState }) => (
-                  <DateTimeField
-                    label="Reminder date"
-                    name={field.name}
-                    value={field.value}
-                    onValueChange={field.onChange}
-                    onBlur={field.onBlur}
-                    ref={field.ref}
-                    error={fieldState.error?.message}
-                    disabled={formState.isSubmitting}
-                    required
-                  />
-                )}
-              />
-              <FormKit.Field
-                control={control}
-                name="channels"
-                render={({ field, fieldState }) => (
-                  <CheckboxGroupField
-                    label="Delivery channels"
-                    options={options}
-                    name={field.name}
-                    value={field.value}
-                    onValueChange={field.onChange}
-                    onBlur={field.onBlur}
-                    ref={field.ref}
-                    error={fieldState.error?.message}
-                    disabled={formState.isSubmitting}
-                    required
-                  />
-                )}
-              />
-            </FieldKit>
-            <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+            <PreviewFormContent>
+              <FieldKit>
+                <FormKit.Field
+                  control={control}
+                  name="date"
+                  render={({ field, fieldState }) => (
+                    <DateTimeField
+                      label="Reminder date"
+                      name={field.name}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                      ref={field.ref}
+                      error={fieldState.error?.message}
+                      disabled={formState.isSubmitting}
+                      required
+                    />
+                  )}
+                />
+                <FormKit.Field
+                  control={control}
+                  name="channels"
+                  render={({ field, fieldState }) => (
+                    <CheckboxGroupField
+                      label="Delivery channels"
+                      options={options}
+                      name={field.name}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                      ref={field.ref}
+                      error={fieldState.error?.message}
+                      disabled={formState.isSubmitting}
+                      required
+                    />
+                  )}
+                />
+              </FieldKit>
+            </PreviewFormContent>
+            <PreviewFormFooter className="flex flex-wrap justify-end gap-2">
               <FormKit.Reset onClick={() => setResult("")} />
               <FormKit.Submit>Review reminder</FormKit.Submit>
-            </FormKit.Actions>
+            </PreviewFormFooter>
           </>
         )}
       </FormKit>
       {result ? (
-        <output
-          className="mt-4 block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
-          aria-live="polite"
-        >
-          {result}
-        </output>
+        <PreviewFormContent>
+          <output
+            className="mt-4 block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
+            aria-live="polite"
+          >
+            {result}
+          </output>
+        </PreviewFormContent>
       ) : null}
     </DocsPreview>
   );

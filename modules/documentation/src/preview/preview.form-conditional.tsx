@@ -6,6 +6,7 @@ import { TextField } from "@features/field-kit/fields/text";
 import { FormKit, useFormContext, useFormKitPending, useWatch } from "@features/form-kit";
 import { useState } from "react";
 import { z } from "zod";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
 const schema = z
@@ -84,22 +85,26 @@ export function ConditionalBillingForm() {
       <FormKit
         schema={schema}
         defaultValues={{ business: false }}
-        className="space-y-4"
+        className="space-y-4 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
         onSubmit={setSubmitted}
       >
-        <BillingFields />
-        <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+        <PreviewFormContent>
+          <BillingFields />
+        </PreviewFormContent>
+        <PreviewFormFooter className="flex flex-wrap justify-end gap-2">
           <FormKit.Reset onClick={() => setSubmitted(null)} />
           <FormKit.Submit>Review invoice</FormKit.Submit>
-        </FormKit.Actions>
+        </PreviewFormFooter>
       </FormKit>
       {submitted ? (
-        <output
-          className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
-          aria-live="polite"
-        >
-          {JSON.stringify(submitted, null, 2)}
-        </output>
+        <PreviewFormContent>
+          <output
+            className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
+            aria-live="polite"
+          >
+            {JSON.stringify(submitted, null, 2)}
+          </output>
+        </PreviewFormContent>
       ) : null}
     </div>
   );
@@ -108,6 +113,7 @@ export function ConditionalBillingForm() {
 export function FormConditionalPreview() {
   return (
     <DocsPreview
+      contentLayout="form"
       registryItems={["form-kit", "field-checkbox", "field-text"]}
       consumerAliases
       sourceHref="/examples/form-conditional.tsx.txt"

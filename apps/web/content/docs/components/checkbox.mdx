@@ -8,7 +8,14 @@ icon: SquareCheck
 
 Use a checkbox for an independent selection. A set of checkboxes may share the same name but requires application-level array state and minimum/maximum validation. CheckboxGroupField provides this composition. The stock checkbox's indeterminate presentation is not a third data value unless the application models it explicitly.
 
-**Choose the right layer:** Use this primitive for raw UI behavior; choose [CheckboxField exposes a boolean and shared feedback](/docs/kits/field-kit/basic-fields/checkbox) ([form binding](/docs/kits/form-kit/fields/checkbox)); [CheckboxGroupField coordinates a set of selected IDs](/docs/kits/field-kit/basic-fields/checkbox-group) ([form binding](/docs/kits/form-kit/fields/checkbox-group)) when you need a reusable value contract or form lifecycle.
+**Choose the right layer:** Use this primitive for raw UI behavior. Field Kit adds a reusable value contract; Form Kit adds the form lifecycle.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="kit" title="CheckboxField" href="/docs/kits/field-kit/basic-fields/checkbox" description="Exposes a boolean and shared feedback." />
+  <DocsLinkCard icon="kit" title="CheckboxField form binding" href="/docs/kits/form-kit/fields/checkbox" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="CheckboxGroupField" href="/docs/kits/field-kit/basic-fields/checkbox-group" description="Coordinates a set of selected IDs." />
+  <DocsLinkCard icon="kit" title="CheckboxGroupField form binding" href="/docs/kits/form-kit/fields/checkbox-group" description="Owns schema validation, submission and reset." />
+</DocsLinkCards>
 
 ## Preview
 

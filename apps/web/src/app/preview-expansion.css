@@ -1,0 +1,108 @@
+/* Base UI may retain an exiting tab while it detects descendant animation.
+   Only the chosen tab occupies the preview viewport; mounted examples keep values. */
+[data-docs-preview] [data-preview-body][data-preview-body-active="false"] {
+  display: none;
+}
+
+/* The same mounted layered preview becomes an accessible modal. The backdrop
+   is separate from the card, so expansion never adds another card frame. */
+html[data-preview-expanded]::before {
+  position: fixed;
+  z-index: 65;
+  inset: 0;
+  background: color-mix(in oklab, black 55%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+html[data-preview-expanded] [data-preview-expanded-panel][data-layered-surface] {
+  position: fixed;
+  z-index: 70;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 80vw;
+  height: 80dvh;
+  max-inline-size: none;
+  /* Higher specificity than the ordinary article reading gutters. */
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translate(-50%, -50%);
+  background: var(--background);
+}
+
+@media (max-width: 639px) {
+  html[data-preview-expanded]
+    [data-preview-expanded-panel][data-layered-surface]:not([data-preview-standalone]) {
+    width: 90vw;
+  }
+}
+
+/* A known preview URL in a separate tab fills the viewport; the original
+   documentation remains mounted but inaccessible behind it until dismissed. */
+html[data-preview-expanded]:has([data-preview-standalone])::before {
+  background: var(--background);
+}
+
+html[data-preview-expanded]
+  [data-preview-expanded-panel][data-layered-surface][data-preview-standalone] {
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  transform: none;
+  border-radius: 0;
+}
+
+[data-preview-expanded-panel] > [data-docs-preview] {
+  display: flex;
+  block-size: 100%;
+  min-block-size: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+[data-preview-expanded-panel] > [data-docs-preview] > [data-slot="tabs"] {
+  flex: 1 1 0%;
+  min-block-size: 0;
+}
+
+[data-preview-expanded-panel] [data-preview-body]:not([hidden]) {
+  flex: 1 1 0%;
+  block-size: auto;
+  min-block-size: 0;
+}
+
+[data-preview-expanded-panel] [data-preview-settings-row] {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+}
+
+/* Base UI example menus/popovers use a separate, isolated positioner at z-50.
+   Raise the positioner, not only its child, above the expanded sample. */
+html[data-preview-expanded]
+  :is(
+    [data-slot="dialog-overlay"],
+    [data-slot="dialog-content"],
+    [data-slot="sheet-overlay"],
+    [data-slot="sheet-content"],
+    [data-slot="alert-dialog-overlay"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="tooltip-content"]
+  ) {
+  z-index: 80;
+}
+
+html[data-preview-expanded]
+  :has(
+    > :is(
+        [data-slot="select-content"],
+        [data-slot="combobox-content"],
+        [data-slot="popover-content"],
+        [data-slot="dropdown-menu-content"],
+        [data-slot="tooltip-content"]
+      )
+  ) {
+  z-index: 80;
+}

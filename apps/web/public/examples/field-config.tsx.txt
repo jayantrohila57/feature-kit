@@ -50,9 +50,8 @@ const initial: Settings = {
   tagline: "Keep your next reads organized.",
 };
 
-function TypedConfiguration() {
+function TypedConfiguration({ readOnly }: { readOnly: boolean }) {
   const [values, setValues] = useState(initial);
-  const [readOnly, setReadOnly] = useState(false);
   const update = <K extends keyof Settings>(name: K, value: Settings[K]) =>
     setValues((previous) => ({ ...previous, [name]: value }));
   return (
@@ -83,9 +82,6 @@ function TypedConfiguration() {
         readOnly={readOnly}
       />
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => setReadOnly((value) => !value)}>
-          {readOnly ? "Enable editing" : "Read only"}
-        </Button>
         <Button variant="outline" onClick={() => setValues(initial)}>
           Reset values
         </Button>
@@ -154,22 +150,33 @@ function JsonConfiguration() {
   );
 }
 
-export function FieldConfigPreview({ kind = "typed" }: { kind?: "typed" | "json" }) {
+export function FieldConfigPreview({
+  kind = "typed",
+  state = "default",
+}: {
+  kind?: "typed" | "json";
+  state?: "default" | "readOnly";
+}) {
+  const readOnly = kind === "typed" && state === "readOnly";
   return (
     <DocsPreview
       mobileFirst
-      title={kind === "json" ? "Validate JSON configuration" : "Typed field configuration"}
+      title={
+        kind === "json"
+          ? "Validate JSON configuration"
+          : `Typed field configuration · ${readOnly ? "Read only" : "Default"}`
+      }
       code={
         kind === "json"
           ? `const descriptor = parseFieldDescriptor(JSON.parse(source));
 // Allowlist the known field and type before rendering.`
           : `const heading = {type: "text", name: "heading", label: "Heading"} as const satisfies FieldDescriptor;
-<FieldConfig field={heading} value={value} onValueChange={setValue} />`
+<FieldConfig field={heading} value={value} onValueChange={setValue}${readOnly ? " readOnly" : ""} />`
       }
       sourceHref="/examples/field-config.tsx.txt"
       registryItems={["field-kit-config"]}
     >
-      {kind === "json" ? <JsonConfiguration /> : <TypedConfiguration />}
+      {kind === "json" ? <JsonConfiguration /> : <TypedConfiguration readOnly={readOnly} />}
     </DocsPreview>
   );
 }

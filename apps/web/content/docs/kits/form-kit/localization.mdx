@@ -6,13 +6,15 @@ icon: Languages
 
 Form Kit is independent of Field Kit and any i18n library. The default form controls and recovery messages are English. Opt into localization using FormKitProvider around forms or the localization prop for an individual FormKit.
 
-## Try English and Arabic
+## Try English and Urdu
 
 <FormLocalizationPreview />
 
-The preview uses a plain shadcn Input, switches locale/direction without discarding values, and deliberately simulates a local failed submission. Default pending, reset, submit and fallback error text update through the configured adapter.
+The preview uses a plain shadcn Input, switches between English (LTR) and Urdu (RTL) without discarding values, and deliberately simulates a local failed submission. Default pending, reset, submit and fallback error text update through the configured adapter.
 
 ## Configuration
+
+This independent application example uses Arabic (ar-EG) to demonstrate that the provider supports other caller-selected locales.
 
 ```tsx
 const messages: Record<string, string> = {
@@ -56,6 +58,6 @@ Locale and direction are presentation decisions. They must not change the typed 
 
 ## Global documentation preview settings
 
-The localization control in each live preview toolbar saves its translation, example language and independent direction preferences in this browser. They apply to live previews as you navigate between controls, workflows and blocks. English remains the fallback for demo strings without a supplied translation. The installed kits do not persist these settings.
+The language selector in each live preview toolbar saves the example language (English or Urdu) in this browser. Direction follows the language automatically: English is LTR and Urdu is RTL. They apply to live previews as you navigate between controls, workflows and blocks. English remains the fallback for demo strings without a supplied translation. The installed kits do not persist these settings.
 
 An optional `translateCopy` callback can translate caller-provided string copy when the application explicitly chooses that mode. If omitted, literal labels, descriptions and errors remain unchanged. The provider never translates stored values, identifiers or credentials.

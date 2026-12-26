@@ -6,13 +6,29 @@ icon: ListChecks
 
 Use a checkbox group when more than one option can be selected and the choices should remain visible. It emits an array of stable option values. An empty selection is an empty array, not null.
 
-**Choose the right layer:** [Native Checkbox provides each binary interaction](/docs/components/checkbox). CheckboxGroupField coordinates a set of selected IDs; [Form Kit binding](/docs/kits/form-kit/fields/checkbox-group) owns schema validation, submission and reset. [Compare checkbox](/docs/kits/field-kit/basic-fields/checkbox).
+**Choose the right layer:** CheckboxGroupField coordinates a set of selected IDs.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Checkbox" href="/docs/components/checkbox" description="Provides each binary interaction." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/checkbox-group" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare CheckboxField" href="/docs/kits/field-kit/basic-fields/checkbox" description="Exposes a boolean and shared feedback." />
+</DocsLinkCards>
 
 **Install:** [field-checkbox-group](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
-<BasicFieldPreview kind="checkbox-group" />
+<BasicFieldPreview kind="checkbox-group" state="default" />
+
+<BasicFieldPreview kind="checkbox-group" state="disabled" />
+
+<BasicFieldPreview kind="checkbox-group" state="readOnly" />
+
+<BasicFieldPreview kind="checkbox-group" state="loading" />
+
+<BasicFieldPreview kind="checkbox-group" state="error" />
+
+<BasicFieldPreview kind="checkbox-group" state="required" />
 
 ## Installation
 
