@@ -1,4 +1,11 @@
 import {
+  type FieldPluginCategory,
+  fieldPluginSlug,
+  getFieldPluginCategory,
+  getRegisteredItems,
+  isFieldPlugin,
+} from "@modules/registry";
+import {
   LayeredSurface,
   layeredSurfaceBody,
   layeredSurfaceHeader,
@@ -129,13 +136,27 @@ function heading(
 /** Existing inbound links are kept as invisible aliases, never as duplicate TOC headings. */
 export function getDocHeadingAliases(pathname: string): HeadingAliases | undefined {
   pathname = toSourceDocumentationPath(pathname);
+  if (pathname === "/docs/kits/field-kit") {
+    return {
+      "field-plugins": ["searchable-selection", "dates-and-periods", "optional-specialist-fields"],
+    };
+  }
+  if (pathname === "/docs/kits/form-kit/field-binding") {
+    return {
+      "bind-a-controlled-input": [
+        "shared-field-plugins",
+        "available-controls",
+        "underlying-field-kit-plugins",
+      ],
+    };
+  }
+  if (pathname === "/docs/plugins") {
+    return { "text-and-identifiers": ["compare-the-controls", "try-a-plugin"] };
+  }
   if (pathname === "/docs/kits/form-kit/localization") {
     return { "try-english-and-urdu": ["try-english-and-arabic"] };
   }
-  if (
-    pathname === "/docs/kits/form-kit/fields/searchable-select" ||
-    pathname === "/docs/kits/form-kit/fields/toggle-group"
-  ) {
+  if (pathname === "/docs/plugins/searchable-select" || pathname === "/docs/plugins/toggle-group") {
     return {
       "single-value-contract": ["value-contract"],
       "multiple-value-contract": ["value-contract-1"],
@@ -148,7 +169,7 @@ export function getDocHeadingAliases(pathname: string): HeadingAliases | undefin
   ) {
     return { installation: ["install"], "api-reference": ["api-and-behavior"] };
   }
-  if (/^\/docs\/kits\/field-kit\/basic-fields\/(password|slug)$/.test(pathname)) {
+  if (/^\/docs\/plugins\/(password|slug)$/.test(pathname)) {
     return { "api-reference": ["api"] };
   }
   if (
@@ -244,6 +265,23 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
         </Table>
       </div>
     </LayeredSurface>
+  );
+}
+
+function PluginCatalog({ category }: { category: FieldPluginCategory }) {
+  const plugins = getRegisteredItems().filter(
+    (item) =>
+      isFieldPlugin(item) &&
+      item.meta?.featureKit?.layout === "single" &&
+      getFieldPluginCategory(item) === category,
+  );
+  return (
+    <RegistryCards
+      names={plugins.map((item) => item.name)}
+      hrefByName={Object.fromEntries(
+        plugins.map((item) => [item.name, `/plugins/${fieldPluginSlug(item)}`]),
+      )}
+    />
   );
 }
 
@@ -350,6 +388,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     Steps,
     InstallPanel,
     DocsPreview,
+    PluginCatalog,
     RegistryCards: DocsRegistryCards,
     BasicFieldPreview,
     TextVariantsPreview,

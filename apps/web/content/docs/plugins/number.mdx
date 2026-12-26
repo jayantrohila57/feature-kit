@@ -1,0 +1,140 @@
+---
+title: Number
+description: Enter a number with optional limits and steps.
+icon: TextCursorInput
+---
+
+Set `min`, `max`, and `step` on the input. Clearing it returns `null`. Validate stricter limits in your schema.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Enter a value with a native HTML input." />
+  <DocsLinkCard icon="kit" title="Compare DecimalField" href="/plugins/decimal" description="Enter exact decimals using local separators." />
+</DocsLinkCards>
+
+**Install:** [field-number](#installation) · [Project setup](/docs/installation)
+
+## Preview
+
+<BasicFieldPreview kind="number" state="default" />
+
+<BasicFieldPreview kind="number" state="disabled" />
+
+<BasicFieldPreview kind="number" state="readOnly" />
+
+<BasicFieldPreview kind="number" state="loading" />
+
+<BasicFieldPreview kind="number" state="error" />
+
+<BasicFieldPreview kind="number" state="required" />
+
+## Installation
+
+<RegistryCards names={["field-number"]} />
+
+Installing this field includes its core and UI dependencies.
+
+## When to use
+
+Use for seats, quantities, numeric limits and simple measurements. It is a native numeric input, not a currency or formatted decimal editor.
+
+## Controlled example
+
+The parent component stores the value.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { NumberField } from "@/src/features/field-kit/fields/field-number";
+
+export function Example() {
+  const [seats, setSeats] = useState<number | null>(null);
+  return (
+    <NumberField
+      name="seats"
+      label="Seats"
+      description="Whole numbers from 1 to 50."
+      min={1}
+      max={50}
+      step={1}
+      value={seats}
+      onValueChange={setSeats}
+      required
+    />
+  );
+}
+```
+
+For an [uncontrolled field](/docs/kits/field-kit/concepts#value-ownership), use defaultValue. Changing it later won’t reset the field.
+
+## API reference
+
+The field wraps Input and accepts **number or null**. See [shared props](/docs/kits/field-kit/concepts#shared-field-contract) for state and accessibility.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `min` | `number` | None | Native minimum constraint. |
+| `max` | `number` | None | Native maximum constraint. |
+| `step` | `number or "any"` | "any" | Native step constraint; use 1 for integers. |
+| `placeholder` | `string` | None | Hint when empty. |
+| `ref` | `Ref<HTMLInputElement>` | None | Focusable input reference. |
+| `value` | `number or null` | Uncontrolled when omitted | Controlled value. |
+| `defaultValue` | `number or null` | Primitive default | Initial uncontrolled value. |
+| `onValueChange` | `(value: number or null) => void` | None | Reports the next editable value. |
+
+## Behavior and validation
+
+- Clearing a field emits null, not 0. Preserve the distinction in defaults and API payloads.
+- The control reads valueAsNumber and emits null for a non-finite value. Native browser parsing and intermediate input behavior vary by locale.
+- Min, max and step do not clamp the emitted value. Validate range, precision and integer constraints in the schema and trusted server.
+- For money, prefer an explicit decimal/string adapter or minor-unit integer representation rather than binary floating-point arithmetic.
+
+## Edge cases
+
+Test boundary values, negative values if allowed, empty input, fractional values and paste. Where intermediate numeric text must be preserved, use a controlled text adapter instead.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).
+
+## Form Kit usage
+
+Use the same plugin with a [Form Kit controller](/kits/form-kit/guide/field-binding). The schema controls submission; the field owns editing.
+
+## Number preview
+
+Keep the value null until the user enters a number.
+
+Submit the empty value, enter 0 or a value above 10, then enter 3. Reset returns null. This preview runs locally.
+
+<FormFieldPreview family="number" />
+
+### Value contract
+
+- **Editable type:** `number | null`; retain an empty numeric input as null.
+- **Empty/default:** `null` (not zero).
+- **Event adapter:** `onValueChange={field.onChange}` receives the finite number or `null` for empty/invalid input.
+- **Submitted type:** `number`: the transform rejects null and the schema accepts only integers from 1 to 10.
+- **Reset:** `null` and clears the displayed result; success leaves the number.
+
+```tsx
+const schema = z.object({
+  value: z.number().int().min(1).max(10).nullable().transform((value, context) => {
+  if (value === null) {
+    context.addIssue({ code: "custom", message: "Enter a repeat count." });
+    return z.NEVER;
+  }
+  return value;
+}),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+## Form Kit installation
+
+<RegistryCards names={["form-kit", "field-number"]} />
+
+## Controller behavior
+
+Applying `Number` or `z.coerce.number` to an empty string returns zero. Keep empty values as null and check limits in the schema.
+
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

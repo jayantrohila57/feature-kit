@@ -1,12 +1,10 @@
 ---
 title: Skeleton
-description: Preserve the layout of a field while its data is temporarily unavailable.
+description: Hold space for content while it loads.
 icon: Box
 ---
 
-**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
-
-A skeleton is presentation only. It does not load data or prevent interaction by itself. FieldShell keeps its control layout while showing a skeleton and disables editing while loading. Keep meaningful labels and status outside decorative shapes; do not replace loading with a fake result.
+A skeleton only marks space. FieldShell also disables editing while data loads. Keep labels and status messages outside the placeholder.
 
 ## Preview
 
@@ -14,18 +12,18 @@ A skeleton is presentation only. It does not load data or prevent interaction by
 
 ## Installation
 
-Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+Preview changes in your UI workspace with --dry-run. Keep your aliases and package manager.
 
 ```bash
 pnpm dlx shadcn@latest add skeleton button --dry-run
 pnpm dlx shadcn@latest add skeleton button
 ```
 
-**Native registry item:** `skeleton`. **Example items:** skeleton, button. The local preview implementation uses shared cn utility only; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+Install `skeleton` directly from shadcn. The preview uses skeleton, button with shared cn utility only.
 
 ## API reference
 
-Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
+These props apply to the preview. See shadcn for the full API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -35,13 +33,13 @@ Selected contracts for the local preview wrapper. See the linked upstream docume
 
 ### Integration
 
-The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+Update imports in Code to match your UI alias. Use Agent prompt for CLI steps or Source for the live example.
 
 ## Source and related capabilities
 
 <DocsLinkCards>
-  <DocsLinkCard icon="kit" title="Official shadcn Base UI documentation" href="https://ui.shadcn.com/docs/components/base/skeleton" description="full upstream API, installation and examples." />
-  <DocsLinkCard icon="source" title="Local preview primitive source" href="https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/skeleton.tsx" description="the site's themed wrapper at the reviewed revision." />
-  <DocsLinkCard icon="kit" title="Field Kit shared states" href="/docs/kits/field-kit/concepts" description="related reusable behavior in Feature Kit." />
-  <DocsLinkCard icon="kit" title="Components index" href="/docs/components" description="ownership and installation boundaries." />
+  <DocsLinkCard icon="kit" title="Official shadcn Base UI documentation" href="https://ui.shadcn.com/docs/components/base/skeleton" description="API and examples." />
+  <DocsLinkCard icon="source" title="Local preview primitive source" href="https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/skeleton.tsx" description="View the preview code." />
+  <DocsLinkCard icon="kit" title="Field Kit shared states" href="/docs/kits/field-kit/concepts" description="Use this control in Field Kit." />
+  <DocsLinkCard icon="kit" title="Components index" href="/docs/components" description="Browse shadcn components." />
 </DocsLinkCards>

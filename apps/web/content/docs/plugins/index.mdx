@@ -1,0 +1,55 @@
+---
+title: Plugins
+description: Browse all independently installable field controls for Field Kit and Form Kit.
+icon: Puzzle
+---
+
+Every field is a plugin. Install a control once and use it with local state, Field Kit, Form Kit or your own application. This catalog is the single reference for field types, variants, APIs, states and integrations.
+
+## Text and identifiers
+
+<PluginCatalog category="text" />
+
+## Selection and choice
+
+<PluginCatalog category="selection" />
+
+## Numbers and amounts
+
+<PluginCatalog category="numeric" />
+
+## Dates and periods
+
+<PluginCatalog category="date" />
+
+## Specialized fields
+
+<PluginCatalog category="specialized" />
+
+## Integration and custom fields
+
+<DocsLinkCards contained>
+  <DocsLinkCard icon="kit" title="Use a plugin" description="Install once and use it standalone or in a form." href="/plugins/integration" />
+  <DocsLinkCard icon="kit" title="Create a plugin" description="Author, validate, and publish your own control." href="/plugins/custom" />
+</DocsLinkCards>
+
+## Installation
+
+[Register the namespace](/docs/installation) first. In the [Import Builder](/import), choose Plugins and select just the controls you need.
+
+For a single app, install the slug plugin with this command.
+
+```sh
+pnpm dlx shadcn@4.24.1 add @feature-kit/field-slug
+```
+
+For a [monorepo](/docs/installation#monorepo), run each command from the repository root. Skip the second command for standalone use.
+
+```sh
+pnpm dlx shadcn@4.24.1 add @feature-kit/field-slug-workspace --cwd features/field-kit
+pnpm dlx shadcn@4.24.1 add @feature-kit/form-kit-workspace --cwd features/form-kit
+```
+
+Export the field from the Field Kit workspace as `./fields/slug`. The app imports `@features/field-kit/fields/slug` and, if needed, `@features/form-kit`.
+
+Existing component imports and registry names still work. The optional JSON configuration bundle includes every supported control. For a smaller install, [use JSX](/plugins/integration).

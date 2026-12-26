@@ -1,10 +1,10 @@
 ---
 title: Core concepts
-description: Form ownership, editable and parsed types, accessible validation, and submission recovery.
+description: Manage edits, validation, and submission errors.
 icon: Layers
 ---
 
-The Form Kit root creates one React Hook Form instance and a Zod resolver. It exposes the same form instance through its render callback and context; do not copy values into a second state store unless the product truly requires it.
+Form Kit creates one React Hook Form instance with a Zod resolver. Read it through context or the render callback to avoid duplicating state.
 
 ## Schema and state
 

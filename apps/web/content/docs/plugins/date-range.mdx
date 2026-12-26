@@ -1,0 +1,147 @@
+---
+title: Date range
+description: Pick a start date, an end date, or both.
+icon: CalendarRange
+---
+
+A date range is a pair of editable calendar dates. Use it when start and end belong to the same interval, while allowing the user to choose their own order of entry.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Enter a value with a native HTML input." />
+  <DocsLinkCard icon="kit" title="Compare DateTimeField" href="/plugins/date-time" description="Enter local dates and times without timezone conversion." />
+</DocsLinkCards>
+
+**Install:** [field-date-range](#installation) · [Project setup](/docs/installation)
+
+## Preview
+
+<PeriodFieldPreview kind="date-range" state="default" />
+
+<PeriodFieldPreview kind="date-range" state="disabled" />
+
+<PeriodFieldPreview kind="date-range" state="readOnly" />
+
+<PeriodFieldPreview kind="date-range" state="loading" />
+
+<PeriodFieldPreview kind="date-range" state="error" />
+
+<PeriodFieldPreview kind="date-range" state="required" />
+
+## Installation
+
+<RegistryCards names={["field-date-range"]} />
+
+Install this field with its shared core and local shadcn Input. No calendar overlay or timezone package is needed.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import {
+  DateRangeField,
+  type DateRangeValue,
+} from "@/src/features/field-kit/fields/field-date-range";
+
+export function DateRangeExample() {
+  const [range, setRange] = useState<DateRangeValue>({ start: null, end: null });
+  return (
+    <DateRangeField
+      name="interval"
+      label="Date interval"
+      startLabel="From"
+      endLabel="Through"
+      min="2026-01-01"
+      max="2026-12-31"
+      value={range}
+      onValueChange={setRange}
+      required
+    />
+  );
+}
+```
+
+## API reference
+
+The editable value has the shape shown below. Use defaultValue rather than value to provide an uncontrolled initial interval.
+
+```ts
+type DateRangeValue = {
+  start: string | null;
+  end: string | null;
+};
+```
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| value | DateRangeValue | Uncontrolled | Current calendar endpoints. |
+| defaultValue | DateRangeValue | Both endpoints null | Initial uncontrolled selection. |
+| onValueChange | (value: DateRangeValue) => void | None | Reports a complete pair on any endpoint edit. |
+| startLabel | string | Start date | Visible first endpoint label. |
+| endLabel | string | End date | Visible second endpoint label. |
+| min | string | None | Native minimum for both inputs. |
+| max | string | None | Native maximum for both inputs. |
+| ref | Ref of HTMLInputElement | None | Focuses the start date. |
+
+The [shared field contract](/docs/kits/field-kit/concepts#shared-field-contract) applies. Blur is reported when focus leaves the group. Required applies to both dates, while errors and descriptions are shared by both controls.
+
+## Validation and native submission
+
+- A missing endpoint remains null; it is not inferred from the other endpoint.
+- Values are calendar-date strings, not JavaScript Date objects or UTC instants.
+- The field deliberately does not force an ordering or adjust the other endpoint. It emits the draft pair so the owner can decide whether equal dates, partial intervals, or reversed dates are allowed.
+- Native min and max constrain browser validity. Validate date format, chronological order, and application-specific interval bounds in the application schema and on the trusted server.
+- When name is supplied, the two native inputs have names joined by dots, for example interval.start and interval.end. Native FormData values are strings; Form Kit instead receives the typed object through onValueChange.
+
+<DocsCallout variant="note" title="Calendar dates and interval membership">
+  Inclusive or exclusive endpoints, timezone-aware instants and working-day calculations are application decisions. The component only represents the editable endpoints.
+</DocsCallout>
+
+For strict fixed-width YYYY-MM-DD values, comparing the strings is sufficient after confirming both are valid calendar dates. For other calendar conventions, parse with an explicit calendar strategy instead. Use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit) for schema-controlled submission.
+
+## Form Kit usage
+
+Use the same plugin with a [Form Kit controller](/kits/form-kit/guide/field-binding). The schema controls submission; the field owns editing.
+
+## Date range preview
+
+Check both dates together.
+
+Submit the empty range, choose a reversed interval, then choose an ascending interval. Reset clears both dates. This preview runs locally.
+
+<FormFieldPreview family="date-range" />
+
+### Value contract
+
+- **Editable type:** `{ start: string | null, end: string | null }`; a partially edited range is one value.
+- **Empty/default:** `{ start: null, end: null }`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the whole object on either date edit. Clear one endpoint to `null`.
+- **Submitted type:** The same nullable-member object type; the schema rejects incomplete, invalid or reversed dates, so successful values contain two ascending ISO date strings.
+- **Reset:** `{ start: null, end: null }` and clears the displayed result; success leaves both dates.
+
+```tsx
+const schema = z.object({
+  value: z.object({ start: z.string().nullable(), end: z.string().nullable() }).superRefine(({ start, end }, context) => {
+  if (!start || !end) {
+    context.addIssue({ code: "custom", message: "Choose both dates." });
+  } else if (!z.iso.date().safeParse(start).success || !z.iso.date().safeParse(end).success) {
+    context.addIssue({ code: "custom", message: "Enter valid calendar dates." });
+  } else if (start > end) {
+    context.addIssue({ code: "custom", message: "End must not be before start." });
+  }
+}),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+## Form Kit installation
+
+<RegistryCards names={["form-kit", "field-date-range"]} />
+
+## Controller behavior
+
+Put composite-level ordering or completion errors on the single controller path so the plugin can show one error and focus its first input.
+
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

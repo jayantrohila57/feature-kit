@@ -1,16 +1,16 @@
 ---
 title: Form Kit
-description: Independently installable form orchestration for React and Next.js.
+description: Validate and submit React forms.
 icon: BookOpen
 ---
 
-Form Kit coordinates validation and submission with React Hook Form and Zod. It works with ordinary shadcn inputs, custom controls and optional Field Kit controls. The same lifecycle supports a small profile editor, a settings form or a multi-step workflow.
+Form Kit uses React Hook Form and Zod. Use shadcn inputs, Field Kit, or your own controls.
 
 **Jump to:** [Installation](#installation) · [Field bindings](#form-fields-and-custom-controls) · [Layout](#form-shell-and-sections) · [Configuration](#typed-configuration) · [Localization](#localization-and-direction) · [Workflow examples](#production-workflow-examples) · [API](#api-reference)
 
 ## Live form preview
 
-Submit with empty fields to see validation, complete them, then reset. The preview is local only: no data is sent. The Code tab contains the complete runnable three-field form with name, email, updates preference, validation, result, and reset. Select the copy target that matches your consumer.
+Submit the empty form to see errors. Fill it in, submit again, then reset. No data leaves this preview. Copy the full example from the Code tab.
 
 <FormKitPreview />
 
@@ -18,7 +18,7 @@ Submit with empty fields to see validation, complete them, then reset. The previ
 
 <RegistryCards names={["form-kit", "field-text", "field-checkbox"]} />
 
-Complete the [installation setup](/docs/installation) and review your CLI dry run. The profile example uses Form Kit, TextField and CheckboxField (the three entries above). Form Kit alone does not install Field Kit; when using only native or app-owned inputs, install Form Kit core by itself. Configuration and layout are optional [registry entries](/kits/form-kit-config), with their own install commands.
+[Set up your project](/docs/installation) and check the dry run. The example uses all three entries above. For your own inputs, install Form Kit alone. [Configuration](/kits/form-kit-config) and layout are optional.
 
 The examples use standalone source paths under `@/src/features/form-kit` (the default shadcn Next.js template maps `@/*` to the project root). If your alias maps to `src/*`, import from `@/features/form-kit`. In a feature workspace, expose the installed public `src/index.ts` and import from that package.
 
@@ -39,32 +39,16 @@ Use React Hook Form context inside child sections of the same form instead of ne
 
 ## Form fields and custom controls
 
-The Form Kit controller accepts any compatible control, not just those published here. Bind the editable value and change callback, forward name, blur and focus ref, and associate field errors with the control. Disable interactions during submission as appropriate. An app-owned uploader is a natural example: perform upload through the app's adapter and set the resulting reference as the form value, without moving transport or authorization into Form Kit.
+Form Kit accepts any compatible controlled or native input. Use [field binding](/kits/form-kit/guide/field-binding) for the shared controller contract. Find specific controls and their binding examples in [Plugins](/plugins).
 
-<FormFieldPreview family="text" />
-
-| Field family | Editable value | Form integration |
-| --- | --- | --- |
-| Text, email, URL | String | [Text](/docs/kits/form-kit/fields/text) |
-| Number | Number or null | [Number](/docs/kits/form-kit/fields/number) |
-| Textarea | String | [Textarea](/docs/kits/form-kit/fields/textarea) |
-| Boolean controls | Boolean | [Checkbox](/docs/kits/form-kit/fields/checkbox), [Switch](/docs/kits/form-kit/fields/switch) |
-| One choice | Option ID or null | [Select](/docs/kits/form-kit/fields/select), [Radio](/docs/kits/form-kit/fields/radio) |
-| Choice group | Array of option IDs | [Checkbox group](/docs/kits/form-kit/fields/checkbox-group) |
-| Local date and time | String or null | [Date and time](/docs/kits/form-kit/fields/date-time) |
-| Period | Nullable date pair or quarter | [Date range](/docs/kits/form-kit/fields/date-range), [Quarter](/docs/kits/form-kit/fields/quarter) |
-| Exact decimal and code | String | [Decimal](/docs/kits/form-kit/fields/decimal), [Code](/docs/kits/form-kit/fields/code) |
-| Bounded numeric range | Number | [Range](/docs/kits/form-kit/fields/range) |
-| Searchable or segmented choices | Nullable ID or ID array | [Searchable select](/docs/kits/form-kit/fields/searchable-select), [Toggle group](/docs/kits/form-kit/fields/toggle-group) |
-| Optional specialist controls | String or nullable named choice | [Password, slug, currency and color](/docs/kits/form-kit/fields/optional-plugins) |
-
-The [field integration reference](/docs/kits/form-kit/fields) includes copyable controller examples and the exact registry entries for every available control. The same Field Kit plugins can also be used outside forms.
+<DocsLinkCards contained>
+  <DocsLinkCard icon="kit" title="Field binding" description="Connect controlled and native inputs, forward errors and focus." href="/kits/form-kit/guide/field-binding" />
+  <DocsLinkCard icon="kit" title="Plugin form example" description="Compose multiple field plugins with one schema." href="/kits/form-kit/guide/plugin-form" />
+</DocsLinkCards>
 
 ## Form shell and sections
 
 The optional `form-kit-layout` entry defines visual and semantic composition within a single form. It does not introduce another provider, submit lifecycle or hidden scroll container.
-
-<FormLayoutPreview />
 
 | Component | Purpose |
 | --- | --- |
@@ -80,15 +64,11 @@ Install [Form Kit layout](/kits/form-kit-layout) separately. Choose sticky foote
 
 Direct JSX is the default. For repeated definitions, `ConfiguredForm` or `ConfiguredFields` renders the same controllers from typed descriptors; provide your existing Zod schema and defaults. The optional JSON parser rejects unsupported types and malformed properties. Application policy still decides which fields are allowed and how their values are validated.
 
-<FormConfigPreview />
-
 Install [Form Kit configuration](/kits/form-kit-config) with [Field Kit configuration](/kits/field-kit-config) in the appropriate feature workspaces. [Configuration contract](/docs/kits/form-kit/configuration) explains typed descriptors and runtime validation.
 
 ## Localization and direction
 
 Pass optional localization settings to the form or the provider for shared action messages, locale and direction. Existing values and option IDs remain stable when language changes. Supply application labels and schema messages from your own translator.
-
-<FormLocalizationPreview />
 
 No translation-library dependency is required. [Localization reference](/docs/kits/form-kit/localization) lists the supported message keys and translator contract.
 
@@ -100,17 +80,11 @@ Every example below uses the same core lifecycle with application-owned behavior
 
 Choose whether hidden values should be cleared, unregistered or preserved. The schema must validate and parse only the active branch. Hidden controls are not permission boundaries.
 
-<FormConditionalPreview />
-
 [Conditional field policies](/docs/kits/form-kit/conditional-fields).
 
 ### Repeatable and nested collections
 
 Use `useFieldArray` with stable item IDs and typed paths; nested collections preserve the correct editable values, validation feedback and server-error recovery. Check empty and partially completed rows before submitting.
-
-<FormRepeatablePreview />
-
-<FormNestedCollectionsPreview summaryHeading="h4" />
 
 [Repeatable rows](/docs/kits/form-kit/repeatable-rows) · [Nested collections](/docs/kits/form-kit/nested-collections).
 
@@ -118,15 +92,11 @@ Use `useFieldArray` with stable item IDs and typed paths; nested collections pre
 
 Initialize the form from a record and explicitly reset to a canonical server response when appropriate. Do not overwrite dirty drafts whenever background data refreshes. Surface a conflict separately from validation errors.
 
-<FormEditPreview />
-
 [Record editing contract](/docs/kits/form-kit/edit-record).
 
 ### Dependent options
 
 Keep selected IDs separate from loaded display labels; invalidate stale requests and clear dependent values when their meaning changes. Validate the final relationship on the server.
-
-<FormDependentOptionsPreview />
 
 [Dependent options contract](/docs/kits/form-kit/dependent-options).
 
@@ -134,17 +104,11 @@ Keep selected IDs separate from loaded display labels; invalidate stale requests
 
 Use one form provider, validate the active step before progressing and preserve the draft through navigation. A final submit validates the complete schema, not just the visible step.
 
-<FormStepsPreview />
-
 [Multi-step workflow](/docs/kits/form-kit/multi-step).
 
 ### Asynchronous validation and recovery
 
 Keep pending cross-field checks and errors associated with the correct paths. Let a rejected mutation return safe field messages or a form-level message; retain the user's draft for correction and retry.
-
-<FormAsyncValidationPreview />
-
-<FormRecoveryPreview />
 
 [Async validation](/docs/kits/form-kit/async-validation) · [Production patterns](/docs/kits/form-kit/patterns).
 

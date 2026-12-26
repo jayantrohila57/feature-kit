@@ -1,4 +1,5 @@
 import type { RegistryCatalogItem } from "@modules/registry";
+import { dependencyNames, installRoots } from "@modules/registry/resolve";
 import type { PackageManager } from "../install/install.config";
 import type { ConsumerAlias } from "./preview.consumer-code";
 
@@ -153,10 +154,25 @@ export function getPreviewInstallCommand(
   const routeWorkspace = routeItem?.meta?.featureKit?.layout === "monorepo";
   const workspace = routeWorkspace || input.alias === "workspace";
 
+  function minimal(items: RegistryCatalogItem[]) {
+    return installRoots(
+      items.map((item) => ({
+        name: item.name,
+        includedDependencies: dependencyNames(
+          item,
+          lookup,
+          config.registryUrlTemplate.replace("{name}.json", ""),
+        ),
+      })),
+    );
+  }
+
   if (!workspace) {
     if (roots.some((item) => item.meta?.featureKit?.layout !== "single")) return undefined;
     return {
-      command: `${base} ${names.map((name) => `${registryNamespace}/${name}`).join(" ")}`,
+      command: `${base} ${minimal(roots)
+        .map((name) => `${registryNamespace}/${name}`)
+        .join(" ")}`,
       label,
       description:
         "Run from the app root after registering @feature-kit. Review the dry run before applying.",
@@ -183,7 +199,7 @@ export function getPreviewInstallCommand(
   if (!workspaceRoots.every((item) => workspaceGraphSafe(item, owner, lookup, visited, config))) {
     return undefined;
   }
-  const workspaceNames = [...new Set(workspaceRoots.map((item) => item.name))];
+  const workspaceNames = minimal(workspaceRoots);
   return {
     command: `${base} ${workspaceNames.map((name) => `${registryNamespace}/${name}`).join(" ")} --cwd 'features/${owner}'`,
     label,

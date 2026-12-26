@@ -256,7 +256,7 @@ function PreviewViewport({
                 smaller device size.
               </>
             ) : (
-              "The example has more horizontal content. Scroll sideways to see the rest."
+              "Scroll sideways to see more."
             )}
           </p>
           <div className="flex shrink-0 items-center gap-1">

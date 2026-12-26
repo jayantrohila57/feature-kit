@@ -1,10 +1,10 @@
 ---
 title: Form configuration
-description: Render typed, JSON-serializable field descriptors optionally alongside direct JSX and a normal Zod schema.
+description: Mix field settings with JSX and a Zod schema.
 icon: SlidersHorizontal
 ---
 
-Form Kit's default API is ordinary JSX. The optional configuration entry helps when a group contains many repeated field definitions. It does not generate business schemas, run arbitrary expressions, perform data fetching, or replace a form's lifecycle.
+Use JSX by default. For repeated fields, use the optional configuration plugin. Keep validation, data fetching, and submission in your app.
 
 <DocsCallout title="Optional configuration entry">
   Form Kit core remains independent of Field Kit. This optional adapter composes Field Kit's configuration renderer and the existing React Hook Form controller.

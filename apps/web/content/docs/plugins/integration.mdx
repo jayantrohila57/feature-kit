@@ -1,0 +1,66 @@
+---
+title: Use a plugin
+description: Connect a plugin to local state or a Form Kit controller.
+icon: Puzzle
+---
+
+## Standalone
+
+Every [field plugin](/plugins) exposes an independently usable React control. Install [Text](/plugins/text) for example, then use it with local state or an uncontrolled default:
+
+```tsx
+import { TextField } from "@/src/features/field-kit/fields/field-text";
+
+<TextField label="Display name" defaultValue="" />
+```
+
+Specialist plugins such as [Slug](/plugins/slug) also expose a typed descriptor with their component, initial value, and validation function. You choose when to validate.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { slugPlugin } from "@/src/features/field-kit/fields/field-slug";
+import { pluginMessage } from "@/src/features/field-kit/plugins/contract";
+import { useFieldKitLocalization } from "@/src/features/field-kit/field.localization";
+
+export function SlugEditor() {
+  const [value, setValue] = useState(slugPlugin.empty);
+  const { translate } = useFieldKitLocalization();
+  const issue = slugPlugin.validate(value, { required: true });
+  return <slugPlugin.Component label="Path" required normalizeOnBlur
+    value={value} onValueChange={setValue} error={pluginMessage(issue, translate)} />;
+}
+```
+
+## Form Kit
+
+Add [Form Kit](/kits/form-kit) to validate and submit. The same [field binding contract](/kits/form-kit/guide/field-binding) works for every field plugin. The schema decides which plugin checks to apply. FormKit.bindField forwards the name, value, change handler, blur, focus ref, error, and disabled state.
+
+```tsx
+"use client";
+
+import { FormKit, useFormKitPending } from "@/src/features/form-kit";
+import { slugPlugin } from "@/src/features/field-kit/fields/field-slug";
+import { z } from "zod";
+
+const schema = z.object({
+  path: z.string().refine(value => !slugPlugin.validate(value, { required: true }), "Enter a valid path."),
+});
+
+function PathInput() {
+  const pending = useFormKitPending();
+  return <FormKit.Field<z.input<typeof schema>, "path"> name="path"
+    render={controller => <slugPlugin.Component label="Path" required normalizeOnBlur
+      {...FormKit.bindField(controller, pending)} />} />;
+}
+
+export function PathForm({ save }: { save: (data: z.output<typeof schema>) => Promise<void> }) {
+  return <FormKit schema={schema} defaultValues={{ path: slugPlugin.empty }} onSubmit={save}>
+    <PathInput />
+    <FormKit.Submit>Save</FormKit.Submit>
+  </FormKit>;
+}
+```
+
+For translated errors, use pluginMessage with your translator in the schema. Pass the same locale to the field and its validator, especially for decimal separators. Check permissions and uniqueness on your server.

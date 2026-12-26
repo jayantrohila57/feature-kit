@@ -49,7 +49,7 @@ export function SignInBlock({
           {localized.text("Sign in")}
         </Heading>
         <p className="text-sm text-muted-foreground">
-          {localized.text("Email and password credentials with validation and pending state.")}
+          {localized.text("Sign in with email and password.")}
         </p>
       </div>
       <FormKit

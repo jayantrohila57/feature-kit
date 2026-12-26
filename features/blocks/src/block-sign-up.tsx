@@ -54,7 +54,7 @@ export function SignUpBlock({
           {localized.text("Create account")}
         </Heading>
         <p className="text-sm text-muted-foreground">
-          {localized.text("Registration with confirmed password and safe submission shape.")}
+          {localized.text("Create an account and confirm the password.")}
         </p>
       </div>
       <FormKit

@@ -21,9 +21,7 @@ export default function BlocksPage() {
           Browse blocks
         </h1>
         <p className="max-w-xl text-base text-muted-foreground">
-          Browse production-shaped forms assembled from reusable fields. Each guide includes JSX and
-          object-configuration examples; the JSX registry block is installable and the object-based
-          version uses optional configuration. See{" "}
+          Try a form, then install its JSX or use the configuration example. See{" "}
           <Link className="text-link underline underline-offset-4" href="/docs/blocks">
             Block integration
           </Link>{" "}

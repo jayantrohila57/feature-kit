@@ -39,20 +39,18 @@ import { TechnologyMarquee } from "./home.marquee";
 const principles = [
   {
     icon: Code2,
-    title: "Install reusable behavior",
-    description:
-      "Use typed fields and forms with validation, state and submission, or install only the plugins you need.",
+    title: "Pick what you need",
+    description: "Install one field or a full kit.",
   },
   {
     icon: Layers3,
     title: "Keep your design system",
-    description:
-      "Compose your existing Base UI-compatible shadcn components. Keep your own theme and styling.",
+    description: "Use your existing Base UI shadcn components and theme.",
   },
   {
     icon: Workflow,
-    title: "Connect your business logic",
-    description: "Connect the editable source to your own APIs, data and business rules.",
+    title: "Connect your API",
+    description: "Decide how to validate and save data.",
   },
 ] as const;
 
@@ -64,26 +62,26 @@ const techStack: readonly { title: string; technologies: readonly Technology[] }
     technologies: [
       {
         name: "React",
-        description: "Component and state composition.",
+        description: "Components and state.",
         url: "https://react.dev/",
         logo: "react-light",
         dark: "react-dark",
       },
       {
         name: "Next.js",
-        description: "Application structure and server-first rendering.",
+        description: "Routing and server rendering.",
         url: "https://nextjs.org/",
         logo: "nextjs",
       },
       {
         name: "TypeScript",
-        description: "Typed values and reusable contracts.",
+        description: "Type checking.",
         url: "https://www.typescriptlang.org/",
         logo: "typescript",
       },
       {
         name: "Tailwind CSS",
-        description: "Your existing design tokens and styling.",
+        description: "Styling.",
         url: "https://tailwindcss.com/",
         logo: "tailwind",
       },
@@ -94,26 +92,26 @@ const techStack: readonly { title: string; technologies: readonly Technology[] }
     technologies: [
       {
         name: "shadcn/ui",
-        description: "UI primitives and source installation.",
+        description: "Components and CLI.",
         url: "https://ui.shadcn.com/",
         logo: "shadcn-light",
         dark: "shadcn-dark",
       },
       {
         name: "Base UI",
-        description: "Accessible, configurable primitives.",
+        description: "Accessible controls.",
         url: "https://base-ui.com/",
         logo: "base-ui-light",
         dark: "base-ui-dark",
       },
       {
         name: "React Hook Form",
-        description: "Form state and lifecycle in Form Kit.",
+        description: "Form state.",
         url: "https://react-hook-form.com/",
       },
       {
         name: "Zod",
-        description: "Schema-driven validation in Form Kit.",
+        description: "Validation.",
         url: "https://zod.dev/",
         logo: "zod",
       },
@@ -201,37 +199,34 @@ const faq = [
     icon: Package,
     question: "What is a Feature Kit?",
     answer:
-      "A kit is reusable application behavior distributed as source code. It composes your existing UI primitives instead of replacing your design system.",
+      "A kit adds code for fields or forms to your project. You can edit it like any other source file.",
   },
   {
     icon: Layers3,
     question: "Do I need to replace my shadcn components?",
-    answer:
-      "No. Feature Kit targets Base UI-compatible shadcn components and imports them through the configured aliases in your project.",
+    answer: "No. Keep your Base UI shadcn components and existing aliases.",
   },
   {
     icon: ListChecks,
-    question: "Can I install only one field or capability?",
-    answer:
-      "Yes. Install an individual published registry entry or a full kit. Its declared dependencies are included by the shadcn CLI.",
+    question: "Can I install just one field?",
+    answer: "Yes. Pick a field and the shadcn CLI installs its dependencies.",
   },
   {
     icon: Folder,
     question: "Does it work in a monorepo?",
     answer:
-      "Yes. Choose the monorepo variant and prepare the intended feature workspace with its own aliases and local UI components before installation.",
+      "Yes. Set up local UI components and aliases in the target workspace, then choose Monorepo.",
   },
   {
     icon: History,
-    question: "How do I update installed source?",
+    question: "How do I update a kit?",
     answer:
-      "You own the installed files. Review the changelog and incoming changes, preserve your customizations, and merge updates deliberately.",
+      "Check the changelog and merge updates into your local files. Keep your custom changes.",
   },
   {
     icon: Scale,
     question: "Is Feature Kit free and open source?",
-    answer:
-      "Yes. The project uses the MIT license, and contributions are welcome through the GitHub repository.",
+    answer: "Yes. Feature Kit uses the MIT license.",
   },
 ] as const;
 
@@ -299,12 +294,12 @@ export default function HomePage() {
     {
       item: getRegisteredItem("field-kit"),
       icon: Layers3,
-      detail: "Install individual controls or the complete collection.",
+      detail: "No form required.",
     },
     {
       item: getRegisteredItem("form-kit"),
       icon: ListChecks,
-      detail: "Manage validation, field errors, form state and submissions.",
+      detail: "Works with your own inputs.",
     },
   ];
   return (
@@ -321,20 +316,18 @@ export default function HomePage() {
               id="hero-title"
               className="site-container content-space pb-3 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[5rem]"
             >
-              Build once.
+              React fields and forms.
               <br />
-              <span className="text-link">Own the source.</span>
+              <span className="text-link">Edit the source.</span>
             </h1>
             <p className="site-container py-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Stop rebuilding the same application features in every project. Feature Kit extends{" "}
-              <InlineLink href="https://ui.shadcn.com/">shadcn</InlineLink>'s{" "}
-              <strong className="font-semibold text-foreground">source-code ownership</strong> model
-              beyond UI components, so you can install reusable capabilities and{" "}
-              <em>make them your own.</em> Free forever and open source.
+              Add fields, forms, or complete blocks to your React or Next.js app with{" "}
+              <InlineLink href="https://ui.shadcn.com/">shadcn</InlineLink>. The code lives in your
+              project.
             </p>
             <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
               <SectionAction href="/docs" primary>
-                Read documentation
+                Read the docs
               </SectionAction>
               <SectionAction href="/kits">Explore registry</SectionAction>
             </div>
@@ -352,13 +345,12 @@ export default function HomePage() {
             id="stack-title"
             className="site-container pt-5 text-2xl font-semibold tracking-tight sm:text-3xl"
           >
-            Built on the tools you know.
+            Supported tools
           </h2>
           <p className="site-container py-3 text-sm leading-relaxed text-muted-foreground">
             Feature Kit works with{" "}
             <strong className="font-semibold text-foreground">React and Next.js</strong> projects.
-            Use your existing stack and install only the dependencies required by your selected
-            capabilities.
+            Each kit lists its dependencies.
           </p>
           <LayeredSurface data-home-collection="technology" className={layeredSurfaceInset}>
             <div className={layeredSurfaceInner}>
@@ -381,13 +373,10 @@ export default function HomePage() {
               id="principles-title"
               className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
-              Reusable application behavior.
-              <br />
-              Yours to own.
+              How it works
             </h2>
             <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
-              Install complete field and form capabilities as editable source, then connect them to
-              your existing <InlineLink href="/docs">application architecture</InlineLink>.
+              Follow the <InlineLink href="/docs">guide</InlineLink> to add a kit to your app.
             </p>
             <LayeredSurface data-home-collection="benefits" className={layeredSurfaceInset}>
               <dl className={cn(layeredSurfaceInner, "divide-y divide-border")}>
@@ -418,14 +407,10 @@ export default function HomePage() {
               id="kits-title"
               className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
-              Real features. Ready to install.
+              Available kits
             </h2>
             <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
-              Start with the capabilities available today. Each kit owns a focused concern. Install{" "}
-              <strong className="font-semibold text-foreground">
-                a full kit or only the capabilities you need
-              </strong>
-              .
+              Use either kit on its own or combine them.
             </p>
             <SiteLinkCardGroup surface data-home-collection="kits" className={layeredSurfaceInset}>
               {kitEntries.map(({ item, icon: Icon, detail }) =>
@@ -447,7 +432,7 @@ export default function HomePage() {
               )}
             </SiteLinkCardGroup>
             <SectionAction href="/kits" primary>
-              Explore all available kits
+              Browse kits
             </SectionAction>
           </div>
           <div className="site-container content-space plotter-grid bg-secondary/20 flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
@@ -464,16 +449,13 @@ export default function HomePage() {
               id="setup-title"
               className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
-              One feature.
-              <br />
-              Two ways to organize it.
+              Choose a project layout
             </h2>
             <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
-              Choose the structure that fits your project. The{" "}
-              <InlineLink href="/docs/installation#registry">registry</InlineLink> describes source
-              files and dependencies, while{" "}
-              <InlineLink href="https://ui.shadcn.com/docs/cli">shadcn CLI</InlineLink> handles the
-              installation.
+              The <InlineLink href="/docs/installation#registry">registry</InlineLink> lists files
+              and dependencies. The{" "}
+              <InlineLink href="https://ui.shadcn.com/docs/cli">shadcn CLI</InlineLink> installs
+              them.
             </p>
             <SiteLinkCardGroup
               surface
@@ -484,16 +466,14 @@ export default function HomePage() {
                 {
                   title: "Single application",
                   href: "/docs/installation#single-application",
-                  description:
-                    "Keep features in your app's source and use its existing UI components.",
+                  description: "Install directly in your app.",
                   path: "src/features/",
                   Icon: Folder,
                 },
                 {
                   title: "Monorepo",
                   href: "/docs/installation#monorepo",
-                  description:
-                    "Use a self-contained feature workspace with explicit dependencies and local UI aliases.",
+                  description: "Give each kit its own workspace and UI aliases.",
                   path: "features/<kit>/src/",
                   Icon: Package,
                 },
@@ -524,11 +504,10 @@ export default function HomePage() {
               id="builder-title"
               className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
-              Build your installation.
+              Get install commands
             </h2>
             <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
-              Configure a source-code installation around the project you already have. The{" "}
-              <InlineLink href="/import">Import Builder</InlineLink> generates commands and guidance{" "}
+              The <InlineLink href="/import">Import Builder</InlineLink> generates commands{" "}
               <em>without changing your files.</em>
             </p>
             <LayeredSurface data-home-collection="builder-workflow" className={layeredSurfaceInset}>
@@ -537,18 +516,18 @@ export default function HomePage() {
                   {[
                     {
                       icon: Folder,
-                      title: "Choose the destination",
-                      text: "Select a single app or monorepo workspace and the package manager you use.",
+                      title: "Choose a layout",
+                      text: "Pick your app or workspace and package manager.",
                     },
                     {
                       icon: Package,
-                      title: "Select capabilities",
-                      text: "Choose a full kit or individual components. Review the dependencies before installing.",
+                      title: "Select kits or plugins",
+                      text: "Check which dependencies they need.",
                     },
                     {
                       icon: Terminal,
-                      title: "Generate the workflow",
-                      text: "Get preview and install commands, along with optional guidance for your coding agent.",
+                      title: "Copy the commands",
+                      text: "Preview the changes, then install or copy the agent prompt.",
                     },
                   ].map(({ icon: Icon, title, text }, index) => (
                     <li key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
@@ -596,14 +575,10 @@ export default function HomePage() {
               id="registry-title"
               className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
-              From documentation
-              <br />
-              to your codebase.
+              Quick start
             </h2>
             <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
-              Prepare your project and explore the{" "}
-              <InlineLink href="/kits">published registry</InlineLink>. Every kit has its own
-              documentation and a clear installation path.{" "}
+              Browse the <InlineLink href="/kits">registry</InlineLink>.{" "}
               <strong className="font-semibold text-foreground">Review before you install.</strong>
             </p>
             <LayeredSurface
@@ -615,7 +590,7 @@ export default function HomePage() {
                   {[
                     "Prepare a React or Next.js project with Base UI shadcn components.",
                     "Choose your project structure and register the namespace.",
-                    "Browse published features and install only what you need.",
+                    "Install the fields or forms you need.",
                   ].map((step) => (
                     <li key={step} className="flex min-h-[var(--chrome-row-height)] items-stretch">
                       <span aria-hidden className="chrome-icon-cell size-12">
@@ -650,12 +625,10 @@ export default function HomePage() {
               id="faq-title"
               className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
-              A few things worth knowing.
+              FAQ
             </h2>
             <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
-              Answers about installation, compatibility, and maintaining the source in your own
-              project. For more detail, read the <InlineLink href="/docs">documentation</InlineLink>
-              .
+              For more details, see the <InlineLink href="/docs">documentation</InlineLink>.
             </p>
           </div>
           <div className="min-w-0 border-t border-border md:border-s md:border-t-0">
@@ -696,7 +669,7 @@ export default function HomePage() {
               id="contribute-title"
               className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
-              Build Feature Kit with us.
+              Contribute
             </h2>
             <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               Feature Kit is{" "}
@@ -704,19 +677,17 @@ export default function HomePage() {
                 open source and{" "}
                 <InlineLink href={`${githubUrl}/blob/main/LICENSE`}>MIT licensed</InlineLink>
               </strong>
-              . Share a reusable feature idea, improve the documentation, or help refine an existing
-              kit.
+              . Suggest a feature or improve the docs.
             </p>
           </div>
           <div className="flex min-w-0 flex-col border-t border-border bg-secondary/15 md:border-s md:border-t-0">
             <div className="site-container flex flex-1 flex-col justify-center gap-2 py-5">
               <h3 className="font-semibold">Make a meaningful contribution.</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Review our conventions, report issues, and propose improvements through GitHub.
+                Report issues on GitHub.
               </p>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                If Feature Kit saves you time, you can also support its ongoing development through
-                GitHub Sponsors.
+                Support the project through GitHub Sponsors.
               </p>
             </div>
             <div className="divide-y divide-border border-t border-border">

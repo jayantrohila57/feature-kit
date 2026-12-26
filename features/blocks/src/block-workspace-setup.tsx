@@ -54,7 +54,7 @@ export function WorkspaceSetupBlock({
           {localized.text("Workspace setup")}
         </Heading>
         <p className="text-sm text-muted-foreground">
-          {localized.text("An organization or workspace setup form with a validated slug.")}
+          {localized.text("Set a workspace name and URL.")}
         </p>
       </div>
       <FormKit

@@ -7,7 +7,7 @@
       "name": "block-account-settings",
       "type": "registry:block",
       "title": "Account settings",
-      "description": "A profile editor with notification preference, validation and reset.",
+      "description": "Edit a profile and notification settings.",
       "dependencies": ["zod@4.6.7"],
       "registryDependencies": [
         "@feature-kit/form-kit",
@@ -49,7 +49,7 @@
       "name": "block-account-settings-workspace",
       "type": "registry:block",
       "title": "Account settings",
-      "description": "A profile editor with notification preference, validation and reset.",
+      "description": "Edit a profile and notification settings.",
       "dependencies": ["zod@4.6.7"],
       "files": [
         {
@@ -87,7 +87,7 @@
       "name": "block-sign-in",
       "type": "registry:block",
       "title": "Sign in",
-      "description": "Email and password credentials with validation and pending state.",
+      "description": "Sign in with email and password.",
       "dependencies": ["zod@4.6.7"],
       "registryDependencies": [
         "@feature-kit/form-kit",
@@ -129,7 +129,7 @@
       "name": "block-sign-in-workspace",
       "type": "registry:block",
       "title": "Sign in",
-      "description": "Email and password credentials with validation and pending state.",
+      "description": "Sign in with email and password.",
       "dependencies": ["zod@4.6.7"],
       "files": [
         {
@@ -167,7 +167,7 @@
       "name": "block-sign-up",
       "type": "registry:block",
       "title": "Create account",
-      "description": "Registration with confirmed password and safe submission shape.",
+      "description": "Create an account and confirm the password.",
       "dependencies": ["zod@4.6.7"],
       "registryDependencies": ["@feature-kit/form-kit", "@feature-kit/field-text"],
       "files": [
@@ -200,7 +200,7 @@
       "name": "block-sign-up-workspace",
       "type": "registry:block",
       "title": "Create account",
-      "description": "Registration with confirmed password and safe submission shape.",
+      "description": "Create an account and confirm the password.",
       "dependencies": ["zod@4.6.7"],
       "files": [
         {
@@ -233,7 +233,7 @@
       "name": "block-password-reset",
       "type": "registry:block",
       "title": "Request password reset",
-      "description": "Email-based reset request with neutral acknowledgement.",
+      "description": "Request a password reset by email.",
       "dependencies": ["zod@4.6.7"],
       "registryDependencies": ["@feature-kit/form-kit", "@feature-kit/field-text"],
       "files": [
@@ -266,7 +266,7 @@
       "name": "block-password-reset-workspace",
       "type": "registry:block",
       "title": "Request password reset",
-      "description": "Email-based reset request with neutral acknowledgement.",
+      "description": "Request a password reset by email.",
       "dependencies": ["zod@4.6.7"],
       "files": [
         {
@@ -299,7 +299,7 @@
       "name": "block-workspace-setup",
       "type": "registry:block",
       "title": "Workspace setup",
-      "description": "An organization or workspace setup form with a validated slug.",
+      "description": "Set a workspace name and URL.",
       "dependencies": ["zod@4.6.7"],
       "registryDependencies": [
         "@feature-kit/form-kit",
@@ -341,7 +341,7 @@
       "name": "block-workspace-setup-workspace",
       "type": "registry:block",
       "title": "Workspace setup",
-      "description": "An organization or workspace setup form with a validated slug.",
+      "description": "Set a workspace name and URL.",
       "dependencies": ["zod@4.6.7"],
       "files": [
         {

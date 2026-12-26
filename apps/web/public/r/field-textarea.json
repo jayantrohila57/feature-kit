@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-textarea",
   "title": "Textarea field",
-  "description": "Multiline text with configurable rows and length.",
+  "description": "Enter multiple lines of text.",
   "registryDependencies": [
     "@feature-kit/field-kit-core",
     "textarea"

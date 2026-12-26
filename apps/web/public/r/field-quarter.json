@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-quarter",
   "title": "Quarter field",
-  "description": "Select a calendar year and quarter with typed value and clear semantics.",
+  "description": "Choose a year and quarter.",
   "registryDependencies": [
     "@feature-kit/field-kit-core",
     "input",

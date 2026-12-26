@@ -20,7 +20,19 @@ Use public package exports (`@packages/*`, `@features/*`, `@modules/*`) between 
 - `modules/documentation`: docs source, rendering, search, Markdown export and navigation.
 - `modules/website`: site home, brand, chrome and provider composition.
 - `apps/web`: website routes and authored MDX content. Layouts/pages compose module exports.
-- `features/`: reserved for kits; currently empty.
+- `features/field-kit` provides the field shell, value props, localization, and primitives.
+- `features/form-kit` owns the React Hook Form controller, schema, submission, and reset. Its core has no field registry dependency.
+- `features/blocks` combines fields and forms into ready-to-use screens.
+
+## Shared plugins
+
+The original JSX controls already served both kits. The configuration switch repeated their rendering logic, each form example wired the same controller props, and each installation layout had its own copy of the plugin metadata.
+
+Each optional field now has one module in `features/field-kit/src/plugins` and one entry in `features/plugins/catalog.json`. The module depends on the field rendering contract and its primitive. It has no form dependency. Direct components, the opt-in configuration map, and FormKit.bindField all use the same control. The form schema decides when to run a plugin check and how to transform the draft.
+
+The registry generator expands each definition into single-app and workspace items. The plugin ID controls discovery. The kit name still controls file placement and workspace isolation. Legacy field paths re-export the same implementation. New plugins need only their own module. Keep the full JSON renderer separate from individual installs so custom JSX does not pull in unrelated controls.
+
+See the [authoring example](../apps/web/content/docs/plugins/custom.mdx) and [integration guide](../apps/web/content/docs/plugins/integration.mdx).
 
 ## Installation contract
 

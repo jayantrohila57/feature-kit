@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-searchable-select",
   "title": "Searchable selection fields",
-  "description": "Searchable single and multiple choices, grouping, rich labels, creation and clear states.",
+  "description": "Search and select one or more options.",
   "registryDependencies": [
     "@feature-kit/field-kit-core",
     "combobox",

@@ -5,7 +5,7 @@
       "name": "form-kit",
       "type": "registry:lib",
       "title": "Form Kit",
-      "description": "Typed, accessible form lifecycle with React Hook Form and Zod.",
+      "description": "Validate and submit forms with React Hook Form and Zod.",
       "dependencies": [
         "react-hook-form@7.91.0",
         "@hookform/resolvers@5.9.2",
@@ -52,7 +52,7 @@
       "name": "form-kit-workspace",
       "type": "registry:lib",
       "title": "Form Kit",
-      "description": "Typed, accessible form lifecycle with React Hook Form and Zod.",
+      "description": "Validate and submit forms with React Hook Form and Zod.",
       "dependencies": [
         "react-hook-form@7.91.0",
         "@hookform/resolvers@5.9.2",
@@ -99,7 +99,7 @@
       "name": "form-kit-config",
       "type": "registry:block",
       "title": "Form Kit configuration",
-      "description": "Typed configurable forms composed with Field Kit and the existing Form Kit lifecycle.",
+      "description": "Build forms from Field Kit settings.",
       "registryDependencies": ["@feature-kit/form-kit", "@feature-kit/field-kit-config"],
       "files": [
         {
@@ -140,7 +140,7 @@
       "name": "form-kit-layout",
       "type": "registry:block",
       "title": "Form Kit layout",
-      "description": "Semantic, optional shell, header, body, sections and footer.",
+      "description": "Group form fields into sections with a header and footer.",
       "registryDependencies": ["@feature-kit/form-kit"],
       "files": [
         {
@@ -161,7 +161,7 @@
       "name": "form-kit-config-workspace",
       "type": "registry:block",
       "title": "Form Kit configuration",
-      "description": "Typed configurable forms composed with Field Kit and the existing Form Kit lifecycle.",
+      "description": "Build forms from Field Kit settings.",
       "registryDependencies": ["@feature-kit/form-kit-workspace"],
       "files": [
         {
@@ -203,7 +203,7 @@
       "name": "form-kit-layout-workspace",
       "type": "registry:block",
       "title": "Form Kit layout",
-      "description": "Semantic, optional shell, header, body, sections and footer.",
+      "description": "Group form fields into sections with a header and footer.",
       "registryDependencies": ["@feature-kit/form-kit-workspace"],
       "files": [
         {

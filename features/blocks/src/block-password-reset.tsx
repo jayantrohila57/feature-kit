@@ -42,7 +42,7 @@ export function PasswordResetBlock({
           {localized.text("Request password reset")}
         </Heading>
         <p className="text-sm text-muted-foreground">
-          {localized.text("Email-based reset request with neutral acknowledgement.")}
+          {localized.text("Request a password reset by email.")}
         </p>
       </div>
       <FormKit

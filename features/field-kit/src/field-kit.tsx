@@ -27,7 +27,12 @@ export function FieldKit({
     locale: lang ?? localization?.locale,
   });
   return (
-    <FieldKitProvider locale={options.locale} dir={options.dir} translate={options.translate}>
+    <FieldKitProvider
+      locale={options.locale}
+      dir={options.dir}
+      translate={options.translate}
+      translateCopy={options.translateCopy}
+    >
       <FieldGroup {...props} dir={dir ?? options.dir} lang={lang ?? options.locale} />
     </FieldKitProvider>
   );
@@ -67,3 +72,5 @@ export function useFieldKit<T extends Record<string, unknown>>(props: FieldKitSt
 
   return { values, setValue, setValues, bind };
 }
+
+export * from "./plugins/contract";

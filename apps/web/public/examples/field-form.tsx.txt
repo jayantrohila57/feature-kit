@@ -66,9 +66,7 @@ export function FieldFormPreview() {
       code={example}
     >
       <PreviewFormContent>
-        <p className="mb-4 text-xs text-muted-foreground">
-          Local preview only. No reminder is scheduled or sent.
-        </p>
+        <p className="mb-4 text-xs text-muted-foreground">Preview only. No reminder was set.</p>
       </PreviewFormContent>
       <FormKit
         schema={schema}

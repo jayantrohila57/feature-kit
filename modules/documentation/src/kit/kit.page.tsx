@@ -1,7 +1,9 @@
 import {
+  fieldPluginSlug,
   getRegisteredItem,
   getRegistryItemRole,
   getRegistryItemRoleLabel,
+  isFieldPlugin,
   type RegistryCatalogItem,
 } from "@modules/registry";
 import { publicPageMetadata } from "@modules/website/brand";
@@ -39,13 +41,14 @@ export async function getKitMetadata({ params }: KitPageProps): Promise<Metadata
 function documentationHref(item: RegistryCatalogItem): string {
   const kit = item.meta?.featureKit?.kit;
   const baseName = item.name.replace(/-workspace$/, "");
+  if (isFieldPlugin(item))
+    return kitGuideSlug(item) ? `/plugins/${fieldPluginSlug(item)}` : "/plugins/integration";
   if (kit === "blocks") return `/docs/blocks/${baseName.replace(/^block-/, "")}`;
   if (baseName === "field-kit-core") return "/docs/kits/field-kit/concepts";
   if (baseName === "field-kit-config") return "/docs/kits/field-kit/configuration";
   if (baseName === "form-kit-config") return "/docs/kits/form-kit/configuration";
   if (baseName === "form-kit-layout") return "/docs/kits/form-kit/layout";
-  if (kit === "field-kit" && baseName !== "field-kit")
-    return `/docs/kits/field-kit/basic-fields/${baseName.replace(/^field-/, "")}`;
+
   return kit ? `/docs/kits/${kit}` : "/docs";
 }
 
@@ -53,17 +56,11 @@ function documentationHref(item: RegistryCatalogItem): string {
  * controls its own installation, not the guide's default registry card. */
 function kitGuideSlug(item: RegistryCatalogItem): string[] | undefined {
   const kit = item.meta?.featureKit?.kit;
-  const baseName = item.name.replace(/-workspace$/, "");
   if (getRegistryItemRole(item) === "kit" && (kit === "field-kit" || kit === "form-kit")) {
     return ["kits", kit];
   }
-  if (
-    getRegistryItemRole(item) === "plugin" &&
-    kit === "field-kit" &&
-    baseName.startsWith("field-") &&
-    !baseName.startsWith("field-kit-")
-  ) {
-    const slug = ["kits", "field-kit", "basic-fields", baseName.slice("field-".length)];
+  if (isFieldPlugin(item)) {
+    const slug = ["plugins", fieldPluginSlug(item)];
     return source.getPage(slug) ? slug : undefined;
   }
   return undefined;

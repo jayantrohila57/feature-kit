@@ -132,14 +132,17 @@ test("native dependencies require the exact preview identity and known pure meta
   }
 });
 
-test("all forty real individual field registry variants install only their matching layout", () => {
+test("all individual field registry variants install only their matching layout", () => {
   const controls = items.filter(
     (item) =>
       item.meta?.featureKit?.kit === "field-kit" &&
       item.meta.featureKit.role === "plugin" &&
       !item.name.startsWith("field-kit-"),
   );
-  assert.equal(controls.length, 40);
+  assert.equal(
+    controls.length,
+    32 + items.filter((item) => item.meta?.featureKit?.pluginId).length,
+  );
   for (const item of controls) {
     const workspace = item.meta?.featureKit?.layout === "monorepo";
     const baseName = item.name.replace(/-workspace$/, "");
@@ -162,7 +165,7 @@ test("all forty real individual field registry variants install only their match
   }
 });
 
-test("explicit workspace copy target uses one documented owner and exact declared roots", () => {
+test("workspace commands omit roots already required by another selection", () => {
   const input = {
     pathname: "/kits/form-kit/guide/structure",
     registryItems: ["form-kit", "form-kit-layout", "form-kit"],
@@ -171,7 +174,7 @@ test("explicit workspace copy target uses one documented owner and exact declare
   };
   assert.equal(
     getPreviewInstallCommand(input, lookup)?.command,
-    "bunx shadcn@latest add @feature-kit/form-kit-workspace @feature-kit/form-kit-layout-workspace --cwd 'features/form-kit'",
+    "bunx shadcn@latest add @feature-kit/form-kit-layout-workspace --cwd 'features/form-kit'",
   );
   assert.equal(
     getPreviewInstallCommand(
@@ -248,7 +251,10 @@ test("published registry detail paths fix the matching source layout, while guid
       item.meta.featureKit.role === "plugin" &&
       !item.name.startsWith("field-kit-"),
   );
-  assert.equal(variants.length, 40);
+  assert.equal(
+    variants.length,
+    32 + items.filter((item) => item.meta?.featureKit?.pluginId).length,
+  );
   for (const item of variants) {
     const workspace = item.meta?.featureKit?.layout === "monorepo";
     const alias = getRegistryRouteAlias(`/kits/${item.name}`, lookup);
@@ -271,4 +277,27 @@ test("published registry detail paths fix the matching source layout, while guid
   assert.equal(getRegistryRouteAlias("/kits/field-kit/guide/basic-fields/text", lookup), undefined);
   assert.equal(getRegistryRouteAlias("/components/input", lookup), undefined);
   assert.equal(getRegistryRouteAlias("/kits/unknown-item", lookup), undefined);
+});
+
+test("a plugin and Form Kit install only their roots, even when a primitive is also selected", () => {
+  const input = {
+    pathname: "/plugins",
+    registryItems: ["field-text", "field-slug", "field-kit-core", "form-kit", "field-password"],
+    manager: "pnpm" as const,
+  };
+  assert.equal(
+    getPreviewInstallCommand(input, lookup)?.command,
+    "pnpm dlx shadcn@latest add @feature-kit/field-slug @feature-kit/form-kit @feature-kit/field-password",
+  );
+  assert.equal(
+    getPreviewInstallCommand(
+      {
+        ...input,
+        alias: "workspace",
+        registryItems: ["field-text", "field-slug", "field-kit-core"],
+      },
+      lookup,
+    )?.command,
+    "pnpm dlx shadcn@latest add @feature-kit/field-slug-workspace --cwd 'features/field-kit'",
+  );
 });

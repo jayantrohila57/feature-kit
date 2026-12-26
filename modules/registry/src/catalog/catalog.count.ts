@@ -1,3 +1,4 @@
+import { dependencyNames } from "../resolve";
 import registry from "./catalog.generated.json";
 
 export type RegistryInstallLayout = "single" | "monorepo" | "both";
@@ -12,7 +13,12 @@ export type RegistryCatalogItem = {
   registryDependencies?: string[];
   files?: { path: string; type: string; target?: string }[];
   meta?: {
-    featureKit?: { kit: string; layout: RegistryInstallLayout; role?: RegistryItemRole };
+    featureKit?: {
+      kit: string;
+      layout: RegistryInstallLayout;
+      role?: RegistryItemRole;
+      pluginId?: string;
+    };
     workspacePrerequisites?: string[];
     blockCategory?: string;
   };
@@ -45,24 +51,7 @@ export function getRegistryDependencyNames(
 ): string[] {
   const byName = new Map(items.map((entry) => [entry.name, entry]));
   const homePrefix = `${registry.homepage.replace(/\/$/, "")}/r/`;
-  const visited = new Set([item.name]);
-  const names: string[] = [];
-  function visit(entry: RegistryCatalogItem) {
-    for (const dependency of entry.registryDependencies ?? []) {
-      const name = dependency.startsWith("@feature-kit/")
-        ? dependency.slice("@feature-kit/".length)
-        : dependency.startsWith(homePrefix) && dependency.endsWith(".json")
-          ? dependency.slice(homePrefix.length, -5)
-          : undefined;
-      const child = name ? byName.get(name) : undefined;
-      if (!child || visited.has(child.name)) continue;
-      visited.add(child.name);
-      names.push(child.name);
-      visit(child);
-    }
-  }
-  visit(item);
-  return names;
+  return dependencyNames(item, (name) => byName.get(name), homePrefix);
 }
 
 export function getRegisteredKitCount() {

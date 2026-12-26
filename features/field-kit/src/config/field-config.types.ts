@@ -1,9 +1,25 @@
 import type { ReactNode, Ref } from "react";
-import type { FieldOption } from "../field.types";
-import type { ColorPaletteOption } from "../fields/field-color-palette";
+import type { FieldBaseProps, FieldOption, FieldValueProps } from "../field.types";
 import type { DateRangeValue } from "../fields/field-date-range";
 import type { QuarterValue } from "../fields/field-quarter";
 import type { SearchableOption } from "../fields/field-searchable-select";
+import type { ColorPaletteFieldProps } from "../plugins/color-palette";
+import type { CurrencyFieldProps } from "../plugins/currency";
+import type { PasswordFieldProps } from "../plugins/password";
+import type { SlugFieldProps } from "../plugins/slug";
+
+type PluginProps = {
+  password: PasswordFieldProps;
+  slug: SlugFieldProps;
+  currency: CurrencyFieldProps;
+  "color-palette": ColorPaletteFieldProps;
+};
+type PluginDescriptors = {
+  [K in keyof PluginProps]: Omit<
+    PluginProps[K],
+    keyof FieldBaseProps | keyof FieldValueProps<unknown> | "ref"
+  >;
+};
 
 export type FieldDescriptorBase = {
   name: string;
@@ -36,7 +52,7 @@ type SearchChoice = {
   allowCreate?: boolean;
   filterLocally?: boolean;
 };
-type SpecificFields = {
+type SpecificFields = PluginDescriptors & {
   text: {
     inputType?: NativeTextType;
     placeholder?: string;
@@ -44,29 +60,6 @@ type SpecificFields = {
     maxLength?: number;
     inputMode?: NativeInputMode;
   };
-  password: {
-    placeholder?: string;
-    autoComplete?: string;
-    maxLength?: number;
-    inputMode?: NativeInputMode;
-    showPasswordLabel?: string;
-    hidePasswordLabel?: string;
-  };
-  slug: {
-    placeholder?: string;
-    autoComplete?: string;
-    maxLength?: number;
-    inputMode?: NativeInputMode;
-    normalizeOnBlur?: boolean;
-  };
-  currency: {
-    currency: string;
-    placeholder?: string;
-    maxFractionDigits?: number;
-    allowNegative?: boolean;
-    formattedLabel?: string;
-  };
-  "color-palette": { options: readonly ColorPaletteOption[]; appearance?: "plain" | "card" };
   textarea: { placeholder?: string; maxLength?: number; rows?: number };
   number: { placeholder?: string; min?: number; max?: number; step?: number | "any" };
   checkbox: object;
@@ -93,11 +86,9 @@ export type FieldDescriptorMap = {
 };
 export type FieldDescriptor = FieldDescriptorMap[FieldKind];
 export type FieldValueMap = {
+  [K in keyof PluginProps]: Exclude<PluginProps[K]["value"], undefined>;
+} & {
   text: string;
-  password: string;
-  slug: string;
-  currency: string;
-  "color-palette": string | null;
   textarea: string;
   number: number | null;
   checkbox: boolean;

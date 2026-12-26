@@ -1,18 +1,14 @@
 ---
 title: Toggle Group
-description: Choose one or more pressed options with reusable toggle item styling.
+description: Select one or more buttons.
 icon: ToggleLeft
 ---
 
-**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
-
-ToggleGroup is intended for pressed command or mode choices. It does not supply required-selection validation or a native form payload by itself. Field Kit's SegmentedField and ToggleGroupField adapt the primitive to nullable single values or array values and add the field state contract.
-
-**Choose the right layer:** Use this primitive for raw UI behavior. Field Kit adds a reusable value contract; Form Kit adds the form lifecycle.
+Use SegmentedField for one choice or ToggleGroupField for several. A plain ToggleGroup needs separate validation and form submission handling.
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="kit" title="SegmentedField and ToggleGroupField" href="/docs/kits/field-kit/basic-fields/toggle-group" description="Model single or multiple choices." />
-  <DocsLinkCard icon="kit" title="Segmented and toggle groups form binding" href="/docs/kits/form-kit/fields/toggle-group" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="SegmentedField and ToggleGroupField" href="/plugins/toggle-group" description="Choose one or more options with buttons." />
+  <DocsLinkCard icon="kit" title="Segmented and toggle groups form binding" href="/plugins/toggle-group" description="Validate, submit, and reset." />
 </DocsLinkCards>
 
 ## Preview
@@ -21,18 +17,18 @@ ToggleGroup is intended for pressed command or mode choices. It does not supply 
 
 ## Installation
 
-Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+Preview changes in your UI workspace with --dry-run. Keep your aliases and package manager.
 
 ```bash
 pnpm dlx shadcn@latest add toggle-group --dry-run
 pnpm dlx shadcn@latest add toggle-group
 ```
 
-**Native registry item:** `toggle-group`. **Example items:** toggle-group. The local preview implementation uses @base-ui/react, toggle, class-variance-authority, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+Install `toggle-group` directly from shadcn. The preview uses toggle-group with @base-ui/react, toggle, class-variance-authority, shared cn utility.
 
 ## API reference
 
-Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
+These props apply to the preview. See shadcn for the full API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -43,13 +39,13 @@ Selected contracts for the local preview wrapper. See the linked upstream docume
 
 ### Integration
 
-The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+Update imports in Code to match your UI alias. Use Agent prompt for CLI steps or Source for the live example.
 
 ## Source and related capabilities
 
 <DocsLinkCards>
-  <DocsLinkCard icon="kit" title="Official shadcn Base UI documentation" href="https://ui.shadcn.com/docs/components/base/toggle-group" description="full upstream API, installation and examples." />
-  <DocsLinkCard icon="source" title="Local preview primitive source" href="https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/toggle-group.tsx" description="the site's themed wrapper at the reviewed revision." />
-  <DocsLinkCard icon="kit" title="Segmented and toggle group fields" href="/docs/kits/field-kit/basic-fields/toggle-group" description="related reusable behavior in Feature Kit." />
-  <DocsLinkCard icon="kit" title="Components index" href="/docs/components" description="ownership and installation boundaries." />
+  <DocsLinkCard icon="kit" title="Official shadcn Base UI documentation" href="https://ui.shadcn.com/docs/components/base/toggle-group" description="API and examples." />
+  <DocsLinkCard icon="source" title="Local preview primitive source" href="https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/toggle-group.tsx" description="View the preview code." />
+  <DocsLinkCard icon="kit" title="Segmented and toggle group fields" href="/plugins/toggle-group" description="Choose one or more options with buttons." />
+  <DocsLinkCard icon="kit" title="Components index" href="/docs/components" description="Browse shadcn components." />
 </DocsLinkCards>

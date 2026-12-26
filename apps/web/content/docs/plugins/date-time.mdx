@@ -1,0 +1,186 @@
+---
+title: Date and time
+description: Enter local dates and times without timezone conversion.
+icon: Calendar
+---
+
+Use the browser's date and time controls for a calendar date, a reporting month, a wall-clock time or an appointment in local time. Clearing the input yields null. The component never constructs a Date or converts the value to UTC.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Enter a value with a native HTML input." />
+  <DocsLinkCard icon="kit" title="Compare DateRangeField" href="/plugins/date-range" description="Pick a start date, an end date, or both." />
+</DocsLinkCards>
+
+**Install:** [field-date-time](#installation) · [Project setup](/docs/installation)
+
+## Preview
+
+### Date
+
+<BasicFieldPreview kind="date-time" state="default" />
+
+<BasicFieldPreview kind="date-time" state="disabled" />
+
+<BasicFieldPreview kind="date-time" state="readOnly" />
+
+<BasicFieldPreview kind="date-time" state="loading" />
+
+<BasicFieldPreview kind="date-time" state="error" />
+
+<BasicFieldPreview kind="date-time" state="required" />
+
+## Installation
+
+<RegistryCards names={["field-date-time"]} />
+
+Install this control by itself or as part of Field Kit. It depends on the core and the local shadcn Input.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { DateTimeField } from "@/src/features/field-kit/fields/field-date-time";
+
+export function AppointmentField() {
+  const [appointment, setAppointment] = useState<string | null>(null);
+  return (
+    <DateTimeField
+      name="appointment"
+      label="Appointment time"
+      type="datetime-local"
+      min="2026-01-01T08:00"
+      step={900}
+      value={appointment}
+      onValueChange={setAppointment}
+      description="Choose the local date and time."
+      required
+    />
+  );
+}
+```
+
+Use defaultValue rather than value for an uncontrolled initial value. To reset between appointments, use controlled state or remount the uncontrolled component with a new key.
+
+## API reference
+
+The editable type is string or null, and the ref points to the native input. All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| type | date, month, time or datetime-local | date | Native input mode. |
+| min | string | None | Earliest accepted native value in the selected format. |
+| max | string | None | Latest accepted native value in the selected format. |
+| step | number or any | Browser default | Days for date; months for month; seconds for time and datetime-local. |
+| value | string or null | Uncontrolled | Current editable value. |
+| defaultValue | string or null | Empty | Initial uncontrolled value. |
+| onValueChange | (value: string or null) => void | None | Observes edits; null when cleared. |
+| ref | Ref of HTMLInputElement | None | Focus recovery. |
+
+## Value and timezone behavior
+
+| Mode | Example input value | Meaning |
+| --- | --- | --- |
+| date | 2026-06-15 | Calendar date, independent of timezone. |
+| month | 2026-06 | Calendar month, independent of day or timezone. |
+| time | 09:30 | Wall-clock time, independent of date. |
+| datetime-local | 2026-06-15T09:30 | Local date and time; no timezone offset. |
+
+The input may include seconds or milliseconds when the native step supports them. The browser normalizes valid values; displayed controls and formatting vary by platform and locale. The native min, max and step constrain validity, not emitted values through application state.
+
+<DocsCallout variant="warning" title="Timezone is a domain decision">
+  If the value represents an instant rather than a local schedule, ask for the relevant timezone separately and validate or convert on the trusted domain boundary. Do not append Z to a datetime-local string or assume the browser's timezone is the intended timezone. Handle ambiguous and nonexistent daylight-saving transitions deliberately.
+</DocsCallout>
+
+## Edge cases
+
+- Preserve null for an empty controlled field. Do not map it to today's date or midnight.
+- Keep initial values, min and max in the corresponding native string format.
+- Browser date, month and time pickers vary in appearance and keyboard behavior; check the browsers your product supports. A browser without a native month picker can fall back to text, so validate the YYYY-MM format independently.
+- A schema must independently validate range, business-day rules and timezone-dependent scheduling.
+- For two calendar endpoints, use the [date range field](/plugins/date-range). For custom calendar selection or unavailable dates, use a dedicated date picker rather than hiding those rules inside this basic input.
+
+Use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit) for schema-controlled submission.
+
+## Additional date and time modes
+
+### Month
+
+<PeriodFieldPreview kind="month" state="default" />
+
+<PeriodFieldPreview kind="month" state="disabled" />
+
+<PeriodFieldPreview kind="month" state="readOnly" />
+
+<PeriodFieldPreview kind="month" state="loading" />
+
+<PeriodFieldPreview kind="month" state="error" />
+
+<PeriodFieldPreview kind="month" state="required" />
+
+### Time
+
+<BasicFieldPreview kind="time" state="default" />
+
+<BasicFieldPreview kind="time" state="disabled" />
+
+<BasicFieldPreview kind="time" state="readOnly" />
+
+<BasicFieldPreview kind="time" state="loading" />
+
+<BasicFieldPreview kind="time" state="error" />
+
+<BasicFieldPreview kind="time" state="required" />
+
+### Local date and time
+
+<BasicFieldPreview kind="datetime-local" state="default" />
+
+<BasicFieldPreview kind="datetime-local" state="disabled" />
+
+<BasicFieldPreview kind="datetime-local" state="readOnly" />
+
+<BasicFieldPreview kind="datetime-local" state="loading" />
+
+<BasicFieldPreview kind="datetime-local" state="error" />
+
+<BasicFieldPreview kind="datetime-local" state="required" />
+
+## Form Kit usage
+
+Use the same plugin with a [Form Kit controller](/kits/form-kit/guide/field-binding). The schema controls submission; the field owns editing.
+
+## Date and time preview
+
+Validate the local date string without converting it to a timestamp.
+
+Submit without a date, choose a date in the native control, then review the resulting YYYY-MM-DD string. Reset clears it. This preview runs locally.
+
+<FormFieldPreview family="date-time" />
+
+### Value contract
+
+- **Editable type:** `string | null` for a local native input. This binding uses date mode.
+- **Empty/default:** `null` (empty date).
+- **Event adapter:** `onValueChange={field.onChange}` receives the native local input string, or `null` when cleared.
+- **Submitted type:** `string` validated in ISO calendar-date format (`YYYY-MM-DD`); no conversion to Date or timestamp.
+- **Reset:** `null` and clears the displayed result; success leaves the date.
+
+```tsx
+const schema = z.object({
+  value: z.iso.date().nullable().refine((value) => value !== null, "Choose a calendar date."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+## Form Kit installation
+
+<RegistryCards names={["form-kit", "field-date-time"]} />
+
+## Controller behavior
+
+Date, month, time, and datetime-local need separate format and timezone policies. The native control returns local strings; the server must decide whether and how to derive a timestamp.
+
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

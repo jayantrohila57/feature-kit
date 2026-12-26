@@ -8,8 +8,7 @@
     "index",
     "concepts",
     "api",
-    "---Form fields---",
-    "fields",
+    "field-binding",
     "---Configuration and layout---",
     "configuration",
     "layout",
@@ -22,6 +21,7 @@
     "edit-record",
     "dependent-options",
     "multi-step",
-    "async-validation"
+    "async-validation",
+    "plugin-form"
   ]
 }

@@ -5,6 +5,5 @@ export { default } from "@modules/website/catalog";
 export const metadata = publicPageMetadata({
   path: "/kits",
   title: "Feature catalog",
-  description:
-    "Explore published Feature Kit registry entries and reusable application capabilities.",
+  description: "Browse Field Kit and Form Kit, with links to field plugins.",
 });

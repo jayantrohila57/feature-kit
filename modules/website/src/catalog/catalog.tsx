@@ -1,6 +1,7 @@
 import {
   getRegistryDependencyNames,
   getRegistryItemRole,
+  isFieldPlugin,
   type RegistryCatalogItem,
 } from "@modules/registry";
 import { buttonVariants } from "@packages/ui/components/button";
@@ -14,7 +15,10 @@ import { SiteLinkCardGroup } from "./catalog.link-card";
 export default function CatalogPage() {
   const items = getCatalogCards();
   const kits = items.filter((item) => getRegistryItemRole(item) === "kit");
-  const plugins = items.filter((item) => getRegistryItemRole(item) === "plugin");
+  const plugins = items.filter(
+    (item) => getRegistryItemRole(item) === "plugin" && !isFieldPlugin(item),
+  );
+  const fields = items.filter(isFieldPlugin);
   const cores = items.filter((item) => getRegistryItemRole(item) === "core");
 
   function capabilityGroup(title: string, capabilities: RegistryCatalogItem[]) {
@@ -49,12 +53,11 @@ export default function CatalogPage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">Registry</p>
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Feature catalog</h1>
             <p className="mt-3 text-base text-muted-foreground">
-              Install the full kit, its shared core, or only the plugins you need. Optional plugins
-              remain separate.
+              Choose a kit and its shared capabilities. All individual field plugins are documented
+              separately.
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Both single-app and monorepo variants are available unless a card indicates one
-              layout.
+              Cards list any layout restrictions.
             </p>
           </div>
           <a
@@ -65,11 +68,19 @@ export default function CatalogPage() {
           </a>
         </header>
         <div className="flex flex-wrap items-center justify-between gap-2 py-5">
-          <h2 className="text-sm font-semibold">Available kits and plugins</h2>
+          <h2 className="text-sm font-semibold">Available kits</h2>
           <span dir="ltr" className="font-mono text-sm text-muted-foreground">
             {kits.length} kits · {cores.length} shared {cores.length === 1 ? "core" : "cores"} ·{" "}
-            {plugins.length} plugins
+            {fields.length} field plugins in the Plugins catalog
           </span>
+        </div>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b pb-5">
+          <p className="text-sm text-muted-foreground">
+            Find individual field controls, their variants, and standalone or form usage.
+          </p>
+          <Link href="/plugins" className={buttonVariants({ variant: "outline" })}>
+            Browse Plugins
+          </Link>
         </div>
         {items.length ? (
           <div className="space-y-8">
@@ -123,8 +134,8 @@ export default function CatalogPage() {
                       <RegistryCard key={item.name} item={item} compactCatalog />
                     ))}
                   </SiteLinkCardGroup>
-                  {capabilityGroup("Bundled plugins · included in full kit", bundled)}
-                  {capabilityGroup("Optional plugins · install separately", optional)}
+                  {capabilityGroup("Included kit capabilities", bundled)}
+                  {capabilityGroup("Optional kit capabilities", optional)}
                 </section>
               );
             })}
@@ -138,8 +149,7 @@ export default function CatalogPage() {
               No kits published yet
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-              The registry foundation is ready for future capabilities. Until the first release, use
-              the documentation to understand the installation model and prepare your project.
+              See the setup guide to prepare your project.
             </p>
             <Link
               href="/docs/installation#requirements"

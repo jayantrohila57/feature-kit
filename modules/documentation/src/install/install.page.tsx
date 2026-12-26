@@ -2,6 +2,7 @@ import {
   getRegisteredItems,
   getRegistryDependencyNames,
   getRegistryItemRole,
+  isFieldPlugin,
 } from "@modules/registry";
 import Link from "next/link";
 import { getDocumentationSpaces } from "../content/index";
@@ -15,11 +16,11 @@ const steps = [
   },
   {
     href: "#builder-entries-heading",
-    label: "Select kits",
+    label: "Browse catalog",
   },
   {
     href: "#builder-plugins-heading",
-    label: "Select plugins",
+    label: "Choose entries",
   },
   {
     href: "#builder-output-heading",
@@ -48,6 +49,7 @@ export default function ImportBuilderPage() {
           }),
         ),
       ].sort(),
+      scope: isFieldPlugin(item) ? "plugins" : (meta?.featureKit?.kit ?? name),
       kit: meta?.featureKit?.kit ?? name,
       layout: meta?.featureKit?.layout ?? "both",
       ...(meta?.workspacePrerequisites?.length
@@ -66,8 +68,7 @@ export default function ImportBuilderPage() {
             Import Builder
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Configure a source-code installation for your existing application. Choose the layout,
-            select kits, plugins or blocks, and generate commands for your workflow.{" "}
+            Choose a layout and what to install. Then copy your commands.{" "}
             <strong className="font-medium text-foreground">No files are changed here.</strong>{" "}
             <Link href="/docs/installation" className="text-link underline underline-offset-4">
               Installation guide

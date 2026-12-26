@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-select",
   "title": "Select field",
-  "description": "Single-value selection with options, descriptions and loading errors.",
+  "description": "Choose one option from a dropdown.",
   "registryDependencies": [
     "@feature-kit/field-kit-core",
     "select"

@@ -14,11 +14,21 @@ const docsRoot = path.join(root, "apps/web/content/docs");
 const readDoc = (file) => fs.readFileSync(path.join(docsRoot, file), "utf8");
 
 test("all 18 standard bindings explain the five typed value boundaries", () => {
-  const directory = "kits/form-kit/fields";
+  const directory = "plugins";
   const files = fs
     .readdirSync(path.join(docsRoot, directory))
     .filter(
-      (file) => file.endsWith(".mdx") && !["index.mdx", "optional-plugins.mdx"].includes(file),
+      (file) =>
+        file.endsWith(".mdx") &&
+        ![
+          "index.mdx",
+          "integration.mdx",
+          "custom.mdx",
+          "password.mdx",
+          "slug.mdx",
+          "currency.mdx",
+          "color-palette.mdx",
+        ].includes(file),
     );
   let count = 0;
   for (const file of files) {
@@ -38,7 +48,7 @@ test("all 18 standard bindings explain the five typed value boundaries", () => {
   }
   assert.equal(files.length, 16);
   assert.equal(count, 18);
-  const optional = readDoc("kits/form-kit/fields/optional-plugins.mdx");
+  const optional = readDoc("kits/form-kit/plugin-form.mdx");
   assert.equal(
     [...optional.matchAll(/^\| \[(?:Password|Slug|Currency|Color palette)\]/gm)].length,
     4,
@@ -93,7 +103,7 @@ test("shipped catalog scope and public headings are explicit", () => {
     }
   }
   for (const file of ["password", "slug"]) {
-    assert.match(readDoc(`kits/field-kit/basic-fields/${file}.mdx`), /^## API reference$/m);
+    assert.match(readDoc(`plugins/${file}.mdx`), /^## API reference$/m);
   }
   const introduction = readDoc("index.mdx");
   assert.match(introduction, /Field Kit.*Form Kit.*Blocks/);
@@ -167,15 +177,15 @@ test("every renamed canonical heading retains its exact legacy alias", () => {
     });
   }
   for (const file of ["password", "slug"]) {
-    assert.deepEqual(aliases(`/docs/kits/field-kit/basic-fields/${file}`), {
+    assert.deepEqual(aliases(`/docs/plugins/${file}`), {
       "api-reference": ["api"],
     });
   }
   for (const file of ["searchable-select", "toggle-group"]) {
-    const doc = readDoc(`kits/form-kit/fields/${file}.mdx`);
+    const doc = readDoc(`plugins/${file}.mdx`);
     assert.match(doc, /^### Single-value contract$/m);
     assert.match(doc, /^### Multiple-value contract$/m);
-    assert.deepEqual(aliases(`/docs/kits/form-kit/fields/${file}`), {
+    assert.deepEqual(aliases(`/docs/plugins/${file}`), {
       "single-value-contract": ["value-contract"],
       "multiple-value-contract": ["value-contract-1"],
     });

@@ -27,11 +27,9 @@
       ],
       "source": "/examples/choice-cards.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/integration"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide",
         "/kits/field-kit/guide/integration"
       ]
     },
@@ -73,11 +71,9 @@
       ],
       "source": "/examples/field-config.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/configuration"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide",
         "/kits/field-kit/guide/configuration"
       ]
     },
@@ -87,11 +83,9 @@
       ],
       "source": "/examples/field-form.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/integration"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide",
         "/kits/field-kit/guide/integration"
       ]
     },
@@ -103,27 +97,27 @@
       "source": "/examples/field-kit.tsx.txt",
       "documentation": [
         "/api/docs/markdown/kits/field-kit",
-        "/api/docs/markdown/kits/field-kit/basic-fields/checkbox",
-        "/api/docs/markdown/kits/field-kit/basic-fields/checkbox-group",
-        "/api/docs/markdown/kits/field-kit/basic-fields/date-time",
-        "/api/docs/markdown/kits/field-kit/basic-fields/number",
-        "/api/docs/markdown/kits/field-kit/basic-fields/radio",
-        "/api/docs/markdown/kits/field-kit/basic-fields/select",
-        "/api/docs/markdown/kits/field-kit/basic-fields/switch",
-        "/api/docs/markdown/kits/field-kit/basic-fields/text",
-        "/api/docs/markdown/kits/field-kit/basic-fields/textarea"
+        "/api/docs/markdown/plugins/checkbox",
+        "/api/docs/markdown/plugins/checkbox-group",
+        "/api/docs/markdown/plugins/date-time",
+        "/api/docs/markdown/plugins/number",
+        "/api/docs/markdown/plugins/radio",
+        "/api/docs/markdown/plugins/select",
+        "/api/docs/markdown/plugins/switch",
+        "/api/docs/markdown/plugins/text",
+        "/api/docs/markdown/plugins/textarea"
       ],
       "publicDocumentation": [
         "/kits/field-kit/guide",
-        "/kits/field-kit/guide/basic-fields/checkbox",
-        "/kits/field-kit/guide/basic-fields/checkbox-group",
-        "/kits/field-kit/guide/basic-fields/date-time",
-        "/kits/field-kit/guide/basic-fields/number",
-        "/kits/field-kit/guide/basic-fields/radio",
-        "/kits/field-kit/guide/basic-fields/select",
-        "/kits/field-kit/guide/basic-fields/switch",
-        "/kits/field-kit/guide/basic-fields/text",
-        "/kits/field-kit/guide/basic-fields/textarea"
+        "/plugins/checkbox",
+        "/plugins/checkbox-group",
+        "/plugins/date-time",
+        "/plugins/number",
+        "/plugins/radio",
+        "/plugins/select",
+        "/plugins/switch",
+        "/plugins/text",
+        "/plugins/textarea"
       ]
     },
     {
@@ -132,11 +126,9 @@
       ],
       "source": "/examples/form-async-validation.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/async-validation"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/async-validation"
       ]
     },
@@ -146,11 +138,9 @@
       ],
       "source": "/examples/form-conditional.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/conditional-fields"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/conditional-fields"
       ]
     },
@@ -160,11 +150,9 @@
       ],
       "source": "/examples/form-config.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/configuration"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/configuration"
       ]
     },
@@ -174,11 +162,9 @@
       ],
       "source": "/examples/form-dependent-options.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/dependent-options"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/dependent-options"
       ]
     },
@@ -190,12 +176,10 @@
       ],
       "source": "/examples/form-edit.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/edit-record",
         "/api/docs/markdown/kits/form-kit/patterns"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/edit-record",
         "/kits/form-kit/guide/patterns"
       ]
@@ -206,42 +190,40 @@
       ],
       "source": "/examples/form-fields.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
-        "/api/docs/markdown/kits/form-kit/fields/checkbox",
-        "/api/docs/markdown/kits/form-kit/fields/checkbox-group",
-        "/api/docs/markdown/kits/form-kit/fields/code",
-        "/api/docs/markdown/kits/form-kit/fields/date-range",
-        "/api/docs/markdown/kits/form-kit/fields/date-time",
-        "/api/docs/markdown/kits/form-kit/fields/decimal",
-        "/api/docs/markdown/kits/form-kit/fields/number",
-        "/api/docs/markdown/kits/form-kit/fields/quarter",
-        "/api/docs/markdown/kits/form-kit/fields/radio",
-        "/api/docs/markdown/kits/form-kit/fields/range",
-        "/api/docs/markdown/kits/form-kit/fields/searchable-select",
-        "/api/docs/markdown/kits/form-kit/fields/select",
-        "/api/docs/markdown/kits/form-kit/fields/switch",
-        "/api/docs/markdown/kits/form-kit/fields/text",
-        "/api/docs/markdown/kits/form-kit/fields/textarea",
-        "/api/docs/markdown/kits/form-kit/fields/toggle-group"
+        "/api/docs/markdown/plugins/checkbox",
+        "/api/docs/markdown/plugins/checkbox-group",
+        "/api/docs/markdown/plugins/code",
+        "/api/docs/markdown/plugins/date-range",
+        "/api/docs/markdown/plugins/date-time",
+        "/api/docs/markdown/plugins/decimal",
+        "/api/docs/markdown/plugins/number",
+        "/api/docs/markdown/plugins/quarter",
+        "/api/docs/markdown/plugins/radio",
+        "/api/docs/markdown/plugins/range",
+        "/api/docs/markdown/plugins/searchable-select",
+        "/api/docs/markdown/plugins/select",
+        "/api/docs/markdown/plugins/switch",
+        "/api/docs/markdown/plugins/text",
+        "/api/docs/markdown/plugins/textarea",
+        "/api/docs/markdown/plugins/toggle-group"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
-        "/kits/form-kit/guide/fields/checkbox",
-        "/kits/form-kit/guide/fields/checkbox-group",
-        "/kits/form-kit/guide/fields/code",
-        "/kits/form-kit/guide/fields/date-range",
-        "/kits/form-kit/guide/fields/date-time",
-        "/kits/form-kit/guide/fields/decimal",
-        "/kits/form-kit/guide/fields/number",
-        "/kits/form-kit/guide/fields/quarter",
-        "/kits/form-kit/guide/fields/radio",
-        "/kits/form-kit/guide/fields/range",
-        "/kits/form-kit/guide/fields/searchable-select",
-        "/kits/form-kit/guide/fields/select",
-        "/kits/form-kit/guide/fields/switch",
-        "/kits/form-kit/guide/fields/text",
-        "/kits/form-kit/guide/fields/textarea",
-        "/kits/form-kit/guide/fields/toggle-group"
+        "/plugins/checkbox",
+        "/plugins/checkbox-group",
+        "/plugins/code",
+        "/plugins/date-range",
+        "/plugins/date-time",
+        "/plugins/decimal",
+        "/plugins/number",
+        "/plugins/quarter",
+        "/plugins/radio",
+        "/plugins/range",
+        "/plugins/searchable-select",
+        "/plugins/select",
+        "/plugins/switch",
+        "/plugins/text",
+        "/plugins/textarea",
+        "/plugins/toggle-group"
       ]
     },
     {
@@ -265,11 +247,9 @@
       ],
       "source": "/examples/form-layout.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/layout"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/layout"
       ]
     },
@@ -279,11 +259,9 @@
       ],
       "source": "/examples/form-nested-collections.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/nested-collections"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/nested-collections"
       ]
     },
@@ -293,10 +271,10 @@
       ],
       "source": "/examples/form-optional-plugins.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit/fields/optional-plugins"
+        "/api/docs/markdown/kits/form-kit/plugin-form"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide/fields/optional-plugins"
+        "/kits/form-kit/guide/plugin-form"
       ]
     },
     {
@@ -305,11 +283,9 @@
       ],
       "source": "/examples/form-repeatable.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/repeatable-rows"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/repeatable-rows"
       ]
     },
@@ -319,11 +295,9 @@
       ],
       "source": "/examples/form-steps.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/multi-step"
       ],
       "publicDocumentation": [
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/multi-step"
       ]
     },
@@ -336,16 +310,16 @@
       ],
       "source": "/examples/input-fields.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit/basic-fields/code",
-        "/api/docs/markdown/kits/field-kit/basic-fields/decimal",
-        "/api/docs/markdown/kits/field-kit/basic-fields/range",
-        "/api/docs/markdown/kits/field-kit/basic-fields/text"
+        "/api/docs/markdown/plugins/code",
+        "/api/docs/markdown/plugins/decimal",
+        "/api/docs/markdown/plugins/range",
+        "/api/docs/markdown/plugins/text"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide/basic-fields/code",
-        "/kits/field-kit/guide/basic-fields/decimal",
-        "/kits/field-kit/guide/basic-fields/range",
-        "/kits/field-kit/guide/basic-fields/text"
+        "/plugins/code",
+        "/plugins/decimal",
+        "/plugins/range",
+        "/plugins/text"
       ]
     },
     {
@@ -355,15 +329,11 @@
       ],
       "source": "/examples/localization.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit",
         "/api/docs/markdown/kits/field-kit/localization",
-        "/api/docs/markdown/kits/form-kit",
         "/api/docs/markdown/kits/form-kit/localization"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide",
         "/kits/field-kit/guide/localization",
-        "/kits/form-kit/guide",
         "/kits/form-kit/guide/localization"
       ]
     },
@@ -374,14 +344,12 @@
       ],
       "source": "/examples/optional-field-plugins.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit",
-        "/api/docs/markdown/kits/field-kit/basic-fields/color-palette",
-        "/api/docs/markdown/kits/field-kit/basic-fields/currency"
+        "/api/docs/markdown/plugins/color-palette",
+        "/api/docs/markdown/plugins/currency"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide",
-        "/kits/field-kit/guide/basic-fields/color-palette",
-        "/kits/field-kit/guide/basic-fields/currency"
+        "/plugins/color-palette",
+        "/plugins/currency"
       ]
     },
     {
@@ -391,14 +359,12 @@
       ],
       "source": "/examples/password-slug.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit",
-        "/api/docs/markdown/kits/field-kit/basic-fields/password",
-        "/api/docs/markdown/kits/field-kit/basic-fields/slug"
+        "/api/docs/markdown/plugins/password",
+        "/api/docs/markdown/plugins/slug"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide",
-        "/kits/field-kit/guide/basic-fields/password",
-        "/kits/field-kit/guide/basic-fields/slug"
+        "/plugins/password",
+        "/plugins/slug"
       ]
     },
     {
@@ -407,16 +373,14 @@
       ],
       "source": "/examples/period-fields.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit",
-        "/api/docs/markdown/kits/field-kit/basic-fields/date-range",
-        "/api/docs/markdown/kits/field-kit/basic-fields/date-time",
-        "/api/docs/markdown/kits/field-kit/basic-fields/quarter"
+        "/api/docs/markdown/plugins/date-range",
+        "/api/docs/markdown/plugins/date-time",
+        "/api/docs/markdown/plugins/quarter"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide",
-        "/kits/field-kit/guide/basic-fields/date-range",
-        "/kits/field-kit/guide/basic-fields/date-time",
-        "/kits/field-kit/guide/basic-fields/quarter"
+        "/plugins/date-range",
+        "/plugins/date-time",
+        "/plugins/quarter"
       ]
     },
     {
@@ -425,14 +389,12 @@
       ],
       "source": "/examples/selection-fields.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit",
-        "/api/docs/markdown/kits/field-kit/basic-fields/searchable-select",
-        "/api/docs/markdown/kits/field-kit/basic-fields/toggle-group"
+        "/api/docs/markdown/plugins/searchable-select",
+        "/api/docs/markdown/plugins/toggle-group"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide",
-        "/kits/field-kit/guide/basic-fields/searchable-select",
-        "/kits/field-kit/guide/basic-fields/toggle-group"
+        "/plugins/searchable-select",
+        "/plugins/toggle-group"
       ]
     },
     {
@@ -441,10 +403,10 @@
       ],
       "source": "/examples/text-variants.tsx.txt",
       "documentation": [
-        "/api/docs/markdown/kits/field-kit/basic-fields/text"
+        "/api/docs/markdown/plugins/text"
       ],
       "publicDocumentation": [
-        "/kits/field-kit/guide/basic-fields/text"
+        "/plugins/text"
       ]
     }
   ]

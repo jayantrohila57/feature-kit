@@ -65,7 +65,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
             heading="h3"
             defaultValues={{ displayName: "Demo User", email: "demo@example.com", updates: false }}
             onSubmit={() => {
-              setFeedback("Changes received by the local preview.");
+              setFeedback("Preview complete. Changes weren’t saved.");
             }}
           />
           {feedback && (
@@ -90,9 +90,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           <SignInBlock
             heading="h3"
             onSubmit={() => {
-              setFeedback(
-                "The local preview received a valid sign-in submission. No session was created.",
-              );
+              setFeedback("Preview complete. You haven’t signed in.");
             }}
           />
           {feedback && (
@@ -117,9 +115,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           <SignUpBlock
             heading="h3"
             onSubmit={() => {
-              setFeedback(
-                "The local preview received valid registration details. No account was created.",
-              );
+              setFeedback("Preview complete. No account was created.");
             }}
           />
           {feedback && (
@@ -144,9 +140,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           <PasswordResetBlock
             heading="h3"
             onSubmit={() => {
-              setFeedback(
-                "If an account exists, a reset link would be sent. This preview sends nothing.",
-              );
+              setFeedback("Preview complete. No reset email was sent.");
             }}
           />
           {feedback && (
@@ -172,7 +166,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
             heading="h3"
             defaultValues={{ name: "Design team", slug: "design-team", description: "" }}
             onSubmit={() => {
-              setFeedback("Workspace details received by the local preview.");
+              setFeedback("Preview complete. No workspace was created.");
             }}
           />
           {feedback && (
@@ -349,10 +343,10 @@ const workspaceDefinition = {
 const configMetadata = {
   "sign-in": {
     title: "Sign in",
-    description: "Email and password credentials with validation and pending state.",
+    description: "Sign in with email and password.",
     submit: "Sign in",
     pending: "Signing in…",
-    success: "The local preview received a valid sign-in submission. No session was created.",
+    success: "Preview complete. You haven’t signed in.",
     resetOnSuccess: true,
     resetButton: false,
     schemaCode: `z.object({
@@ -363,10 +357,10 @@ const configMetadata = {
   },
   "sign-up": {
     title: "Create account",
-    description: "Registration with confirmed password and safe submission shape.",
+    description: "Create an account and confirm the password.",
     submit: "Create account",
     pending: "Creating account…",
-    success: "The local preview received valid registration details. No account was created.",
+    success: "Preview complete. No account was created.",
     resetOnSuccess: true,
     resetButton: false,
     schemaCode: `z.object({
@@ -381,20 +375,20 @@ const configMetadata = {
   },
   "password-reset": {
     title: "Request password reset",
-    description: "Email-based reset request with neutral acknowledgement.",
+    description: "Request a password reset by email.",
     submit: "Send reset link",
     pending: "Sending…",
-    success: "If an account exists, a reset link would be sent. This preview sends nothing.",
+    success: "Preview complete. No reset email was sent.",
     resetOnSuccess: true,
     resetButton: false,
     schemaCode: `z.object({ email: z.email("Enter a valid email address.") })`,
   },
   "account-settings": {
     title: "Account settings",
-    description: "A profile editor with notification preference, validation and reset.",
+    description: "Edit a profile and notification settings.",
     submit: "Save changes",
     pending: "Saving…",
-    success: "Changes received by the local preview.",
+    success: "Preview complete. Changes weren’t saved.",
     resetOnSuccess: false,
     resetButton: true,
     schemaCode: `z.object({
@@ -405,10 +399,10 @@ const configMetadata = {
   },
   "workspace-setup": {
     title: "Workspace setup",
-    description: "An organization or workspace setup form with a validated slug.",
+    description: "Set a workspace name and URL.",
     submit: "Create workspace",
     pending: "Creating workspace…",
-    success: "Workspace details received by the local preview.",
+    success: "Preview complete. No workspace was created.",
     resetOnSuccess: false,
     resetButton: true,
     schemaCode: `z.object({

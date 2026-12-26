@@ -115,9 +115,7 @@ const fieldIcons: Record<string, LucideIcon> = {
 
 function navigationIcon(item: DocumentationItem) {
   const path = item.url ? normalizeDocumentationPath(item.url) : "";
-  const field = path.match(
-    /^\/kits\/(?:field-kit\/guide\/basic-fields|form-kit\/guide\/fields)\/([^/]+)$/,
-  )?.[1];
+  const field = path.match(/^\/plugins\/([^/]+)$/)?.[1];
   const registry = path.match(/^\/kits\/([^/]+)$/)?.[1]?.replace(/-workspace$/, "");
   const fieldName = field ?? (registry?.startsWith("field-") ? registry.slice(6) : undefined);
   const Icon = fieldName ? fieldIcons[fieldName] : undefined;

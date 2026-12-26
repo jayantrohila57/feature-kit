@@ -1,0 +1,30 @@
+[
+  {
+    "id": "currency",
+    "legacy": true,
+    "title": "Currency field",
+    "description": "Enter exact amounts and display them in local currency format.",
+    "dependencies": ["@feature-kit/field-decimal"]
+  },
+  {
+    "id": "color-palette",
+    "legacy": true,
+    "title": "Color palette field",
+    "description": "Choose a color by name or swatch.",
+    "dependencies": ["@feature-kit/field-radio"]
+  },
+  {
+    "id": "password",
+    "legacy": true,
+    "title": "Password field",
+    "description": "Show or hide a password.",
+    "dependencies": ["@feature-kit/field-text", "button"]
+  },
+  {
+    "id": "slug",
+    "legacy": true,
+    "title": "Slug field",
+    "description": "Edit a URL slug and optionally format it on blur.",
+    "dependencies": ["@feature-kit/field-text"]
+  }
+]

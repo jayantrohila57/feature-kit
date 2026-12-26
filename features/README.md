@@ -4,6 +4,12 @@ Each kit owns its independently installable implementation and registry entries.
 Documentation and demos live on the website, not inside the installed feature.
 Previous implementations remain in Git history.
 
+## Field plugins
+
+Write one control in `field-kit/src/plugins` and declare it once in [the plugin catalog](plugins/catalog.json). Run `pnpm registry:build` to generate both layouts. Keep `field-kit/src/registry.json` generated. The four original plugins also ship compatibility re-exports under `fields/`.
+
+See the [custom plugin example](../apps/web/content/docs/plugins/custom.mdx).
+
 ## Authoring
 
 Create a workspace at `features/<kit>/` only when there is real implementation:

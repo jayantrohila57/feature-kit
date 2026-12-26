@@ -13,6 +13,7 @@ import {
 } from "react";
 import {
   Controller,
+  type ControllerFieldState,
   type FieldPath,
   type FieldValues,
   FormProvider,
@@ -205,8 +206,37 @@ function FormKitActions(props: ComponentProps<"div">) {
   return <div data-slot="form-kit-actions" {...props} />;
 }
 
-/** Field Kit and ordinary shadcn inputs are both valid children. */
+/** Bind any controlled field without importing its implementation or schema. */
+function bindField<Value>(
+  {
+    field,
+    fieldState,
+  }: {
+    field: {
+      name: string;
+      value: Value;
+      onChange: (value: NoInfer<Value>) => void;
+      onBlur: () => void;
+      ref: (element: HTMLElement | null) => void;
+      disabled?: boolean | undefined;
+    };
+    fieldState: ControllerFieldState;
+  },
+  pending = false,
+) {
+  return {
+    name: field.name,
+    value: field.value,
+    onValueChange: field.onChange,
+    onBlur: field.onBlur,
+    ref: field.ref,
+    error: fieldState.error?.message,
+    ...(pending || field.disabled ? { disabled: true } : {}),
+  };
+}
+
 export const FormKit = Object.assign(FormKitRoot, {
+  bindField,
   Field: Controller,
   Actions: FormKitActions,
   Submit: FormKitSubmit,
