@@ -6,23 +6,15 @@ icon: Search
 
 Use searchable selection when a list is too large for an ordinary select, labels need context, or users should discover choices by typing. SearchableSelectField stores a single stable identifier or null; SearchableMultiSelectField stores an array of identifiers. Neither depends on Form Kit.
 
+**Choose the right layer:** [Native Combobox owns search and popup interaction](/docs/components/combobox). Searchable selection plugins keep stable single or multiple IDs; [Form Kit binding](/docs/kits/form-kit/fields/searchable-select) owns schema validation, submission and reset. [Compare select](/docs/kits/field-kit/basic-fields/select).
+
+**Install:** [field-searchable-select](#installation) · [Project setup](/docs/installation)
+
 ## Single choice, grouped and rich options
 
 <SelectionFieldPreview kind="searchable" />
 
 Search for "orange" to find Maple by keyword. Search for "blue" to match the descriptions. Select an option, try an invalid query, or experiment with disabled, empty and error states.
-
-## Multiple choices
-
-<SelectionFieldPreview kind="searchable-multiple" />
-
-Select two or more colors. Choose a selected item again to remove it, remove an individual displayed value, or clear the complete selection.
-
-## Optional creation
-
-<SelectionFieldPreview kind="creatable" />
-
-Type a new color name and explicitly choose the Create row. No network request occurs. The selected string is returned; the application can store or validate it as needed.
 
 ## Installation
 
@@ -96,3 +88,15 @@ All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) ap
 - Adapt object-backed options without coupling the field to a business object type.
 - Supply remote options, show loading failures, and retry from the containing workflow.
 - Deliberately enable new choices for an unrestricted local catalog.
+
+## Multiple choices
+
+<SelectionFieldPreview kind="searchable-multiple" />
+
+Select two or more colors. Choose a selected item again to remove it, remove an individual displayed value, or clear the complete selection.
+
+## Optional creation
+
+<SelectionFieldPreview kind="creatable" />
+
+Type a new color name and explicitly choose the Create row. No network request occurs. The selected string is returned; the application can store or validate it as needed.

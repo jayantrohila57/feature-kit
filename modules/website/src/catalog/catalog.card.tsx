@@ -8,7 +8,6 @@ import {
 import { cn } from "@packages/ui/lib/utils";
 import {
   AlignLeft,
-  ArrowRight,
   Box,
   CalendarClock,
   CalendarDays,
@@ -27,20 +26,20 @@ import {
   ToggleRight,
   Type,
 } from "lucide-react";
-import Link from "next/link";
+import { SiteLinkCard } from "./catalog.link-card";
 
 export function RegistryIllustration({ name }: { name: string }) {
   const type = name.replace(/-workspace$/, "");
   return (
     <div
-      className="relative flex min-h-20 items-center justify-center overflow-hidden bg-secondary/40 text-muted-foreground"
+      className="relative flex min-h-16 items-center justify-center overflow-hidden text-muted-foreground"
       aria-hidden="true"
     >
-      <div className="absolute inset-0 [background-image:radial-gradient(currentColor_0.65px,transparent_0.65px)] [background-size:12px_12px] opacity-20" />
+      <div className="absolute inset-0 [background-image:radial-gradient(currentColor_0.65px,transparent_0.65px)] [background-size:12px_12px] opacity-15 [mask-image:radial-gradient(ellipse,black_25%,transparent_75%)]" />
       <svg
         aria-hidden="true"
         viewBox="0 0 128 64"
-        className="relative h-16 w-full max-w-36"
+        className="relative h-14 w-full max-w-36"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.1"
@@ -443,11 +442,9 @@ const registryIcons = {
 export function RegistryCard({
   item,
   href,
-  connected = false,
 }: {
   item: RegistryCatalogItem;
   href?: string | undefined;
-  connected?: boolean;
 }) {
   const canonical = item.name.replace(/-workspace$/, "");
   const kind = getRegistryItemRoleLabel(item);
@@ -456,49 +453,24 @@ export function RegistryCard({
     item.meta?.featureKit?.layout === "both" ||
     Boolean(getRegisteredItem(`${canonical}-workspace`));
   return (
-    <Link
+    <SiteLinkCard
       href={href ?? `/kits/${encodeURIComponent(item.name)}`}
-      className={cn(
-        "group flex min-w-0 cursor-pointer flex-col bg-background transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-        !connected && "border border-border",
-      )}
-    >
-      <div className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/20">
-        <span className="chrome-icon-cell border-e border-border text-link" aria-hidden>
-          <Icon className="size-4" />
-        </span>
-        <span className="flex min-w-0 flex-1 items-center px-3 text-sm font-semibold group-hover:text-link">
-          {item.title ?? item.name}
-        </span>
-        <span
-          className="chrome-icon-cell border-s border-border text-muted-foreground group-hover:text-link"
-          aria-hidden
-        >
-          <ArrowRight className="size-4" />
-        </span>
-      </div>
-      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7.5rem]">
-        <div className="flex min-w-0 flex-col gap-2 px-3 py-3">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-wide text-link">
-            {kind}
-          </span>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {item.description ?? item.name}
-          </p>
-        </div>
-        <div className="grid min-w-0 border-s border-border">
-          <RegistryIllustration name={item.name} />
-        </div>
-      </div>
-      <div className="flex min-h-[var(--chrome-row-height)] items-center gap-2 border-t border-border px-3 text-xs text-muted-foreground">
-        <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
-        {isBoth
-          ? "Single app · Monorepo"
-          : item.meta?.featureKit?.layout === "monorepo"
-            ? "Monorepo"
-            : "Single app"}
-      </div>
-    </Link>
+      title={item.title ?? item.name}
+      description={item.description ?? item.name}
+      icon={<Icon className="size-4" />}
+      meta={<span className="uppercase tracking-wide">{kind}</span>}
+      illustration={<RegistryIllustration name={item.name} />}
+      footer={
+        <>
+          <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+          {isBoth
+            ? "Single app · Monorepo"
+            : item.meta?.featureKit?.layout === "monorepo"
+              ? "Monorepo"
+              : "Single app"}
+        </>
+      }
+    />
   );
 }
 
@@ -517,12 +489,12 @@ export function RegistryCards({
     <div
       data-slot="registry-cards"
       className={cn(
-        "my-4 grid min-w-0 gap-px border border-border bg-border",
+        "my-4 grid min-w-0 gap-3 bg-secondary/30",
         items.length > 1 && "sm:grid-cols-2",
       )}
     >
       {items.map((item) => (
-        <RegistryCard connected key={item.name} item={item} href={hrefByName?.[item.name]} />
+        <RegistryCard key={item.name} item={item} href={hrefByName?.[item.name]} />
       ))}
     </div>
   );

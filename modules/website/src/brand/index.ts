@@ -6,3 +6,4 @@ export {
   SITE_NAME,
 } from "./brand.constants";
 export { LAMBDA_ICON_PATHS, LambdaIcon } from "./brand.icon";
+export { publicPageMetadata } from "./brand.metadata";

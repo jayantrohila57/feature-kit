@@ -1,6 +1,8 @@
 "use client";
 
-import { CheckboxField, FieldKit, TextField } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit/core";
+import { CheckboxField } from "@features/field-kit/fields/checkbox";
+import { TextField } from "@features/field-kit/fields/text";
 import { FormKit, useFormContext, useFormKitPending, useWatch } from "@features/form-kit";
 import { useState } from "react";
 import { z } from "zod";
@@ -106,12 +108,16 @@ export function ConditionalBillingForm() {
 export function FormConditionalPreview() {
   return (
     <DocsPreview
-      registryItems={["field-kit", "form-kit"]}
+      registryItems={["form-kit", "field-checkbox", "field-text"]}
+      consumerAliases
+      sourceHref="/examples/form-conditional.tsx.txt"
       title="Conditional company billing"
       filename="conditional-billing.tsx"
       code={`"use client";
 
-import { CheckboxField, FieldKit, TextField } from "@/src/features/field-kit";
+import { CheckboxField } from "@/src/features/field-kit/fields/field-checkbox";
+import { FieldKit } from "@/src/features/field-kit/field-kit";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
 import { FormKit, useFormContext, useFormKitPending, useWatch } from "@/src/features/form-kit";
 import { useState } from "react";
 import { z } from "zod";

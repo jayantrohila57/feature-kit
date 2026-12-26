@@ -4,13 +4,11 @@ description: Bind searchable selections to Form Kit with typed schema validation
 icon: Search
 ---
 
-Use the existing [Field Kit searchable selections](/docs/kits/field-kit/basic-fields/searchable-select) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit searchable selections](/docs/kits/field-kit/basic-fields/searchable-select) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-## Installation
+**Choose the right layer:** [Native Combobox owns search and popup interaction](/docs/components/combobox); [Searchable selection plugins keep stable single or multiple IDs](/docs/kits/field-kit/basic-fields/searchable-select) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare select](/docs/kits/field-kit/basic-fields/select).
 
-<RegistryCards names={["form-kit", "field-searchable-select"]} />
-
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+**Install:** [Form Kit + field-searchable-select](#installation) · [Project setup](/docs/installation)
 
 ## Searchable select preview
 
@@ -20,9 +18,13 @@ Search for a shape, choose one, submit, then clear the selection and validate ag
 
 <FormFieldPreview family="searchable-select" />
 
-### Value contract
+### Single-value contract
 
-Editable option ID or null; search text is internal to the control. The schema is independent of local or remote filtering.
+- **Editable type:** `"circle" | "square" | "triangle" | null`; the plugin accepts a string ID or null.
+- **Empty/default:** `null`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the selected ID or `null` on clear. Search query and popup state stay inside the plugin.
+- **Submitted type:** `"circle" | "square" | "triangle"`; the schema rejects null and unknown IDs.
+- **Reset:** `null` and clears the displayed result; success leaves the selection.
 
 ```tsx
 const schema = z.object({
@@ -32,7 +34,17 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+## Installation
+
+<RegistryCards names={["form-kit", "field-searchable-select"]} />
+
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
+
+## Controller behavior
+
+Use the correct single or multiple controller type. The option query can be local or remote, but the schema validates selected IDs independently of search results.
+
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
 
 ## Searchable multiple select preview
 
@@ -42,9 +54,13 @@ Choose all three to show a max-selection error, remove one and submit. Reset res
 
 <FormFieldPreview family="searchable-multiple" />
 
-### Value contract
+### Multiple-value contract
 
-Editable and submitted array of option IDs. Only selected IDs enter form state; query and popup state belong to the shared Field Kit control.
+- **Editable type:** An array of shape IDs (`"circle" | "square" | "triangle"`); the plugin accepts `string[]`.
+- **Empty/default:** `[]`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the complete selected ID array. Searching does not emit selected values.
+- **Submitted type:** `("circle" | "square" | "triangle")[]`, containing one or two IDs.
+- **Reset:** `[]` and clears the displayed result; success leaves the chips.
 
 ```tsx
 const schema = z.object({
@@ -53,13 +69,3 @@ const schema = z.object({
 type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
-
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
-
-## Controller behavior
-
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
-
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

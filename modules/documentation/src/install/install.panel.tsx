@@ -17,6 +17,7 @@ import { useState } from "react";
 import { CodeViewer, CopyButton } from "../code/index";
 import {
   getAgentGuidance,
+  getInfoCommand,
   getInstallCommand,
   getRegistryCommand,
   type InstallLayout,
@@ -24,23 +25,31 @@ import {
   type PackageManager,
   packageManagers,
   registryNamespace,
+  testedShadcnVersion,
 } from "./install.config";
 
 export function InstallPanel({
   itemName,
   supportedLayout,
   layoutLinks,
+  quickStart = false,
 }: {
   itemName?: string;
   supportedLayout?: InstallLayout;
   layoutLinks?: Record<InstallLayout, string>;
+  /** Show the shortest complete installation path for the selected layout. */
+  quickStart?: boolean;
 }) {
   const [chosenLayout, setLayout] = useState<InstallLayout>("single");
   const layout = supportedLayout ?? chosenLayout;
   const [manager, setManager] = useState<PackageManager>("pnpm");
   const selected = installLayouts[layout];
-  const command = getRegistryCommand(manager);
-  const guidance = getAgentGuidance(manager, layout, itemName);
+  const selectedItem =
+    itemName ??
+    (quickStart ? (layout === "single" ? "field-text" : "field-text-workspace") : undefined);
+  const version = quickStart ? testedShadcnVersion : "latest";
+  const command = getRegistryCommand(manager, version);
+  const guidance = getAgentGuidance(manager, layout, selectedItem, version);
 
   return (
     <section
@@ -56,7 +65,11 @@ export function InstallPanel({
         </h3>
         <span className="flex items-center gap-1.5 border-s border-border px-3 text-xs text-muted-foreground">
           <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-          {itemName ? "Registry item" : "Registry setup only"}
+          {quickStart
+            ? "Text field quick start"
+            : selectedItem
+              ? "Registry item"
+              : "Registry setup only"}
         </span>
       </header>
       <div className="divide-y divide-border">
@@ -160,6 +173,47 @@ export function InstallPanel({
             ))}
           </div>
         </fieldset>
+        {quickStart ? (
+          <div className="min-w-0">
+            <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Prepare and inspect · {selected.label}
+            </p>
+            <div className="grid gap-2 p-3 text-sm">
+              {layout === "single" ? (
+                <p>
+                  Use your existing TypeScript React app with a Base UI shadcn setup. Run the
+                  commands from the app root. If starting from scratch, see{" "}
+                  <a className="text-link underline" href="#single-application">
+                    single application setup
+                  </a>
+                  .
+                </p>
+              ) : (
+                <p>
+                  Prepare the <code>features/field-kit</code> workspace, package-qualified aliases
+                  and <code>./fields/text</code> export first. Run all subsequent commands inside
+                  that package. See{" "}
+                  <a className="text-link underline" href="#monorepo">
+                    monorepo setup and exports
+                  </a>
+                  .
+                </p>
+              )}
+              <p className="text-xs text-muted-foreground">
+                The example pins the tested CLI. Confirm the selected shadcn style uses Base UI
+                rather than Radix, and preserve existing UI files.
+              </p>
+            </div>
+            {layout === "monorepo" ? (
+              <CodeViewer defaultWrap title="Enter the feature workspace" data-language="Shell">
+                <code>cd features/field-kit</code>
+              </CodeViewer>
+            ) : null}
+            <CodeViewer defaultWrap title="Inspect existing setup" data-language="Shell">
+              <code>{getInfoCommand(manager, version)}</code>
+            </CodeViewer>
+          </div>
+        ) : null}
         <div>
           <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             03 · Registry namespace
@@ -172,21 +226,62 @@ export function InstallPanel({
             the namespace only; it does not overwrite or install feature source.
           </p>
         </div>
-        {itemName ? (
+        {selectedItem ? (
           <div>
             <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               04 · Install this entry
             </p>
             <CodeViewer defaultWrap title="Preview changes" data-language="Shell">
-              <code>{getInstallCommand(manager, itemName)} --dry-run</code>
+              <code>{getInstallCommand(manager, selectedItem, version)} --dry-run</code>
             </CodeViewer>
             <CodeViewer defaultWrap title={`Install · ${selected.label}`} data-language="Shell">
-              <code>{getInstallCommand(manager, itemName)}</code>
+              <code>{getInstallCommand(manager, selectedItem, version)}</code>
             </CodeViewer>
             <p className="px-3 pb-3 text-xs text-muted-foreground">
               Review the selected registry entry's dependencies and installation target before
               applying it.
             </p>
+            {quickStart ? (
+              <>
+                <p className="border-y border-border bg-secondary/20 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  05 · Verify the installed control
+                </p>
+                <div className="grid gap-2 p-3 text-sm">
+                  <p>
+                    Use the direct plugin import; a partial install does not create the full Field
+                    Kit index.
+                  </p>
+                  {layout === "monorepo" ? (
+                    <p>
+                      Add the Field Kit workspace as a dependency of the consuming app and ensure
+                      its public text-field export resolves.
+                    </p>
+                  ) : (
+                    <p>
+                      If your alias points to src, use{" "}
+                      <code>@/features/field-kit/fields/field-text</code> instead of the
+                      project-root alias shown below.
+                    </p>
+                  )}
+                  <p className="text-xs text-muted-foreground">
+                    Run your project's TypeScript check and app build. In a monorepo, also typecheck
+                    the feature package and review the workspace dependency tree.
+                  </p>
+                </div>
+                <CodeViewer defaultWrap title="Import the installed field" data-language="TSX">
+                  <code>
+                    {layout === "single"
+                      ? 'import { TextField } from "@/src/features/field-kit/fields/field-text";'
+                      : 'import { TextField } from "@features/field-kit/fields/text";'}
+                  </code>
+                </CodeViewer>
+                <p className="px-3 pb-3 text-xs">
+                  <a className="text-link underline" href="/docs/kits/field-kit/basic-fields/text">
+                    Open the text field for a complete runnable example and matching copy targets.
+                  </a>
+                </p>
+              </>
+            ) : null}
           </div>
         ) : (
           <div className="bg-secondary/25 px-3 py-4 text-sm">

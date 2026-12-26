@@ -8,9 +8,13 @@ icon: ListFilter
 
 Combobox provides type-to-search interaction and selection semantics. It does not supply domain-specific loading, remote query cancellation, keyword search, grouping conventions or selected-ID recovery. Field Kit's search adapter handles common option behavior and lets the owner supply data. Use the native installed component, not an unrelated Command or Popover substitute.
 
+**Choose the right layer:** Use this primitive for raw UI behavior; choose [Searchable selection plugins keep stable single or multiple IDs](/docs/kits/field-kit/basic-fields/searchable-select) ([form binding](/docs/kits/form-kit/fields/searchable-select)) when you need a reusable value contract or form lifecycle.
+
 ## Preview
 
 <ComponentPreview kind="combobox" />
+
+The searchable input itself opens and filters the list. This example uses `showTrigger={false}` so the editable combobox is the single named, keyboard-focusable control; a separate toggle is optional. Click the input or press Arrow Down to open the options, type to filter, use the arrow keys and Enter to select, and Escape to close while keeping focus on the input.
 
 ## Installation
 
@@ -23,14 +27,19 @@ pnpm dlx shadcn@latest add combobox
 
 **Native registry item:** `combobox`. **Example items:** combobox. The local preview implementation uses @base-ui/react, lucide-react, input-group, button (and their input / textarea dependencies), shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
 | items | option collection | Supplies the list to filter and render. |
 | value / onValueChange | selection and callback | Controls the selected item separately from search input text. |
 | ComboboxInput aria-label | string | Gives the search box a meaningful accessible name. |
+| ComboboxInput showTrigger | boolean | Optional separate popup toggle; disabled in this single-input example. |
 | ComboboxList | collection renderer | Renders matched choices rather than duplicating filter state. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

@@ -4,13 +4,11 @@ description: Bind checkbox group to Form Kit with typed schema validation, nativ
 icon: ListChecks
 ---
 
-Use the existing [Field Kit checkbox group](/docs/kits/field-kit/basic-fields/checkbox-group) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit checkbox group](/docs/kits/field-kit/basic-fields/checkbox-group) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-## Installation
+**Choose the right layer:** [Native Checkbox provides each binary interaction](/docs/components/checkbox); [CheckboxGroupField coordinates a set of selected IDs](/docs/kits/field-kit/basic-fields/checkbox-group) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare checkbox](/docs/kits/field-kit/basic-fields/checkbox).
 
-<RegistryCards names={["form-kit", "field-checkbox-group"]} />
-
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+**Install:** [Form Kit + field-checkbox-group](#installation) · [Project setup](/docs/installation)
 
 ## Checkbox group preview
 
@@ -22,7 +20,11 @@ Submit without any choices, select all three to trigger the maximum rule, then s
 
 ### Value contract
 
-Editable and submitted string array. The schema validates both the known IDs and selection count; the controller binds the entire group, not each checkbox independently.
+- **Editable type:** An array of known string IDs (`"dots" | "lines" | "labels"`); the field accepts `string[]`.
+- **Empty/default:** `[]`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the complete selected ID array after each toggle.
+- **Submitted type:** `("dots" | "lines" | "labels")[]`, with one or two members.
+- **Reset:** `[]` and clears the displayed result; success leaves the group selections.
 
 ```tsx
 const schema = z.object({
@@ -32,12 +34,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+## Installation
+
+<RegistryCards names={["form-kit", "field-checkbox-group"]} />
+
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+Use one Controller for the group instead of one registration per checkbox. Validate allowed IDs and count separately from UI presentation.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

@@ -4,13 +4,11 @@ description: Bind segmented and toggle groups to Form Kit with typed schema vali
 icon: PanelTop
 ---
 
-Use the existing [Field Kit segmented and toggle groups](/docs/kits/field-kit/basic-fields/toggle-group) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit segmented and toggle groups](/docs/kits/field-kit/basic-fields/toggle-group) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-## Installation
+**Choose the right layer:** [Native Toggle Group provides pressed options](/docs/components/toggle-group); [SegmentedField and ToggleGroupField model single or multiple choices](/docs/kits/field-kit/basic-fields/toggle-group) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare radio](/docs/kits/field-kit/basic-fields/radio).
 
-<RegistryCards names={["form-kit", "field-toggle-group"]} />
-
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+**Install:** [Form Kit + field-toggle-group](#installation) · [Project setup](/docs/installation)
 
 ## Segmented choice preview
 
@@ -20,9 +18,13 @@ Submit the unselected state, pick a density and submit. Reset returns null. All 
 
 <FormFieldPreview family="segmented" />
 
-### Value contract
+### Single-value contract
 
-Editable string ID or null; schema rejects incomplete selection. Segmented item buttons do not submit the form.
+- **Editable type:** `"compact" | "comfortable" | null`; the field accepts a string ID or null.
+- **Empty/default:** `null`.
+- **Event adapter:** `onValueChange={field.onChange}` receives one selected ID or `null` when cleared. Choice buttons never submit the form.
+- **Submitted type:** `"compact" | "comfortable"`; the schema rejects the empty state.
+- **Reset:** `null` and clears the displayed result; success leaves the selected segment.
 
 ```tsx
 const schema = z.object({
@@ -32,7 +34,17 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+## Installation
+
+<RegistryCards names={["form-kit", "field-toggle-group"]} />
+
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
+
+## Controller behavior
+
+Choose the single segmented binding or the multiple toggle array. Keep the group ref, keyboard interactions and button semantics from the Field Kit control.
+
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
 
 ## Toggle group preview
 
@@ -42,9 +54,13 @@ Submit without choices, choose one or more decorations and submit. Reset restore
 
 <FormFieldPreview family="toggle-group" />
 
-### Value contract
+### Multiple-value contract
 
-Editable and submitted array of string IDs. Use the group controller ref for focus recovery. Wrap and keyboard behavior are provided by the existing Field Kit control.
+- **Editable type:** An array of decoration IDs (`"bold" | "italic" | "underline"`); the field accepts `string[]`.
+- **Empty/default:** `[]`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the new whole array after a toggle, not a per-toggle boolean.
+- **Submitted type:** `("bold" | "italic" | "underline")[]`, with at least one ID.
+- **Reset:** `[]` and clears the displayed result; success leaves the toggle choices.
 
 ```tsx
 const schema = z.object({
@@ -53,13 +69,3 @@ const schema = z.object({
 type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
-
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
-
-## Controller behavior
-
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
-
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).

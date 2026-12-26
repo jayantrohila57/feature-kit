@@ -18,18 +18,29 @@ import {
   type FormFieldDefinition,
   parseFormConfig,
 } from "@features/form-kit/config";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { z } from "zod";
 import { blockSources } from "./preview.blocks.source.generated";
 import { DocsPreview } from "./preview.panel";
 
 export type BlockKind = keyof typeof blockSources;
 
+const blockWorkspaceFields = {
+  "sign-in": ["text", "checkbox"],
+  "sign-up": ["text"],
+  "password-reset": ["text"],
+  "account-settings": ["text", "checkbox"],
+  "workspace-setup": ["text", "textarea"],
+} as const satisfies Record<BlockKind, readonly string[]>;
+
 function getBlockPrompt(kind: BlockKind) {
+  const fields = blockWorkspaceFields[kind];
   return [
     "Install the Feature Kit block into my existing application. Use the existing React and shadcn configuration, theme, routing, API, and authentication provider.",
     `For a single app, inspect and install @feature-kit/block-${kind} with the configured Feature Kit registry.`,
-    "For a monorepo, install and reuse the Field Kit and Form Kit workspaces separately, expose their public exports, and declare workspace dependencies in the blocks package. Then install the -workspace block variant. Adjust only the import adapters if package names differ.",
+    `For a monorepo, install only the prerequisite ${fields.map((field) => `@feature-kit/field-${field}-workspace`).join(", ")} in the Field Kit workspace and @feature-kit/form-kit-workspace in the Form Kit workspace. Expose ${fields.map((field) => `@features/field-kit/fields/${field}`).join(", ")} and the @features/form-kit root export. A full Field Kit installation is not needed.`,
+    "From the workspace root declare the dependencies using: pnpm --filter @features/blocks add '@features/field-kit@workspace:*' '@features/form-kit@workspace:*'. The filter must be your actual blocks package name.",
+    `From the blocks workspace dry-run and install @feature-kit/block-${kind}-workspace. Do not use --overwrite. Adjust only the import adapters if package names differ. Merge the "./${kind}": "./src/block-${kind}.tsx" export into your blocks package.json. From the repo root run pnpm --filter web add '@features/blocks@workspace:*' (adapt web to the app's actual name). Import the block from @features/blocks/${kind}.`,
     "Connect the required onSubmit callback to the application's trusted backend. Keep authorization, rate limits, password policies, sessions and persistence outside the block. Do not invent a backend or log credentials.",
     "Check keyboard interaction, accessible error and pending states, and responsive layout.",
     "Canonical block source:",
@@ -51,6 +62,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-account-settings"]}
         >
           <AccountSettingsBlock
+            heading="h3"
             defaultValues={{ displayName: "Demo User", email: "demo@example.com", updates: false }}
             onSubmit={() => {
               setFeedback("Changes received by the local preview.");
@@ -76,6 +88,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-sign-in"]}
         >
           <SignInBlock
+            heading="h3"
             onSubmit={() => {
               setFeedback(
                 "The local preview received a valid sign-in submission. No session was created.",
@@ -102,6 +115,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-sign-up"]}
         >
           <SignUpBlock
+            heading="h3"
             onSubmit={() => {
               setFeedback(
                 "The local preview received valid registration details. No account was created.",
@@ -128,6 +142,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-password-reset"]}
         >
           <PasswordResetBlock
+            heading="h3"
             onSubmit={() => {
               setFeedback(
                 "If an account exists, a reset link would be sent. This preview sends nothing.",
@@ -154,6 +169,7 @@ export function BlockPreview({ kind, mode = "jsx" }: { kind: BlockKind; mode?: "
           registryItems={["block-workspace-setup"]}
         >
           <WorkspaceSetupBlock
+            heading="h3"
             defaultValues={{ name: "Design team", slug: "design-team", description: "" }}
             onSubmit={() => {
               setFeedback("Workspace details received by the local preview.");
@@ -418,7 +434,7 @@ function getConfiguredBlockCode<Input extends FieldValues, Output extends FieldV
 
 import { FormKit } from "@/src/features/form-kit";
 import { ConfiguredForm, type FormFieldDefinition, parseFormConfig } from "@/src/features/form-kit/config";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { z } from "zod";
 
 const schema = ${example.schemaCode};
@@ -439,13 +455,14 @@ const fields = parseFormConfig<Input>(
   definition.fields,
 );
 
-export function ConfiguredBlock() {
+export function ConfiguredBlock({ heading: Heading = "h2" }: { heading?: "h2" | "h3" | "h4" | "h5" | "h6" } = {}) {
+  const headingId = useId();
   const [feedback, setFeedback] = useState("");
 
   return (
-    <section className="mx-auto w-full ${example.resetButton ? "max-w-lg" : "max-w-sm"} rounded-lg border border-border bg-background p-4">
+    <section aria-labelledby={headingId} className="mx-auto w-full ${example.resetButton ? "max-w-lg" : "max-w-sm"} rounded-lg border border-border bg-background p-4">
       <div className="mb-5 space-y-1.5">
-        <h2 className="text-lg font-semibold">${example.title}</h2>
+        <Heading id={headingId} className="text-lg font-semibold">${example.title}</Heading>
         <p className="text-sm text-muted-foreground">${example.description}</p>
       </div>
       <ConfiguredForm
@@ -485,6 +502,7 @@ function ConfiguredBlockPanel<Input extends FieldValues, Output extends FieldVal
   definition: ConfigDefinition<Input, Output>;
 }) {
   const localized = useFormKitLocalization();
+  const headingId = useId();
   const [feedback, setFeedback] = useState("");
   const example = configMetadata[kind];
   const fields = parseFormConfig<Input>(
@@ -499,26 +517,30 @@ function ConfiguredBlockPanel<Input extends FieldValues, Output extends FieldVal
       code={code}
       filename={`configured-${kind}.tsx`}
       registryItems={["form-kit-config"]}
+      consumerAliases
       sourceHref="/examples/blocks.tsx.txt"
       sourceLabel="Original block example source"
-      agentPrompt={[
-        `Recreate the object-based ${example.title} form using Feature Kit ConfiguredForm, not the JSX block registry entry.`,
-        "Read https://feature-kits.vercel.app/api/docs/markdown/kits/form-kit/configuration and the block documentation. Preserve the project's existing shadcn UI and package manager.",
-        "Single app: register @feature-kit and install @feature-kit/form-kit-config (it declares Form Kit and Field Kit configuration dependencies). Use shadcn add --dry-run and do not overwrite existing UI.",
-        "Monorepo: install @feature-kit/field-kit-config-workspace in the field-kit workspace, expose ./config and declare @features/field-kit as a dependency of form-kit. Install @feature-kit/form-kit-config-workspace in form-kit; expose ./config and add the form-kit workspace dependency in your consuming app. Adapt package imports to your actual names.",
-        "Keep the Zod schema, trusted submission callback, authorization and any backend error mapping in application code. Only descriptors are JSON; never evaluate transported code, log credentials or derive an API endpoint from JSON.",
-        "Check required fields, validation, pending duplicate-submit protection, reset/recovery, focus and responsive layout. Replace demo status feedback with the app's approved behavior.",
-        code,
-      ].join("\n\n")}
+      agentPrompt={(selectedCode, alias) =>
+        [
+          `Recreate the object-based ${example.title} form using Feature Kit ConfiguredForm, not the JSX block registry entry.`,
+          "Read https://feature-kits.vercel.app/api/docs/markdown/kits/form-kit/configuration and the block documentation. Preserve the project's existing shadcn UI and package manager.",
+          `Selected copy target: ${alias === "workspace" ? "workspace packages" : alias === "source" ? "source-root alias" : "project-root alias"}.`,
+          "Single app: register @feature-kit and install @feature-kit/form-kit-config (it declares Form Kit and Field Kit configuration dependencies). Use shadcn add --dry-run and do not overwrite existing UI.",
+          "Monorepo: install @feature-kit/field-kit-config-workspace in the field-kit workspace, expose ./config and declare @features/field-kit as a dependency of form-kit. Install @feature-kit/form-kit-config-workspace in form-kit; expose ./config and add the form-kit workspace dependency in your consuming app. Adapt package imports to your actual names.",
+          "Keep the Zod schema, trusted submission callback, authorization and any backend error mapping in application code. Only descriptors are JSON; never evaluate transported code, log credentials or derive an API endpoint from JSON.",
+          "Check required fields, validation, pending duplicate-submit protection, reset/recovery, focus and responsive layout. Replace demo status feedback with the app's approved behavior.",
+          selectedCode,
+        ].join("\n\n")
+      }
     >
       <section
-        aria-label={`${localized.text(example.title)} (object configuration)`}
+        aria-labelledby={headingId}
         className={`@container/block mx-auto w-full ${example.resetButton ? "max-w-lg" : "max-w-sm"} rounded-lg border border-border bg-background p-4`}
       >
         <div className="mb-5 space-y-1.5">
-          <h2 className="font-heading text-lg font-semibold tracking-tight">
+          <h3 id={headingId} className="font-heading text-lg font-semibold tracking-tight">
             {localized.text(example.title)}
-          </h2>
+          </h3>
           <p className="text-sm text-muted-foreground">{localized.text(example.description)}</p>
         </div>
         <ConfiguredForm<Input, Output>

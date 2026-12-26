@@ -8,6 +8,8 @@ icon: ToggleLeft
 
 ToggleGroup is intended for pressed command or mode choices. It does not supply required-selection validation or a native form payload by itself. Field Kit's SegmentedField and ToggleGroupField adapt the primitive to nullable single values or array values and add the field state contract.
 
+**Choose the right layer:** Use this primitive for raw UI behavior; choose [SegmentedField and ToggleGroupField model single or multiple choices](/docs/kits/field-kit/basic-fields/toggle-group) ([form binding](/docs/kits/form-kit/fields/toggle-group)) when you need a reusable value contract or form lifecycle.
+
 ## Preview
 
 <ComponentPreview kind="toggle-group" />
@@ -23,7 +25,9 @@ pnpm dlx shadcn@latest add toggle-group
 
 **Native registry item:** `toggle-group`. **Example items:** toggle-group. The local preview implementation uses @base-ui/react, toggle, class-variance-authority, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -31,6 +35,8 @@ pnpm dlx shadcn@latest add toggle-group
 | value / defaultValue | string array | Selection is an array even for single-choice mode. |
 | onValueChange | callback | Receives the next pressed values. |
 | orientation / spacing | layout options | Choose horizontal or vertical direction and item separation. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

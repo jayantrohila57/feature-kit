@@ -1,6 +1,7 @@
 "use client";
 
-import { FieldKit, NumberField } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit/core";
+import { NumberField } from "@features/field-kit/fields/number";
 import { FormKit, useFormContext, useFormKitPending, useFormState } from "@features/form-kit";
 import { useState } from "react";
 import { z } from "zod";
@@ -114,12 +115,15 @@ export function AsyncIntervalForm() {
 export function FormAsyncValidationPreview() {
   return (
     <DocsPreview
-      registryItems={["field-kit", "form-kit"]}
+      registryItems={["form-kit", "field-number"]}
+      consumerAliases
+      sourceHref="/examples/form-async-validation.tsx.txt"
       title="Asynchronous interval validation"
       filename="async-interval.tsx"
       code={`"use client";
 
-import { FieldKit, NumberField } from "@/src/features/field-kit";
+import { FieldKit } from "@/src/features/field-kit/field-kit";
+import { NumberField } from "@/src/features/field-kit/fields/field-number";
 import { FormKit, useFormContext, useFormKitPending, useFormState } from "@/src/features/form-kit";
 import { useState } from "react";
 import { z } from "zod";

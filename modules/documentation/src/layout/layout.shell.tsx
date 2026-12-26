@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import type { DocumentationSpace } from "../content/index";
 import { DocsNavigation } from "../navigation/index";
+import { DocsAnchorClearance } from "./layout.anchors";
 import { DocsLayoutHeader } from "./layout.header";
 
 export function DocsLayoutShell({
@@ -34,6 +35,7 @@ export function DocsLayoutShell({
   }, []);
   return (
     <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+      <DocsAnchorClearance />
       <div
         data-docs-layout
         className={cn(
@@ -46,7 +48,7 @@ export function DocsLayoutShell({
           desktopOpen={desktopOpen}
           onNavigate={() => setMobileOpen(false)}
         />
-        <main id="main-content" className="flex min-w-0 flex-col">
+        <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-col">
           <DocsLayoutHeader
             spaces={spaces}
             desktopOpen={desktopOpen}

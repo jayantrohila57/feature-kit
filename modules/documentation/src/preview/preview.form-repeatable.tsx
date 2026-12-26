@@ -1,6 +1,7 @@
 "use client";
 
-import { FieldKit, TextField } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit/core";
+import { TextField } from "@features/field-kit/fields/text";
 import { FormKit, useFieldArray, useFormContext, useFormKitPending } from "@features/form-kit";
 import { Button } from "@packages/ui/components/button";
 import { useState } from "react";
@@ -121,12 +122,15 @@ export function MemberInviteForm() {
 export function FormRepeatablePreview() {
   return (
     <DocsPreview
-      registryItems={["field-kit", "form-kit"]}
+      registryItems={["form-kit", "field-text"]}
+      consumerAliases
+      sourceHref="/examples/form-repeatable.tsx.txt"
       title="Repeatable member invitations"
       filename="member-invite.tsx"
       code={`"use client";
 
-import { FieldKit, TextField } from "@/src/features/field-kit";
+import { FieldKit } from "@/src/features/field-kit/field-kit";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
 import { FormKit, useFieldArray, useFormContext, useFormKitPending } from "@/src/features/form-kit";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";

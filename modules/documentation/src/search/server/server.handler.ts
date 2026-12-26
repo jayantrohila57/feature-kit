@@ -1,3 +1,7 @@
-import { createFromSource } from "@packages/fumadocs/search/server";
-import { source } from "../../content/index";
-export const { GET: searchDocumentation } = createFromSource(source);
+import { searchDocs } from "../search.rank";
+
+export function searchDocumentation(request: Request) {
+  const query = new URL(request.url).searchParams.get("query") ?? "";
+  if (query.length > 200) return Response.json({ query, items: [] }, { status: 400 });
+  return Response.json(searchDocs(query));
+}

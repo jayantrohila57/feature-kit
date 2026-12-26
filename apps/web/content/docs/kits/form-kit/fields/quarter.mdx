@@ -4,13 +4,11 @@ description: Bind quarter to Form Kit with typed schema validation, native field
 icon: CalendarDays
 ---
 
-Use the existing [Field Kit quarter](/docs/kits/field-kit/basic-fields/quarter) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit quarter](/docs/kits/field-kit/basic-fields/quarter) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-## Installation
+**Choose the right layer:** [Native Input supplies year entry](/docs/components/input) and [Radio Group supplies quarter selection](/docs/components/radio-group); [QuarterField models a year and Gregorian quarter](/docs/kits/field-kit/basic-fields/quarter) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare date time](/docs/kits/field-kit/basic-fields/date-time).
 
-<RegistryCards names={["form-kit", "field-quarter"]} />
-
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+**Install:** [Form Kit + field-quarter](#installation) · [Project setup](/docs/installation)
 
 ## Quarter preview
 
@@ -22,7 +20,11 @@ Submit without a complete quarter, choose a valid year and quarter, then submit.
 
 ### Value contract
 
-Editable and submitted `{ year: number | null, quarter: 1 | 2 | 3 | 4 | null }`. The schema independently enforces year range and completion.
+- **Editable type:** `{ year: number | null, quarter: 1 | 2 | 3 | 4 | null }`.
+- **Empty/default:** `{ year: null, quarter: null }`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the whole year/quarter object whenever either control changes.
+- **Submitted type:** The same nullable-member object type; successful values have an integer year from 2020–2040 and a quarter from 1 to 4.
+- **Reset:** `{ year: null, quarter: null }` and clears the displayed result; success leaves the chosen period.
 
 ```tsx
 const schema = z.object({
@@ -36,12 +38,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+## Installation
+
+<RegistryCards names={["form-kit", "field-quarter"]} />
+
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+Retain partial year/quarter values without constructing dates. Validate year bounds and quarter membership at the form boundary.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

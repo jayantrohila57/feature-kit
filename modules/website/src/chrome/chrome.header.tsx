@@ -118,6 +118,7 @@ export function FeatureKitHeader({
 }) {
   return (
     <header
+      data-site-sticky-header
       className={cn(
         "sticky top-0 z-50 h-[var(--site-header-height)] w-full shrink-0 border-b bg-background/95 backdrop-blur-sm",
         className,

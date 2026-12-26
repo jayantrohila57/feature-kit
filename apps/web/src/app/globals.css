@@ -1,4 +1,5 @@
 @import "@packages/ui/globals.css";
+@import "./docs-api-tables.css";
 
 @source "../**/*.{ts,tsx}";
 @source "../../content/**/*.{md,mdx}";
@@ -26,17 +27,33 @@ html {
   }
 }
 
+/* Website copy is darker than decorative chrome. This app-only token does not change
+   distributed UI source or the registry's design primitives. */
+:root {
+  --muted-foreground: oklch(0.49 0 0);
+}
+.dark {
+  --muted-foreground: oklch(0.72 0 0);
+}
+
+@media (max-width: 1023px) {
+  html:has([data-docs-layout]) {
+    --chrome-row-height: 2.5rem;
+  }
+}
+
 html:has([data-docs-layout]) {
-  scroll-padding-top: calc(var(--site-header-height) + var(--docs-bar-height) + 0.75rem);
+  scroll-padding-top: var(
+    --docs-anchor-clearance,
+    calc(var(--site-header-height) + var(--docs-bar-height) + 0.75rem)
+  );
 }
 
 @media (max-width: 1279px) {
   html:has([data-mobile-toc]) {
-    scroll-padding-top: calc(
-      var(--site-header-height) +
-      var(--docs-bar-height) +
-      var(--docs-bar-height) +
-      0.75rem
+    scroll-padding-top: var(
+      --docs-anchor-clearance,
+      calc(var(--site-header-height) + var(--docs-bar-height) + var(--docs-bar-height) + 0.75rem)
     );
   }
 }
@@ -248,6 +265,32 @@ html:has([data-docs-layout]) {
   overflow-wrap: anywhere;
 }
 
+/* Distinct selected-item marker; not dependent on color alone. */
+[data-docs-layout] :is(a[aria-current="page"], a[aria-current="location"]) {
+  position: relative;
+  font-weight: 650;
+}
+[data-docs-layout] :is(a[aria-current="page"], a[aria-current="location"])::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 0.4rem;
+  inline-size: 0.1875rem;
+  background: currentColor;
+  border-radius: 1px;
+}
+/* Explicit keyboard outlines on documentation chrome and its option surfaces.
+   The underlying installed component styles are unchanged. */
+[data-preview-settings-row] button:focus-visible,
+[data-preview-options] :is(button, select, input):focus-visible,
+[data-docs-preview] [role="tab"]:focus-visible,
+[data-docs-layout] nav a:focus-visible,
+[data-docs-sticky-bar] button:focus-visible,
+[data-mobile-toc] button:focus-visible,
+[data-slot="site-link-card"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
 /* Full-width topic separators frame an inset, readable documentation column. */
 .mdx-content {
   --docs-content-inset: clamp(1rem, 2.5vw, 2rem);
@@ -261,23 +304,13 @@ html:has([data-docs-layout]) {
   margin-inline-start: calc(var(--docs-content-inset) + 1.5rem);
   max-inline-size: calc(100% - 2 * var(--docs-content-inset) - 1.5rem);
 }
+/* Distinguish topics with a single rule, not a decorative empty chrome row. */
 .mdx-content > h2 {
   position: relative;
-  margin-block-start: var(--chrome-row-height);
+  margin-block-start: 2rem;
   margin-inline: 0;
-  border-block: 1px solid var(--border);
-  background: color-mix(in oklch, var(--secondary) 30%, transparent);
-  padding: 0.875rem var(--docs-content-inset);
-}
-.mdx-content > h2::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: calc(-1 * var(--chrome-row-height));
-  block-size: var(--chrome-row-height);
   border-block-start: 1px solid var(--border);
-  background: color-mix(in oklch, var(--secondary) 45%, transparent);
-  pointer-events: none;
+  padding: 1rem var(--docs-content-inset) 0.25rem;
 }
 .mdx-content > h3 {
   margin-block-start: 1.5rem;
@@ -289,8 +322,7 @@ html:has([data-docs-layout]) {
   padding-inline-start: 0.75rem;
   border-inline-start: 1px solid var(--border);
 }
-.mdx-content
-  > :is(figure, section, [data-slot="docs-steps"], [role="note"], [data-slot="docs-link-cards"]) {
+.mdx-content > :is(figure, section, [data-slot="docs-steps"], [role="note"]) {
   border-inline-width: 1px;
 }
 .mdx-content > [data-slot="table-container"] {

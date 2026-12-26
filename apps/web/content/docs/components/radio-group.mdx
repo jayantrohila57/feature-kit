@@ -8,6 +8,8 @@ icon: CircleDot
 
 A radio group exposes mutually exclusive options and supports movement within the group by keyboard. Keep group and individual labels, don't reuse display text as a database identifier, and forward focus to an enabled option in form error recovery. QuarterField uses the same primitive for its calendar quarter choices.
 
+**Choose the right layer:** Use this primitive for raw UI behavior; choose [RadioField exposes a nullable selected ID](/docs/kits/field-kit/basic-fields/radio) ([form binding](/docs/kits/form-kit/fields/radio)) when you need a reusable value contract or form lifecycle.
+
 ## Preview
 
 <ComponentPreview kind="radio-group" />
@@ -23,7 +25,9 @@ pnpm dlx shadcn@latest add radio-group
 
 **Native registry item:** `radio-group`. **Example items:** radio-group. The local preview implementation uses @base-ui/react, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -31,6 +35,8 @@ pnpm dlx shadcn@latest add radio-group
 | onValueChange | callback | Reports the next selection. |
 | RadioGroupItem value | string | Use a stable unique value for each option. |
 | RadioGroupItem disabled | boolean | Disables an individual choice. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

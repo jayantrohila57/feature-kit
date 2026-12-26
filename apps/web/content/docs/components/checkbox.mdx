@@ -8,6 +8,8 @@ icon: SquareCheck
 
 Use a checkbox for an independent selection. A set of checkboxes may share the same name but requires application-level array state and minimum/maximum validation. CheckboxGroupField provides this composition. The stock checkbox's indeterminate presentation is not a third data value unless the application models it explicitly.
 
+**Choose the right layer:** Use this primitive for raw UI behavior; choose [CheckboxField exposes a boolean and shared feedback](/docs/kits/field-kit/basic-fields/checkbox) ([form binding](/docs/kits/form-kit/fields/checkbox)); [CheckboxGroupField coordinates a set of selected IDs](/docs/kits/field-kit/basic-fields/checkbox-group) ([form binding](/docs/kits/form-kit/fields/checkbox-group)) when you need a reusable value contract or form lifecycle.
+
 ## Preview
 
 <ComponentPreview kind="checkbox" />
@@ -23,7 +25,9 @@ pnpm dlx shadcn@latest add checkbox
 
 **Native registry item:** `checkbox`. **Example items:** checkbox. The local preview implementation uses @base-ui/react, lucide-react, shared cn utility; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -31,6 +35,8 @@ pnpm dlx shadcn@latest add checkbox
 | onCheckedChange | (checked: boolean, details) => void | Receive the next checked state. |
 | readOnly / disabled | boolean | Prevent changes or make the choice unavailable. |
 | name / value | string | Native form submission uses the checked enabled values. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

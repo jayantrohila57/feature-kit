@@ -4,13 +4,11 @@ description: Bind decimal to Form Kit with typed schema validation, native field
 icon: CircleDollarSign
 ---
 
-Use the existing [Field Kit decimal](/docs/kits/field-kit/basic-fields/decimal) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit decimal](/docs/kits/field-kit/basic-fields/decimal) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-## Installation
+**Choose the right layer:** [Native Input edits text](/docs/components/input); [DecimalField preserves an exact decimal draft](/docs/kits/field-kit/basic-fields/decimal) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare currency](/docs/kits/field-kit/basic-fields/currency).
 
-<RegistryCards names={["form-kit", "field-decimal"]} />
-
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+**Install:** [Form Kit + field-decimal](#installation) · [Project setup](/docs/installation)
 
 ## Decimal preview
 
@@ -22,7 +20,11 @@ Submit 12, (incomplete), or 12,345 (too precise). Then enter 12,50 to get canoni
 
 ### Value contract
 
-Editable locale-specific string; submitted canonical decimal string. No floating-point coercion or automatic rounding. Explicit locale is fixed to de-DE for these validation rules.
+- **Editable type:** `string`, a raw locale-specific decimal draft. This example fixes locale to `de-DE`.
+- **Empty/default:** `""`; incomplete drafts such as `12,` can remain in the input.
+- **Event adapter:** `onValueChange={field.onChange}` receives the raw localized string, not a parsed number.
+- **Submitted type:** `string`: the parser returns an exact nonnegative canonical decimal (e.g. `12,50` → `12.50`) with at most two fractional digits.
+- **Reset:** `""` and clears the displayed result; success leaves the localized draft.
 
 ```tsx
 const schema = z.object({
@@ -39,12 +41,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+## Installation
+
+<RegistryCards names={["form-kit", "field-decimal"]} />
+
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+Keep the localized raw input intact, parse at submission using the declared locale and precision, and never use floating-point coercion for exact decimals.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

@@ -8,6 +8,8 @@ icon: TextCursorInput
 
 Textarea is a plain text control, not a rich text editor. The caller owns state, validation and persistence. The preview shows an explicit character limit and count; validate the accepted length separately at the application boundary.
 
+**Choose the right layer:** Use this primitive for raw UI behavior; choose [TextareaField coordinates text and shared field feedback](/docs/kits/field-kit/basic-fields/textarea) ([form binding](/docs/kits/form-kit/fields/textarea)) when you need a reusable value contract or form lifecycle.
+
 ## Preview
 
 <ComponentPreview kind="textarea" />
@@ -23,7 +25,9 @@ pnpm dlx shadcn@latest add textarea
 
 **Native registry item:** `textarea`. **Example items:** textarea. The local preview implementation uses shared cn utility only; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
 
-## API and integration
+## API reference
+
+Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -31,6 +35,8 @@ pnpm dlx shadcn@latest add textarea
 | maxLength | number | Constrains the native editable text length. |
 | value / defaultValue | string | Choose controlled state or an initial value. |
 | onChange | native textarea change event | Use currentTarget.value to preserve text and newlines. |
+
+### Integration
 
 The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
 

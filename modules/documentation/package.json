@@ -5,31 +5,36 @@
   "type": "module",
   "scripts": {
     "check-types": "tsc --noEmit",
-    "test": "node --test src/markdown/*.test.ts"
+    "test": "node --test src/markdown/*.test.ts src/preview/*.test.ts src/search/*.test.ts tooling/*.test.mjs"
   },
   "dependencies": {
-    "@packages/ui": "workspace:*",
-    "@packages/fumadocs": "workspace:*",
+    "@features/blocks": "workspace:*",
+    "@features/field-kit": "workspace:*",
+    "@features/form-kit": "workspace:*",
+    "@modules/registry": "workspace:*",
     "@modules/website": "workspace:*",
+    "@packages/fumadocs": "workspace:*",
+    "@packages/ui": "workspace:*",
+    "fumadocs-core": "catalog:",
+    "fumadocs-mdx": "catalog:",
+    "lucide-react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "lucide-react": "catalog:",
     "sonner": "catalog:",
-    "fumadocs-mdx": "catalog:",
-    "fumadocs-core": "catalog:",
-    "@modules/registry": "workspace:*",
-    "@features/field-kit": "workspace:*",
-    "@features/form-kit": "workspace:*",
-    "zod": "4.6.7",
-    "@features/blocks": "workspace:*"
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "typescript": "catalog:",
-    "@types/node": "catalog:",
     "@types/mdx": "2.0.14",
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
-    "@types/react-dom": "catalog:"
+    "@types/react-dom": "catalog:",
+    "remark-gfm": "4.0.1",
+    "remark-mdx": "3.1.1",
+    "remark-parse": "11.0.0",
+    "typescript": "catalog:",
+    "unified": "11.0.5",
+    "yaml": "2.9.1"
   },
   "exports": {
     "./page": "./src/page/index.ts",

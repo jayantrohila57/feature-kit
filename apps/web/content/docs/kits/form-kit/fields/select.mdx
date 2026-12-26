@@ -4,13 +4,11 @@ description: Bind select to Form Kit with typed schema validation, native field 
 icon: ListFilter
 ---
 
-Use the existing [Field Kit select](/docs/kits/field-kit/basic-fields/select) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit select](/docs/kits/field-kit/basic-fields/select) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-## Installation
+**Choose the right layer:** [Native Select provides the choice trigger](/docs/components/select); [SelectField owns one stable selected ID](/docs/kits/field-kit/basic-fields/select) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare searchable select](/docs/kits/field-kit/basic-fields/searchable-select).
 
-<RegistryCards names={["form-kit", "field-select"]} />
-
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+**Install:** [Form Kit + field-select](#installation) · [Project setup](/docs/installation)
 
 ## Select preview
 
@@ -22,7 +20,11 @@ Submit without a selection, choose Warm or Cool, then submit. Reset returns null
 
 ### Value contract
 
-Editable string or null narrowed to the known IDs; the schema rejects missing/unknown values. The selected value remains an ID regardless of localization.
+- **Editable type:** `"warm" | "cool" | null`; the field itself accepts any string ID or null.
+- **Empty/default:** `null` (no option selected).
+- **Event adapter:** `onValueChange={field.onChange}` receives the selected string ID or `null`, never the display label.
+- **Submitted type:** `"warm" | "cool"`; the nullable edit schema narrows to a known ID on successful validation.
+- **Reset:** `null` and clears the displayed result; success leaves the choice.
 
 ```tsx
 const schema = z.object({
@@ -32,12 +34,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+## Installation
+
+<RegistryCards names={["form-kit", "field-select"]} />
+
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+Localize labels but store stable IDs. Match the option vocabulary in the trusted schema; do not validate labels or silently replace an unknown server value.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

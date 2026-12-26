@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { z } from "zod";
 import { CheckboxField } from "./kit/checkbox";
 import { FormKit, type FormKitServerErrors, useFormKitLocalization } from "./kit/form";
@@ -25,6 +26,8 @@ export type AccountSettingsBlockProps = {
   isPending?: boolean;
   mapServerError?: (error: unknown) => FormKitServerErrors<AccountSettingsInput>;
   defaultValues?: Partial<AccountSettingsInput>;
+  /** Choose a heading level appropriate to the parent section. The standalone default is h2. */
+  heading?: "h2" | "h3" | "h4" | "h5" | "h6";
 };
 
 export function AccountSettingsBlock({
@@ -32,17 +35,19 @@ export function AccountSettingsBlock({
   isPending = false,
   mapServerError,
   defaultValues,
+  heading: Heading = "h2",
 }: AccountSettingsBlockProps) {
   const localized = useFormKitLocalization();
+  const headingId = useId();
   return (
     <section
-      aria-label="Account settings"
+      aria-labelledby={headingId}
       className="@container/block mx-auto w-full max-w-lg rounded-lg border border-border bg-background p-4"
     >
       <div className="mb-5 space-y-1.5">
-        <h2 className="font-heading text-lg font-semibold tracking-tight">
+        <Heading id={headingId} className="font-heading text-lg font-semibold tracking-tight">
           {localized.text("Account settings")}
-        </h2>
+        </Heading>
         <p className="text-sm text-muted-foreground">
           {localized.text("A profile editor with notification preference, validation and reset.")}
         </p>

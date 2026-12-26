@@ -4,13 +4,11 @@ description: Bind text to Form Kit with typed schema validation, native field fe
 icon: TextCursorInput
 ---
 
-Use the existing [Field Kit text](/docs/kits/field-kit/basic-fields/text) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit text](/docs/kits/field-kit/basic-fields/text) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-## Installation
+**Choose the right layer:** [Native Input controls browser text/keyboard behavior](/docs/components/input); [TextField adds shared value and feedback contracts](/docs/kits/field-kit/basic-fields/text) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare password](/docs/kits/field-kit/basic-fields/password).
 
-<RegistryCards names={["form-kit", "field-text"]} />
-
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+**Install:** [Form Kit + field-text](#installation) · [Project setup](/docs/installation)
 
 ## Text preview
 
@@ -22,7 +20,11 @@ Submit empty or enter an invalid email, then enter a valid address. Reset restor
 
 ### Value contract
 
-Editable string; validated, trimmed string on submit. Use text, password, search, tel and URL variants by changing the native input type and schema, not by replacing the form controller.
+- **Editable type:** `string`, including untrimmed text while editing.
+- **Empty/default:** `""`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the current string (not a DOM event).
+- **Submitted type:** `string`: trim first, then validate an email address.
+- **Reset:** `""` and clears the displayed result; a successful submit leaves the draft.
 
 ```tsx
 const schema = z.object({
@@ -32,12 +34,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+## Installation
+
+<RegistryCards names={["form-kit", "field-text"]} />
+
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+Use native email, text, password, search, tel or URL modes without changing the Controller binding. Select the schema for the actual application rule; a browser input type alone is not trusted validation.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

@@ -88,14 +88,14 @@ export function getLlmsText(origin: string): string {
     "",
     "Skills are optional instructions to review and copy into the coding agent's supported skills directory, not installed automatically with kit source.",
     "",
-    "## Documentation (raw Markdown)",
+    "## Documentation (readable Markdown)",
     "",
     ...general.map((page) => pageLink(page, origin)),
     ...Array.from(kitGroups.entries())
       .sort(([a], [b]) => a.localeCompare(b))
       .flatMap(([kit, group]) => [
         "",
-        `## ${groupTitle(kit)} (raw Markdown)`,
+        `## ${groupTitle(kit)} (readable Markdown)`,
         "",
         ...group.sort((a, b) => a.url.localeCompare(b.url)).map((page) => pageLink(page, origin)),
       ]),

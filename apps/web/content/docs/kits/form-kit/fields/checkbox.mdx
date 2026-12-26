@@ -1,16 +1,14 @@
 ---
-title: Checkbox
+title: Checkbox binding
 description: Bind checkbox to Form Kit with typed schema validation, native field feedback, and reset.
 icon: SquareCheck
 ---
 
-Use the existing [Field Kit checkbox](/docs/kits/field-kit/basic-fields/checkbox) control with Form Kit's typed Controller. The form owns validation, registration, submission and reset; the field owns the input presentation and behavior.
+Use the existing [Field Kit checkbox](/docs/kits/field-kit/basic-fields/checkbox) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-## Installation
+**Choose the right layer:** [Native Checkbox provides the binary interaction](/docs/components/checkbox); [CheckboxField exposes a boolean and shared feedback](/docs/kits/field-kit/basic-fields/checkbox) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare checkbox group](/docs/kits/field-kit/basic-fields/checkbox-group).
 
-<RegistryCards names={["form-kit", "field-checkbox"]} />
-
-Install only the Form Kit lifecycle and this field item. A full Field Kit installation is not required. See [installation](/docs/installation) for standalone or separate feature-workspace placement and imports.
+**Install:** [Form Kit + field-checkbox](#installation) · [Project setup](/docs/installation)
 
 ## Checkbox preview
 
@@ -22,7 +20,11 @@ Submit unchecked to show the explicit confirmation rule, then check the box and 
 
 ### Value contract
 
-Editable and submitted boolean. False is a legitimate value unless the consuming schema deliberately requires true; this example requires confirmation.
+- **Editable type:** `boolean`, even when unchecked.
+- **Empty/default:** `false`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the checked boolean, not a native checkbox string.
+- **Submitted type:** `boolean`; this confirmation schema accepts `true` only, not an omitted property.
+- **Reset:** `false` and clears the displayed result; success leaves the checkbox checked.
 
 ```tsx
 const schema = z.object({
@@ -32,12 +34,14 @@ type Input = z.input<typeof schema>;
 type Output = z.output<typeof schema>;
 ```
 
-The Code tab contains the complete copyable controller example, including imports, editable defaults, validation, submit and reset. The Agent prompt tab uses the exact registry items for this example.
+## Installation
+
+<RegistryCards names={["form-kit", "field-checkbox"]} />
+
+These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
 
 ## Controller behavior
 
-Pass the controller value, name, onChange, onBlur and ref to the existing field, plus fieldState.error?.message. Field Kit associates labels and feedback with its control; Form Kit focuses the registered input after invalid submission where the forwarded ref permits it. Do not simultaneously register the same field as an uncontrolled native input.
+Only use the true-only refinement for a deliberate confirmation rule. For ordinary booleans, an unchecked input is a valid value.
 
-Use a schema that matches the editable input type; transform to a different submitted type only when that conversion is deliberate. Native input attributes provide editing guidance, not a substitute for validation. Repeat trusted validation and any domain/authorization checks on the server.
-
-Read [Form Kit API](/docs/kits/form-kit/api) or explore [other form fields](/docs/kits/form-kit/fields).
+Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.

@@ -1,5 +1,6 @@
 export const registryNamespace = "@feature-kit";
 export const registryUrlTemplate = "https://feature-kits.vercel.app/r/{name}.json";
+export const testedShadcnVersion = "4.24.1";
 
 export const packageManagers = [
   { id: "pnpm", label: "pnpm", runner: "pnpm dlx" },
@@ -31,20 +32,26 @@ export const installLayouts = {
   { label: string; source: string; dependencies: string; ui: string; context: string }
 >;
 
-export function getRegistryCommand(manager: PackageManager) {
+export function getRegistryCommand(manager: PackageManager, version = "latest") {
   const runner = packageManagers.find((value) => value.id === manager)?.runner ?? "pnpm dlx";
-  return `${runner} shadcn@latest registry add '${registryNamespace}=${registryUrlTemplate}'`;
+  return `${runner} shadcn@${version} registry add '${registryNamespace}=${registryUrlTemplate}'`;
 }
 
-export function getInstallCommand(manager: PackageManager, itemName: string) {
+export function getInstallCommand(manager: PackageManager, itemName: string, version = "latest") {
   const runner = packageManagers.find((value) => value.id === manager)?.runner ?? "pnpm dlx";
-  return `${runner} shadcn@latest add ${registryNamespace}/${itemName}`;
+  return `${runner} shadcn@${version} add ${registryNamespace}/${itemName}`;
+}
+
+export function getInfoCommand(manager: PackageManager, version = "latest") {
+  const runner = packageManagers.find((value) => value.id === manager)?.runner ?? "pnpm dlx";
+  return `${runner} shadcn@${version} info`;
 }
 
 export function getAgentGuidance(
   manager: PackageManager,
   layout: InstallLayout,
   itemName?: string,
+  version = "latest",
 ) {
   const selected = installLayouts[layout];
   return [
@@ -55,9 +62,9 @@ export function getAgentGuidance(
     layout === "monorepo"
       ? "Configure package-qualified aliases in each feature's components.json, use TypeScript Bundler resolution and expose its source exports. Run the CLI from that feature, then add it as an app workspace dependency and ensure Tailwind scans it."
       : "Keep the app's existing components.json and source directory. Default root aliases import from @/src/features; source-root aliases import from @/features.",
-    `Register the namespace using: ${getRegistryCommand(manager)}`,
+    `Register the namespace using: ${getRegistryCommand(manager, version)}`,
     itemName
-      ? `Install only the requested registry item: ${getInstallCommand(manager, itemName)}. Review its declared dependencies and files before applying.`
+      ? `Install only the requested registry item: ${getInstallCommand(manager, itemName, version)}. Review its declared dependencies and files before applying.`
       : "No registry item is selected. Stop after checking the setup and registering the namespace if requested.",
     "Keep product-specific business logic separate. Review all generated changes and run the project's typecheck and build.",
   ].join("\n");

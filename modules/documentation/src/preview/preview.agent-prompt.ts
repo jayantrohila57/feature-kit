@@ -1,4 +1,5 @@
 import { registryNamespace, registryUrlTemplate } from "../install/install.config";
+import type { ConsumerAlias } from "./preview.consumer-code";
 
 const origin = "https://feature-kits.vercel.app";
 
@@ -7,11 +8,13 @@ export function getExampleAgentPrompt({
   code,
   pathname,
   items,
+  alias,
 }: {
   title: string;
   code: string;
   pathname: string;
   items: readonly string[];
+  alias?: ConsumerAlias;
 }) {
   const names = [...new Set(items)];
   const guide = pathname.match(/^\/kits\/(field-kit|form-kit)(?:-workspace)?$/)?.[1];
@@ -31,6 +34,11 @@ export function getExampleAgentPrompt({
     "",
     "Inspect the actual project layout, package manager, components.json, UI primitives, TypeScript aliases and workspace structure. Preserve the existing Base UI-compatible shadcn design system. Do not overwrite existing components or initialize a replacement application.",
     `Register or merge the namespace ${registryNamespace} with ${registryUrlTemplate}. Use the native shadcn CLI for the detected package manager.`,
+    ...(alias
+      ? [
+          `Selected source copy target: ${alias === "workspace" ? "workspace packages with the documented public exports" : alias === "source" ? "source-root @/features alias" : "project-root @/src/features alias"}. Respect that target or deliberately adapt the imports to the detected project.`,
+        ]
+      : []),
     `Single app: run the CLI from the app root and install ${names.map((name) => `${registryNamespace}/${name}`).join(", ")}.`,
     `Monorepo: use the corresponding workspace entries (${names.map((name) => `${registryNamespace}/${name}-workspace`).join(", ")}) in their own kit workspace(s). Keep different full kits in separate workspaces, with package-qualified aliases, source exports, app dependencies and Tailwind scanning.`,
     "For configuration adapters and blocks that depend on other kit workspaces, install separate prerequisite kits first and expose their public exports. Inspect every registry item metadata and documentation; do not duplicate their files.",

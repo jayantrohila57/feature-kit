@@ -6,31 +6,13 @@ icon: TextCursorInput
 
 Use `type` to select `text`, `email`, `password`, `search`, `tel` or `url`. Values stay as strings, including phone numbers and leading zeroes. Pass `autoComplete`, `inputMode` and `maxLength` where appropriate.
 
+**Choose the right layer:** [Native Input controls browser text/keyboard behavior](/docs/components/input); use TextField for shared field state; [Form Kit binding](/docs/kits/form-kit/fields/text) owns schema validation, submission and reset. For an accessible reveal toggle, [PasswordField](/docs/kits/field-kit/basic-fields/password); for authentication, [Sign in block](/docs/blocks/sign-in).
+
+**Install:** [field-text](#installation) · [Project setup](/docs/installation)
+
 ## Preview
 
 <BasicFieldPreview kind="text" />
-
-## Native variants
-
-<TextVariantsPreview />
-
-Each example uses the same TextField implementation. Install it once; choose a native type or keyboard hint per use instead of adding another dependency.
-
-| Case | Configuration | Value contract |
-| --- | --- | --- |
-| Name | text, autoComplete=name | Preserve user-entered spelling. |
-| Email | email, autoComplete=email | Validate and normalize with application rules. |
-| Phone | tel, autoComplete=tel | Preserve country prefixes and leading zeros. |
-| Website | url, autoComplete=url | Validate allowed schemes in the application. |
-| Search | search | Debounce requests outside the field. |
-| Password | password, autoComplete=new-password | Masked input; never echo or log the value. |
-| Postal code | text, inputMode=numeric when appropriate | Preserve leading zeros; inputMode is only a keyboard hint. |
-
-## Normalization and constraints
-
-<TextTransformPreview />
-
-Normalize a controlled identifier at an explicit owner boundary. Keep user input editable, show a clear error for invalid values, and apply trimming or casing only when the domain requires it. Do not use these restrictions on arbitrary human names.
 
 ## Installation
 
@@ -98,3 +80,25 @@ The editable value is **string**. The underlying shadcn primitive is Input. Shar
 Long labels, international input and empty strings should be exercised. Do not add artificial restrictions to names or email domains unless required by business policy.
 
 For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).
+
+## Native variants
+
+<TextVariantsPreview />
+
+Each example uses the same TextField implementation. Install it once; choose a native type or keyboard hint per use instead of adding another dependency.
+
+| Case | Configuration | Value contract |
+| --- | --- | --- |
+| Name | text, autoComplete=name | Preserve user-entered spelling. |
+| Email | email, autoComplete=email | Validate and normalize with application rules. |
+| Phone | tel, autoComplete=tel | Preserve country prefixes and leading zeros. |
+| Website | url, autoComplete=url | Validate allowed schemes in the application. |
+| Search | search | Debounce requests outside the field. |
+| Password | password, autoComplete=new-password | Masked input; never echo or log the value. |
+| Postal code | text, inputMode=numeric when appropriate | Preserve leading zeros; inputMode is only a keyboard hint. |
+
+## Normalization and constraints
+
+<TextTransformPreview />
+
+Normalize a controlled identifier at an explicit owner boundary. Keep user input editable, show a clear error for invalid values, and apply trimming or casing only when the domain requires it. Do not use these restrictions on arbitrary human names.

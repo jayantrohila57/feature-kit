@@ -1,6 +1,9 @@
 "use client";
 
-import { CheckboxField, FieldKit, RadioField, TextField } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit/core";
+import { CheckboxField } from "@features/field-kit/fields/checkbox";
+import { RadioField } from "@features/field-kit/fields/radio";
+import { TextField } from "@features/field-kit/fields/text";
 import { FormKit } from "@features/form-kit";
 import {
   FormBody,
@@ -21,7 +24,8 @@ const schema = z.object({
 
 type Input = z.input<typeof schema>;
 
-export function ReadingViewForm() {
+export function ReadingViewForm({ heading = "h2" }: { heading?: "h2" | "h3" } = {}) {
+  const sectionHeading = heading === "h3" ? "h4" : "h3";
   const [submitted, setSubmitted] = useState<Input | null>(null);
 
   return (
@@ -34,11 +38,16 @@ export function ReadingViewForm() {
         {({ control }) => (
           <FormShell>
             <FormHeader
+              heading={heading}
               title="Reading view"
               description="Choose the label and display preferences."
             />
             <FormBody>
-              <FormSection title="Content" description="A name that describes this view.">
+              <FormSection
+                heading={sectionHeading}
+                title="Content"
+                description="A name that describes this view."
+              >
                 <FieldKit>
                   <FormKit.Field
                     control={control}
@@ -58,7 +67,11 @@ export function ReadingViewForm() {
                   />
                 </FieldKit>
               </FormSection>
-              <FormSection title="Display" description="How the view should feel.">
+              <FormSection
+                heading={sectionHeading}
+                title="Display"
+                description="How the view should feel."
+              >
                 <FieldKit>
                   <FormKit.Field
                     control={control}
@@ -119,12 +132,16 @@ export function FormLayoutPreview() {
   return (
     <DocsPreview
       registryItems={["form-kit", "form-kit-layout", "field-text", "field-radio", "field-checkbox"]}
+      consumerAliases
       sourceHref="/examples/form-layout.tsx.txt"
       title="Sectioned reading-view form"
       filename="reading-view.tsx"
       code={`"use client";
 
-import { CheckboxField, FieldKit, RadioField, TextField } from "@/src/features/field-kit";
+import { CheckboxField } from "@/src/features/field-kit/fields/field-checkbox";
+import { FieldKit } from "@/src/features/field-kit/field-kit";
+import { RadioField } from "@/src/features/field-kit/fields/field-radio";
+import { TextField } from "@/src/features/field-kit/fields/field-text";
 import { FormKit } from "@/src/features/form-kit";
 import { FormShell, FormHeader, FormBody, FormSection, FormFooter } from "@/src/features/form-kit/form-layout";
 import { useState } from "react";
@@ -138,7 +155,8 @@ const schema = z.object({
 
 type Input = z.input<typeof schema>;
 
-export function ReadingViewForm() {
+export function ReadingViewForm({ heading = "h2" }: { heading?: "h2" | "h3" } = {}) {
+  const sectionHeading = heading === "h3" ? "h4" : "h3";
   const [submitted, setSubmitted] = useState<Input | null>(null);
 
   return (
@@ -150,9 +168,9 @@ export function ReadingViewForm() {
       >
         {({ control }) => (
           <FormShell>
-            <FormHeader title="Reading view" description="Choose the label and display preferences." />
+            <FormHeader heading={heading} title="Reading view" description="Choose the label and display preferences." />
             <FormBody>
-              <FormSection title="Content" description="A name that describes this view.">
+              <FormSection heading={sectionHeading} title="Content" description="A name that describes this view.">
                 <FieldKit>
                   <FormKit.Field
                     control={control}
@@ -172,7 +190,7 @@ export function ReadingViewForm() {
                   />
                 </FieldKit>
               </FormSection>
-              <FormSection title="Display" description="How the view should feel.">
+              <FormSection heading={sectionHeading} title="Display" description="How the view should feel.">
                 <FieldKit>
                   <FormKit.Field
                     control={control}
@@ -226,7 +244,7 @@ export function ReadingViewForm() {
   );
 }`}
     >
-      <ReadingViewForm />
+      <ReadingViewForm heading="h3" />
     </DocsPreview>
   );
 }

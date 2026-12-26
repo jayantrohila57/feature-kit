@@ -20,6 +20,8 @@ export type DocumentationItem = {
 };
 export type DocumentationSection = {
   title: string;
+  /** Group index promoted from an identically named folder. */
+  url?: string;
   /** Owner for registry catalog sections; used to surface the matching docs sidebar. */
   kit?: string;
   icon?: ReactNode;
@@ -50,7 +52,14 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
   function toItem(node: TreeNode): DocumentationItem | undefined {
     if (node.type === "page") {
       const title = pages.get(node.url);
-      return title ? { title, url: node.url, icon: node.icon, children: [] } : undefined;
+      return title
+        ? {
+            title: node.url.endsWith("/toggle-group") ? "Toggle group" : title,
+            url: node.url,
+            icon: node.icon,
+            children: [],
+          }
+        : undefined;
     }
     if (node.type !== "folder" || node.root) return undefined;
     const children = node.children.flatMap((child) => {
@@ -72,7 +81,21 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
     let title = initialTitle;
     let items: DocumentationItem[] = [];
     function flush() {
-      if (items.length) result.push({ title, items, links: flatten(items) });
+      if (items.length) {
+        const [only] = items;
+        // A separator and its identically named indexed folder describe one destination.
+        if (items.length === 1 && only?.title === title && only.url && only.children.length) {
+          result.push({
+            title,
+            url: only.url,
+            icon: only.icon,
+            items: only.children,
+            links: flatten(items),
+          });
+        } else {
+          result.push({ title, items, links: flatten(items) });
+        }
+      }
       items = [];
     }
     for (const node of nodes) {
@@ -85,10 +108,16 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
       if (!item) continue;
       if (node.type === "folder" && !item.url) {
         flush();
+        // Fumadocs may expose an explicitly listed index as a regular child
+        // rather than folder.index. Promote that exact destination as well.
+        const index = item.children.find(
+          (child) => child.title === item.title && child.url && !child.children.length,
+        );
         result.push({
           title: item.title,
+          ...(index?.url ? { url: index.url } : {}),
           icon: item.icon,
-          items: item.children,
+          items: index ? item.children.filter((child) => child !== index) : item.children,
           links: flatten(item.children),
         });
         title = initialTitle;
