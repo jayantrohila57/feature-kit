@@ -24,12 +24,7 @@ const cases = [
     "Sectioned reading-view form",
     ["form-kit", "form-kit-layout", "field-text", "field-radio", "field-checkbox"],
   ],
-  [
-    "text-variants",
-    "kits/field-kit/basic-fields/text",
-    "Native text input variants",
-    ["field-text"],
-  ],
+  ["text-variants", "plugins/text", "Native text input variants", ["field-text"]],
   [
     "form-async-validation",
     "kits/form-kit/async-validation",
@@ -236,9 +231,10 @@ for (const [file, slug, title, items] of cases) {
 }
 
 test("all field and binding guides lead with a compact install link and a preview before full install", () => {
-  for (const folder of ["kits/field-kit/basic-fields", "kits/form-kit/fields"]) {
+  for (const folder of ["plugins"]) {
     for (const name of readdirSync(resolve(guides, folder)).filter(
-      (name) => name.endsWith(".mdx") && name !== "index.mdx",
+      (name) =>
+        name.endsWith(".mdx") && !["index.mdx", "integration.mdx", "custom.mdx"].includes(name),
     )) {
       const mdx = read(guides, `${folder}/${name}`);
       const preview = mdx.search(/<[A-Za-z]+Preview\b/);

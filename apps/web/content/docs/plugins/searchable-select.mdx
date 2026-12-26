@@ -1,0 +1,209 @@
+---
+title: Searchable selection
+description: Search and select one or more options.
+icon: Search
+---
+
+Use search for long lists. SearchableSelectField stores one ID or null. SearchableMultiSelectField stores an array of IDs. Both work without Form Kit.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Combobox" href="/docs/components/combobox" description="Search a list and pick an option." />
+  <DocsLinkCard icon="kit" title="Compare SelectField" href="/plugins/select" description="Choose one option from a dropdown." />
+</DocsLinkCards>
+
+**Install:** [field-searchable-select](#installation) · [Project setup](/docs/installation)
+
+## Single choice, grouped and rich options
+
+<SelectionFieldPreview kind="searchable" state="Default" />
+
+<SelectionFieldPreview kind="searchable" state="Disabled" />
+
+<SelectionFieldPreview kind="searchable" state="Read only" />
+
+<SelectionFieldPreview kind="searchable" state="Loading" />
+
+<SelectionFieldPreview kind="searchable" state="Error" />
+
+<SelectionFieldPreview kind="searchable" state="Required" />
+
+<SelectionFieldPreview kind="searchable" state="Empty options" />
+
+<SelectionFieldPreview kind="searchable" state="Options error" />
+
+Search for "orange" to find Maple by keyword. Search for "blue" to match the descriptions. Select an option, try an invalid query, or experiment with disabled, empty and error states.
+
+## Installation
+
+<RegistryCards names={["field-searchable-select"]} />
+
+This entry contains both searchable selection controls. It installs the local shadcn Base UI Combobox and Button plus Field Kit core; no form provider or data service is required.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { SearchableSelectField, type SearchableOption } from "@/src/features/field-kit/fields/field-searchable-select";
+
+const options: SearchableOption[] = [
+  { value: "en", label: "English", group: "Europe", keywords: ["UK", "US"] },
+  { value: "ja", label: "Japanese", group: "Asia", description: "日本語" },
+];
+
+export function LanguageField() {
+  const [language, setLanguage] = useState<string | null>(null);
+  return (
+    <SearchableSelectField name="language" label="Preferred language" options={options}
+      value={language} onValueChange={setLanguage} clearable required />
+  );
+}
+```
+
+Add language identifiers, time zones, object-derived display labels, or other application data as options without bundling a location/timezone database. Map selected IDs to business objects on the application boundary rather than storing mutable objects in the field.
+
+## API reference
+
+All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| options | readonly SearchableOption array | Required | Stable values and labels, optional description, group, keywords, disabled state. |
+| value | string or null / string array | Uncontrolled | Selected IDs. |
+| defaultValue | string or null / string array | Empty | Initial selection. |
+| onValueChange | Callback | None | Receives updated selected IDs. |
+| allowCreate | boolean | false | Offer an explicit new local string choice when no matching label/ID exists. |
+| onCreateOption | (option: SearchableOption) => void | None | Notify caller after a newly created choice is selected. |
+| clearable | boolean | true | Show a separate clear action. |
+| filterLocally | boolean | true | Use built-in matching. Set false if options already reflect the query. |
+| onQueryChange | (query: string) => void | None | Callback for user search input and clear actions; the consumer owns request scheduling. |
+| placeholder | string | Search choices | Text for an empty search input. |
+| emptyMessage | string | No choices available | Option catalog is empty. |
+| noResultsMessage | string | No matching choices | Query filters out all choices. |
+| optionsError | string | None | Visible option-loading failure; prevents selecting/creating new items until resolved. |
+| ref | Ref of HTMLInputElement | None | Focus the search input from a controller. |
+
+## Behavior and validation
+
+- Search matches labels, identifiers, descriptions, groups and keywords without case sensitivity. Keyboard navigation, popup dismissal and item selection are managed by Base UI Combobox.
+- The field only stores stable string identifiers; replacing an option object with the same value preserves selection. Unknown IDs display as their ID until the parent supplies its label.
+- Creation is opt-in, trims whitespace, and does not suggest duplicates by label or identifier. Creation is local, not persistence or permission checking.
+- In multiple mode the selected summary supports individual removal. Clear actions are type button and do not submit the parent form.
+- Native form submission uses the identifiers through the Combobox form adapter. Validate required values and allowed IDs with the application schema, especially when options can change.
+- Read-only mode preserves existing selection. Loading hides the controls behind the common skeleton and disables edits; asynchronous options errors are distinct from an empty result set.
+- For remote options, use onQueryChange to pass typed queries to the consuming application and set filterLocally to false if your options are already filtered. Keep request scheduling and stale-response protection in the application. Clear the failed state only after a successful retry.
+
+<DocsCallout variant="warning" title="Creation is not an authorization policy">
+  Do not enable creation for selections restricted by a canonical catalog or role permissions. Validate new values with the application schema and perform server authorization before persisting them. In controlled mode, the application decides which created options to retain.
+</DocsCallout>
+
+## Integration cases
+
+- Search long grouped catalogs with human-readable names and stable IDs.
+- Select multiple tags or preferences with per-item removal.
+- Adapt object-backed options without coupling the field to a business object type.
+- Supply remote options, show loading failures, and retry from the containing workflow.
+- Deliberately enable new choices for an unrestricted local catalog.
+
+## Multiple choices
+
+<SelectionFieldPreview kind="searchable-multiple" state="Default" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Disabled" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Read only" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Loading" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Error" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Required" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Empty options" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Options error" />
+
+Select two or more colors. Choose a selected item again to remove it, remove an individual displayed value, or clear the complete selection.
+
+## Optional creation
+
+<SelectionFieldPreview kind="creatable" state="Default" />
+
+<SelectionFieldPreview kind="creatable" state="Disabled" />
+
+<SelectionFieldPreview kind="creatable" state="Read only" />
+
+<SelectionFieldPreview kind="creatable" state="Loading" />
+
+<SelectionFieldPreview kind="creatable" state="Error" />
+
+<SelectionFieldPreview kind="creatable" state="Required" />
+
+<SelectionFieldPreview kind="creatable" state="Empty options" />
+
+<SelectionFieldPreview kind="creatable" state="Options error" />
+
+Type a new color name and explicitly choose the Create row. No network request occurs. The selected string is returned; the application can store or validate it as needed.
+
+## Form Kit usage
+
+Use the same plugin with a [Form Kit controller](/kits/form-kit/guide/field-binding). The schema controls submission; the field owns editing.
+
+## Searchable select preview
+
+Check the selected ID against the available options. Ignore the search text.
+
+Search for a shape, choose one, submit, then clear the selection and validate again. Reset returns null. This preview runs locally.
+
+<FormFieldPreview family="searchable-select" />
+
+### Single-value contract
+
+- **Editable type:** `"circle" | "square" | "triangle" | null`; the plugin accepts a string ID or null.
+- **Empty/default:** `null`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the selected ID or `null` on clear. Search query and popup state stay inside the plugin.
+- **Submitted type:** `"circle" | "square" | "triangle"`; the schema rejects null and unknown IDs.
+- **Reset:** `null` and clears the displayed result; success leaves the selection.
+
+```tsx
+const schema = z.object({
+  value: z.enum(["circle", "square", "triangle"]).nullable().refine((value) => value !== null, "Choose a shape."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+## Form Kit installation
+
+<RegistryCards names={["form-kit", "field-searchable-select"]} />
+
+## Controller behavior
+
+Use the correct single or multiple controller type. The option query can be local or remote, but the schema validates selected IDs independently of search results.
+
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.
+
+## Searchable multiple select preview
+
+Check the number of selected IDs independently of the search.
+
+Choose all three to show a max-selection error, remove one and submit. Reset restores an empty array. This preview runs locally.
+
+<FormFieldPreview family="searchable-multiple" />
+
+### Multiple-value contract
+
+- **Editable type:** An array of shape IDs (`"circle" | "square" | "triangle"`); the plugin accepts `string[]`.
+- **Empty/default:** `[]`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the complete selected ID array. Searching does not emit selected values.
+- **Submitted type:** `("circle" | "square" | "triangle")[]`, containing one or two IDs.
+- **Reset:** `[]` and clears the displayed result; success leaves the chips.
+
+```tsx
+const schema = z.object({
+  value: z.array(z.enum(["circle", "square", "triangle"])).min(1, "Choose at least one shape.").max(2, "Choose no more than two shapes."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```

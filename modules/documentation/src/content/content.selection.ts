@@ -20,7 +20,11 @@ export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: st
       section.links.some((link) => link.url === pathname),
     );
     const docs = installation?.kit
-      ? spaces.find((space) => space.href === `/kits/${installation.kit}/guide`)
+      ? spaces.find(
+          (space) =>
+            space.href ===
+            (installation.kit === "plugins" ? "/plugins" : `/kits/${installation.kit}/guide`),
+        )
       : undefined;
     if (docs && installation) {
       // Keep the catalog route context for breadcrumbs, but give installation pages
@@ -33,7 +37,23 @@ export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: st
             .filter((section) => !section.kit)
             .map((section) => ({ ...section, title: "Catalog" })),
           ...docs.sections,
-          installation,
+          ...(installation.kit === "plugins"
+            ? [
+                {
+                  title: "Installation",
+                  items: [
+                    {
+                      title:
+                        installation.links.find((link) => link.url === pathname)?.title ??
+                        "Install plugin",
+                      url: pathname,
+                      children: [],
+                    },
+                  ],
+                  links: installation.links.filter((link) => link.url === pathname),
+                },
+              ]
+            : [installation]),
         ],
       };
     }

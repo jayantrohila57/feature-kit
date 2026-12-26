@@ -1,0 +1,130 @@
+---
+title: Textarea
+description: Set the row count and character limit for longer text.
+icon: TextCursorInput
+---
+
+Set `rows` to choose the initial height and `maxLength` for an input limit. The value remains a string, including line breaks.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Textarea" href="/docs/components/textarea" description="Enter multiple lines of text." />
+</DocsLinkCards>
+
+**Install:** [field-textarea](#installation) · [Project setup](/docs/installation)
+
+## Preview
+
+<BasicFieldPreview kind="textarea" state="default" />
+
+<BasicFieldPreview kind="textarea" state="disabled" />
+
+<BasicFieldPreview kind="textarea" state="readOnly" />
+
+<BasicFieldPreview kind="textarea" state="loading" />
+
+<BasicFieldPreview kind="textarea" state="error" />
+
+<BasicFieldPreview kind="textarea" state="required" />
+
+## Installation
+
+<RegistryCards names={["field-textarea"]} />
+
+Installing this field includes its core and UI dependencies.
+
+## When to use
+
+Use for plain multiline comments, descriptions and notes. This is not a rich text or Markdown editor; do not render user text as raw HTML.
+
+## Controlled example
+
+The parent component stores the value.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { TextareaField } from "@/src/features/field-kit/fields/field-textarea";
+
+export function Example() {
+  const [notes, setNotes] = useState("");
+  return (
+    <TextareaField
+      label="Project notes"
+      name="notes"
+      rows={5}
+      maxLength={500}
+      value={notes}
+      onValueChange={setNotes}
+      description={`${notes.length}/500 characters`}
+    />
+  );
+}
+```
+
+For an [uncontrolled field](/docs/kits/field-kit/concepts#value-ownership), use defaultValue. Changing it later won’t reset the field.
+
+## API reference
+
+The field wraps Textarea and accepts **string**. See [shared props](/docs/kits/field-kit/concepts#shared-field-contract) for state and accessibility.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `rows` | `number` | 3 | Initial number of visible text rows. |
+| `maxLength` | `number` | None | Native character limit. |
+| `placeholder` | `string` | None | Optional hint. |
+| `ref` | `Ref<HTMLTextAreaElement>` | None | Focus or integration reference. |
+| `value` | `string` | Uncontrolled when omitted | Controlled value. |
+| `defaultValue` | `string` | Primitive default | Initial uncontrolled value. |
+| `onValueChange` | `(value: string) => void` | None | Reports the next editable value. |
+
+## Behavior and validation
+
+- Use an explicit maxLength and mirrored schema limit where storage has a bound.
+- Preserve line breaks and whitespace unless business rules say otherwise.
+- If a counter is important, render it from controlled state in the description or alongside the field.
+- When showing saved notes, use ordinary escaped text or a reviewed sanitizer for supported markup.
+
+## Edge cases
+
+Check pasted long text, line breaks, keyboard resize behavior and empty values. Character length follows JavaScript/browser conventions, not necessarily the number of visually perceived characters.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).
+
+## Form Kit usage
+
+Use the same plugin with a [Form Kit controller](/kits/form-kit/guide/field-binding). The schema controls submission; the field owns editing.
+
+## Textarea preview
+
+Check the message length in the schema even if the input has a limit.
+
+Submit blank, type one character and submit, then write a short note. Reset clears the value. This preview runs locally.
+
+<FormFieldPreview family="textarea" />
+
+### Value contract
+
+- **Editable type:** `string`, preserving untrimmed multiline text.
+- **Empty/default:** `""`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the textarea string.
+- **Submitted type:** `string`: trim and validate 3–80 characters.
+- **Reset:** `""` and clears the displayed result; success leaves the draft.
+
+```tsx
+const schema = z.object({
+  value: z.string().trim().min(3, "Enter at least three characters.").max(80, "Use at most 80 characters."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+## Form Kit installation
+
+<RegistryCards names={["form-kit", "field-textarea"]} />
+
+## Controller behavior
+
+The display limit and multiline input are separate from schema validation. Validate the trimmed length independently; forward the textarea ref for error focus.
+
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

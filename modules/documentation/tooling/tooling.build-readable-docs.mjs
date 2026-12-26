@@ -11,6 +11,9 @@ import { createPreviewCapture } from "./tooling.capture-previews.mjs";
 import { attributes, cleanText, codeSymbols, walk } from "./tooling.markdown-ast.mjs";
 
 const { toPublicDocumentationPath } = await import("../src/content/content.routes.ts");
+const { fieldPluginSlug, getFieldPluginCategory, isFieldPlugin } = await import(
+  "../../registry/src/field-plugins.ts"
+);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const docs = path.join(root, "apps/web/content/docs");
@@ -135,10 +138,8 @@ function contextFor(slug) {
   if (slug === "plugins" || slug.startsWith("plugins/")) return "Plugins";
   if (slug === "components" || slug.startsWith("components/")) return "Components";
   if (slug === "blocks" || slug.startsWith("blocks/")) return "Blocks";
-  if (slug.startsWith("kits/field-kit"))
-    return slug.includes("/basic-fields/") ? "Field Kit / Field plugins" : "Field Kit";
-  if (slug.startsWith("kits/form-kit"))
-    return slug.includes("/fields/") ? "Form Kit / Form fields" : "Form Kit";
+  if (slug.startsWith("kits/field-kit")) return "Field Kit";
+  if (slug.startsWith("kits/form-kit")) return "Form Kit";
   return "Documentation";
 }
 async function renderDocument(filename) {
@@ -179,9 +180,12 @@ async function renderDocument(filename) {
         case "PluginCatalog":
           return [...registry.values()]
             .filter(
-              (item) => item.meta?.featureKit?.pluginId && item.meta.featureKit.layout === "single",
+              (item) =>
+                isFieldPlugin(item) &&
+                item.meta?.featureKit?.layout === "single" &&
+                getFieldPluginCategory(item) === props.category,
             )
-            .map((item) => card(item.name))
+            .map((item) => card(item.name, `/plugins/${fieldPluginSlug(item)}`))
             .join("\n\n");
         case "RegistryCards":
           stats.cards++;

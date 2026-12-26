@@ -195,7 +195,7 @@ export const siteNavigationGroups: Readonly<Record<string, readonly SiteNavigati
         {
           title: "Field Kit guide",
           href: "/kits/field-kit/guide",
-          description: "Reusable field logic and plugins",
+          description: "Shared field management",
           icon: Layers,
         },
         {

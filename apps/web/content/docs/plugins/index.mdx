@@ -1,21 +1,37 @@
 ---
 title: Plugins
-description: Install a field plugin once and use it with either kit.
+description: Browse all independently installable field controls for Field Kit and Form Kit.
 icon: Puzzle
 ---
 
-Choose a plugin to see its files and install command. The CLI adds its base field and required UI components. Add Form Kit only if you need a form.
+Every field is a plugin. Install a control once and use it with local state, Field Kit, Form Kit or your own application. This catalog is the single reference for field types, variants, APIs, states and integrations.
 
-<PluginCatalog />
+## Text and identifiers
 
-## Try a plugin
+<PluginCatalog category="text" />
 
-- [Password](/kits/field-kit/guide/basic-fields/password) adds a visibility button to a text field.
-- [Slug](/kits/field-kit/guide/basic-fields/slug) can format text on blur.
-- [Currency](/kits/field-kit/guide/basic-fields/currency) displays amounts without rounding the draft.
-- [Color palette](/kits/field-kit/guide/basic-fields/color-palette) adds swatches to radio options.
+## Selection and choice
 
-[Try all four in a form](/kits/form-kit/guide/fields/optional-plugins) or [build your own plugin](/plugins/custom).
+<PluginCatalog category="selection" />
+
+## Numbers and amounts
+
+<PluginCatalog category="numeric" />
+
+## Dates and periods
+
+<PluginCatalog category="date" />
+
+## Specialized fields
+
+<PluginCatalog category="specialized" />
+
+## Integration and custom fields
+
+<DocsLinkCards contained>
+  <DocsLinkCard icon="kit" title="Use a plugin" description="Install once and use it standalone or in a form." href="/plugins/integration" />
+  <DocsLinkCard icon="kit" title="Create a plugin" description="Author, validate, and publish your own control." href="/plugins/custom" />
+</DocsLinkCards>
 
 ## Installation
 
