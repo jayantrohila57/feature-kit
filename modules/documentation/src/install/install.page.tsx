@@ -42,7 +42,7 @@ export default function ImportBuilderPage() {
     };
   });
   return (
-    <main id="main-content" className="min-w-0 flex-1">
+    <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">
       <div
         aria-hidden
         className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/45"

@@ -1159,7 +1159,9 @@
       {
         "title": "Preview",
         "anchor": "preview",
-        "paragraphs": []
+        "paragraphs": [
+          "The searchable input itself opens and filters the list. This example uses showTrigger={false} so the editable combobox is the single named, keyboard-focusable control; a separate toggle is optional. Click the input or press Arrow Down to open the options, type to filter, use the arrow keys and Enter to select, and Escape to close while keeping focus on the input."
+        ]
       },
       {
         "title": "Installation",
@@ -1174,7 +1176,7 @@
         "anchor": "api-reference",
         "paragraphs": [
           "Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.",
-          "Prop or contract Type or value Notes items option collection Supplies the list to filter and render. value / onValueChange selection and callback Controls the selected item separately from search input text. ComboboxInput aria-label string Gives the search box a meaningful accessible name. ComboboxList collection renderer Renders matched choices rather than duplicating filter state."
+          "Prop or contract Type or value Notes items option collection Supplies the list to filter and render. value / onValueChange selection and callback Controls the selected item separately from search input text. ComboboxInput aria-label string Gives the search box a meaningful accessible name. ComboboxInput showTrigger boolean Optional separate popup toggle; disabled in this single-input example. ComboboxList collection renderer Renders matched choices rather than duplicating filter state."
         ]
       },
       {
@@ -1210,6 +1212,7 @@
       "className",
       "onValueChange",
       "setColor",
+      "showTrigger",
       "useState"
     ]
   },

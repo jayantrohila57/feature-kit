@@ -48,7 +48,7 @@ export function DocsLayoutShell({
           desktopOpen={desktopOpen}
           onNavigate={() => setMobileOpen(false)}
         />
-        <main id="main-content" className="flex min-w-0 flex-col">
+        <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-col">
           <DocsLayoutHeader
             spaces={spaces}
             desktopOpen={desktopOpen}

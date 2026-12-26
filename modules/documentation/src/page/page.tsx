@@ -1,3 +1,4 @@
+import { publicPageMetadata } from "@modules/website/brand";
 import { cn } from "@packages/ui/lib/utils";
 import { ArrowDown } from "lucide-react";
 import type { Metadata } from "next";
@@ -9,6 +10,7 @@ import { getDocHeadingAliases } from "../mdx/mdx.components";
 import { DocsPageActions } from "./page.actions";
 import { DocsPageFooter } from "./page.footer";
 import { getDocsFooterItems } from "./page.footer-items";
+import { documentationTitle } from "./page.metadata";
 import { DocsToc, DocsTocProvider } from "./page.toc";
 
 export default async function Page(props: { params: Promise<{ slug?: string[] }> }) {
@@ -93,11 +95,10 @@ export async function generateMetadata(props: {
   const { slug } = await props.params;
   const page = source.getPage(slug);
   if (!page) notFound();
-  return {
-    title: page.data.title,
-    description: page.data.description,
-    alternates: {
-      types: { "text/plain": [{ url: docsMarkdownApiPath(slug), title: "Readable Markdown" }] },
-    },
-  };
+  return publicPageMetadata({
+    path: page.url,
+    title: documentationTitle(page.data.title, page.slugs),
+    description: page.data.description ?? "Feature Kit documentation.",
+    markdown: docsMarkdownApiPath(slug),
+  });
 }
