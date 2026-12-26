@@ -1,5 +1,5 @@
 import { getRegisteredItem, getRegisteredItems } from "@modules/registry";
-import { RegistryCards } from "@modules/website/catalog";
+import { RegistryCard, SiteLinkCardGroup } from "@modules/website/catalog";
 import Link from "next/link";
 
 const categories = ["Account", "Authentication", "Workspace"] as const;
@@ -36,16 +36,14 @@ export default function BlocksPage() {
           return blocks.length ? (
             <section key={name} aria-label={name} className="space-y-3">
               <h2 className="text-lg font-semibold">{name}</h2>
-              <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+              <SiteLinkCardGroup>
                 {blocks.map((item) => (
-                  <div key={item.name} data-block-gallery-card className="min-w-0">
-                    <RegistryCards
-                      names={[item.name]}
-                      hrefByName={{
-                        [item.name]: `/docs/blocks/${item.name.replace(/^block-/, "")}`,
-                      }}
+                  <div key={item.name} data-block-gallery-card className="flex min-w-0 flex-col">
+                    <RegistryCard
+                      item={item}
+                      href={`/docs/blocks/${item.name.replace(/^block-/, "")}`}
                     />
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 pb-3 text-xs sm:px-4 sm:pb-4">
                       <span className="text-muted-foreground">JSX registry:</span>
                       <Link
                         className="text-link underline underline-offset-4"
@@ -64,7 +62,7 @@ export default function BlocksPage() {
                     </div>
                   </div>
                 ))}
-              </div>
+              </SiteLinkCardGroup>
             </section>
           ) : null;
         })}

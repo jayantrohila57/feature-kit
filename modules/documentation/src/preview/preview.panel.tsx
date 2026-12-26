@@ -142,7 +142,7 @@ function PreviewViewport({
   return (
     <>
       <div
-        className="flex min-h-9 min-w-0 items-center justify-between gap-2 border-b border-border px-3 py-1"
+        className="flex min-h-9 min-w-0 items-center justify-between gap-2 px-3 py-1"
         data-preview-settings-row
       >
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-xs text-muted-foreground">
@@ -199,13 +199,10 @@ function PreviewViewport({
                 <Button
                   type="button"
                   size="sm"
-                  variant={width === null ? "secondary" : "outline"}
+                  variant={width === null ? "secondary" : "ghost"}
                   aria-pressed={width === null}
                   onClick={() => chooseWidth(null)}
-                  className={cn(
-                    "justify-start gap-2",
-                    width === null && "ring-1 ring-inset ring-ring font-semibold",
-                  )}
+                  className={cn("justify-start gap-2", width === null && "font-semibold text-link")}
                 >
                   <Maximize2 aria-hidden /> Fit
                   {width === null && (
@@ -219,10 +216,10 @@ function PreviewViewport({
                     key={name}
                     type="button"
                     size="sm"
-                    variant={width === preset ? "secondary" : "outline"}
+                    variant={width === preset ? "secondary" : "ghost"}
                     className={cn(
                       "justify-start gap-2",
-                      width === preset && "ring-1 ring-inset ring-ring font-semibold",
+                      width === preset && "font-semibold text-link",
                     )}
                     aria-pressed={width === preset}
                     title={`${name} · ${preset}px`}
@@ -266,7 +263,7 @@ function PreviewViewport({
         </Popover>
       </div>
       {(hasOverflow || exceedsCanvas) && (
-        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/40 px-3 py-2">
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 bg-secondary/40 px-3 py-2">
           <p className="min-w-0 flex-1 text-xs text-muted-foreground" role="status">
             {exceedsCanvas ? (
               <>
@@ -399,7 +396,7 @@ export function DocsPreview({
       aria-labelledby={titleId}
     >
       <Tabs defaultValue="preview" className="gap-0">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-3 border-b border-border bg-secondary/25 px-3 py-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 bg-secondary/25 px-3 py-1">
           <div className="flex min-w-0 flex-1 basis-full items-center gap-2 py-0.5 @min-[42rem]/preview-panel:basis-0">
             <Eye
               aria-hidden
@@ -454,7 +451,7 @@ export function DocsPreview({
         </TabsContent>
         <TabsContent value="code" className="min-w-0">
           {consumerAliases ? (
-            <fieldset className="grid min-w-0 gap-2 border-b border-border p-3">
+            <fieldset className="grid min-w-0 gap-2 p-3">
               <legend className="px-1 text-xs font-medium text-muted-foreground">
                 Copy target
               </legend>
@@ -464,10 +461,13 @@ export function DocsPreview({
                     key={option.value}
                     type="button"
                     size="sm"
-                    variant={alias === option.value ? "default" : "outline"}
+                    variant={alias === option.value ? "secondary" : "ghost"}
                     aria-pressed={alias === option.value}
                     onClick={() => setAlias(option.value)}
-                    className="h-auto min-w-0 flex-col items-start gap-0 whitespace-normal px-2 py-1.5 text-start"
+                    className={cn(
+                      "h-auto min-w-0 flex-col items-start gap-0 whitespace-normal px-2 py-1.5 text-start",
+                      alias === option.value && "font-semibold text-link",
+                    )}
                   >
                     <span>{option.label}</span>
                     <span className="text-xs font-mono opacity-80">{option.description}</span>
@@ -481,28 +481,28 @@ export function DocsPreview({
             </fieldset>
           ) : null}
           {sources.length > 0 ? (
-            <div className="grid min-w-0 gap-2 border-b border-border bg-secondary/20 p-3 text-xs">
+            <div className="grid min-w-0 gap-2 bg-secondary/20 p-3 text-xs">
               <span className="text-muted-foreground">
                 {sourceHref && !consumerAliases
                   ? "Source"
                   : "Example source and registry dependencies"}
               </span>
-              <div className="grid min-w-0 gap-px border border-border bg-border sm:grid-cols-2">
+              <div className="grid min-w-0 gap-1 sm:grid-cols-2">
                 {sources.map(({ href, label }) => (
                   <a
                     key={href}
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex min-w-0 cursor-pointer items-stretch bg-background font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                    className="group flex min-w-0 cursor-pointer items-center font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                   >
-                    <span className="chrome-icon-cell shrink-0 border-e border-border text-link">
+                    <span className="flex size-8 shrink-0 items-center justify-center text-link">
                       <FileCode aria-hidden className="size-4" />
                     </span>
-                    <span className="flex min-w-0 flex-1 items-center break-words px-3 py-2 group-hover:text-link">
+                    <span className="flex min-w-0 flex-1 items-center break-words px-1 py-2 group-hover:text-link">
                       {label}
                     </span>
-                    <span className="chrome-icon-cell shrink-0 border-s border-border text-muted-foreground group-hover:text-link">
+                    <span className="flex size-8 shrink-0 items-center justify-center text-muted-foreground group-hover:text-link">
                       <ArrowUpRight aria-hidden className="size-3.5" />
                     </span>
                     <span className="sr-only"> (opens in a new tab)</span>
@@ -511,7 +511,7 @@ export function DocsPreview({
               </div>
             </div>
           ) : null}
-          <div className="[&>figure]:my-0 [&>figure]:border-t-0">
+          <div className="[&>figure]:my-0">
             <CodeViewer {...(filename ? { title: filename } : {})} data-language={language}>
               <code>{selectedCode}</code>
             </CodeViewer>
@@ -519,7 +519,7 @@ export function DocsPreview({
         </TabsContent>
         {prompt ? (
           <TabsContent value="agent-prompt" className="min-w-0 bg-background">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/20 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-secondary/20 p-3">
               <p className="text-xs text-muted-foreground">
                 Copy this prompt into your coding agent to reproduce the example in an existing
                 project.

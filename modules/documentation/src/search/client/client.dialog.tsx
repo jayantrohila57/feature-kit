@@ -89,13 +89,13 @@ export function DocsHeaderSearch() {
         showCloseButton={false}
       >
         <div className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/35">
-          <span className="chrome-icon-cell border-e border-border" aria-hidden>
+          <span className="chrome-icon-cell" aria-hidden>
             <Search className="size-4 text-link" />
           </span>
           <DialogTitle className="flex min-w-0 flex-1 items-center px-3">
             Search documentation
           </DialogTitle>
-          <div className="chrome-icon-cell border-s border-border">
+          <div className="chrome-icon-cell">
             <DialogClose render={<Button variant="ghost" size="icon" aria-label="Close search" />}>
               <X aria-hidden />
             </DialogClose>
@@ -114,10 +114,7 @@ export function DocsHeaderSearch() {
             placeholder="Search documentation..."
             maxLength={200}
           />
-          <CommandList
-            className="mt-2 max-h-[56dvh] divide-y divide-border border-t border-border"
-            data-lenis-prevent
-          >
+          <CommandList className="max-h-[56dvh] divide-y divide-border" data-lenis-prevent>
             {isLoading ? (
               <p role="status" className="p-3 text-sm text-muted-foreground">
                 Searching...
@@ -143,10 +140,7 @@ export function DocsHeaderSearch() {
                     onSelect={() => select(item.url)}
                     className="min-h-[var(--chrome-row-height)] gap-0 rounded-none p-0 in-data-[slot=dialog-content]:rounded-none [&>svg:last-child]:hidden"
                   >
-                    <span
-                      className="chrome-icon-cell border-e border-border text-muted-foreground"
-                      aria-hidden
-                    >
+                    <span className="chrome-icon-cell text-muted-foreground" aria-hidden>
                       <FileText className="size-4" />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5 px-3 py-2">
@@ -158,10 +152,7 @@ export function DocsHeaderSearch() {
                         {item.excerpt}
                       </span>
                     </span>
-                    <span
-                      aria-hidden
-                      className="chrome-icon-cell border-s border-border text-muted-foreground"
-                    >
+                    <span aria-hidden className="chrome-icon-cell text-muted-foreground">
                       <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
                     </span>
                   </CommandItem>
@@ -171,7 +162,7 @@ export function DocsHeaderSearch() {
                       value={heading.url}
                       data-search-heading={heading.url}
                       onSelect={() => select(heading.url)}
-                      className="min-h-9 gap-2 rounded-none border-t border-border/50 ps-8 pe-3 py-2 text-xs [&>svg:last-child]:hidden"
+                      className="min-h-9 gap-2 rounded-none ps-8 pe-3 py-2 text-xs [&>svg:last-child]:hidden"
                     >
                       <Hash className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                       <span className="flex min-w-0 flex-1 flex-col gap-0.5">

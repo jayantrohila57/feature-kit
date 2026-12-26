@@ -53,13 +53,13 @@ const footerGroups = [
   },
 ] as const;
 
-const row = "flex h-[var(--chrome-row-height)] min-w-0 items-center border-b border-border text-sm";
+const row = "flex h-[var(--chrome-row-height)] min-w-0 items-center text-sm";
 const linkStyle =
   "transition-colors hover:bg-hover-surface hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 function FooterGroupIcon({ children }: { children: ReactNode }) {
   return (
-    <span className="chrome-icon-cell border-e border-border" aria-hidden>
+    <span className="chrome-icon-cell" aria-hidden>
       <span className="icon-box icon-box-ghost">{children}</span>
     </span>
   );
@@ -68,10 +68,6 @@ function FooterGroupIcon({ children }: { children: ReactNode }) {
 export function LandingFooter() {
   return (
     <footer className="mt-auto border-t border-border bg-background">
-      <div
-        aria-hidden
-        className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/20"
-      />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[var(--docs-sidebar-width)_repeat(3,minmax(0,1fr))] sm:[&>*:nth-child(odd)]:border-e lg:[&>*:not(:last-child)]:border-e">
         <div className="min-w-0 border-b border-border">
           <div className={row}>
@@ -93,13 +89,13 @@ export function LandingFooter() {
             aria-label={`Footer: ${group.title}`}
             className="flex min-w-0 flex-col border-b border-border"
           >
-            <p className={cn(row, "shrink-0 bg-secondary/35 font-semibold")}>
+            <p className={cn(row, "shrink-0 font-semibold")}>
               <FooterGroupIcon>
                 <group.icon />
               </FooterGroupIcon>
               <span className="min-w-0 truncate px-3">{group.title}</span>
             </p>
-            <ul className="relative ms-[var(--chrome-row-height)] flex-1 before:pointer-events-none before:absolute before:inset-y-0 before:-start-px before:w-px before:bg-border">
+            <ul className="ms-4 flex-1 pb-3">
               {group.links.map((link) => {
                 const external = link.href.startsWith("https://");
                 const contents = (
@@ -137,10 +133,7 @@ export function LandingFooter() {
         <div className="flex h-[var(--chrome-row-height)] shrink-0 items-stretch">
           <a
             href="/r/registry.json"
-            className={cn(
-              linkStyle,
-              "flex min-w-0 flex-1 items-center gap-2 border-e border-border px-3 sm:flex-none sm:border-s",
-            )}
+            className={cn(linkStyle, "flex min-w-0 flex-1 items-center gap-2 px-3 sm:flex-none")}
           >
             <span className="icon-box icon-box-ghost" aria-hidden>
               <Braces />
@@ -151,25 +144,18 @@ export function LandingFooter() {
             href={`${githubUrl}/blob/main/LICENSE`}
             target="_blank"
             rel="noreferrer"
-            className={cn(
-              linkStyle,
-              "flex min-w-0 flex-1 items-center gap-2 border-e border-border px-3 sm:flex-none",
-            )}
+            className={cn(linkStyle, "flex min-w-0 flex-1 items-center gap-2 px-3 sm:flex-none")}
           >
             <span className="icon-box icon-box-ghost" aria-hidden>
               <Scale />
             </span>
             MIT License <ArrowUpRight aria-hidden className="size-3 shrink-0" />
           </a>
-          <HeaderActionCell className="border-e-0 border-border">
+          <HeaderActionCell className="border-0">
             <GitHubNavLink iconOnly />
           </HeaderActionCell>
         </div>
       </div>
-      <div
-        aria-hidden
-        className="h-[var(--chrome-row-height)] border-y border-border bg-secondary/20"
-      />
     </footer>
   );
 }

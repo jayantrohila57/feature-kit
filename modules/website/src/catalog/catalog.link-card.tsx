@@ -1,6 +1,30 @@
+import { cn } from "@packages/ui/lib/utils";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
+
+/** A continuous collection: only shared edges between real items are drawn.
+ * In a two-column grid the first row has no top edge and only the second
+ * item in each row draws the logical inline separator (including RTL).
+ * A trailing odd item never acquires an outline or an empty companion cell. */
+export function SiteLinkCardGroup({
+  className,
+  columns = 2,
+  ...props
+}: ComponentProps<"div"> & { columns?: 1 | 2 }) {
+  return (
+    <div
+      data-card-group
+      {...props}
+      className={cn(
+        "grid min-w-0 [&>*]:border-border [&>*+*]:border-t",
+        columns === 2 &&
+          "sm:grid-cols-2 sm:[&>*:nth-child(2)]:border-t-0 sm:[&>*:nth-child(even)]:border-s",
+        className,
+      )}
+    />
+  );
+}
 
 /** One link and one surface for navigation to a kit, component or guide.
  * The icon, copy, illustration and navigation indicator are not separate controls. */
@@ -30,7 +54,7 @@ export function SiteLinkCard({
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       data-slot="site-link-card"
-      className="group @container/link-card relative flex min-w-0 cursor-pointer flex-col gap-2.5 border border-border bg-background p-3 transition-colors hover:bg-hover-surface focus-visible:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-4"
+      className="group @container/link-card relative flex min-w-0 cursor-pointer flex-col gap-2.5 p-3 transition-colors hover:bg-hover-surface focus-visible:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-4"
     >
       <div className="flex min-w-0 items-start gap-2.5">
         <span aria-hidden className="flex size-5 shrink-0 items-center justify-center text-link">

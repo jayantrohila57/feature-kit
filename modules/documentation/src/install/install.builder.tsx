@@ -149,7 +149,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
           disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:bg-hover-surface",
         )}
       >
-        <span className="chrome-icon-cell size-18 border-e border-border">
+        <span className="flex w-12 shrink-0 items-center justify-center">
           <Checkbox
             id={`entry-${entry.name}`}
             aria-label={
@@ -209,14 +209,17 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
     <div className="grid min-w-0 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
       <div className="min-w-0">
         <section className="border-b border-border" aria-labelledby="builder-project-heading">
-          <div className="flex h-[var(--chrome-row-height)] items-center border-b border-border bg-secondary/35">
-            <span className="chrome-icon-cell border-e border-border" aria-hidden>
+          <div className="flex h-[var(--chrome-row-height)] items-center bg-secondary/35">
+            <span
+              className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+              aria-hidden
+            >
               <Layers3 className="size-4 text-link" />
             </span>
-            <h2 id="builder-project-heading" className="min-w-0 flex-1 px-3 font-semibold text-sm">
+            <h2 id="builder-project-heading" className="min-w-0 flex-1 px-1 font-semibold text-sm">
               01 · Project configuration
             </h2>
-            <div className="chrome-icon-cell border-s border-border">
+            <div className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center">
               <Button
                 type="button"
                 variant="ghost"
@@ -229,15 +232,12 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               </Button>
             </div>
           </div>
-          <fieldset className="min-w-0 border-b border-border">
+          <fieldset className="min-w-0 px-3 pt-4">
             <legend className="sr-only">Project layout</legend>
-            <p
-              aria-hidden
-              className="border-b border-border bg-secondary/20 px-3 py-3 text-sm font-medium"
-            >
+            <p aria-hidden className="pb-2 text-sm font-medium">
               Project layout
             </p>
-            <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="grid gap-1 sm:grid-cols-2">
               {(["single", "monorepo"] as const).map((option) => (
                 <button
                   key={option}
@@ -249,14 +249,14 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                     layout === option && "bg-primary/10 text-link",
                   )}
                 >
-                  <span className="chrome-icon-cell size-20 border-e border-border" aria-hidden>
+                  <span className="flex w-12 shrink-0 items-center justify-center" aria-hidden>
                     {option === "single" ? (
                       <Folder className="size-5 text-link" />
                     ) : (
                       <Layers3 className="size-5 text-link" />
                     )}
                   </span>
-                  <span className="min-w-0 flex-1 px-3 py-3">
+                  <span className="min-w-0 flex-1 px-1 py-3">
                     <span className="block text-sm font-medium">
                       {installLayouts[option].label}
                     </span>
@@ -270,15 +270,12 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               ))}
             </div>
           </fieldset>
-          <fieldset className="min-w-0 border-b border-border">
+          <fieldset className="min-w-0 px-3 pt-4">
             <legend className="sr-only">Package manager</legend>
-            <p
-              aria-hidden
-              className="border-b border-border bg-secondary/20 px-3 py-3 text-sm font-medium"
-            >
+            <p aria-hidden className="pb-2 text-sm font-medium">
               Package manager
             </p>
-            <div className="grid grid-cols-4 divide-x divide-border">
+            <div className="grid grid-cols-4 gap-1">
               {packageManagers.map((option) => (
                 <button
                   key={option.id}
@@ -295,7 +292,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               ))}
             </div>
           </fieldset>
-          <div className="space-y-2 border-b border-border px-3 py-4">
+          <div className="space-y-2 px-3 py-4">
             <label htmlFor="builder-workspace" className="text-sm font-medium">
               Target workspace directory
             </label>
@@ -341,23 +338,22 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
             </p>
           </div>
         </section>
-        <div
-          aria-hidden
-          className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/45"
-        />
         <section aria-labelledby="builder-entries-heading">
           <div className="sticky top-[var(--site-header-height)] z-10 flex min-h-[var(--chrome-row-height)] flex-wrap items-center border-b border-border bg-background xl:static xl:flex-nowrap xl:bg-secondary/35">
-            <span className="chrome-icon-cell border-e border-border" aria-hidden>
+            <span
+              className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+              aria-hidden
+            >
               <PackageOpen className="size-4 text-link" />
             </span>
             <h2
               id="builder-entries-heading"
               tabIndex={-1}
-              className="min-w-0 flex-1 px-3 py-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="min-w-0 flex-1 px-1 py-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               02 · Published kits and plugins
             </h2>
-            <div className="flex w-full items-center justify-between gap-2 border-t border-border px-3 py-2 xl:h-[var(--chrome-row-height)] xl:w-auto xl:border-s xl:border-t-0">
+            <div className="flex w-full items-center justify-between gap-2 px-3 py-2 xl:h-[var(--chrome-row-height)] xl:w-auto">
               <span aria-live="polite" className="font-mono text-xs text-muted-foreground">
                 {validSelection.length} selected
               </span>
@@ -374,12 +370,12 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               <label htmlFor="builder-entry-search" className="sr-only">
                 Search registry entries
               </label>
-              <div className="flex h-[var(--chrome-row-height)] items-center border-b border-border">
-                <span className="chrome-icon-cell border-e border-border" aria-hidden>
+              <div className="flex min-w-0 items-center gap-2 px-3 py-3">
+                <span className="flex shrink-0 items-center justify-center" aria-hidden>
                   <Search className="size-4 text-muted-foreground" />
                 </span>
                 <Input
-                  className="h-full flex-1 rounded-none border-0 bg-transparent px-3 shadow-none"
+                  className="h-9 min-w-0 flex-1"
                   id="builder-entry-search"
                   placeholder="Search published entries…"
                   value={query}
@@ -387,7 +383,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                 />
               </div>
               {layout === "monorepo" ? (
-                <p className="border-b border-border bg-secondary/20 px-3 py-3 text-xs text-muted-foreground">
+                <p className="bg-secondary/20 px-3 py-3 text-xs text-muted-foreground">
                   Select one kit per feature workspace. Add its plugins independently or choose the
                   full kit. Install cross-kit prerequisites in their own workspaces.
                 </p>
@@ -395,25 +391,28 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               <div>
                 {groups.length ? (
                   groups.map(({ kit, full, children }) => (
-                    <fieldset key={kit} className="min-w-0 border-b border-border bg-background">
+                    <fieldset
+                      key={kit}
+                      className="min-w-0 border-b border-border bg-background last:border-b-0"
+                    >
                       <legend className="sr-only">
                         {full?.title ?? (kit === "blocks" ? "Blocks" : kit)}
                       </legend>
                       <div
                         aria-hidden
-                        className="flex h-[var(--chrome-row-height)] items-center border-b border-border bg-secondary/20"
+                        className="flex h-[var(--chrome-row-height)] items-center bg-secondary/20"
                       >
-                        <span className="chrome-icon-cell border-e border-border">
+                        <span className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center">
                           <PackageOpen className="size-4 text-link" />
                         </span>
-                        <span className="px-3 text-sm font-semibold">
+                        <span className="px-1 text-sm font-semibold">
                           {full?.title ?? (kit === "blocks" ? "Blocks" : kit)}
                         </span>
                       </div>
                       {full ? entryRow(full) : null}
                       {children.length ? (
-                        <div className="ms-6 border-s border-border">
-                          <p className="border-y border-border bg-secondary/20 px-3 py-2 text-xs font-medium text-muted-foreground">
+                        <div className="ms-6">
+                          <p className="px-3 py-3 text-xs font-medium text-muted-foreground">
                             {kit === "blocks" ? "Installable blocks" : "Shared core and plugins"}
                           </p>
                           {children.map((entry) =>
@@ -434,7 +433,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               </div>
             </>
           ) : (
-            <div className="flex items-start gap-3 rounded-lg border border-dashed p-4">
+            <div className="flex items-start gap-3 bg-secondary/20 p-4">
               <PackageOpen className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden />
               <div>
                 <p className="text-sm font-medium">No kits published yet</p>
@@ -458,22 +457,25 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
         className="min-w-0 border-t border-border xl:border-s xl:border-t-0"
       >
         <div className="xl:sticky xl:top-[var(--site-header-height)] xl:max-h-[calc(100dvh-var(--site-header-height))] xl:overflow-y-auto">
-          <div className="flex h-[var(--chrome-row-height)] items-center border-b border-border bg-secondary/35">
-            <span className="chrome-icon-cell border-e border-border" aria-hidden>
+          <div className="flex h-[var(--chrome-row-height)] items-center bg-secondary/35">
+            <span
+              className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
+              aria-hidden
+            >
               <Terminal className="size-4 text-link" />
             </span>
             <h2
               id="builder-output-heading"
               tabIndex={-1}
-              className="min-w-0 flex-1 px-3 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="min-w-0 flex-1 px-1 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               03 · Installation output
             </h2>
-            <span className="flex h-full shrink-0 items-center border-s border-border px-3 text-xs text-muted-foreground">
+            <span className="flex h-full shrink-0 items-center px-3 text-xs text-muted-foreground">
               {output?.install ? "Ready to preview" : "Setup only"}
             </span>
           </div>
-          <div className="space-y-2 border-b border-border px-3 py-4 text-sm leading-relaxed text-muted-foreground">
+          <div className="space-y-2 px-3 py-4 text-sm leading-relaxed text-muted-foreground">
             <p>
               Review the generated commands or copy the setup prompt into your coding agent. This
               builder never modifies your repository.
@@ -487,7 +489,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
             </a>
           </div>
           {output ? (
-            <dl className="grid min-w-0 gap-3 border-b border-border px-3 py-4 text-sm">
+            <dl className="grid min-w-0 gap-3 px-3 py-4 text-sm">
               <div>
                 <dt className="text-xs font-medium text-muted-foreground">
                   Layout and target workspace (--cwd)
@@ -534,46 +536,46 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
             </dl>
           ) : null}
           {prerequisites.length > 0 && (
-            <div role="note" className="border-b border-border bg-secondary/25 px-3 py-3 text-xs">
+            <div role="note" className="bg-secondary/25 px-3 py-3 text-xs">
               Install and expose these separate workspace packages first: {prerequisites.join(", ")}
               . See the item documentation for the exact package exports. Do not copy an existing
               kit into another workspace.
             </div>
           )}
           {!output ? (
-            <div role="status" className="border-b border-border bg-secondary/35 p-4 text-sm">
+            <div role="status" className="bg-secondary/35 p-4 text-sm">
               Enter valid project and source directories to generate commands.
             </div>
           ) : (
             <Tabs defaultValue="cli" className="min-w-0 gap-0">
               <TabsList
                 aria-label="Output format"
-                className="grid h-[var(--chrome-row-height)] w-full grid-cols-3 gap-0 group-data-horizontal/tabs:h-[var(--chrome-row-height)] divide-x divide-border rounded-none border-b border-border bg-background p-0"
+                className="grid h-[var(--chrome-row-height)] w-full grid-cols-3 gap-1 group-data-horizontal/tabs:h-[var(--chrome-row-height)] rounded-none bg-secondary/20 px-3 py-1"
               >
                 <TabsTrigger
                   value="cli"
-                  className="h-full cursor-pointer rounded-none border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                  className="h-full cursor-pointer rounded-sm border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
                 >
                   CLI commands
                 </TabsTrigger>
                 <TabsTrigger
                   value="json"
-                  className="h-full cursor-pointer rounded-none border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                  className="h-full cursor-pointer rounded-sm border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
                 >
                   Registry config
                 </TabsTrigger>
                 <TabsTrigger
                   value="agent"
-                  className="h-full cursor-pointer rounded-none border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                  className="h-full cursor-pointer rounded-sm border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
                 >
                   Agent prompt
                 </TabsTrigger>
               </TabsList>
               <TabsContent
                 value="cli"
-                className="min-w-0 [&_figure]:my-0 [&_figure]:rounded-none [&_figure]:border-x-0 [&_figure]:border-t-0"
+                className="min-w-0 [&_figure]:my-0 [&_figure]:rounded-none [&_figure]:border-b [&_figure]:border-border"
               >
-                <div className="flex h-[var(--chrome-row-height)] items-center gap-2 border-b border-border px-3 text-sm font-medium">
+                <div className="flex h-[var(--chrome-row-height)] items-center gap-2 px-3 text-sm font-medium">
                   <Terminal className="size-4 text-link" aria-hidden />
                   Run from the repository root
                 </div>
@@ -591,17 +593,17 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                     <CodeViewer defaultWrap title="Install selected entries" data-language="Shell">
                       <code>{output.install}</code>
                     </CodeViewer>
-                    <p className="border-b border-border px-3 py-3 text-xs text-muted-foreground">
+                    <p className="px-3 py-3 text-xs text-muted-foreground">
                       Apply only after reviewing the dry run, file targets and dependencies.
                     </p>
                   </>
                 ) : (
-                  <p className="border-b border-border px-3 py-3 text-xs text-muted-foreground">
+                  <p className="px-3 py-3 text-xs text-muted-foreground">
                     The registry is not installed into your app by registering it; no feature
                     install command is generated until you select a published entry.
                   </p>
                 )}
-                <div className="flex h-[var(--chrome-row-height)] items-center justify-end border-b border-border px-3">
+                <div className="flex h-[var(--chrome-row-height)] items-center justify-end px-3">
                   <CopyButton
                     label="Copy all commands"
                     displayLabel="Copy all commands"
@@ -613,9 +615,9 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               </TabsContent>
               <TabsContent
                 value="json"
-                className="min-w-0 [&_figure]:my-0 [&_figure]:rounded-none [&_figure]:border-x-0 [&_figure]:border-t-0"
+                className="min-w-0 [&_figure]:my-0 [&_figure]:rounded-none [&_figure]:border-b [&_figure]:border-border"
               >
-                <p className="border-b border-border px-3 py-3 text-sm text-muted-foreground">
+                <p className="px-3 py-3 text-sm text-muted-foreground">
                   Merge this into the existing <code>components.json</code> in{" "}
                   <code>{output.cwd}</code>. Do not replace your current configuration.
                 </p>
@@ -624,7 +626,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                 </CodeViewer>
               </TabsContent>
               <TabsContent value="agent" className="min-w-0">
-                <div className="flex min-h-[var(--chrome-row-height)] items-center justify-between gap-2 border-b border-border px-3">
+                <div className="flex min-h-[var(--chrome-row-height)] items-center justify-between gap-2 px-3">
                   <p className="text-sm font-medium">Copy-ready implementation instructions</p>
                   <CopyButton
                     text={
@@ -638,7 +640,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                   />
                 </div>
                 <pre
-                  className="max-h-[32rem] overflow-auto whitespace-pre-wrap break-words border-b border-border bg-secondary/20 p-4 font-mono text-xs leading-relaxed"
+                  className="max-h-[32rem] overflow-auto whitespace-pre-wrap break-words bg-secondary/20 p-4 font-mono text-xs leading-relaxed"
                   data-lenis-prevent
                 >
                   {output.agent +

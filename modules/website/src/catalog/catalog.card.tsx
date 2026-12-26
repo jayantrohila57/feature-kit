@@ -5,7 +5,6 @@ import {
   getRegistryItemRoleLabel,
   type RegistryCatalogItem,
 } from "@modules/registry";
-import { cn } from "@packages/ui/lib/utils";
 import {
   AlignLeft,
   Box,
@@ -26,7 +25,7 @@ import {
   ToggleRight,
   Type,
 } from "lucide-react";
-import { SiteLinkCard } from "./catalog.link-card";
+import { SiteLinkCard, SiteLinkCardGroup } from "./catalog.link-card";
 
 export function RegistryIllustration({ name }: { name: string }) {
   const type = name.replace(/-workspace$/, "");
@@ -486,17 +485,15 @@ export function RegistryCards({
     return item ? [item] : [];
   });
   return (
-    <div
+    <SiteLinkCardGroup
       data-slot="registry-cards"
-      className={cn(
-        "my-4 grid min-w-0 gap-3 bg-secondary/30",
-        items.length > 1 && "sm:grid-cols-2",
-      )}
+      columns={items.length > 1 ? 2 : 1}
+      className="my-4"
     >
       {items.map((item) => (
         <RegistryCard key={item.name} item={item} href={hrefByName?.[item.name]} />
       ))}
-    </div>
+    </SiteLinkCardGroup>
   );
 }
 

@@ -18,7 +18,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SiteLinkCard } from "../catalog/catalog.link-card";
+import { SiteLinkCard, SiteLinkCardGroup } from "../catalog/catalog.link-card";
 import { githubUrl, siteRoutes, sponsorUrl } from "../navigation/index";
 import {
   BuilderIllustration,
@@ -119,7 +119,7 @@ const techStack: readonly { title: string; technologies: readonly Technology[] }
 function TechnologyIcon({ technology }: { technology: Technology }) {
   const { logo, dark } = technology;
   return (
-    <span aria-hidden className="chrome-icon-cell size-20 border-e border-border">
+    <span aria-hidden className="chrome-icon-cell size-14">
       {logo ? (
         <>
           <Image
@@ -206,9 +206,9 @@ const faq = [
 
 function SectionLabel({ number, children }: { number: string; children: string }) {
   return (
-    <div className="border-b border-border px-[var(--site-gutter)] py-3 lg:absolute lg:border-0 lg:px-0 lg:py-0 lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)] lg:bg-secondary/40 lg:pt-[var(--chrome-row-height)]">
-      <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[calc(var(--site-header-height)+var(--chrome-row-height))] lg:h-[var(--chrome-row-height)] lg:gap-0 lg:border-y lg:border-border lg:bg-secondary/70">
-        <span className="shrink-0 text-muted-foreground lg:flex lg:h-full lg:w-[var(--chrome-row-height)] lg:items-center lg:justify-center lg:border-e lg:border-border">
+    <div className="px-[var(--site-gutter)] pt-5 lg:absolute lg:px-0 lg:py-0 lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)] lg:bg-secondary/40">
+      <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[var(--site-header-height)] lg:min-h-[var(--chrome-row-height)] lg:gap-0 lg:bg-secondary/70">
+        <span className="shrink-0 text-muted-foreground lg:flex lg:h-full lg:w-[var(--chrome-row-height)] lg:items-center lg:justify-center">
           {number} /
         </span>
         <span className="min-w-0 lg:px-3">{children}</span>
@@ -238,13 +238,7 @@ function SectionAction({
       )}
     >
       <span className="min-w-0 flex-1 px-[var(--site-gutter)]">{children}</span>
-      <span
-        aria-hidden
-        className={cn(
-          "chrome-icon-cell border-s",
-          primary ? "border-primary-foreground/25" : "border-border",
-        )}
-      >
+      <span aria-hidden className="chrome-icon-cell">
         {href.startsWith("https://") ? (
           <ArrowUpRight className="size-4" />
         ) : (
@@ -252,15 +246,6 @@ function SectionAction({
         )}
       </span>
     </Link>
-  );
-}
-
-function SectionSeparator() {
-  return (
-    <div
-      aria-hidden
-      className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/45"
-    />
   );
 }
 
@@ -279,7 +264,6 @@ export default function HomePage() {
   ];
   return (
     <main id="main-content" tabIndex={-1} className="flex-1">
-      <SectionSeparator />
       <section className="relative isolate border-b border-border" aria-labelledby="hero-title">
         <div
           data-home-hero-grid
@@ -289,20 +273,19 @@ export default function HomePage() {
             <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
             <h1
               id="hero-title"
-              className="site-container content-space border-b border-border font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[5rem]"
+              className="site-container content-space pb-3 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[5rem]"
             >
               Build once.
               <br />
               <span className="text-link">Own the source.</span>
             </h1>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Stop rebuilding the same application features in every project. Feature Kit extends{" "}
               <InlineLink href="https://ui.shadcn.com/">shadcn</InlineLink>'s{" "}
               <strong className="font-semibold text-foreground">source-code ownership</strong> model
               beyond UI components, so you can install reusable capabilities and{" "}
               <em>make them your own.</em>
             </p>
-            <SectionSeparator />
             <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
               <SectionAction href="/docs" primary>
                 Read documentation
@@ -315,7 +298,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="principles-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
@@ -325,13 +307,13 @@ export default function HomePage() {
             <SectionLabel number="02">The principle</SectionLabel>
             <h2
               id="principles-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Reusable by design.
               <br />
               Yours by default.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               A feature should accelerate your work, <em>not become another framework</em> you have
               to work around. Keep your existing{" "}
               <InlineLink href="/docs">application architecture</InlineLink>.
@@ -339,10 +321,7 @@ export default function HomePage() {
             <dl className="divide-y divide-border">
               {principles.map(({ icon: Icon, title, description }) => (
                 <div key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                  <span
-                    aria-hidden
-                    className="chrome-icon-cell size-40 border-e border-border text-link lg:size-28"
-                  >
+                  <span aria-hidden className="chrome-icon-cell size-16 text-link">
                     <Icon className="size-5" strokeWidth={1.5} />
                   </span>
                   <div className="min-w-0 flex-1 px-4 py-4">
@@ -357,25 +336,24 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
       <section className="relative isolate border-b border-border" aria-labelledby="kits-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="min-w-0">
             <SectionLabel number="03">Available kits</SectionLabel>
             <h2
               id="kits-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Real features. Ready to install.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               Start with the capabilities available today. Each kit owns a focused concern. Install{" "}
               <strong className="font-semibold text-foreground">
                 a full kit or only the capabilities you need
               </strong>
               .
             </p>
-            <div className="site-container grid gap-3 bg-secondary/30 py-3 sm:grid-cols-2">
+            <SiteLinkCardGroup className="site-container my-3">
               {kitEntries.map(({ item, icon: Icon, detail }) =>
                 item ? (
                   <SiteLinkCard
@@ -393,8 +371,7 @@ export default function HomePage() {
                   />
                 ) : null,
               )}
-            </div>
-            <SectionSeparator />
+            </SiteLinkCardGroup>
             <SectionAction href="/kits" primary>
               Explore all available kits
             </SectionAction>
@@ -404,27 +381,26 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="order-1 min-w-0 md:order-2 md:border-s md:border-border">
             <SectionLabel number="04">Installation model</SectionLabel>
             <h2
               id="setup-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               One feature.
               <br />
               Two ways to organize it.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               Choose the structure that fits your project. The{" "}
               <InlineLink href="/docs/installation#registry">registry</InlineLink> describes source
               files and dependencies, while{" "}
               <InlineLink href="https://ui.shadcn.com/docs/cli">shadcn CLI</InlineLink> handles the
               installation.
             </p>
-            <div className="site-container grid gap-3 bg-secondary/30 py-3 sm:grid-cols-2">
+            <SiteLinkCardGroup className="site-container my-3">
               {[
                 {
                   title: "Single application",
@@ -453,30 +429,29 @@ export default function HomePage() {
                   footer={<code className="break-words font-mono text-xs text-link">{path}</code>}
                 />
               ))}
-            </div>
+            </SiteLinkCardGroup>
           </div>
           <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <InstallationIllustration />
           </div>
         </div>
       </section>
-      <SectionSeparator />
       <section className="relative isolate border-b border-border" aria-labelledby="builder-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="min-w-0">
             <SectionLabel number="05">Import Builder</SectionLabel>
             <h2
               id="builder-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Build your installation.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               Configure a source-code installation around the project you already have. The{" "}
               <InlineLink href="/import">Import Builder</InlineLink> generates commands and guidance{" "}
               <em>without changing your files.</em>
             </p>
-            <ol className="divide-y divide-border border-b border-border">
+            <ol className="divide-y divide-border">
               {[
                 {
                   icon: Folder,
@@ -495,7 +470,7 @@ export default function HomePage() {
                 },
               ].map(({ icon: Icon, title, text }, index) => (
                 <li key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                  <span className="chrome-icon-cell size-28 border-e border-border bg-secondary/30 font-mono text-xs text-link">
+                  <span className="chrome-icon-cell size-16 font-mono text-xs text-link">
                     0{index + 1}
                   </span>
                   <div className="min-w-0 flex-1 px-4 py-4">
@@ -508,7 +483,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
-            <SectionSeparator />
             <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
               <SectionAction href="/import" primary>
                 Open Import Builder
@@ -521,7 +495,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
       <section className="relative isolate border-b" aria-labelledby="registry-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
@@ -531,36 +504,32 @@ export default function HomePage() {
             <SectionLabel number="06">Developer workflow</SectionLabel>
             <h2
               id="registry-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               From documentation
               <br />
               to your codebase.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               Prepare your project and explore the{" "}
               <InlineLink href="/kits">published registry</InlineLink>. Every kit has its own
               documentation and a clear installation path.{" "}
               <strong className="font-semibold text-foreground">Review before you install.</strong>
             </p>
-            <ul className="divide-y divide-border border-b border-border text-sm">
+            <ul className="divide-y divide-border text-sm">
               {[
                 "Prepare a React or Next.js project with Base UI shadcn components.",
                 "Choose your project structure and register the namespace.",
                 "Browse published features and install only what you need.",
               ].map((step) => (
                 <li key={step} className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                  <span
-                    aria-hidden
-                    className="chrome-icon-cell size-16 border-e border-border md:size-12"
-                  >
+                  <span aria-hidden className="chrome-icon-cell size-12">
                     <Check className="size-4 text-link" />
                   </span>
                   <span className="flex min-w-0 flex-1 items-center px-4 py-2">{step}</span>
                 </li>
               ))}
             </ul>
-            <SectionSeparator />
             <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
               <SectionAction href="/docs/installation#requirements" primary>
                 Get started
@@ -570,17 +539,16 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
       <section className="relative isolate border-b border-border" aria-labelledby="stack-title">
         <div className="min-w-0 lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <SectionLabel number="07">Tech stack</SectionLabel>
           <h2
             id="stack-title"
-            className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+            className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
           >
             Built on the tools you know.
           </h2>
-          <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+          <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
             Feature Kit works with{" "}
             <strong className="font-semibold text-foreground">React and Next.js</strong> projects.
             Use your existing stack and install only the dependencies required by your selected
@@ -589,7 +557,7 @@ export default function HomePage() {
           <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             {techStack.map(({ title, technologies }) => (
               <div key={title} className="min-w-0">
-                <h3 className="site-container flex h-[var(--chrome-row-height)] items-center border-b border-border bg-secondary/35 font-medium">
+                <h3 className="site-container flex h-[var(--chrome-row-height)] items-center bg-secondary/20 font-medium">
                   {title}
                 </h3>
                 <dl className="divide-y divide-border">
@@ -612,14 +580,13 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
       <section className="relative isolate border-b border-border" aria-labelledby="faq-title">
         <div className="grid min-w-0 md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <SectionLabel number="08">Frequently asked questions</SectionLabel>
           <div className="min-w-0">
             <h2
               id="faq-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               A few things worth knowing.
             </h2>
@@ -633,17 +600,17 @@ export default function HomePage() {
             {faq.map(({ icon: Icon, question, answer }, index) => (
               <details key={question} className="group" open={index === 0}>
                 <summary className="flex min-h-[var(--chrome-row-height)] cursor-pointer list-none items-stretch font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                  <span aria-hidden className="chrome-icon-cell border-e border-border text-link">
+                  <span aria-hidden className="chrome-icon-cell text-link">
                     <Icon className="size-4" />
                   </span>
                   <span className="flex min-w-0 flex-1 items-center px-3 py-3 text-sm">
                     {question}
                   </span>
-                  <span aria-hidden className="chrome-icon-cell border-s border-border">
+                  <span aria-hidden className="chrome-icon-cell">
                     <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
                   </span>
                 </summary>
-                <p className="border-t border-border bg-secondary/20 py-4 ps-[calc(var(--chrome-row-height)+0.75rem)] pe-3 text-sm leading-relaxed text-muted-foreground">
+                <p className="pb-4 pt-1 ps-[calc(var(--chrome-row-height)+0.75rem)] pe-3 text-sm leading-relaxed text-muted-foreground">
                   {answer}
                 </p>
               </details>
@@ -651,7 +618,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
       <section
         className="relative isolate border-b border-border"
         aria-labelledby="contribute-title"
@@ -661,7 +627,7 @@ export default function HomePage() {
           <div className="min-w-0">
             <h2
               id="contribute-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Build Feature Kit with us.
             </h2>
