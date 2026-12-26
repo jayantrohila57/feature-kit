@@ -88,7 +88,7 @@ export function InstallPanel({
                   href={layoutLinks[value]}
                   aria-current={layout === value ? "page" : undefined}
                   className={cn(
-                    "flex h-[var(--chrome-row-height)] items-center justify-center text-sm font-medium transition-colors hover:bg-hover-surface",
+                    "flex h-[var(--chrome-row-height)] items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring",
                     layout === value && "bg-primary/10 text-link",
                   )}
                 >
@@ -107,7 +107,7 @@ export function InstallPanel({
                   aria-pressed={layout === value}
                   disabled={Boolean(supportedLayout && supportedLayout !== value)}
                   className={cn(
-                    "h-[var(--chrome-row-height)] rounded-sm",
+                    "h-[var(--chrome-row-height)]",
                     layout === value && "bg-primary/10 text-link",
                   )}
                   onClick={() => setLayout(value)}
@@ -172,7 +172,7 @@ export function InstallPanel({
                 size="default"
                 aria-pressed={manager === option.id}
                 className={cn(
-                  "h-[var(--chrome-row-height)] min-w-0 cursor-pointer rounded-sm font-mono text-xs",
+                  "h-[var(--chrome-row-height)] min-w-0 cursor-pointer font-mono text-xs",
                   manager === option.id && "bg-primary/10 text-link",
                 )}
                 onClick={() => setManager(option.id)}

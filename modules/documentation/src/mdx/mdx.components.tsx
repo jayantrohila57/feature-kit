@@ -252,7 +252,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     hr: (props: ComponentProps<"hr">) => <hr className="my-8 border-border" {...props} />,
     code: ({ className, ...props }: ComponentProps<"code">) => (
       <code
-        className={cn("rounded bg-secondary px-1.5 py-0.5 font-mono text-sm", className)}
+        className={cn("rounded-sm bg-secondary px-1.5 py-0.5 font-mono text-sm", className)}
         {...props}
       />
     ),

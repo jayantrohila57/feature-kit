@@ -245,7 +245,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                   aria-pressed={layout === option}
                   onClick={() => chooseLayout(option)}
                   className={cn(
-                    "flex min-h-20 min-w-0 cursor-pointer items-stretch text-start transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                    "flex min-h-20 min-w-0 cursor-pointer items-stretch rounded-md text-start transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                     layout === option && "bg-primary/10 text-link",
                   )}
                 >
@@ -283,7 +283,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                   aria-pressed={manager === option.id}
                   onClick={() => setManager(option.id)}
                   className={cn(
-                    "h-[var(--chrome-row-height)] min-w-0 cursor-pointer font-mono text-xs transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                    "h-[var(--chrome-row-height)] min-w-0 cursor-pointer rounded-md font-mono text-xs transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                     manager === option.id && "bg-primary/10 font-semibold text-link",
                   )}
                 >
@@ -359,7 +359,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               </span>
               <a
                 href="#builder-output-heading"
-                className="inline-flex min-h-8 items-center gap-1 rounded-sm px-2 text-sm font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring xl:hidden"
+                className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-sm font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring xl:hidden"
               >
                 View output <ArrowDown className="size-3.5" aria-hidden />
               </a>
@@ -482,7 +482,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
             </p>
             <a
               href={returnHref}
-              className="inline-flex min-h-8 items-center gap-1 rounded-sm px-2 text-sm font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring xl:hidden"
+              className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-sm font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring xl:hidden"
             >
               <ArrowUp className="size-3.5" aria-hidden />
               Return to selection
@@ -554,19 +554,19 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               >
                 <TabsTrigger
                   value="cli"
-                  className="h-full cursor-pointer rounded-sm border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                  className="h-full cursor-pointer border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
                 >
                   CLI commands
                 </TabsTrigger>
                 <TabsTrigger
                   value="json"
-                  className="h-full cursor-pointer rounded-sm border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                  className="h-full cursor-pointer border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
                 >
                   Registry config
                 </TabsTrigger>
                 <TabsTrigger
                   value="agent"
-                  className="h-full cursor-pointer rounded-sm border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                  className="h-full cursor-pointer border-0 hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
                 >
                   Agent prompt
                 </TabsTrigger>

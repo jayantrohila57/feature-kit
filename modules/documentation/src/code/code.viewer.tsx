@@ -32,7 +32,7 @@ export function CodeViewer({
   const highlighted = useSyntaxHighlight(source, language);
 
   return (
-    <figure className="my-5 min-w-0 overflow-hidden bg-secondary/20">
+    <figure className="my-5 min-w-0 overflow-hidden rounded-lg bg-secondary/20">
       <figcaption className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch bg-secondary/35">
         <div className="flex min-w-0 flex-1 items-stretch">
           <span

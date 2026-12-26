@@ -119,7 +119,7 @@ function NavItem({
             type="button"
             variant="ghost"
             size="icon"
-            className="h-full aspect-square shrink-0 rounded-none hover:bg-hover-surface"
+            className="h-full aspect-square shrink-0 hover:bg-hover-surface"
             aria-label={`${expanded ? "Collapse" : "Expand"} ${item.title}`}
             aria-expanded={expanded}
             aria-controls={id}

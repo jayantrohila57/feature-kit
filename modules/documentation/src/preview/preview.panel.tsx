@@ -415,7 +415,7 @@ export function DocsPreview({
           >
             <TabsTrigger
               value="preview"
-              className="min-h-8 min-w-0 cursor-pointer gap-1 rounded-sm px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
+              className="min-h-8 min-w-0 cursor-pointer gap-1 px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
             >
               <Eye aria-hidden className="hidden @min-[24rem]/preview-panel:inline" />{" "}
               <span className="whitespace-normal text-center leading-tight @min-[42rem]/preview-panel:whitespace-nowrap">
@@ -424,7 +424,7 @@ export function DocsPreview({
             </TabsTrigger>
             <TabsTrigger
               value="code"
-              className="min-h-8 min-w-0 cursor-pointer gap-1 rounded-sm px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
+              className="min-h-8 min-w-0 cursor-pointer gap-1 px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
             >
               <Code2 aria-hidden className="hidden @min-[24rem]/preview-panel:inline" />{" "}
               <span className="whitespace-normal text-center leading-tight @min-[42rem]/preview-panel:whitespace-nowrap">
@@ -434,7 +434,7 @@ export function DocsPreview({
             {prompt ? (
               <TabsTrigger
                 value="agent-prompt"
-                className="min-h-8 min-w-0 cursor-pointer gap-1 rounded-sm px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
+                className="min-h-8 min-w-0 cursor-pointer gap-1 px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
               >
                 <Bot aria-hidden className="hidden @min-[24rem]/preview-panel:inline" />{" "}
                 <span className="whitespace-normal text-center leading-tight @min-[42rem]/preview-panel:whitespace-nowrap">
@@ -511,7 +511,7 @@ export function DocsPreview({
               </div>
             </div>
           ) : null}
-          <div className="[&>figure]:my-0">
+          <div className="[&>figure]:my-0 [&>figure]:rounded-none">
             <CodeViewer {...(filename ? { title: filename } : {})} data-language={language}>
               <code>{selectedCode}</code>
             </CodeViewer>

@@ -44,7 +44,7 @@ export function DocsCallout({ title, children, variant = "note" }: DocsCalloutPr
       role="note"
       aria-label={title ? `${label}: ${title}` : label}
       data-variant={variant}
-      className={cn("not-prose my-5 min-w-0 px-4 py-3 text-sm", className)}
+      className={cn("not-prose my-5 min-w-0 rounded-lg px-4 py-3 text-sm", className)}
     >
       <div className="flex min-h-6 items-center gap-2">
         <span className={cn("flex shrink-0 items-center", iconClassName)}>
@@ -55,7 +55,7 @@ export function DocsCallout({ title, children, variant = "note" }: DocsCalloutPr
           {title ? <span className="text-xs text-muted-foreground">{label}</span> : null}
         </div>
       </div>
-      <div className="pt-2 text-muted-foreground [&>p]:my-1.5 [&>p]:text-sm [&>p]:text-inherit [&>p:first-child]:mt-0 [&>p:last-child]:mb-0 [&_code]:rounded [&_code]:bg-background [&_code]:px-1 [&_code]:text-foreground">
+      <div className="pt-2 text-muted-foreground [&>p]:my-1.5 [&>p]:text-sm [&>p]:text-inherit [&>p:first-child]:mt-0 [&>p:last-child]:mb-0 [&_code]:rounded-sm [&_code]:bg-background [&_code]:px-1 [&_code]:text-foreground">
         {children}
       </div>
     </div>

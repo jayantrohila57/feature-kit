@@ -85,7 +85,7 @@ export function DocsHeaderSearch() {
       </DialogTrigger>
       <DialogContent
         initialFocus={inputRef}
-        className="top-[12%] max-h-[76dvh] translate-y-0 gap-0 overflow-hidden rounded-md border border-border p-0 sm:max-w-xl"
+        className="top-[12%] max-h-[76dvh] translate-y-0 gap-0 overflow-hidden border border-border p-0 sm:max-w-xl"
         showCloseButton={false}
       >
         <div className="flex min-h-[var(--chrome-row-height)] items-stretch border-b border-border bg-secondary/35">
