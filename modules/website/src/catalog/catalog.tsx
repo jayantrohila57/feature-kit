@@ -20,9 +20,11 @@ export default function CatalogPage() {
     return (
       <div className="space-y-3 border-s border-border ps-4 sm:ps-6">
         <h4 className="text-sm font-semibold text-muted-foreground">{title}</h4>
-        <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
+        <div
+          className={cn("grid gap-3 bg-secondary/30", capabilities.length > 1 && "sm:grid-cols-2")}
+        >
           {capabilities.map((item) => (
-            <RegistryCard connected key={item.name} item={item} />
+            <RegistryCard key={item.name} item={item} />
           ))}
         </div>
       </div>
@@ -85,9 +87,7 @@ export default function CatalogPage() {
                       </Link>
                     </div>
                   </div>
-                  <div className="grid border border-border">
-                    <RegistryCard item={kit} href={`/docs/kits/${owner}`} connected />
-                  </div>
+                  <RegistryCard item={kit} href={`/docs/kits/${owner}`} />
                   {capabilityGroup("Shared core", shared)}
                   {capabilityGroup("Bundled plugins · included in full kit", bundled)}
                   {capabilityGroup("Optional plugins · install separately", optional)}

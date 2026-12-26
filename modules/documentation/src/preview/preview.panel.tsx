@@ -2,6 +2,14 @@
 
 import { getRegisteredItem } from "@modules/registry";
 import { Button } from "@packages/ui/components/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@packages/ui/components/popover";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@packages/ui/components/tabs";
 import { cn } from "@packages/ui/lib/utils";
 import {
@@ -14,6 +22,7 @@ import {
   FileCode,
   Maximize2,
   Monitor,
+  Settings2,
   Smartphone,
   Tablet,
 } from "lucide-react";
@@ -21,8 +30,9 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 import { CodeViewer, CopyButton } from "../code/index";
 import {
-  DocsLocalizationControls,
+  DocsLocalizationSettingsFields,
   DocsPreviewLocalization,
+  useDocsLocalization,
 } from "../localization/docs-localization";
 import { getExampleAgentPrompt } from "./preview.agent-prompt";
 import {
@@ -49,12 +59,13 @@ type PreviewMetrics = {
 
 function PreviewViewport({
   children,
-  mobileFirst = false,
+  mobileFirst = true,
 }: {
   children: ReactNode;
   mobileFirst?: boolean;
 }) {
   const mobileWidth = devices[0].width;
+  const { settings } = useDocsLocalization();
   const [width, setWidth] = useState<number | null>(mobileFirst ? mobileWidth : null);
   const canvasRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -79,8 +90,10 @@ function PreviewViewport({
       ),
     );
     const rendered = Math.round(viewport.getBoundingClientRect().width);
-    const canScrollLeft = canvas.scrollLeft > 1;
-    const canScrollRight = canvas.scrollLeft + canvas.clientWidth < canvas.scrollWidth - 1;
+    const maxScroll = Math.max(0, canvas.scrollWidth - canvas.clientWidth);
+    const rtl = styles.direction === "rtl";
+    const canScrollLeft = rtl ? canvas.scrollLeft > -maxScroll + 1 : canvas.scrollLeft > 1;
+    const canScrollRight = rtl ? canvas.scrollLeft < -1 : canvas.scrollLeft < maxScroll - 1;
     setMetrics((previous) =>
       previous.available === available &&
       previous.rendered === rendered &&
@@ -128,66 +141,129 @@ function PreviewViewport({
 
   return (
     <>
-      <div className="grid min-w-0 border-b border-border bg-background xl:grid-cols-[minmax(0,1fr)_auto]">
-        <fieldset className="grid min-w-0 grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4 xl:border-b-0 xl:border-e">
-          <legend className="sr-only">Preview container width</legend>
-          <Button
-            type="button"
-            size="sm"
-            variant="ghost"
-            className={cn(
-              "h-[var(--chrome-row-height)] min-w-0 rounded-none bg-background px-1",
-              width === null && "bg-primary/10 text-link",
-            )}
-            aria-pressed={width === null}
-            onClick={() => chooseWidth(null)}
+      <div
+        className="flex min-h-9 min-w-0 items-center justify-between gap-2 border-b border-border px-3 py-1"
+        data-preview-settings-row
+      >
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-xs text-muted-foreground">
+          <output
+            aria-label="Current preview width"
+            className="font-mono tabular-nums text-foreground"
           >
-            <Maximize2 aria-hidden /> Fit
-          </Button>
-          {devices.map(({ name, width: preset, icon: Icon }) => (
-            <Button
-              key={name}
-              type="button"
-              size="sm"
-              variant="ghost"
-              className={cn(
-                "h-[var(--chrome-row-height)] min-w-0 rounded-none bg-background px-1",
-                width === preset && "bg-primary/10 text-link",
-              )}
-              aria-pressed={width === preset}
-              title={`${name} · ${preset}px`}
-              onClick={() => chooseWidth(preset)}
-            >
-              <Icon aria-hidden /> <span>{name}</span>
-            </Button>
-          ))}
-        </fieldset>
-        <div className="flex min-w-0 items-stretch">
-          <label className="flex min-h-[var(--chrome-row-height)] min-w-0 flex-1 flex-wrap items-center gap-2 px-3 text-xs text-muted-foreground sm:gap-3">
-            <span>Width</span>
-            <input
-              type="range"
-              min={minWidth}
-              max={maxWidth}
-              step={1}
-              value={sliderWidth}
-              aria-label="Adjust preview container width"
-              aria-valuetext={width === null ? "Fit available width" : `${width} pixels`}
-              onChange={(event) => chooseWidth(Number(event.currentTarget.value))}
-              className="min-w-0 flex-1 cursor-pointer accent-primary sm:w-32"
-            />
-            <output className="shrink-0 text-right font-mono tabular-nums">
-              {width === null
-                ? metrics.rendered
-                  ? `Auto · ${metrics.rendered}px`
+            {width === null
+              ? `Fit · ${metrics.rendered || "auto"}${metrics.rendered ? "px" : ""}`
+              : `${devices.find((device) => device.width === width)?.name ?? "Custom"} · ${mobilePreset && metrics.rendered > 0 && metrics.rendered < mobileWidth ? metrics.rendered : width}px`}
+          </output>
+          {(settings.enabled || settings.direction !== "inherit") && (
+            <span className="font-medium text-link">
+              {settings.enabled ? (settings.locale === "ar-EG" ? "AR" : "EN") : "Locale off"} ·{" "}
+              {settings.direction === "inherit"
+                ? settings.enabled && settings.locale === "ar-EG"
+                  ? "RTL"
                   : "Auto"
-                : mobilePreset && metrics.rendered > 0 && metrics.rendered < mobileWidth
-                  ? `Mobile · ${metrics.rendered}px`
-                  : `${width}px`}
-            </output>
-          </label>
-          <DocsLocalizationControls />
+                : settings.direction.toUpperCase()}
+            </span>
+          )}
         </div>
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-7 shrink-0 gap-1.5 px-2"
+                aria-label="Preview settings"
+              />
+            }
+          >
+            <Settings2 aria-hidden /> Settings
+          </PopoverTrigger>
+          <PopoverContent
+            data-preview-options
+            align="end"
+            className="max-h-[min(85dvh,36rem)] w-[min(21rem,calc(100vw-1rem))] overflow-y-auto overscroll-contain gap-4 border border-border p-4"
+            data-lenis-prevent
+          >
+            <PopoverHeader>
+              <PopoverTitle>Preview settings</PopoverTitle>
+              <PopoverDescription>
+                Adjust the example container and localization.
+              </PopoverDescription>
+            </PopoverHeader>
+            <fieldset className="grid min-w-0 gap-3">
+              <legend className="mb-2 text-sm font-semibold text-foreground">
+                Preview container width
+              </legend>
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={width === null ? "secondary" : "outline"}
+                  aria-pressed={width === null}
+                  onClick={() => chooseWidth(null)}
+                  className={cn(
+                    "justify-start gap-2",
+                    width === null && "ring-1 ring-inset ring-ring font-semibold",
+                  )}
+                >
+                  <Maximize2 aria-hidden /> Fit
+                  {width === null && (
+                    <span aria-hidden className="ms-auto text-link">
+                      ✓
+                    </span>
+                  )}
+                </Button>
+                {devices.map(({ name, width: preset, icon: Icon }) => (
+                  <Button
+                    key={name}
+                    type="button"
+                    size="sm"
+                    variant={width === preset ? "secondary" : "outline"}
+                    className={cn(
+                      "justify-start gap-2",
+                      width === preset && "ring-1 ring-inset ring-ring font-semibold",
+                    )}
+                    aria-pressed={width === preset}
+                    title={`${name} · ${preset}px`}
+                    onClick={() => chooseWidth(preset)}
+                  >
+                    <Icon aria-hidden /> <span>{name}</span>
+                    {width === preset && (
+                      <span aria-hidden className="ms-auto text-link">
+                        ✓
+                      </span>
+                    )}
+                  </Button>
+                ))}
+              </div>
+              <label className="grid min-w-0 gap-2 text-xs font-medium">
+                <span className="flex justify-between gap-2">
+                  Custom width <span className="font-mono tabular-nums">{sliderWidth}px</span>
+                </span>
+                <input
+                  type="range"
+                  min={minWidth}
+                  max={maxWidth}
+                  step={1}
+                  value={sliderWidth}
+                  aria-label="Adjust preview container width"
+                  aria-valuetext={width === null ? "Fit available width" : `${width} pixels`}
+                  onChange={(event) => chooseWidth(Number(event.currentTarget.value))}
+                  className="w-full min-w-0 cursor-pointer accent-primary"
+                />
+              </label>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Fit matches the available space. Presets resize the component container, not your
+                page viewport. Mobile adapts to narrower screens; wider examples can be panned
+                inside the canvas.
+              </p>
+            </fieldset>
+            <div className="border-t border-border pt-3">
+              <DocsLocalizationSettingsFields />
+            </div>
+          </PopoverContent>
+        </Popover>
       </div>
       {(hasOverflow || exceedsCanvas) && (
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/40 px-3 py-2">
@@ -239,10 +315,7 @@ function PreviewViewport({
         }
         tabIndex={hasOverflow ? 0 : undefined}
         onScroll={measure}
-        className={cn(
-          "flex min-w-0 overflow-x-auto overscroll-x-contain bg-secondary/25 p-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-4",
-          mobileFirst && "px-2 py-4 sm:p-6",
-        )}
+        className="flex min-w-0 overflow-x-auto overscroll-x-contain bg-secondary/25 px-2 py-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-8"
         data-lenis-prevent
       >
         <div
@@ -251,20 +324,11 @@ function PreviewViewport({
           className="@container/preview relative mx-auto min-w-0 shrink-0 border border-border bg-background"
           style={{ width: mobilePreset ? `min(${mobileWidth}px, 100%)` : (width ?? "100%") }}
         >
-          <div
-            className={cn(
-              "min-w-0 px-3 py-6 @sm/preview:px-6 @sm/preview:py-10 @lg/preview:px-10 @lg/preview:py-12 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-              mobileFirst && "px-4 py-10 @min-[20rem]/preview:px-6 @min-[20rem]/preview:py-12",
-            )}
-          >
+          <div className="min-w-0 px-3 py-12 @min-[18rem]/preview:px-5 @min-[20rem]/preview:px-7 @min-[22rem]/preview:px-8 @lg/preview:px-12 @min-[20rem]/preview:py-16 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
             {children}
           </div>
         </div>
       </section>
-      <p className="border-t bg-background px-4 py-2 text-xs text-muted-foreground">
-        Fit matches the space available on your screen. The size controls change the component
-        container, not the page viewport. Mobile adapts to fit narrower screens.
-      </p>
     </>
   );
 }
@@ -279,7 +343,7 @@ export function DocsPreview({
   agentPrompt,
   sourceHref,
   sourceLabel,
-  mobileFirst = false,
+  mobileFirst = true,
   consumerAliases = false,
 }: {
   title: string;
@@ -293,7 +357,7 @@ export function DocsPreview({
   /** Optional exact example/implementation link. Otherwise use registered payloads. */
   sourceHref?: string;
   sourceLabel?: string;
-  /** Field examples start at the compact device width; larger presets remain available. */
+  /** Examples start at Mobile width; use other presets or Fit for larger compositions. */
   mobileFirst?: boolean;
   /** Examples verified in standalone alias layouts and workspace consumers. */
   consumerAliases?: boolean;
@@ -330,45 +394,55 @@ export function DocsPreview({
   const sources = sourceHref && !consumerAliases ? rawSources : [...rawSources, ...registrySources];
   return (
     <section
-      className="my-6 min-w-0 overflow-hidden border-y border-border bg-background"
+      className="@container/preview-panel my-6 min-w-0 overflow-hidden border border-border bg-background"
       data-docs-preview
       aria-labelledby={titleId}
     >
       <Tabs defaultValue="preview" className="gap-0">
-        <div className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch border-b border-border bg-secondary/35">
-          <div className="flex min-w-0 flex-1 basis-full items-stretch sm:basis-0">
-            <span className="chrome-icon-cell border-e border-border" aria-hidden>
-              <Eye className="size-4 text-link" />
-            </span>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 border-b border-border bg-secondary/25 px-3 py-1">
+          <div className="flex min-w-0 flex-1 basis-full items-center gap-2 py-0.5 @min-[42rem]/preview-panel:basis-0">
+            <Eye
+              aria-hidden
+              className="hidden size-4 shrink-0 text-link @min-[24rem]/preview-panel:inline"
+            />
             <span
               id={titleId}
-              className="flex min-w-0 flex-1 items-center px-3 text-sm font-medium"
+              className="min-w-0 flex-1 break-words text-sm font-semibold leading-tight"
             >
               {title}
             </span>
           </div>
           <TabsList
             aria-label="Example view"
-            className="grid h-[var(--chrome-row-height)] group-data-horizontal/tabs:h-[var(--chrome-row-height)] w-full min-w-0 shrink-0 grid-flow-col auto-cols-fr divide-x divide-border rounded-none border-t border-border bg-transparent p-0 sm:inline-flex sm:w-auto sm:border-s sm:border-t-0"
+            className="grid min-h-9 h-auto group-data-horizontal/tabs:h-auto w-full min-w-0 shrink-0 grid-flow-col auto-cols-fr gap-1 rounded-none bg-transparent p-0 @min-[42rem]/preview-panel:inline-flex @min-[42rem]/preview-panel:w-auto"
           >
             <TabsTrigger
               value="preview"
-              className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface sm:px-3 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+              className="min-h-8 min-w-0 cursor-pointer gap-1 rounded-sm px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
             >
-              <Eye aria-hidden /> <span className="truncate">Preview</span>
+              <Eye aria-hidden className="hidden @min-[24rem]/preview-panel:inline" />{" "}
+              <span className="whitespace-normal text-center leading-tight @min-[42rem]/preview-panel:whitespace-nowrap">
+                Preview
+              </span>
             </TabsTrigger>
             <TabsTrigger
               value="code"
-              className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface sm:px-3 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+              className="min-h-8 min-w-0 cursor-pointer gap-1 rounded-sm px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
             >
-              <Code2 aria-hidden /> <span className="truncate">Code</span>
+              <Code2 aria-hidden className="hidden @min-[24rem]/preview-panel:inline" />{" "}
+              <span className="whitespace-normal text-center leading-tight @min-[42rem]/preview-panel:whitespace-nowrap">
+                Code
+              </span>
             </TabsTrigger>
             {prompt ? (
               <TabsTrigger
                 value="agent-prompt"
-                className="h-full min-w-0 flex-1 cursor-pointer gap-1 rounded-none border-0 px-1 hover:bg-hover-surface sm:px-2 data-active:bg-primary/10 dark:data-active:bg-primary/10 data-active:text-link"
+                className="min-h-8 min-w-0 cursor-pointer gap-1 rounded-sm px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
               >
-                <Bot aria-hidden /> <span className="truncate">Agent prompt</span>
+                <Bot aria-hidden className="hidden @min-[24rem]/preview-panel:inline" />{" "}
+                <span className="whitespace-normal text-center leading-tight @min-[42rem]/preview-panel:whitespace-nowrap">
+                  Agent prompt
+                </span>
               </TabsTrigger>
             ) : null}
           </TabsList>

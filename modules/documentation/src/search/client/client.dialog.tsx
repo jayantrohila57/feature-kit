@@ -162,7 +162,7 @@ export function DocsHeaderSearch() {
                       aria-hidden
                       className="chrome-icon-cell border-s border-border text-muted-foreground"
                     >
-                      <ArrowRight className="size-3.5" />
+                      <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
                     </span>
                   </CommandItem>
                   {item.headings.map((heading) => (

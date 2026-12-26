@@ -40,33 +40,29 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
             toc.length && "xl:border-e xl:border-border",
           )}
         >
-          <div
-            aria-hidden
-            className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/45"
-          />
-          <header className="border-b border-border">
-            <div className="flex flex-wrap items-stretch border-b border-border bg-secondary/25">
-              <p className="flex min-h-[var(--chrome-row-height)] min-w-0 flex-1 items-center px-[var(--site-gutter)] text-xs font-semibold uppercase tracking-wide text-link">
+          <header className="site-container grid gap-3 border-b border-border py-5 sm:gap-4 sm:py-7">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+              <p className="min-w-0 flex-1 text-xs font-semibold uppercase tracking-wide text-link">
                 {section?.title ?? "Documentation"}
               </p>
               <DocsPageActions markdownUrl={docsMarkdownApiPath(slug)} pagePath={page.url} />
             </div>
-            <h1 className="site-container content-space border-b border-border text-3xl font-semibold tracking-tight sm:text-4xl">
-              {page.data.title}
-            </h1>
-            <div className="site-container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4">
-              <p className="min-w-0 flex-1 basis-full text-base text-muted-foreground sm:basis-0">
+            <div className="grid min-w-0 gap-2">
+              <h1 className="break-words text-3xl font-semibold tracking-tight sm:text-4xl">
+                {page.data.title}
+              </h1>
+              <p className="text-base leading-relaxed text-muted-foreground">
                 {page.data.description}
               </p>
-              {firstPreview && (
-                <a
-                  href={firstPreview.url}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-secondary/40 px-2.5 py-1.5 text-xs font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring xl:hidden"
-                >
-                  <ArrowDown aria-hidden className="size-3.5" /> Jump to live preview
-                </a>
-              )}
             </div>
+            {firstPreview && (
+              <a
+                href={firstPreview.url}
+                className="inline-flex w-fit items-center gap-1.5 rounded-md px-1 py-1 text-xs font-medium text-link hover:bg-hover-surface hover:underline focus-visible:outline-2 focus-visible:outline-ring xl:hidden"
+              >
+                <ArrowDown aria-hidden className="size-3.5" /> Jump to live preview
+              </a>
+            )}
           </header>
           <DocsToc toc={toc} mobile />
           <div className="mdx-content">

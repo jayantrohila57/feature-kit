@@ -24,6 +24,16 @@ export default function ImportBuilderPage() {
       type,
       role: getRegistryItemRole(item),
       includedDependencies: getRegistryDependencyNames(item, registry),
+      targetDirectories: [
+        ...new Set(
+          (item.files ?? []).flatMap(({ target }) => {
+            if (!target?.startsWith("~/")) return [];
+            const relative = target.slice(2);
+            const slash = relative.lastIndexOf("/");
+            return [slash < 0 ? "." : relative.slice(0, slash)];
+          }),
+        ),
+      ].sort(),
       kit: meta?.featureKit?.kit ?? name,
       layout: meta?.featureKit?.layout ?? "both",
       ...(meta?.workspacePrerequisites?.length

@@ -168,31 +168,54 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
   const headerRow = elementChildren(parts[0])[0];
   const labels = elementChildren(headerRow).map(textContent);
   const stacked = labels.length > 2;
-  const sections = stacked
-    ? parts.map((part, index) => {
-        if (!isValidElement<{ children?: ReactNode }>(part) || index === 0) return part;
-        return cloneElement(part, {
-          children: elementChildren(part).map((row) => {
-            if (!isValidElement<{ children?: ReactNode }>(row)) return row;
-            return cloneElement(row, {
-              children: elementChildren(row).map((cell, column) => {
-                if (!isValidElement<{ children?: ReactNode; "data-column-label"?: string }>(cell))
-                  return cell;
-                return cloneElement(cell, {
-                  "data-column-label": labels[column] ?? "",
-                  children: <span className="min-w-0">{cell.props.children}</span>,
-                });
-              }),
-            });
-          }),
-        });
-      })
-    : children;
+  const api =
+    /^(?:Prop|Prop or contract)$/i.test(labels[0] ?? "") &&
+    /^(?:Type|Type or value|Type \/ meaning)$/i.test(labels[1] ?? "");
+  const sections =
+    stacked || api
+      ? parts.map((part, index) => {
+          if (!isValidElement<{ children?: ReactNode }>(part) || index === 0) return part;
+          return cloneElement(part, {
+            children: elementChildren(part).map((row) => {
+              if (!isValidElement<{ children?: ReactNode }>(row)) return row;
+              return cloneElement(row, {
+                children: elementChildren(row).map((cell, column) => {
+                  if (!isValidElement<{ children?: ReactNode; "data-column-label"?: string }>(cell))
+                    return cell;
+                  if (api && column === 0) {
+                    return (
+                      <TableHead
+                        key={cell.key}
+                        role="rowheader"
+                        scope="row"
+                        className="h-auto whitespace-normal break-words border-e border-border p-3 text-start align-top font-normal"
+                      >
+                        <span className="min-w-0">{cell.props.children}</span>
+                      </TableHead>
+                    );
+                  }
+                  return stacked
+                    ? cloneElement(cell, {
+                        "data-column-label": labels[column] ?? "",
+                        children: <span className="min-w-0">{cell.props.children}</span>,
+                      })
+                    : cell;
+                }),
+              });
+            }),
+          });
+        })
+      : children;
   return (
     <Table
       {...props}
       role="table"
-      className={cn("docs-table", stacked && "docs-table-stacked", className)}
+      className={cn(
+        "docs-table",
+        stacked && "docs-table-stacked",
+        api && "docs-table-api",
+        className,
+      )}
     >
       {sections}
     </Table>

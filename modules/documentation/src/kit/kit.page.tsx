@@ -5,6 +5,7 @@ import {
   getRegistryItemRoleLabel,
   type RegistryCatalogItem,
 } from "@modules/registry";
+import { RegistryCards } from "@modules/website/catalog";
 import { buttonVariants } from "@packages/ui/components/button";
 import { ArrowLeft, BookOpen, ExternalLink, FileCode, Package, Puzzle } from "lucide-react";
 import type { Metadata } from "next";
@@ -14,6 +15,7 @@ import { source } from "../content/index";
 import { InstallPanel } from "../install/index";
 import { docsMarkdownApiPath } from "../markdown/index";
 import { getMDXComponents, MdxLink } from "../mdx/index";
+import { getDocHeadingAliases } from "../mdx/mdx.components";
 import { DocsToc, DocsTocProvider } from "../page/page.toc";
 
 type KitPageProps = { params: Promise<{ name: string }> };
@@ -56,13 +58,24 @@ function documentationHref(item: RegistryCatalogItem): string {
   return kit ? `/docs/kits/${kit}` : "/docs";
 }
 
-/** Catalog and documentation share one authored overview. Other registry entries
- * keep their own installation and dependency details without duplicating a kit guide. */
+/** Reuse the authored guide for both registry variants. The selected item still
+ * controls its own installation, not the guide's default registry card. */
 function kitGuideSlug(item: RegistryCatalogItem): string[] | undefined {
   const kit = item.meta?.featureKit?.kit;
-  return getRegistryItemRole(item) === "kit" && (kit === "field-kit" || kit === "form-kit")
-    ? ["kits", kit]
-    : undefined;
+  const baseName = item.name.replace(/-workspace$/, "");
+  if (getRegistryItemRole(item) === "kit" && (kit === "field-kit" || kit === "form-kit")) {
+    return ["kits", kit];
+  }
+  if (
+    getRegistryItemRole(item) === "plugin" &&
+    kit === "field-kit" &&
+    baseName.startsWith("field-") &&
+    !baseName.startsWith("field-kit-")
+  ) {
+    const slug = ["kits", "field-kit", "basic-fields", baseName.slice("field-".length)];
+    return source.getPage(slug) ? slug : undefined;
+  }
+  return undefined;
 }
 
 async function KitOverview({ item }: { item: RegistryCatalogItem }) {
@@ -77,15 +90,31 @@ async function KitOverview({ item }: { item: RegistryCatalogItem }) {
           <DocsToc toc={toc} mobile />
           <div className="mdx-content">
             <MDX
-              components={getMDXComponents({
-                a: ({ href, ...props }) => (
-                  <MdxLink href={href ? source.resolveHref(href, guide) : undefined} {...props} />
-                ),
-                // The selected catalog variant has its own exact command and targets.
-                // Canonical docs show the install cards instead.
-                // biome-ignore lint/correctness/noComponentHookFactories: This static MDX render is a Server Component, with a route-specific installation entry.
-                RegistryCards: () => <KitInstallation item={item} embedded />,
-              })}
+              components={getMDXComponents(
+                {
+                  a: ({ href, ...props }) => (
+                    <MdxLink href={href ? source.resolveHref(href, guide) : undefined} {...props} />
+                  ),
+                  // Preserve the guide's separate required/optional cards while the
+                  // selected registry item gets its exact layout-specific install.
+                  // biome-ignore lint/correctness/noComponentHookFactories: static MDX render for this registry entry
+                  RegistryCards: ({ names, hrefByName }) => {
+                    const baseName = item.name.replace(/-workspace$/, "");
+                    const remaining = names.filter((name: string) => name !== baseName);
+                    return names.includes(baseName) ? (
+                      <>
+                        <KitInstallation item={item} embedded />
+                        {remaining.length > 0 && (
+                          <RegistryCards names={remaining} hrefByName={hrefByName} />
+                        )}
+                      </>
+                    ) : (
+                      <RegistryCards names={names} hrefByName={hrefByName} />
+                    );
+                  },
+                },
+                getDocHeadingAliases(guide.url),
+              )}
             />
           </div>
         </article>
