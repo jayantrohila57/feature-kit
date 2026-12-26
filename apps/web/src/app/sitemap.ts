@@ -1,4 +1,4 @@
-import { getDocumentationPages } from "@modules/documentation/server";
+import { getDocumentationPages, getKitPaths } from "@modules/documentation/server";
 import { siteRoutes } from "@modules/website/navigation";
 import { getSiteOrigin } from "@modules/website/origin";
 import type { MetadataRoute } from "next";
@@ -18,5 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}${siteRoutes.blocks.href}` },
     { url: `${origin}${siteRoutes.importer.href}` },
     ...docsEntries,
+    ...getKitPaths().map((path) => ({ url: `${origin}${path}` })),
   ];
 }

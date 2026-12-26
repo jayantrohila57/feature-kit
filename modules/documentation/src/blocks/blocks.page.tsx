@@ -14,7 +14,7 @@ export default function BlocksPage() {
     (item) => item.meta?.featureKit?.kit === "blocks" && item.meta.featureKit.layout === "single",
   );
   return (
-    <div className="site-container content-space flex-1">
+    <main id="main-content" tabIndex={-1} className="site-container content-space flex-1">
       <header className="space-y-3 border-b border-border pb-6">
         <p className="text-xs font-medium uppercase tracking-wide text-link">Compositions</p>
         <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -69,6 +69,6 @@ export default function BlocksPage() {
           ) : null;
         })}
       </div>
-    </div>
+    </main>
   );
 }

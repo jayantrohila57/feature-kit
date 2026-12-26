@@ -278,7 +278,7 @@ export default function HomePage() {
     },
   ];
   return (
-    <main id="main-content" className="flex-1">
+    <main id="main-content" tabIndex={-1} className="flex-1">
       <SectionSeparator />
       <section className="relative isolate border-b border-border" aria-labelledby="hero-title">
         <div

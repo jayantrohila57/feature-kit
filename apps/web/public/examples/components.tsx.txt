@@ -222,6 +222,7 @@ function ComboboxDemo() {
       <Combobox<string> items={colors} value={color} onValueChange={setColor}>
         <ComboboxInput
           aria-label="Search colors"
+          showTrigger={false}
           placeholder={t("Search colors…")}
           className="w-full"
         />
@@ -339,7 +340,7 @@ const examples = {
   combobox: {
     title: "Combobox",
     component: ComboboxDemo,
-    code: '"use client";\n\nimport { useState } from "react";\nimport { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox";\n\nexport function ComboboxDemo() {\n  const colors = ["Slate", "Indigo", "Amber", "Emerald"];\n  const [color, setColor] = useState<string | null>(null);\n  return (\n    <div className="space-y-2">\n      <Combobox<string> items={colors} value={color} onValueChange={setColor}>\n        <ComboboxInput aria-label="Search colors" placeholder="Search colors…" className="w-full" />\n        <ComboboxContent>\n          <ComboboxEmpty>No matching colors.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <output className="block text-xs text-muted-foreground">Selected: {color ?? "—"}</output>\n    </div>\n  );\n}',
+    code: '"use client";\n\nimport { useState } from "react";\nimport { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox";\n\nexport function ComboboxDemo() {\n  const colors = ["Slate", "Indigo", "Amber", "Emerald"];\n  const [color, setColor] = useState<string | null>(null);\n  return (\n    <div className="space-y-2">\n      <Combobox<string> items={colors} value={color} onValueChange={setColor}>\n        <ComboboxInput aria-label="Search colors" showTrigger={false} placeholder="Search colors…" className="w-full" />\n        <ComboboxContent>\n          <ComboboxEmpty>No matching colors.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <output className="block text-xs text-muted-foreground">Selected: {color ?? "—"}</output>\n    </div>\n  );\n}',
     dependencies: ["combobox"],
   },
   button: {

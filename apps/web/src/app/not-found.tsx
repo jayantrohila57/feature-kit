@@ -5,6 +5,7 @@ export default function NotFound() {
   return (
     <main
       id="main-content"
+      tabIndex={-1}
       className="site-container section-space flex min-h-[55vh] flex-col items-start justify-center gap-5"
     >
       <span className="font-mono text-sm text-link">404</span>

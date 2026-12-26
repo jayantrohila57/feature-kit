@@ -1,10 +1,10 @@
 import {
   getRegisteredItem,
-  getRegisteredItems,
   getRegistryItemRole,
   getRegistryItemRoleLabel,
   type RegistryCatalogItem,
 } from "@modules/registry";
+import { publicPageMetadata } from "@modules/website/brand";
 import { RegistryCards } from "@modules/website/catalog";
 import { buttonVariants } from "@packages/ui/components/button";
 import { ArrowLeft, BookOpen, ExternalLink, FileCode, Package, Puzzle } from "lucide-react";
@@ -18,31 +18,21 @@ import { getMDXComponents, MdxLink } from "../mdx/index";
 import { getDocHeadingAliases } from "../mdx/mdx.components";
 import { DocsToc, DocsTocProvider } from "../page/page.toc";
 
-type KitPageProps = { params: Promise<{ name: string }> };
+import { registryMetadataText } from "./kit.metadata";
+import { kitPath } from "./kit.routes";
 
-export function getKitParams() {
-  return getRegisteredItems().map((item) => ({ name: item.name }));
-}
+type KitPageProps = { params: Promise<{ name: string }> };
 
 export async function getKitMetadata({ params }: KitPageProps): Promise<Metadata> {
   const { name } = await params;
   const item = getRegisteredItem(name);
   if (!item) notFound();
-  return {
-    title: item.title ?? item.name,
-    ...(item.description ? { description: item.description } : {}),
-    ...(kitGuideSlug(item)
-      ? {
-          alternates: {
-            types: {
-              "text/plain": [
-                { url: docsMarkdownApiPath(kitGuideSlug(item)), title: "Markdown guide" },
-              ],
-            },
-          },
-        }
-      : {}),
-  };
+  const guide = kitGuideSlug(item);
+  return publicPageMetadata({
+    path: kitPath(item.name),
+    ...registryMetadataText(item),
+    ...(guide ? { markdown: docsMarkdownApiPath(guide) } : {}),
+  });
 }
 
 function documentationHref(item: RegistryCatalogItem): string {
