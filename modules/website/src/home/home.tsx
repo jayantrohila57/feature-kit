@@ -249,6 +249,20 @@ function SectionAction({
   );
 }
 
+/** Breathing room between numbered homepage sections, not between individual items. */
+function SectionGap({ beforeFooter = false }: { beforeFooter?: boolean }) {
+  return (
+    <div
+      data-home-section-gap
+      aria-hidden
+      className={cn(
+        "h-[var(--site-header-height)] bg-secondary/30",
+        !beforeFooter && "border-b border-border",
+      )}
+    />
+  );
+}
+
 export default function HomePage() {
   const kitEntries = [
     {
@@ -264,6 +278,7 @@ export default function HomePage() {
   ];
   return (
     <main id="main-content" tabIndex={-1} className="flex-1">
+      <SectionGap />
       <section className="relative isolate border-b border-border" aria-labelledby="hero-title">
         <div
           data-home-hero-grid
@@ -298,6 +313,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionGap />
       <section className="relative isolate border-b" aria-labelledby="principles-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
@@ -336,6 +352,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionGap />
       <section className="relative isolate border-b border-border" aria-labelledby="kits-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="min-w-0">
@@ -358,7 +375,7 @@ export default function HomePage() {
                 item ? (
                   <SiteLinkCard
                     key={item.name}
-                    href={`/docs/kits/${item.name}`}
+                    href={`/kits/${item.name}/guide`}
                     title={item.title ?? item.name}
                     description={
                       <>
@@ -381,6 +398,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionGap />
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="order-1 min-w-0 md:order-2 md:border-s md:border-border">
@@ -436,6 +454,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionGap />
       <section className="relative isolate border-b border-border" aria-labelledby="builder-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="min-w-0">
@@ -495,6 +514,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionGap />
       <section className="relative isolate border-b" aria-labelledby="registry-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
@@ -539,6 +559,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionGap />
       <section className="relative isolate border-b border-border" aria-labelledby="stack-title">
         <div className="min-w-0 lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <SectionLabel number="07">Tech stack</SectionLabel>
@@ -580,6 +601,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionGap />
       <section className="relative isolate border-b border-border" aria-labelledby="faq-title">
         <div className="grid min-w-0 md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <SectionLabel number="08">Frequently asked questions</SectionLabel>
@@ -618,6 +640,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionGap />
       <section
         className="relative isolate border-b border-border"
         aria-labelledby="contribute-title"
@@ -662,6 +685,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <SectionGap beforeFooter />
     </main>
   );
 }

@@ -86,6 +86,7 @@ export function InstallPanel({
                 <Link
                   key={value}
                   href={layoutLinks[value]}
+                  data-site-segment
                   aria-current={layout === value ? "page" : undefined}
                   className={cn(
                     "flex h-[var(--chrome-row-height)] items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring",
@@ -104,6 +105,7 @@ export function InstallPanel({
                   key={value}
                   type="button"
                   variant="ghost"
+                  data-site-segment
                   aria-pressed={layout === value}
                   disabled={Boolean(supportedLayout && supportedLayout !== value)}
                   className={cn(
@@ -170,6 +172,7 @@ export function InstallPanel({
                 key={option.id}
                 variant="ghost"
                 size="default"
+                data-site-segment
                 aria-pressed={manager === option.id}
                 className={cn(
                   "h-[var(--chrome-row-height)] min-w-0 cursor-pointer font-mono text-xs",
@@ -285,7 +288,7 @@ export function InstallPanel({
                   </code>
                 </CodeViewer>
                 <p className="px-3 pb-3 text-xs">
-                  <a className="text-link underline" href="/docs/kits/field-kit/basic-fields/text">
+                  <a className="text-link underline" href="/kits/field-kit/guide/basic-fields/text">
                     Open the text field for a complete runnable example and matching copy targets.
                   </a>
                 </p>
@@ -328,7 +331,7 @@ export function InstallPanel({
             </div>
             <pre
               className="max-h-72 overflow-y-auto whitespace-pre-wrap break-words bg-secondary/25 p-3 font-mono text-xs leading-relaxed"
-              data-lenis-prevent
+              data-lenis-prevent-horizontal
             >
               {guidance}
             </pre>

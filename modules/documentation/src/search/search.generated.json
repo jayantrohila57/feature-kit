@@ -284,7 +284,7 @@
     "url": "/docs/blocks",
     "title": "Block integration",
     "description": "Ready-to-use forms that compose Field Kit and Form Kit.",
-    "context": "Documentation",
+    "context": "Blocks",
     "sections": [
       {
         "title": "",
@@ -1016,7 +1016,7 @@
     "symbols": []
   },
   {
-    "url": "/docs/components/button",
+    "url": "/components/button",
     "title": "Button",
     "description": "Trigger an explicit action while retaining button semantics and application state ownership.",
     "context": "Components",
@@ -1078,7 +1078,7 @@
     ]
   },
   {
-    "url": "/docs/components/checkbox",
+    "url": "/components/checkbox",
     "title": "Checkbox",
     "description": "Represent a binary choice with a labelled Base UI checkbox.",
     "context": "Components",
@@ -1142,7 +1142,7 @@
     ]
   },
   {
-    "url": "/docs/components/combobox",
+    "url": "/components/combobox",
     "title": "Combobox",
     "description": "Search a finite option list using a Base UI input, popup and collection.",
     "context": "Components",
@@ -1217,7 +1217,7 @@
     ]
   },
   {
-    "url": "/docs/components/field",
+    "url": "/components/field",
     "title": "Field",
     "description": "Associate a control with its label, description and validation feedback.",
     "context": "Components",
@@ -1285,10 +1285,10 @@
     ]
   },
   {
-    "url": "/docs/components",
+    "url": "/components",
     "title": "Components",
     "description": "The Base UI shadcn primitives used by Field Kit and Form Kit, with original examples and exact installation dependencies.",
-    "context": "Documentation",
+    "context": "Components",
     "sections": [
       {
         "title": "",
@@ -1335,7 +1335,7 @@
     "symbols": []
   },
   {
-    "url": "/docs/components/input",
+    "url": "/components/input",
     "title": "Input",
     "description": "Edit a native value using the existing shadcn input and browser semantics.",
     "context": "Components",
@@ -1401,7 +1401,7 @@
     ]
   },
   {
-    "url": "/docs/components/radio-group",
+    "url": "/components/radio-group",
     "title": "Radio Group",
     "description": "Choose a single visible option from a mutually exclusive set.",
     "context": "Components",
@@ -1466,7 +1466,7 @@
     ]
   },
   {
-    "url": "/docs/components/select",
+    "url": "/components/select",
     "title": "Select",
     "description": "Choose one option from a finite list with a trigger and pop-up options.",
     "context": "Components",
@@ -1535,7 +1535,7 @@
     ]
   },
   {
-    "url": "/docs/components/skeleton",
+    "url": "/components/skeleton",
     "title": "Skeleton",
     "description": "Preserve the layout of a field while its data is temporarily unavailable.",
     "context": "Components",
@@ -1600,7 +1600,7 @@
     ]
   },
   {
-    "url": "/docs/components/switch",
+    "url": "/components/switch",
     "title": "Switch",
     "description": "Change an enabled or disabled setting using a labelled switch.",
     "context": "Components",
@@ -1663,7 +1663,7 @@
     ]
   },
   {
-    "url": "/docs/components/textarea",
+    "url": "/components/textarea",
     "title": "Textarea",
     "description": "Edit multi-line text with native textarea behavior and explicit length limits.",
     "context": "Components",
@@ -1728,7 +1728,7 @@
     ]
   },
   {
-    "url": "/docs/components/toggle-group",
+    "url": "/components/toggle-group",
     "title": "Toggle Group",
     "description": "Choose one or more pressed options with reusable toggle item styling.",
     "context": "Components",
@@ -1987,7 +1987,7 @@
         "title": "Explore the ecosystem",
         "anchor": "explore-the-ecosystem",
         "paragraphs": [
-          "Components Explore the upstream UI primitives used by the kits. Blocks Install complete, generic compositions using existing kits and plugins. AI agents Give your coding assistant the documentation, registry and safe installation workflow. Import Builder Choose registry entries and generate a layout-aware installation plan. Contributing Understand the architecture and author independently installable features. Changelog Follow verified development milestones and improvements."
+          "Components Explore the upstream UI primitives used by the kits. AI agents Give your coding assistant the documentation, registry and safe installation workflow. Import Builder Choose registry entries and generate a layout-aware installation plan. Contributing Understand the architecture and author independently installable features. Changelog Follow verified development milestones and improvements."
         ]
       }
     ],
@@ -2106,7 +2106,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/checkbox-group",
+    "url": "/kits/field-kit/guide/basic-fields/checkbox-group",
     "title": "Checkbox group",
     "description": "Multiple independent choices represented by a string array, with accessible labels, descriptions and option state.",
     "context": "Field Kit / Field plugins",
@@ -2189,7 +2189,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/checkbox",
+    "url": "/kits/field-kit/guide/basic-fields/checkbox",
     "title": "Checkbox",
     "description": "Boolean selection for small choices and consent.",
     "context": "Field Kit / Field plugins",
@@ -2266,7 +2266,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/code",
+    "url": "/kits/field-kit/guide/basic-fields/code",
     "title": "Numeric code",
     "description": "Single accessible text input for fixed-length digits, including leading zeros and typed or pasted sample codes.",
     "context": "Field Kit / Field plugins",
@@ -2334,7 +2334,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/color-palette",
+    "url": "/kits/field-kit/guide/basic-fields/color-palette",
     "title": "Color palette",
     "description": "Accessible named color choices with decorative swatches, based on RadioField.",
     "context": "Field Kit / Field plugins",
@@ -2402,7 +2402,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/currency",
+    "url": "/kits/field-kit/guide/basic-fields/currency",
     "title": "Currency",
     "description": "Optional exact-currency editing and localized display without floating-point conversion, built on DecimalField.",
     "context": "Field Kit / Field plugins",
@@ -2475,7 +2475,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/date-range",
+    "url": "/kits/field-kit/guide/basic-fields/date-range",
     "title": "Date range",
     "description": "Edit two independent calendar dates as one nullable-endpoint interval, without timezone conversion.",
     "context": "Field Kit / Field plugins",
@@ -2540,7 +2540,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/date-time",
+    "url": "/kits/field-kit/guide/basic-fields/date-time",
     "title": "Date and time",
     "description": "Native date, month, time and local date-time inputs that retain editable strings rather than converting timezones.",
     "context": "Field Kit / Field plugins",
@@ -2641,7 +2641,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/decimal",
+    "url": "/kits/field-kit/guide/basic-fields/decimal",
     "title": "Decimal and currency",
     "description": "Editable decimal strings, explicit locale separators, optional currency labels and exact parsing without floating-point conversion.",
     "context": "Field Kit / Field plugins",
@@ -2709,7 +2709,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields",
+    "url": "/kits/field-kit/guide/basic-fields",
     "title": "Field plugins",
     "description": "Twenty individually installable field plugins with twenty-two controls.",
     "context": "Field Kit",
@@ -2734,7 +2734,7 @@
     "symbols": []
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/number",
+    "url": "/kits/field-kit/guide/basic-fields/number",
     "title": "Number",
     "description": "Numeric values with native min, max and step constraints; an empty value is null.",
     "context": "Field Kit / Field plugins",
@@ -2811,7 +2811,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/password",
+    "url": "/kits/field-kit/guide/basic-fields/password",
     "title": "Password",
     "description": "Masked string input with an accessible visibility control.",
     "context": "Field Kit / Field plugins",
@@ -2876,7 +2876,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/quarter",
+    "url": "/kits/field-kit/guide/basic-fields/quarter",
     "title": "Quarter",
     "description": "Choose a calendar year and a quarter together, preserving partial editable values.",
     "context": "Field Kit / Field plugins",
@@ -2942,7 +2942,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/radio",
+    "url": "/kits/field-kit/guide/basic-fields/radio",
     "title": "Radio group",
     "description": "Single choice among visible labelled options.",
     "context": "Field Kit / Field plugins",
@@ -3032,7 +3032,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/range",
+    "url": "/kits/field-kit/guide/basic-fields/range",
     "title": "Range slider",
     "description": "Native keyboard and pointer slider with safe-integer bounds and steps, plus a readable formatted value.",
     "context": "Field Kit / Field plugins",
@@ -3099,7 +3099,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/searchable-select",
+    "url": "/kits/field-kit/guide/basic-fields/searchable-select",
     "title": "Searchable selection",
     "description": "Searchable single and multiple choices with grouped options, rich labels, keywords, empty and error states, and optional local creation.",
     "context": "Field Kit / Field plugins",
@@ -3205,7 +3205,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/select",
+    "url": "/kits/field-kit/guide/basic-fields/select",
     "title": "Select",
     "description": "Single choice from provided options with optional loading and errors.",
     "context": "Field Kit / Field plugins",
@@ -3286,7 +3286,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/slug",
+    "url": "/kits/field-kit/guide/basic-fields/slug",
     "title": "Slug",
     "description": "Editable URL path-segment strings with optional explicit ASCII normalization.",
     "context": "Field Kit / Field plugins",
@@ -3359,7 +3359,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/switch",
+    "url": "/kits/field-kit/guide/basic-fields/switch",
     "title": "Switch",
     "description": "Boolean control for preferences and settings.",
     "context": "Field Kit / Field plugins",
@@ -3437,7 +3437,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/text",
+    "url": "/kits/field-kit/guide/basic-fields/text",
     "title": "Text",
     "description": "Native text, email, password, search, telephone and URL variants.",
     "context": "Field Kit / Field plugins",
@@ -3550,7 +3550,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/textarea",
+    "url": "/kits/field-kit/guide/basic-fields/textarea",
     "title": "Textarea",
     "description": "Multiline text with configurable rows and maximum length.",
     "context": "Field Kit / Field plugins",
@@ -3628,7 +3628,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/basic-fields/toggle-group",
+    "url": "/kits/field-kit/guide/basic-fields/toggle-group",
     "title": "Segmented and toggle group",
     "description": "Compact single-choice or multi-choice pressed buttons with stable string values, disabled options and keyboard navigation.",
     "context": "Field Kit / Field plugins",
@@ -3710,7 +3710,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/concepts",
+    "url": "/kits/field-kit/guide/concepts",
     "title": "Core concepts",
     "description": "Field contracts, value ownership, accessible state, and installation boundaries.",
     "context": "Field Kit",
@@ -3819,7 +3819,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/configuration",
+    "url": "/kits/field-kit/guide/configuration",
     "title": "Configuration",
     "description": "Describe existing Field Kit controls with typed configuration or validated JSON.",
     "context": "Field Kit",
@@ -3890,7 +3890,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit",
+    "url": "/kits/field-kit/guide",
     "title": "Field Kit",
     "description": "Independently installable field behavior for small editors, filters and larger forms.",
     "context": "Field Kit",
@@ -4088,7 +4088,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/integration",
+    "url": "/kits/field-kit/guide/integration",
     "title": "Integration patterns",
     "description": "Connect fields to URL filters, remote options and typed form controllers safely.",
     "context": "Field Kit",
@@ -4216,7 +4216,7 @@
     ]
   },
   {
-    "url": "/docs/kits/field-kit/localization",
+    "url": "/kits/field-kit/guide/localization",
     "title": "Localization",
     "description": "Optional translated field defaults, stable values, locale-aware hints and right-to-left layouts.",
     "context": "Field Kit",
@@ -4286,7 +4286,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/api",
+    "url": "/kits/form-kit/guide/api",
     "title": "API reference",
     "description": "Public Form Kit props, compound components, typed error contracts and hooks.",
     "context": "Form Kit",
@@ -4404,7 +4404,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/async-validation",
+    "url": "/kits/form-kit/guide/async-validation",
     "title": "Asynchronous validation",
     "description": "Await cross-field validation, track pending checks and recover from path-specific validation failures.",
     "context": "Form Kit",
@@ -4480,7 +4480,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/concepts",
+    "url": "/kits/form-kit/guide/concepts",
     "title": "Core concepts",
     "description": "Form ownership, editable and parsed types, accessible validation, and submission recovery.",
     "context": "Form Kit",
@@ -4606,7 +4606,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/conditional-fields",
+    "url": "/kits/form-kit/guide/conditional-fields",
     "title": "Conditional fields",
     "description": "Render dependent fields, intentionally clear hidden data, and validate only active branches.",
     "context": "Form Kit",
@@ -4690,7 +4690,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/configuration",
+    "url": "/kits/form-kit/guide/configuration",
     "title": "Form configuration",
     "description": "Render typed, JSON-serializable field descriptors optionally alongside direct JSX and a normal Zod schema.",
     "context": "Form Kit",
@@ -4809,7 +4809,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/dependent-options",
+    "url": "/kits/form-kit/guide/dependent-options",
     "title": "Dependent options",
     "description": "Load options asynchronously, clear incompatible choices and recover from failed or stale requests.",
     "context": "Form Kit",
@@ -4918,7 +4918,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/edit-record",
+    "url": "/kits/form-kit/guide/edit-record",
     "title": "Edit an existing record",
     "description": "Retain unsaved edits, reset to accepted defaults and resolve a changed server revision explicitly.",
     "context": "Form Kit",
@@ -5023,7 +5023,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/checkbox-group",
+    "url": "/kits/form-kit/guide/fields/checkbox-group",
     "title": "Checkbox group",
     "description": "Bind checkbox group to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5101,7 +5101,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/checkbox",
+    "url": "/kits/form-kit/guide/fields/checkbox",
     "title": "Checkbox binding",
     "description": "Bind checkbox to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5176,7 +5176,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/code",
+    "url": "/kits/form-kit/guide/fields/code",
     "title": "Code",
     "description": "Bind code to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5252,7 +5252,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/date-range",
+    "url": "/kits/form-kit/guide/fields/date-range",
     "title": "Date range",
     "description": "Bind date range to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5332,7 +5332,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/date-time",
+    "url": "/kits/form-kit/guide/fields/date-time",
     "title": "Date and time",
     "description": "Bind date and time to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5407,7 +5407,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/decimal",
+    "url": "/kits/form-kit/guide/fields/decimal",
     "title": "Decimal",
     "description": "Bind decimal to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5488,7 +5488,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields",
+    "url": "/kits/form-kit/guide/fields",
     "title": "Form fields",
     "description": "Individually installable Field Kit controls composed into Form Kit with typed validation and reset.",
     "context": "Form Kit",
@@ -5535,7 +5535,7 @@
     "symbols": []
   },
   {
-    "url": "/docs/kits/form-kit/fields/number",
+    "url": "/kits/form-kit/guide/fields/number",
     "title": "Number",
     "description": "Bind number to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5612,7 +5612,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/optional-plugins",
+    "url": "/kits/form-kit/guide/fields/optional-plugins",
     "title": "Optional field plugins",
     "description": "Compose password visibility, slug normalization, exact currency and finite color choices in a typed form.",
     "context": "Form Kit / Form fields",
@@ -5707,7 +5707,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/quarter",
+    "url": "/kits/form-kit/guide/fields/quarter",
     "title": "Quarter",
     "description": "Bind quarter to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5787,7 +5787,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/radio",
+    "url": "/kits/form-kit/guide/fields/radio",
     "title": "Radio group",
     "description": "Bind radio group to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5865,7 +5865,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/range",
+    "url": "/kits/form-kit/guide/fields/range",
     "title": "Range",
     "description": "Bind range to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -5941,7 +5941,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/searchable-select",
+    "url": "/kits/form-kit/guide/fields/searchable-select",
     "title": "Searchable selections",
     "description": "Bind searchable selections to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -6038,7 +6038,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/select",
+    "url": "/kits/form-kit/guide/fields/select",
     "title": "Select",
     "description": "Bind select to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -6115,7 +6115,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/switch",
+    "url": "/kits/form-kit/guide/fields/switch",
     "title": "Switch",
     "description": "Bind switch to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -6190,7 +6190,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/text",
+    "url": "/kits/form-kit/guide/fields/text",
     "title": "Text",
     "description": "Bind text to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -6266,7 +6266,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/textarea",
+    "url": "/kits/form-kit/guide/fields/textarea",
     "title": "Textarea",
     "description": "Bind textarea to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -6344,7 +6344,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/fields/toggle-group",
+    "url": "/kits/form-kit/guide/fields/toggle-group",
     "title": "Segmented and toggle groups",
     "description": "Bind segmented and toggle groups to Form Kit with typed schema validation, native field feedback, and reset.",
     "context": "Form Kit / Form fields",
@@ -6441,7 +6441,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit",
+    "url": "/kits/form-kit/guide",
     "title": "Form Kit",
     "description": "Independently installable form orchestration for React and Next.js.",
     "context": "Form Kit",
@@ -6806,7 +6806,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/layout",
+    "url": "/kits/form-kit/guide/layout",
     "title": "Form layout",
     "description": "Compose accessible shell, headers, sections, body and actions without imposing the form lifecycle.",
     "context": "Form Kit",
@@ -6896,7 +6896,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/localization",
+    "url": "/kits/form-kit/guide/localization",
     "title": "Localization",
     "description": "Localize default form actions and error recovery without coupling form logic to a particular i18n library.",
     "context": "Form Kit",
@@ -6949,7 +6949,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/multi-step",
+    "url": "/kits/form-kit/guide/multi-step",
     "title": "Multi-step forms",
     "description": "Validate the active step, move backward without losing edits and validate the complete payload on Finish.",
     "context": "Form Kit",
@@ -7045,7 +7045,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/nested-collections",
+    "url": "/kits/form-kit/guide/nested-collections",
     "title": "Nested collections and recovery",
     "description": "Edit nested field arrays, map nested server errors and navigate an accessible error summary.",
     "context": "Form Kit",
@@ -7187,7 +7187,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/patterns",
+    "url": "/kits/form-kit/guide/patterns",
     "title": "Production patterns",
     "description": "Server error mapping, record editing, dynamic arrays and enterprise workflow checks.",
     "context": "Form Kit",
@@ -7326,7 +7326,7 @@
     ]
   },
   {
-    "url": "/docs/kits/form-kit/repeatable-rows",
+    "url": "/kits/form-kit/guide/repeatable-rows",
     "title": "Repeatable rows",
     "description": "Add and remove typed rows with useFieldArray, stable keys, duplicate checks and list limits.",
     "context": "Form Kit",

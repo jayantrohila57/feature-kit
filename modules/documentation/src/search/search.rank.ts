@@ -7,7 +7,7 @@ const namedAliases: Record<string, string[]> = {
   "/docs/blocks/sign-in": ["login", "log in", "signin"],
   "/docs/blocks/sign-up": ["signup", "register account", "registration"],
   "/docs/installation": installationAliases,
-  "/docs/kits/form-kit/fields/checkbox": [
+  "/kits/form-kit/guide/fields/checkbox": [
     "checkbox",
     "form kit checkbox",
     "form checkbox",

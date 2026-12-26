@@ -11,7 +11,7 @@ import {
 } from "@packages/ui/components/breadcrumb";
 import { Button } from "@packages/ui/components/button";
 import { SheetTrigger } from "@packages/ui/components/sheet";
-import { ChevronsLeft, ChevronsRight, ListTree } from "lucide-react";
+import { House, ListTree, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment } from "react";
@@ -37,9 +37,17 @@ export function DocsLayoutHeader({
     return (
       <Breadcrumb aria-label="Documentation breadcrumb" className={className}>
         <BreadcrumbList className="min-w-0 flex-nowrap gap-1.5 overflow-hidden">
+          <BreadcrumbItem className="shrink-0">
+            <BreadcrumbLink
+              className="inline-flex items-center"
+              render={<Link href="/" aria-label="Home" />}
+            >
+              <House aria-hidden className="size-3.5" />
+            </BreadcrumbLink>
+          </BreadcrumbItem>
           {items.map((crumb, index) => (
             <Fragment key={`${crumb.title}:${crumb.href ?? "current"}`}>
-              {index > 0 && <BreadcrumbSeparator className="shrink-0" />}
+              <BreadcrumbSeparator className="shrink-0" />
               <BreadcrumbItem
                 className={
                   index === items.length - 1
@@ -81,7 +89,7 @@ export function DocsLayoutHeader({
       data-docs-sticky-bar
       className="sticky top-[var(--site-header-height)] z-30 flex h-[var(--docs-bar-height)] min-w-0 shrink-0 items-stretch border-b border-border bg-background"
     >
-      <HeaderActionCell className="hidden lg:flex">
+      <HeaderActionCell className="hidden border-e border-border lg:flex">
         <Button
           type="button"
           variant="ghost"
@@ -95,7 +103,11 @@ export function DocsLayoutHeader({
           title={desktopOpen ? "Collapse sidebar" : "Expand sidebar"}
           onClick={() => onDesktopOpenChange(!desktopOpen)}
         >
-          {desktopOpen ? <ChevronsLeft aria-hidden /> : <ChevronsRight aria-hidden />}
+          {desktopOpen ? (
+            <PanelLeftClose aria-hidden className="rtl:-scale-x-100" />
+          ) : (
+            <PanelLeftOpen aria-hidden className="rtl:-scale-x-100" />
+          )}
         </Button>
       </HeaderActionCell>
       <HeaderActionCell className="w-auto aspect-auto lg:hidden">
@@ -113,7 +125,7 @@ export function DocsLayoutHeader({
         </SheetTrigger>
       </HeaderActionCell>
       {trail(compact, "flex min-w-0 flex-1 items-center px-2 lg:hidden")}
-      {trail(crumbs, "hidden min-w-0 flex-1 items-center px-[var(--site-gutter)] lg:flex")}
+      {trail(crumbs, "hidden min-w-0 flex-1 items-center px-3 lg:flex")}
     </div>
   );
 }

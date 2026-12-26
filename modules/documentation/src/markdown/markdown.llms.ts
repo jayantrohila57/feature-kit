@@ -24,7 +24,11 @@ function groupTitle(slug: string) {
 /** An index generated from the same documentation source used by the page and Markdown routes. */
 export function getLlmsText(origin: string): string {
   const pages = getDocumentationPages();
-  const general = pages.filter((page) => page.slugs[0] !== "kits" || !page.slugs[1]);
+  const general = pages.filter(
+    (page) => !["kits", "components", "blocks"].includes(page.slugs[0] ?? ""),
+  );
+  const components = pages.filter((page) => page.slugs[0] === "components");
+  const blocks = pages.filter((page) => page.slugs[0] === "blocks");
   const kitGroups = new Map<string, Page[]>();
   for (const page of pages) {
     if (page.slugs[0] !== "kits" || !page.slugs[1]) continue;
@@ -91,6 +95,10 @@ export function getLlmsText(origin: string): string {
     "## Documentation (readable Markdown)",
     "",
     ...general.map((page) => pageLink(page, origin)),
+    "",
+    "## Components (readable Markdown)",
+    "",
+    ...components.sort((a, b) => a.url.localeCompare(b.url)).map((page) => pageLink(page, origin)),
     ...Array.from(kitGroups.entries())
       .sort(([a], [b]) => a.localeCompare(b))
       .flatMap(([kit, group]) => [
@@ -99,6 +107,10 @@ export function getLlmsText(origin: string): string {
         "",
         ...group.sort((a, b) => a.url.localeCompare(b.url)).map((page) => pageLink(page, origin)),
       ]),
+    "",
+    "## Blocks (reference Markdown)",
+    "",
+    ...blocks.sort((a, b) => a.url.localeCompare(b.url)).map((page) => pageLink(page, origin)),
     "",
   ].join("\n");
 }

@@ -132,7 +132,7 @@ export function FeatureKitHeader({
       </a>
       <nav
         aria-label="Main"
-        className="grid h-full w-full grid-cols-[minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto] xl:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_calc(var(--docs-toc-width)+var(--site-gutter))]"
+        className="grid h-full w-full grid-cols-[minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto]"
       >
         <div data-header-brand className="flex min-w-0 items-stretch border-border lg:border-e">
           {leading}

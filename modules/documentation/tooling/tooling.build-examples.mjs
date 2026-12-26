@@ -2,6 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+const { toPublicDocumentationPath } = await import("../src/content/content.routes.ts");
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const previews = path.join(root, "modules/documentation/src/preview");
 const docs = path.join(root, "apps/web/content/docs");
@@ -63,7 +65,14 @@ for (const filename of (await fs.readdir(previews)).sort()) {
     .map((doc) => doc.markdown)
     .sort();
   expected.add(name);
-  items.push({ components: used, source: `/examples/${name}`, documentation: related });
+  items.push({
+    components: used,
+    source: `/examples/${name}`,
+    documentation: related,
+    publicDocumentation: related.map((markdown) =>
+      toPublicDocumentationPath(markdown.replace(/^\/api\/docs\/markdown(?=\/|$)/, "/docs")),
+    ),
+  });
   await sync(path.join(output, name), source);
 }
 await sync(

@@ -20,10 +20,17 @@ import {
   SheetTrigger,
 } from "@packages/ui/components/sheet";
 import { cn } from "@packages/ui/lib/utils";
-import { ArrowUpRight, ChevronDown, Heart, ListTree, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, GitPullRequest, Heart, ListTree, X } from "lucide-react";
+import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { navChildren, navLink, navRow } from "../navigation/navigation.cells";
+import {
+  navChildren,
+  navLink,
+  navScrollbar,
+  navSelected,
+  SidebarRemainder,
+} from "../navigation/navigation.cells";
 
 type TocNode = TOCItemType & { children: TocNode[] };
 
@@ -64,7 +71,10 @@ function TocLinks({
 }) {
   const activeAnchor = useActiveAnchor();
   return (
-    <ul className={depth > 0 ? navChildren : undefined}>
+    <ul
+      data-toc-child-list={depth > 0 ? "" : undefined}
+      className={depth > 0 ? navChildren : undefined}
+    >
       {nodes.map((node) => {
         const active = node.url === `#${activeAnchor}`;
         const within = containsAnchor(node, activeAnchor);
@@ -76,15 +86,16 @@ function TocLinks({
               aria-current={active ? "location" : undefined}
               onClick={onNavigate}
               className={cn(
-                navRow,
+                "site-nav-item flex min-w-0 items-center text-sm transition-colors",
+                depth === 0 && "min-[1440px]:ps-[calc(var(--nav-item-inline)+5px)]",
                 navLink,
                 "text-muted-foreground",
                 hasChildren && "font-medium",
                 within && "text-foreground",
-                active && "bg-secondary/70 font-medium text-link",
+                active && navSelected,
               )}
             >
-              <span className="min-w-0 flex-1 line-clamp-2 px-3 leading-4">{node.title}</span>
+              <span className="min-w-0 flex-1 line-clamp-2 leading-4">{node.title}</span>
             </TOCItem>
             {hasChildren && (
               <TocLinks
@@ -100,15 +111,40 @@ function TocLinks({
   );
 }
 
-function DocsSponsor() {
+function DocsContribution() {
   return (
-    <div className="border-t border-border bg-secondary/20">
-      <div className="space-y-2 px-3 py-4">
+    <div data-docs-contribution className="shrink-0 border-t border-border bg-background px-3 py-3">
+      <div className="space-y-1.5">
         <p className="flex items-center gap-2 text-xs font-medium text-foreground">
-          <Heart aria-hidden className="size-3.5 shrink-0 text-link" />
-          Support Feature Kit
+          <GitPullRequest aria-hidden className="size-3.5 shrink-0 text-link" />
+          Contribute to Feature Kit
         </p>
         <p className="text-xs leading-relaxed text-muted-foreground">
+          Improve the documentation, report issues, or contribute new reusable capabilities.
+        </p>
+      </div>
+      <Link
+        href="/docs/contributing"
+        className="-ms-1 mt-1 inline-flex min-h-9 items-center gap-1.5 px-1 py-1 text-xs font-medium text-link underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      >
+        Contributing guide <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+      </Link>
+    </div>
+  );
+}
+
+function DocsSponsor() {
+  return (
+    <div
+      data-docs-sponsor
+      className="shrink-0 border-t border-border bg-primary px-3 pb-3 pt-3 text-primary-foreground"
+    >
+      <div className="space-y-1.5">
+        <p className="flex items-center gap-2 text-xs font-medium text-primary-foreground">
+          <Heart aria-hidden className="size-3.5 shrink-0" />
+          Support Feature Kit
+        </p>
+        <p className="text-xs leading-relaxed text-primary-foreground">
           If these open-source kits save you time, consider supporting their ongoing development.
         </p>
       </div>
@@ -116,13 +152,26 @@ function DocsSponsor() {
         href={sponsorUrl}
         target="_blank"
         rel="noreferrer"
-        className="flex min-h-[var(--chrome-row-height)] items-center gap-2 px-3 py-2 text-xs font-medium text-link transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="-ms-1 mt-1 inline-flex min-h-9 items-center gap-1.5 px-1 py-1 text-xs font-medium text-primary-foreground underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-foreground"
       >
-        <span className="min-w-0 flex-1">Sponsor on GitHub</span>
+        <span className="min-w-0">Sponsor on GitHub</span>
         <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
+  );
+}
+
+export function DocsRailActions() {
+  return (
+    <>
+      <DocsContribution />
+      <div
+        aria-hidden
+        className="h-[var(--site-header-height)] shrink-0 border-t border-border bg-secondary/30"
+      />
+      <DocsSponsor />
+    </>
   );
 }
 
@@ -133,7 +182,7 @@ function MobileDocsToc({ toc, nodes }: { toc: TableOfContents; nodes: TocNode[] 
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1280px)");
+    const desktop = window.matchMedia("(min-width: 1440px)");
     const close = () => setOpen(false);
     const onBreakpointChange = () => {
       if (desktop.matches) close();
@@ -149,7 +198,7 @@ function MobileDocsToc({ toc, nodes }: { toc: TableOfContents; nodes: TocNode[] 
   return (
     <div
       data-mobile-toc
-      className="sticky top-[calc(var(--site-header-height)+var(--docs-bar-height))] z-20 min-w-0 border-b border-border bg-background xl:hidden"
+      className="sticky top-[calc(var(--site-header-height)+var(--docs-bar-height))] z-20 min-w-0 border-b border-border bg-background min-[1440px]:hidden"
     >
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
@@ -209,15 +258,22 @@ function MobileDocsToc({ toc, nodes }: { toc: TableOfContents; nodes: TocNode[] 
           </SheetHeader>
           <div
             ref={scrollRef}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+            className={cn(
+              "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
+              navScrollbar,
+            )}
             data-lenis-prevent
           >
-            <nav aria-label="Mobile table of contents" className="min-w-0">
+            <nav
+              aria-label="Mobile table of contents"
+              className="min-w-0 shrink-0 border-b border-border"
+            >
               <ScrollProvider containerRef={scrollRef}>
                 <TocLinks nodes={nodes} onNavigate={() => setOpen(false)} />
               </ScrollProvider>
             </nav>
-            <DocsSponsor />
+            <SidebarRemainder />
+            <DocsRailActions />
           </div>
         </SheetContent>
       </Sheet>
@@ -226,37 +282,41 @@ function MobileDocsToc({ toc, nodes }: { toc: TableOfContents; nodes: TocNode[] 
 }
 
 export function DocsToc({ toc, mobile = false }: { toc: TableOfContents; mobile?: boolean }) {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLElement>(null);
   if (toc.length === 0) return null;
   const nodes = getHeadingTree(toc);
   const title = (
     <>
-      <span className="min-w-0 flex-1 truncate px-3 font-medium text-foreground">On this page</span>
+      <span className="min-w-0 flex-1 truncate px-3 font-medium text-foreground min-[1440px]:ps-[17px]">
+        On this page
+      </span>
     </>
   );
   if (mobile) return <MobileDocsToc toc={toc} nodes={nodes} />;
   return (
-    <aside className="relative hidden min-w-0 self-stretch border-s border-border bg-secondary/40 xl:block">
+    <aside className="relative hidden min-w-0 self-stretch border-s border-border bg-secondary/40 min-[1440px]:block">
       <nav
+        ref={scrollRef}
         aria-label="On this page"
-        className="sticky top-[calc(var(--site-header-height)+var(--docs-bar-height))] flex max-h-[calc(100dvh-var(--site-header-height)-var(--docs-bar-height))] min-h-0 flex-col bg-background text-sm"
+        className={cn(
+          "sticky top-[calc(var(--site-header-height)+var(--docs-bar-height)-1px)] -mt-px flex h-full max-h-[calc(100dvh-var(--site-header-height)-var(--docs-bar-height)+1px)] min-h-0 flex-col overflow-y-auto overscroll-contain border-t border-border bg-background text-sm",
+          navScrollbar,
+        )}
+        data-lenis-prevent
       >
-        <div className={cn(navRow, "shrink-0 bg-secondary/35")}>
+        <div className="flex min-h-9 shrink-0 items-center bg-secondary/35 pt-3 pb-2 text-sm">
           {title}
           <span className="me-3 px-1.5 text-[10px] tabular-nums text-muted-foreground">
             {toc.length}
           </span>
         </div>
-        <div
-          ref={scrollRef}
-          className="min-h-0 overflow-y-auto overscroll-contain"
-          data-lenis-prevent
-        >
-          <ScrollProvider containerRef={scrollRef}>
+        <ScrollProvider containerRef={scrollRef}>
+          <div className="shrink-0 border-b border-border pb-2">
             <TocLinks nodes={nodes} />
-          </ScrollProvider>
-          <DocsSponsor />
-        </div>
+          </div>
+        </ScrollProvider>
+        <SidebarRemainder />
+        <DocsRailActions />
       </nav>
     </aside>
   );

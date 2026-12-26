@@ -4,7 +4,9 @@ import {
   getRegistryItemRole,
   type RegistryCatalogItem,
 } from "@modules/registry";
-import type { ReactNode } from "react";
+import { BookOpen, Bot, Boxes, PackagePlus } from "lucide-react";
+import { createElement, type ReactNode } from "react";
+import { toPublicDocumentationPath } from "./content.routes";
 import { getDocumentationSpace } from "./content.selection";
 import { source } from "./content.source";
 
@@ -55,7 +57,7 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
       return title
         ? {
             title: node.url.endsWith("/toggle-group") ? "Toggle group" : title,
-            url: node.url,
+            url: toPublicDocumentationPath(node.url),
             icon: node.icon,
             children: [],
           }
@@ -66,7 +68,7 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
       const item = toItem(child);
       return item ? [item] : [];
     });
-    const url = node.index?.url;
+    const url = node.index ? toPublicDocumentationPath(node.index.url) : undefined;
     if (!url && !children.length) return undefined;
     return {
       title: label(node.name, "Documentation"),
@@ -134,7 +136,10 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
       title: "Documentation",
       description: "Getting started and guides",
       href: "/docs",
-      sections: sections(source.pageTree.children, "Overview"),
+      sections: sections(
+        source.pageTree.children.filter((node) => node.type !== "folder"),
+        "Overview",
+      ),
     },
   ];
 
@@ -208,6 +213,23 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
     }
   }
   discover(source.pageTree.children);
+  const builderLinks: DocumentationItem[] = [
+    {
+      title: "Installation guide",
+      url: "/docs/installation",
+      icon: createElement(BookOpen),
+      children: [],
+    },
+    { title: "Registry catalog", url: "/kits", icon: createElement(Boxes), children: [] },
+    { title: "AI agents", url: "/docs/ai-agents", icon: createElement(Bot), children: [] },
+  ];
+  spaces.push({
+    title: "Import Builder",
+    description: "Choose a layout and installable capabilities",
+    href: "/import",
+    icon: createElement(PackagePlus),
+    sections: [{ title: "Useful links", items: builderLinks, links: flatten(builderLinks) }],
+  });
   return spaces;
 }
 
