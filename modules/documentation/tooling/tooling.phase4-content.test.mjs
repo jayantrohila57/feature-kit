@@ -4,6 +4,10 @@ import { stripTypeScriptTypes } from "node:module";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import {
+  toPublicDocumentationPath,
+  toSourceDocumentationPath,
+} from "../src/content/content.routes.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const docsRoot = path.join(root, "apps/web/content/docs");
@@ -126,9 +130,15 @@ test("every renamed canonical heading retains its exact legacy alias", () => {
   );
   const body = source.match(/export function getDocHeadingAliases[\s\S]+?\n\}/)?.[0];
   assert.ok(body);
-  const aliases = new Function(
+  const sourceAliases = new Function(
+    "toSourceDocumentationPath",
     `${stripTypeScriptTypes(body.replace("export function", "function"))}\nreturn getDocHeadingAliases;`,
-  )();
+  )(toSourceDocumentationPath);
+  const aliases = (pathname) => {
+    const value = sourceAliases(pathname);
+    assert.deepEqual(sourceAliases(toPublicDocumentationPath(pathname)), value, pathname);
+    return value;
+  };
   const blockAliases = { installation: ["install"], "api-reference": ["api-and-behavior"] };
   for (const file of [
     "account-settings",

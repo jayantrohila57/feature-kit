@@ -2,6 +2,8 @@ import { RegistryIllustration, SiteLinkCard, SiteLinkCardGroup } from "@modules/
 import { BookOpen, CodeXml, Download, History, PackagePlus } from "lucide-react";
 import { Children, type ReactNode } from "react";
 
+import { toPublicDocumentationPath } from "../content/content.routes";
+
 const icons = {
   installation: Download,
   import: PackagePlus,
@@ -42,7 +44,7 @@ export function DocsLinkCard({
   const Icon = icons[icon];
   return (
     <SiteLinkCard
-      href={href}
+      href={toPublicDocumentationPath(href)}
       title={title}
       description={description}
       icon={<Icon className="size-5" strokeWidth={1.5} />}

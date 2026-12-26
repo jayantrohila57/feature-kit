@@ -57,6 +57,11 @@ export function DocsLayoutShell({
           <div className="flex min-w-0 flex-1 flex-col px-[var(--site-gutter)]">{children}</div>
         </main>
       </div>
+      <div
+        aria-hidden
+        data-docs-footer-gap
+        className="h-[var(--site-header-height)] shrink-0 border-t border-border bg-secondary/30"
+      />
     </Sheet>
   );
 }

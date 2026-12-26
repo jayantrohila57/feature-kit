@@ -14,9 +14,9 @@ test("same-name checkbox destinations remain distinct and ordered", () => {
   assert.deepEqual(
     result.items.slice(0, 3).map((item) => item.url),
     [
-      "/docs/components/checkbox",
-      "/docs/kits/field-kit/basic-fields/checkbox",
-      "/docs/kits/form-kit/fields/checkbox",
+      "/components/checkbox",
+      "/kits/field-kit/guide/basic-fields/checkbox",
+      "/kits/form-kit/guide/fields/checkbox",
     ],
   );
   assert.deepEqual(
@@ -27,15 +27,15 @@ test("same-name checkbox destinations remain distinct and ordered", () => {
 });
 test("other exact titles and owner-qualified matches", () => {
   for (const [query, url] of [
-    ["text", "/docs/kits/field-kit/basic-fields/text"],
-    ["select", "/docs/components/select"],
+    ["text", "/kits/field-kit/guide/basic-fields/text"],
+    ["select", "/components/select"],
     ["sign in", "/docs/blocks/sign-in"],
     ["sign-in", "/docs/blocks/sign-in"],
     ["login", "/docs/blocks/sign-in"],
-    ["checkbox field", "/docs/kits/field-kit/basic-fields/checkbox"],
-    ["checkbox binding", "/docs/kits/form-kit/fields/checkbox"],
-    ["checkbox primitive", "/docs/components/checkbox"],
-    ["CheckboxField", "/docs/kits/field-kit/basic-fields/checkbox"],
+    ["checkbox field", "/kits/field-kit/guide/basic-fields/checkbox"],
+    ["checkbox binding", "/kits/form-kit/guide/fields/checkbox"],
+    ["checkbox primitive", "/components/checkbox"],
+    ["CheckboxField", "/kits/field-kit/guide/basic-fields/checkbox"],
   ])
     assert.equal(destinations(query ?? "")[0], url, query);
 });

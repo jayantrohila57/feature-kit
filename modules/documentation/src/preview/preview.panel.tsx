@@ -312,16 +312,16 @@ function PreviewViewport({
         }
         tabIndex={hasOverflow ? 0 : undefined}
         onScroll={measure}
-        className="flex min-w-0 overflow-x-auto overscroll-x-contain bg-secondary/25 px-2 py-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:p-8"
-        data-lenis-prevent
+        className="flex min-w-0 overflow-x-auto overscroll-x-contain bg-background px-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-4"
+        data-lenis-prevent-horizontal
       >
         <div
           ref={viewportRef}
           data-preview-viewport
-          className="@container/preview relative mx-auto min-w-0 shrink-0 border border-border bg-background"
+          className="@container/preview relative mx-auto min-w-0 shrink-0"
           style={{ width: mobilePreset ? `min(${mobileWidth}px, 100%)` : (width ?? "100%") }}
         >
-          <div className="min-w-0 px-3 py-12 @min-[18rem]/preview:px-5 @min-[20rem]/preview:px-7 @min-[22rem]/preview:px-8 @lg/preview:px-12 @min-[20rem]/preview:py-16 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+          <div className="min-w-0 px-3 py-10 @min-[18rem]/preview:px-5 @min-[20rem]/preview:px-7 @min-[22rem]/preview:px-8 @lg/preview:px-12 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
             {children}
           </div>
         </div>
@@ -414,6 +414,7 @@ export function DocsPreview({
             className="grid min-h-9 h-auto group-data-horizontal/tabs:h-auto w-full min-w-0 shrink-0 grid-flow-col auto-cols-fr gap-1 rounded-none bg-transparent p-0 @min-[42rem]/preview-panel:inline-flex @min-[42rem]/preview-panel:w-auto"
           >
             <TabsTrigger
+              data-site-segment
               value="preview"
               className="min-h-8 min-w-0 cursor-pointer gap-1 px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
             >
@@ -423,6 +424,7 @@ export function DocsPreview({
               </span>
             </TabsTrigger>
             <TabsTrigger
+              data-site-segment
               value="code"
               className="min-h-8 min-w-0 cursor-pointer gap-1 px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
             >
@@ -433,6 +435,7 @@ export function DocsPreview({
             </TabsTrigger>
             {prompt ? (
               <TabsTrigger
+                data-site-segment
                 value="agent-prompt"
                 className="min-h-8 min-w-0 cursor-pointer gap-1 px-1.5 font-medium text-muted-foreground data-active:bg-primary/10 data-active:text-link data-active:font-semibold @min-[42rem]/preview-panel:flex-none @min-[42rem]/preview-panel:px-2.5"
               >
@@ -462,6 +465,7 @@ export function DocsPreview({
                     type="button"
                     size="sm"
                     variant={alias === option.value ? "secondary" : "ghost"}
+                    data-site-segment
                     aria-pressed={alias === option.value}
                     onClick={() => setAlias(option.value)}
                     className={cn(
@@ -511,7 +515,7 @@ export function DocsPreview({
               </div>
             </div>
           ) : null}
-          <div className="[&>figure]:my-0 [&>figure]:rounded-none">
+          <div className="[&>figure]:my-0 [&>figure]:rounded-none [&>figure]:border-0">
             <CodeViewer {...(filename ? { title: filename } : {})} data-language={language}>
               <code>{selectedCode}</code>
             </CodeViewer>
@@ -536,7 +540,7 @@ export function DocsPreview({
               rows={14}
               aria-label="Agent installation prompt"
               className="block w-full min-w-0 resize-y bg-background p-4 font-mono text-xs leading-relaxed focus-visible:outline-2 focus-visible:outline-ring"
-              data-lenis-prevent
+              data-lenis-prevent-horizontal
             />
           </TabsContent>
         ) : null}

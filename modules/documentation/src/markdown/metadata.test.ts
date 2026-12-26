@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { RegistryCatalogItem } from "@modules/registry";
+import { toSourceDocumentationPath } from "../content/content.routes.ts";
 import { registryMetadataText } from "../kit/kit.metadata.ts";
 import { documentationTitle } from "../page/page.metadata.ts";
 import index from "../search/search.generated.json" with { type: "json" };
@@ -29,7 +30,7 @@ test("three checkbox task identities retain distinct owner-aware metadata", () =
 
 test("every documentation title and registry variant describes its own public route", () => {
   const docs = index.map((page) => ({
-    title: documentationTitle(page.title, page.url.split("/").slice(2)),
+    title: documentationTitle(page.title, toSourceDocumentationPath(page.url).split("/").slice(2)),
     description: page.description,
   }));
   assert.equal(docs.length, 82);

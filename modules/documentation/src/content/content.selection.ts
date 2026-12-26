@@ -1,20 +1,26 @@
 import type { DocumentationItem, DocumentationSpace } from "./content.navigation";
+import { toPublicDocumentationPath } from "./content.routes";
 
 export function normalizeDocumentationPath(pathname: string) {
-  return pathname.startsWith("/kits/") ? pathname.replace(/-workspace$/, "") : pathname;
+  const publicPath = toPublicDocumentationPath(pathname);
+  return publicPath.startsWith("/kits/") ? publicPath.replace(/-workspace$/, "") : publicPath;
 }
 
 export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: string) {
   pathname = normalizeDocumentationPath(pathname);
-  const matched = spaces.find((space) =>
-    space.sections.some((section) => section.links.some((link) => link.url === pathname)),
+  const exact = spaces.find((space) => space.href === pathname);
+  if (exact) return exact;
+  const matched = spaces.find(
+    (space) =>
+      space.href !== "/import" &&
+      space.sections.some((section) => section.links.some((link) => link.url === pathname)),
   );
   if (matched?.href === "/kits" && pathname.startsWith("/kits/")) {
     const installation = matched.sections.find((section) =>
       section.links.some((link) => link.url === pathname),
     );
     const docs = installation?.kit
-      ? spaces.find((space) => space.href === `/docs/kits/${installation.kit}`)
+      ? spaces.find((space) => space.href === `/kits/${installation.kit}/guide`)
       : undefined;
     if (docs && installation) {
       // Keep the catalog route context for breadcrumbs, but give installation pages
@@ -34,7 +40,9 @@ export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: st
   }
   return (
     matched ??
-    spaces.find((space) => space.href !== "/docs" && pathname.startsWith(`${space.href}/`)) ??
+    spaces
+      .filter((space) => space.href !== "/docs" && pathname.startsWith(`${space.href}/`))
+      .sort((left, right) => right.href.length - left.href.length)[0] ??
     spaces[0]
   );
 }
@@ -60,10 +68,22 @@ export function getDocumentationBreadcrumbs(
 ): Crumb[] {
   pathname = normalizeDocumentationPath(pathname);
   const space = getDocumentationSpace(spaces, pathname);
-  const crumbs: Crumb[] = [{ title: "Documentation", href: "/docs" }];
+  // The three public top-level scopes have independent breadcrumb roots.
+  const kitScope = space?.href === "/kits" || space?.href.startsWith("/kits/");
+  const peer =
+    kitScope ||
+    space?.href === "/components" ||
+    space?.href === "/docs/blocks" ||
+    space?.href === "/import";
+  const crumbs: Crumb[] =
+    kitScope && space?.href !== "/kits"
+      ? [{ title: "Kits", href: "/kits" }]
+      : peer
+        ? []
+        : [{ title: "Documentation", href: "/docs" }];
   if (!space) return crumbs;
   if (space.href !== "/docs")
-    crumbs.push({ title: space.href === "/kits" ? "Kit catalog" : space.title, href: space.href });
+    crumbs.push({ title: space.href === "/kits" ? "Kits" : space.title, href: space.href });
   if (pathname === space.href)
     return crumbs.map((crumb, index) =>
       index === crumbs.length - 1 ? { title: crumb.title } : crumb,
@@ -92,7 +112,7 @@ export function getDocumentationBreadcrumbs(
     return crumbs;
   }
   if (
-    space.href.startsWith("/docs/kits/") &&
+    space.href.startsWith("/kits/") &&
     group.title !== "Basics" &&
     trail[0]?.title !== group.title
   ) {
@@ -114,22 +134,23 @@ export function getCompactDocumentationBreadcrumbs(
   spaces: DocumentationSpace[],
   pathname: string,
 ): Crumb[] {
+  pathname = normalizeDocumentationPath(pathname);
   const crumbs = getDocumentationBreadcrumbs(spaces, pathname);
   const leaf = crumbs.at(-1);
   const [first] = crumbs;
   if (!first || !leaf || crumbs.length < 2) return crumbs;
-  const ownerLabel = pathname.startsWith("/docs/kits/form-kit")
+  const ownerLabel = pathname.startsWith("/kits/form-kit/guide")
     ? "Form Kit"
-    : pathname.startsWith("/docs/kits/field-kit")
+    : pathname.startsWith("/kits/field-kit/guide")
       ? "Field Kit"
-      : pathname.startsWith("/docs/components")
+      : pathname.startsWith("/components")
         ? "Components"
         : pathname.startsWith("/docs/blocks")
           ? "Block integration"
           : pathname.startsWith("/kits/")
-            ? crumbs[2]?.title
+            ? crumbs[1]?.title
             : undefined;
   const owner = crumbs.slice(0, -1).find((crumb) => crumb.title === ownerLabel);
-  if (ownerLabel === leaf.title) return [leaf];
+  if (ownerLabel === leaf.title) return pathname.startsWith("/kits/") ? [first, leaf] : [leaf];
   return [owner ?? first, leaf];
 }

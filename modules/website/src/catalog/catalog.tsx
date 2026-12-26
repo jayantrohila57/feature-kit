@@ -73,7 +73,7 @@ export default function CatalogPage() {
                     <h3 className="text-xl font-semibold">{kit.title ?? kit.name}</h3>
                     <div className="flex flex-wrap items-center gap-3">
                       <Link
-                        href={`/docs/kits/${owner}`}
+                        href={`/kits/${owner}/guide`}
                         className="text-sm font-medium text-link hover:bg-hover-surface hover:underline"
                       >
                         Read documentation
@@ -87,7 +87,7 @@ export default function CatalogPage() {
                     </div>
                   </div>
                   <SiteLinkCardGroup columns={1}>
-                    <RegistryCard item={kit} href={`/docs/kits/${owner}`} />
+                    <RegistryCard item={kit} href={`/kits/${owner}/guide`} />
                   </SiteLinkCardGroup>
                   {capabilityGroup("Shared core", shared)}
                   {capabilityGroup("Bundled plugins · included in full kit", bundled)}

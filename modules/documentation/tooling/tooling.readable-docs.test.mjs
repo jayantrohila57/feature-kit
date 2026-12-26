@@ -7,6 +7,10 @@ import remarkGfm from "remark-gfm";
 import remarkMdx from "remark-mdx";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
+import {
+  toPublicDocumentationPath,
+  toSourceDocumentationPath,
+} from "../src/content/content.routes.ts";
 import { attributes, walk } from "./tooling.markdown-ast.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -91,4 +95,50 @@ test("installation and Text binding can be used without executing MDX", () => {
   assert.match(text, /Controller/);
   assert.match(text, /\/r\/field-text-workspace\.json/);
   assert.match(text, /\/examples\/form-field/);
+});
+
+test("peer documentation search and discovery map canonical links without changing raw endpoints", () => {
+  const publicUrls = new Set(search.map((page) => page.url));
+  assert.equal(publicUrls.size, Object.keys(docs).length);
+  for (const slug of Object.keys(docs)) {
+    const source = ["/docs", slug].filter(Boolean).join("/");
+    const canonical = toPublicDocumentationPath(source);
+    assert.ok(publicUrls.has(canonical), canonical);
+    assert.equal(toSourceDocumentationPath(canonical), source);
+    walk(markdownParser.parse(docs[slug]), (node) => {
+      if (node.type === "link" || node.type === "definition") {
+        assert.equal(
+          node.url,
+          toPublicDocumentationPath(node.url),
+          `${slug}: noncanonical URL ${node.url}`,
+        );
+      }
+    });
+  }
+  const exampleIndex = JSON.parse(read("apps/web/public/examples/index.json"));
+  for (const item of exampleIndex.items) {
+    const expected = item.documentation.map((raw) =>
+      toPublicDocumentationPath(raw.replace(/^\/api\/docs\/markdown(?=\/|$)/, "/docs")),
+    );
+    assert.deepEqual(item.publicDocumentation, expected);
+    assert.ok(expected.every((url) => publicUrls.has(url)));
+  }
+  for (const [legacy, canonical] of [
+    [
+      "/docs/components/checkbox?tab=code#api-reference",
+      "/components/checkbox?tab=code#api-reference",
+    ],
+    [
+      "/docs/kits/field-kit/basic-fields/text#states",
+      "/kits/field-kit/guide/basic-fields/text#states",
+    ],
+    ["/docs/kits/form-kit?preview=1", "/kits/form-kit/guide?preview=1"],
+    ["/kits/form-kit", "/kits/form-kit"],
+    ["/api/docs/markdown/kits/form-kit", "/api/docs/markdown/kits/form-kit"],
+    ["/docs/blocks/sign-in", "/docs/blocks/sign-in"],
+    ["https://external.example/docs/components", "https://external.example/docs/components"],
+  ]) {
+    assert.equal(toPublicDocumentationPath(legacy), canonical);
+    assert.equal(toSourceDocumentationPath(canonical), legacy);
+  }
 });

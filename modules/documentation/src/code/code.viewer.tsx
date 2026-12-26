@@ -4,9 +4,10 @@ import { Button } from "@packages/ui/components/button";
 import { cn } from "@packages/ui/lib/utils";
 import { Code2, FileCode, WrapText } from "lucide-react";
 import type { ComponentProps } from "react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { CopyButton } from "./code.copy-button";
 import { readPlainCode, useSyntaxHighlight } from "./code.highlight";
+import { useCodeWrapPreference } from "./code.wrap-preference";
 
 type CodeViewerProps = ComponentProps<"pre"> & {
   "data-language"?: string;
@@ -26,14 +27,17 @@ export function CodeViewer({
   ...props
 }: CodeViewerProps) {
   const ref = useRef<HTMLPreElement>(null);
-  const [wrap, setWrap] = useState(defaultWrap);
+  const [wrap, toggleWrap] = useCodeWrapPreference(defaultWrap);
   const name = dataTitle ?? title;
   const source = readPlainCode(children);
   const highlighted = useSyntaxHighlight(source, language);
 
   return (
-    <figure className="my-5 min-w-0 overflow-hidden rounded-lg bg-secondary/20">
-      <figcaption className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch bg-secondary/35">
+    <figure
+      data-site-code-viewer
+      className="my-5 min-w-0 overflow-hidden rounded-lg border border-border bg-background"
+    >
+      <figcaption className="flex min-h-[var(--chrome-row-height)] flex-wrap items-stretch bg-secondary/85">
         <div className="flex min-w-0 flex-1 items-stretch">
           <span
             className="flex size-[var(--chrome-row-height)] shrink-0 items-center justify-center"
@@ -64,7 +68,7 @@ export function CodeViewer({
               aria-label="Wrap long lines"
               title="Wrap long lines"
               className={cn(wrap && "bg-hover-surface text-foreground")}
-              onClick={() => setWrap((value) => !value)}
+              onClick={toggleWrap}
             >
               <WrapText aria-hidden />
               <span className="hidden sm:inline">Wrap</span>
@@ -78,11 +82,11 @@ export function CodeViewer({
       <pre
         ref={ref}
         {...props}
-        data-lenis-prevent
+        data-lenis-prevent-horizontal
         data-wrap={wrap}
         data-language={language}
         className={cn(
-          "min-w-0 overflow-x-auto bg-transparent p-4 font-mono text-sm leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+          "min-w-0 overflow-x-auto bg-background p-4 font-mono text-sm leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-ring",
           "[&.shiki_span]:[color:var(--shiki-light,inherit)] dark:[&.shiki_span]:[color:var(--shiki-dark,inherit)]",
           wrap
             ? "whitespace-pre-wrap break-words [&>code]:whitespace-pre-wrap [&>code]:break-words"

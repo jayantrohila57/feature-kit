@@ -15,7 +15,6 @@ import {
   Terminal,
 } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { githubUrl, siteRoutes } from "../navigation/index";
 import { FeatureKitBrandLink, GitHubNavLink, HeaderActionCell } from "./chrome.header";
 
@@ -34,12 +33,10 @@ const footerGroups = [
     title: "Kits",
     icon: Box,
     links: [
-      { title: "Field Kit", href: "/docs/kits/field-kit", icon: Layers },
-      { title: "Form Kit", href: "/docs/kits/form-kit", icon: ListChecks },
+      { title: "Field Kit", href: "/kits/field-kit/guide", icon: Layers },
+      { title: "Form Kit", href: "/kits/form-kit/guide", icon: ListChecks },
       { title: "Feature catalog", href: siteRoutes.kits.href, icon: Package },
       { title: "Components", href: siteRoutes.components.href, icon: ListChecks },
-      { title: "Browse blocks", href: siteRoutes.blocks.href, icon: Layers },
-      { title: "Block integration", href: "/docs/blocks", icon: ListChecks },
       { title: "Examples", href: "/docs/examples", icon: Braces },
     ],
   },
@@ -56,14 +53,8 @@ const footerGroups = [
 const row = "flex h-[var(--chrome-row-height)] min-w-0 items-center text-sm";
 const linkStyle =
   "transition-colors hover:bg-hover-surface hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
-
-function FooterGroupIcon({ children }: { children: ReactNode }) {
-  return (
-    <span className="chrome-icon-cell" aria-hidden>
-      <span className="icon-box icon-box-ghost">{children}</span>
-    </span>
-  );
-}
+const footerLink =
+  "site-nav-item flex min-w-0 items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 export function LandingFooter() {
   return (
@@ -87,15 +78,15 @@ export function LandingFooter() {
           <nav
             key={group.title}
             aria-label={`Footer: ${group.title}`}
-            className="flex min-w-0 flex-col border-b border-border"
+            className="flex min-w-0 flex-col border-b border-border px-3 py-3 lg:px-4"
           >
-            <p className={cn(row, "shrink-0 font-semibold")}>
-              <FooterGroupIcon>
+            <p className="flex min-h-8 shrink-0 items-center gap-2 px-3 text-sm font-semibold">
+              <span className="icon-box icon-box-ghost" aria-hidden>
                 <group.icon />
-              </FooterGroupIcon>
-              <span className="min-w-0 truncate px-3">{group.title}</span>
+              </span>
+              <span className="min-w-0 truncate">{group.title}</span>
             </p>
-            <ul className="ms-4 flex-1 pb-3">
+            <ul className="mt-1 flex-1">
               {group.links.map((link) => {
                 const external = link.href.startsWith("https://");
                 const contents = (
@@ -107,7 +98,7 @@ export function LandingFooter() {
                     {external && <ArrowUpRight className="size-3 shrink-0" aria-hidden />}
                   </>
                 );
-                const className = cn(row, linkStyle, "gap-2 px-3 text-muted-foreground");
+                const className = footerLink;
                 return (
                   <li key={link.href}>
                     {external ? (

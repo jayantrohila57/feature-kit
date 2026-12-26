@@ -1,4 +1,4 @@
-import { getDocumentationSections, source } from "../content/index";
+import { getDocumentationSections, source, toPublicDocumentationPath } from "../content/index";
 
 export type DocsFooterItem = {
   name: string;
@@ -10,16 +10,18 @@ export function getDocsFooterItems(slug?: string[]): {
   previous?: DocsFooterItem | undefined;
   next?: DocsFooterItem | undefined;
 } {
-  const currentUrl = slug?.length ? `/docs/${slug.join("/")}` : "/docs";
+  const currentUrl = toPublicDocumentationPath(slug?.length ? `/docs/${slug.join("/")}` : "/docs");
   const orderedUrls = getDocumentationSections(currentUrl).flatMap((section) =>
     section.links.map((page) => page.url),
   );
-  const byUrl = new Map(source.getPages().map((page) => [page.url, page]));
+  const byUrl = new Map(
+    source.getPages().map((page) => [toPublicDocumentationPath(page.url), page]),
+  );
   const pages = orderedUrls.flatMap((url) => {
     const page = byUrl.get(url);
     return page ? [page] : [];
   });
-  const index = pages.findIndex((page) => page.url === currentUrl);
+  const index = pages.findIndex((page) => toPublicDocumentationPath(page.url) === currentUrl);
   if (index === -1) {
     return {};
   }
@@ -27,7 +29,7 @@ export function getDocsFooterItems(slug?: string[]): {
   const toItem = (page: (typeof pages)[number]): DocsFooterItem => {
     const item: DocsFooterItem = {
       name: page.data.title,
-      url: page.url,
+      url: toPublicDocumentationPath(page.url),
     };
     if (page.data.description) {
       item.description = page.data.description;

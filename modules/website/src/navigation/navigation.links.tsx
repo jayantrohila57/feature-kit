@@ -12,7 +12,6 @@ import {
 } from "@packages/ui/components/sheet";
 import { cn } from "@packages/ui/lib/utils";
 import {
-  Blocks,
   BookOpen,
   Box,
   Component,
@@ -31,8 +30,10 @@ import { siteLinks, siteRoutes } from "./navigation.config";
 
 export function SiteNavigationLinks() {
   const pathname = usePathname();
-  const isActive = (href: string) =>
-    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  const activeHref = siteLinks
+    .filter((link) => pathname === link.href || pathname.startsWith(`${link.href}/`))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const isActive = (href: string) => activeHref === href;
   return (
     <div className="hidden h-full min-w-0 items-stretch lg:flex">
       {siteLinks.map((link) => (
@@ -41,8 +42,9 @@ export function SiteNavigationLinks() {
           href={link.href}
           aria-current={isActive(link.href) ? "page" : undefined}
           className={cn(
-            "inline-flex h-full shrink-0 items-center px-3 text-sm font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:px-[var(--site-gutter)]",
-            isActive(link.href) && "bg-secondary/70 text-link",
+            "site-nav-item relative inline-flex h-full shrink-0 items-center first:ps-[var(--docs-content-inset)] text-sm font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+            isActive(link.href) &&
+              "text-link after:pointer-events-none after:absolute after:inset-x-[var(--nav-item-inline)] first:after:start-[var(--docs-content-inset)] after:bottom-0 after:h-0.5 after:rounded-full after:bg-current after:content-['']",
           )}
         >
           {link.title}
@@ -59,7 +61,6 @@ const mobileLinkGroups = [
       { ...siteRoutes.home, icon: Home },
       { ...siteRoutes.kits, icon: Box },
       { ...siteRoutes.components, icon: Component },
-      { ...siteRoutes.blocks, icon: Blocks },
     ],
   },
   {
@@ -167,7 +168,7 @@ export function SiteMobileMenu() {
                             : undefined
                         }
                         className={cn(
-                          "flex min-h-12 min-w-0 cursor-pointer items-center gap-3 px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                          "site-nav-item flex min-w-0 cursor-pointer items-center gap-3 text-sm font-medium text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                           selected?.href === href && "bg-secondary/70 text-link",
                         )}
                       >

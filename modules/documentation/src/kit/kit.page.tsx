@@ -11,6 +11,7 @@ import { ArrowLeft, BookOpen, ExternalLink, FileCode, Package, Puzzle } from "lu
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { toPublicDocumentationPath } from "../content/content.routes";
 import { source } from "../content/index";
 import { InstallPanel } from "../install/index";
 import { docsMarkdownApiPath } from "../markdown/index";
@@ -75,15 +76,22 @@ async function KitOverview({ item }: { item: RegistryCatalogItem }) {
   const { body: MDX, toc } = await guide.data.load();
   return (
     <DocsTocProvider toc={toc}>
-      <div className="grid min-w-0 items-start xl:grid-cols-[minmax(0,1fr)_var(--docs-toc-width)]">
-        <article className="min-w-0 bg-background xl:border-e xl:border-border">
+      <div className="grid min-w-0 items-start min-[1440px]:grid-cols-[minmax(0,1fr)_var(--docs-toc-width)]">
+        <article className="min-w-0 bg-background ">
           <DocsToc toc={toc} mobile />
           <div className="mdx-content">
             <MDX
               components={getMDXComponents(
                 {
                   a: ({ href, ...props }) => (
-                    <MdxLink href={href ? source.resolveHref(href, guide) : undefined} {...props} />
+                    <MdxLink
+                      href={
+                        href
+                          ? toPublicDocumentationPath(source.resolveHref(href, guide))
+                          : undefined
+                      }
+                      {...props}
+                    />
                   ),
                   // Preserve the guide's separate required/optional cards while the
                   // selected registry item gets its exact layout-specific install.
@@ -118,7 +126,7 @@ export default async function KitPage({ params }: KitPageProps) {
   const { name } = await params;
   const item = getRegisteredItem(name);
   if (!item) notFound();
-  const docsHref = documentationHref(item);
+  const docsHref = toPublicDocumentationPath(documentationHref(item));
 
   return (
     <div className="content-space flex-1 min-w-0">
@@ -257,7 +265,10 @@ function KitInstallation({
               </span>
               <span className="flex items-center">Included files</span>
             </h2>
-            <ul className="max-h-80 divide-y overflow-y-auto font-mono text-xs" data-lenis-prevent>
+            <ul
+              className="max-h-80 divide-y overflow-y-auto font-mono text-xs"
+              data-lenis-prevent-horizontal
+            >
               {item.files.map((file) => (
                 <li key={file.path} className="break-all py-2">
                   {file.target ?? file.path}

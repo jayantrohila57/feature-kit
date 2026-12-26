@@ -10,6 +10,8 @@ import { parse } from "yaml";
 import { createPreviewCapture } from "./tooling.capture-previews.mjs";
 import { attributes, cleanText, codeSymbols, walk } from "./tooling.markdown-ast.mjs";
 
+const { toPublicDocumentationPath } = await import("../src/content/content.routes.ts");
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const docs = path.join(root, "apps/web/content/docs");
 const readJson = async (name) => JSON.parse(await fs.readFile(path.join(root, name), "utf8"));
@@ -33,7 +35,8 @@ const check = process.argv.includes("--check");
 const markdown = {};
 const search = [];
 const stats = { previews: 0, cards: 0 };
-const link = (label, href) => `[${label.replaceAll("[", "\\[").replaceAll("]", "\\]")}](${href})`;
+const link = (label, href) =>
+  `[${label.replaceAll("[", "\\[").replaceAll("]", "\\]")}](${toPublicDocumentationPath(href)})`;
 function fence(code, language = "") {
   const ticks = "`".repeat(Math.max(2, ...(code.match(/`+/g) ?? []).map((run) => run.length)) + 1);
   return `${ticks}${language}\n${code}\n${ticks}`;
@@ -129,8 +132,8 @@ function previewText(descriptor, url, symbols) {
   return result.join("\n\n");
 }
 function contextFor(slug) {
-  if (slug.startsWith("components/")) return "Components";
-  if (slug.startsWith("blocks/")) return "Blocks";
+  if (slug === "components" || slug.startsWith("components/")) return "Components";
+  if (slug === "blocks" || slug.startsWith("blocks/")) return "Blocks";
   if (slug.startsWith("kits/field-kit"))
     return slug.includes("/basic-fields/") ? "Field Kit / Field plugins" : "Field Kit";
   if (slug.startsWith("kits/form-kit"))
@@ -142,7 +145,7 @@ async function renderDocument(filename) {
     .relative(docs, filename)
     .replace(/\.mdx$/, "")
     .replace(/(^|\/)index$/, "");
-  const url = ["/docs", slug].filter(Boolean).join("/");
+  const url = toPublicDocumentationPath(["/docs", slug].filter(Boolean).join("/"));
   const raw = await fs.readFile(filename, "utf8");
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(raw);
   if (!match) throw new Error(`Missing frontmatter: ${filename}`);
@@ -226,7 +229,7 @@ async function renderDocument(filename) {
     // Preserve Markdown delimiters and fenced code; only replace nested MDX.
     const replacements = [];
     for (const child of node.children ?? []) {
-      if (child.type.startsWith("mdx") || child.children?.length)
+      if (child.type.startsWith("mdx") || child.children?.length || child.type === "definition")
         replacements.push({
           start: child.position.start.offset,
           end: child.position.end.offset,
@@ -239,6 +242,19 @@ async function renderDocument(filename) {
         rendered.slice(0, replacement.start - start) +
         replacement.rendered +
         rendered.slice(replacement.end - start);
+    // Replace only a parsed Markdown destination, never literal prose or fenced code.
+    if (node.type === "link" || node.type === "definition") {
+      const href = toPublicDocumentationPath(node.url);
+      if (href !== node.url) {
+        const delimiter = node.type === "link" ? "](" : "]:";
+        const offset = rendered.indexOf(
+          node.url,
+          rendered.lastIndexOf(delimiter) + delimiter.length,
+        );
+        if (offset < 0) throw new Error(`Cannot map Markdown destination ${node.url}`);
+        rendered = rendered.slice(0, offset) + href + rendered.slice(offset + node.url.length);
+      }
+    }
     return rendered;
   }
   const parts = [];

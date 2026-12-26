@@ -65,7 +65,7 @@ export function DocsHeaderSearch() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
   function select(url: string) {
-    if (!/^\/docs(?:\/|#|$)/.test(url)) return;
+    if (!/^\/(?:docs|components|kits\/(?:form-kit|field-kit)\/guide)(?:\/|#|$)/.test(url)) return;
     setOpen(false);
     router.push(url);
   }
