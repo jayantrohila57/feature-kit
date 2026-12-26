@@ -30,7 +30,7 @@ export function FeatureKitBrandLink({
     >
       {split ? (
         <>
-          <span className="flex h-full aspect-square shrink-0 items-center justify-center border-e border-border">
+          <span className="flex h-full aspect-square shrink-0 items-center justify-center">
             <LambdaIcon className="size-5 text-link" strokeWidth={2.25} />
           </span>
           <span
@@ -95,7 +95,7 @@ export function HeaderActionCell({
     <div
       data-header-action-cell={kind}
       className={cn(
-        "flex h-full w-auto aspect-square min-w-0 shrink-0 items-center justify-center border-e border-border",
+        "flex h-full w-auto aspect-square min-w-0 shrink-0 items-center justify-center",
         kind === "search" && "lg:aspect-auto lg:w-auto lg:px-2 xl:flex-1 xl:shrink",
         className,
       )}
@@ -132,11 +132,17 @@ export function FeatureKitHeader({
       </a>
       <nav
         aria-label="Main"
-        className="grid h-full w-full grid-cols-[minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto] xl:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_calc(var(--docs-toc-width)+var(--site-gutter))]"
+        className="grid h-full w-full grid-cols-[minmax(0,1fr)_auto] items-stretch lg:grid-cols-[var(--docs-sidebar-width)_minmax(0,1fr)_auto]"
       >
-        <div data-header-brand className="flex min-w-0 items-stretch border-border lg:border-e">
+        <div
+          data-header-brand
+          className="flex min-w-0 items-stretch border-border bg-primary text-primary-foreground lg:border-e"
+        >
           {leading}
-          <FeatureKitBrandLink split />
+          <FeatureKitBrandLink
+            split
+            className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-foreground [&_svg]:text-primary-foreground"
+          />
         </div>
         <div data-header-navigation className="hidden min-w-0 items-stretch justify-start lg:flex">
           <SiteNavigationLinks />

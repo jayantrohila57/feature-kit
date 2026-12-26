@@ -6,7 +6,13 @@ icon: Hash
 
 Use the existing [Field Kit number](/docs/kits/field-kit/basic-fields/number) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-**Choose the right layer:** [Native Input exposes number-input browser events](/docs/components/input); [NumberField keeps an editable number or null](/docs/kits/field-kit/basic-fields/number) if you only need an editable standalone control; use this binding for schema validation, submission and reset. [Compare decimal](/docs/kits/field-kit/basic-fields/decimal).
+**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Exposes number-input browser events." />
+  <DocsLinkCard icon="kit" title="NumberField" href="/docs/kits/field-kit/basic-fields/number" description="Keeps an editable number or null." />
+  <DocsLinkCard icon="kit" title="Compare DecimalField" href="/docs/kits/field-kit/basic-fields/decimal" description="Preserves an exact decimal draft." />
+</DocsLinkCards>
 
 **Install:** [Form Kit + field-number](#installation) · [Project setup](/docs/installation)
 

@@ -1,4 +1,10 @@
-import { RegistryCards } from "@modules/website/catalog";
+import {
+  LayeredSurface,
+  layeredSurfaceBody,
+  layeredSurfaceHeader,
+  layeredSurfaceInner,
+  RegistryCards,
+} from "@modules/website/catalog";
 import {
   Table,
   TableBody,
@@ -12,6 +18,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { MDXComponents } from "mdx/types";
 import { Children, type ComponentProps, cloneElement, isValidElement, type ReactNode } from "react";
 import { CodeViewer } from "../code/index";
+import { toPublicDocumentationPath, toSourceDocumentationPath } from "../content/content.routes";
 import { InstallPanel } from "../install/index";
 import { DocsPreview } from "../preview/index";
 import { BlockPreview } from "../preview/preview.blocks";
@@ -56,7 +63,7 @@ export function MdxLink({ href, className, children, target, rel, ...props }: Co
   const newTab = external || target === "_blank";
   return (
     <a
-      href={href}
+      href={href ? toPublicDocumentationPath(href) : href}
       className={cn(
         "font-medium text-link underline underline-offset-4 hover:bg-hover-surface hover:decoration-link",
         className,
@@ -121,6 +128,10 @@ function heading(
 
 /** Existing inbound links are kept as invisible aliases, never as duplicate TOC headings. */
 export function getDocHeadingAliases(pathname: string): HeadingAliases | undefined {
+  pathname = toSourceDocumentationPath(pathname);
+  if (pathname === "/docs/kits/form-kit/localization") {
+    return { "try-english-and-urdu": ["try-english-and-arabic"] };
+  }
   if (
     pathname === "/docs/kits/form-kit/fields/searchable-select" ||
     pathname === "/docs/kits/form-kit/fields/toggle-group"
@@ -168,6 +179,8 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
   const headerRow = elementChildren(parts[0])[0];
   const labels = elementChildren(headerRow).map(textContent);
   const stacked = labels.length > 2;
+  const pluginCatalog =
+    labels.length === 3 && labels[0] === "Plugin" && labels[1] === "Editable type";
   const api =
     /^(?:Prop|Prop or contract)$/i.test(labels[0] ?? "") &&
     /^(?:Type|Type or value|Type \/ meaning)$/i.test(labels[1] ?? "");
@@ -188,7 +201,7 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
                         key={cell.key}
                         role="rowheader"
                         scope="row"
-                        className="h-auto whitespace-normal break-words border-e border-border p-3 text-start align-top font-normal"
+                        className="h-auto whitespace-normal break-words px-2 py-2 text-start align-top font-normal"
                       >
                         <span className="min-w-0">{cell.props.children}</span>
                       </TableHead>
@@ -207,18 +220,43 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
         })
       : children;
   return (
-    <Table
+    <LayeredSurface>
+      <div
+        className={cn(
+          layeredSurfaceInner,
+          layeredSurfaceBody,
+          "supports-[animation-timeline:scroll()]:[&>[data-slot=table-container]]:scroll-fade-x [&>[data-slot=table-container]]:scroll-fade-3 [&>[data-slot=table-container]]:[--scroll-fade-reveal:32px] [&>[data-slot=table-container]:focus-within]:scroll-fade-none forced-colors:[&>[data-slot=table-container]]:scroll-fade-none",
+        )}
+        data-slot="docs-table-card"
+      >
+        <Table
+          {...props}
+          role="table"
+          className={cn(
+            "docs-table",
+            stacked && "docs-table-stacked",
+            api && "docs-table-api",
+            pluginCatalog && "docs-table-plugin-catalog",
+            className,
+          )}
+        >
+          {sections}
+        </Table>
+      </div>
+    </LayeredSurface>
+  );
+}
+
+function DocsRegistryCards({ hrefByName, ...props }: ComponentProps<typeof RegistryCards>) {
+  return (
+    <RegistryCards
       {...props}
-      role="table"
-      className={cn(
-        "docs-table",
-        stacked && "docs-table-stacked",
-        api && "docs-table-api",
-        className,
-      )}
-    >
-      {sections}
-    </Table>
+      {...(hrefByName && {
+        hrefByName: Object.fromEntries(
+          Object.entries(hrefByName).map(([name, href]) => [name, toPublicDocumentationPath(href)]),
+        ),
+      })}
+    />
   );
 }
 
@@ -230,9 +268,26 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     h4: heading("h4", "mt-5 mb-2 text-lg", headingAliases),
     h5: heading("h5", "mt-4 mb-2 text-base", headingAliases),
     h6: heading("h6", "mt-4 mb-2 text-sm", headingAliases),
-    p: ({ className, ...props }: ComponentProps<"p">) => (
-      <p className={cn("my-4 text-base leading-relaxed text-foreground", className)} {...props} />
-    ),
+    p: ({ className, children, ...props }: ComponentProps<"p">) => {
+      const parts = Children.toArray(children);
+      const isJumpLinks = textContent(parts[0]).trim() === "Jump to:";
+      return isJumpLinks ? (
+        <p
+          data-docs-jump-links
+          className={cn(
+            "my-3 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-sm leading-normal",
+            className,
+          )}
+          {...props}
+        >
+          {parts.filter((part) => typeof part !== "string" || !/^[\s·]+$/.test(part))}
+        </p>
+      ) : (
+        <p className={cn("my-4 text-base leading-relaxed text-foreground", className)} {...props}>
+          {children}
+        </p>
+      );
+    },
     a: MdxLink,
     ul: ({ className, ...props }: ComponentProps<"ul">) => (
       <ul className={cn("my-4 ms-6 list-disc space-y-1", className)} {...props} />
@@ -252,7 +307,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     hr: (props: ComponentProps<"hr">) => <hr className="my-8 border-border" {...props} />,
     code: ({ className, ...props }: ComponentProps<"code">) => (
       <code
-        className={cn("rounded border bg-secondary px-1.5 py-0.5 font-mono text-sm", className)}
+        className={cn("rounded-sm bg-secondary px-1.5 py-0.5 font-mono text-sm", className)}
         {...props}
       />
     ),
@@ -261,7 +316,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     thead: ({ className, ...props }: ComponentProps<"thead">) => (
       <TableHeader
         role="rowgroup"
-        className={cn("bg-secondary text-secondary-foreground", className)}
+        className={cn(layeredSurfaceHeader, "text-foreground", className)}
         {...props}
       />
     ),
@@ -271,17 +326,14 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
       <TableHead
         role="columnheader"
         scope="col"
-        className={cn("whitespace-normal border-e border-border p-3 last:border-e-0", className)}
+        className={cn("h-auto whitespace-normal px-2 py-2", className)}
         {...props}
       />
     ),
     td: ({ className, ...props }: ComponentProps<"td">) => (
       <TableCell
         role="cell"
-        className={cn(
-          "whitespace-normal break-words border-e border-border p-3 align-top last:border-e-0",
-          className,
-        )}
+        className={cn("whitespace-normal break-words px-2 py-2 align-top", className)}
         {...props}
       />
     ),
@@ -298,7 +350,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     Steps,
     InstallPanel,
     DocsPreview,
-    RegistryCards,
+    RegistryCards: DocsRegistryCards,
     BasicFieldPreview,
     TextVariantsPreview,
     FieldGroupPreview,

@@ -5,7 +5,11 @@ import DocsPage, {
 
 export default DocsPage;
 export function generateStaticParams() {
-  return getDocsParams();
+  return getDocsParams().filter(
+    ({ slug }) =>
+      slug[0] !== "components" &&
+      !(slug[0] === "kits" && (slug[1] === "field-kit" || slug[1] === "form-kit")),
+  );
 }
 export function generateMetadata(props: PageProps<"/docs/[[...slug]]">) {
   return getDocsMetadata(props);

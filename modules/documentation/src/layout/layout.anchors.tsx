@@ -13,7 +13,7 @@ const headingGap = 12;
 export function DocsAnchorClearance() {
   const pathname = usePathname();
   useEffect(() => {
-    if (!pathname.startsWith("/docs") && !pathname.startsWith("/kits")) return;
+    if (!/^\/(?:docs|kits|components)(?:\/|$)/.test(pathname)) return;
     const root = document.documentElement;
     let frame = 0;
     const measure = () => {

@@ -4,6 +4,7 @@ import {
   GitHubNavLink,
   HeaderActionCell,
   LandingFooter,
+  PreFooterSponsor,
   ThemeToggle,
 } from "@modules/website/chrome";
 import type { Metadata } from "next";
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               }
             />
             <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+            <PreFooterSponsor />
             <LandingFooter />
           </div>
         </Providers>

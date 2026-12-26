@@ -6,13 +6,27 @@ icon: CircleDollarSign
 
 Use DecimalField for a value that needs to keep its original editable text, including an unfinished decimal, negative sign, or trailing zero. This is a text input with a decimal keyboard hint, not a native number or a monetary calculator.
 
-**Choose the right layer:** [Native Input edits text](/docs/components/input). DecimalField preserves an exact decimal draft; [Form Kit binding](/docs/kits/form-kit/fields/decimal) owns schema validation, submission and reset. [Compare currency](/docs/kits/field-kit/basic-fields/currency).
+**Choose the right layer:** DecimalField preserves an exact decimal draft.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Edits text." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/decimal" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare CurrencyField" href="/docs/kits/field-kit/basic-fields/currency" description="Preserves exact decimal values and localized currency display." />
+</DocsLinkCards>
 
 **Install:** [field-decimal](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
-<DecimalFieldPreview />
+<DecimalFieldPreview state="Default" />
+
+<DecimalFieldPreview state="Disabled" />
+
+<DecimalFieldPreview state="Read only" />
+
+<DecimalFieldPreview state="Loading" />
+
+<DecimalFieldPreview state="Error" />
 
 ## Installation
 

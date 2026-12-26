@@ -31,7 +31,7 @@ Use public workspace exports between layers and keep implementation details insi
 
 Use concern-based folders and dot-prefixed filenames where applicable.
 
-```text
+```text title="Feature directory structure"
 features/
   <kit>/
     package.json
@@ -68,9 +68,28 @@ Register the manifest once in the root registry's `include` array. Source file p
 
 ### Same implementation, different targets
 
-When file destinations differ between standalone and monorepo projects, define two entries referencing the same source files. Use a standalone target such as `~/src/features/<kit>/...` and a workspace target such as `~/src/...`. Mark each entry with `meta.featureKit.kit`, `meta.featureKit.role` and `meta.featureKit.layout` (`single`, `monorepo`, or `both` only if the same targets work for both). Dependencies must select compatible variants. In a single application, declare cross-kit registry dependencies using the exact @feature-kit entry IDs. A monorepo workspace must not pull a different kit's workspace payload into itself. Install the required kit or plugin in its own workspace, expose the relevant package export, declare that package dependency in the consumer, and record the cross-workspace prerequisite in the existing metadata. Keep the public contracts and dependency graph acyclic. Use `registry:component` for TSX files that import shadcn primitives, even with explicit targets. The CLI transforms aliases for component files; `registry:file` is copied verbatim and should be reserved for source that does not require alias rewriting (such as type-only files and relative-import barrel exports).
+<Steps>
+<Step title="Declare the source and targets">
+
+When file destinations differ between standalone and monorepo projects, define two entries referencing the same source files. Use a standalone target such as `~/src/features/<kit>/...` and a workspace target such as `~/src/...`. Mark each entry with `meta.featureKit.kit`, `meta.featureKit.role` and `meta.featureKit.layout` (`single`, `monorepo`, or `both` only if the same targets work for both).
+
+</Step>
+<Step title="Declare compatible dependencies">
+
+Dependencies must select compatible variants. In a single application, declare cross-kit registry dependencies using the exact @feature-kit entry IDs. A monorepo workspace must not pull a different kit's workspace payload into itself. Install the required kit or plugin in its own workspace, expose the relevant package export, declare that package dependency in the consumer, and record the cross-workspace prerequisite in the existing metadata. Keep the public contracts and dependency graph acyclic.
+
+</Step>
+<Step title="Select the correct registry file type">
+
+Use `registry:component` for TSX files that import shadcn primitives, even with explicit targets. The CLI transforms aliases for component files; `registry:file` is copied verbatim and should be reserved for source that does not require alias rewriting (such as type-only files and relative-import barrel exports).
+
+</Step>
+<Step title="Set up feature-local aliases for validation">
 
 For monorepo validation, use a self-contained feature workspace with local `components` and `ui` aliases, plus local CSS and utility paths. The native shadcn CLI uses those aliases to decide where files and dependencies belong. A consuming project can connect a shared UI package manually after installation; do not assume a shared UI alias preserves feature-local placement.
+
+</Step>
+</Steps>
 
 Website documentation and examples explain the API and expected behavior. They should not be copied into a consuming project as installation files.
 
@@ -89,7 +108,7 @@ Website documentation and examples explain the API and expected behavior. They s
   </Step>
   <Step title="Check real usage">
 
-  Validate working examples and actual installation workflows. Feature test suites are deferred for now.
+  Validate working examples and actual installation workflows. Run the relevant existing tests; add focused regression coverage where the capability changes behavior.
 
   </Step>
 </Steps>
@@ -135,7 +154,12 @@ This example demonstrates a documentation callout, not an installable kit.
 
 Work on short-lived branches from `dev`, then merge validated changes into `dev`. Keep `main` stable for production releases.
 
-```bash
+<Steps>
+<Step title="Prepare the project and run the checks">
+
+Use the existing package manager. Start the development server for interactive checks and run the remaining checks from a separate terminal.
+
+```bash title="Local development and verification"
 pnpm install
 pnpm dev
 pnpm registry:validate
@@ -146,6 +170,12 @@ pnpm check-types
 pnpm build
 ```
 
+</Step>
+<Step title="Review and commit the validated registry changes">
+
 Use `pnpm registry:validate` to check composition and dependencies without writing files, `pnpm registry:build` to generate the catalog and payloads, and `pnpm registry:check` to confirm the generated artifacts match the source. Commit the manifest and generated artifacts together.
+
+</Step>
+</Steps>
 
 The repository is available on [GitHub](https://github.com/jayantrohila57/feature-kit).

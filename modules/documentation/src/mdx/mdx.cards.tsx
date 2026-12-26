@@ -1,7 +1,7 @@
-import { RegistryIllustration, SiteLinkCard } from "@modules/website/catalog";
-import { cn } from "@packages/ui/lib/utils";
+import { RegistryIllustration, SiteLinkCard, SiteLinkCardGroup } from "@modules/website/catalog";
 import { BookOpen, CodeXml, Download, History, PackagePlus } from "lucide-react";
 import { Children, type ReactNode } from "react";
+import { toPublicDocumentationPath } from "../content/content.routes";
 
 const icons = {
   installation: Download,
@@ -13,17 +13,25 @@ const icons = {
   component: PackagePlus,
 } as const;
 
-export function DocsLinkCards({ children }: { children: ReactNode }) {
+/** All documentation groups share the contained surface; retain the authored prop for compatibility. */
+export function DocsLinkCards({
+  children,
+  iconTone = "accent",
+}: {
+  children: ReactNode;
+  contained?: boolean;
+  iconTone?: "accent" | "neutral";
+}) {
   return (
-    <div
+    <SiteLinkCardGroup
       data-slot="docs-link-cards"
-      className={cn(
-        "my-5 grid min-w-0 gap-3 bg-secondary/30",
-        Children.count(children) > 1 && "sm:grid-cols-2",
-      )}
+      surface
+      iconTone={iconTone}
+      className="my-5"
+      columns={Children.count(children) > 1 ? 2 : 1}
     >
       {children}
-    </div>
+    </SiteLinkCardGroup>
   );
 }
 
@@ -45,10 +53,10 @@ export function DocsLinkCard({
   const Icon = icons[icon];
   return (
     <SiteLinkCard
-      href={href}
+      href={toPublicDocumentationPath(href)}
       title={title}
       description={description}
-      icon={<Icon className="size-5" strokeWidth={1.5} />}
+      icon={<Icon className="size-4" strokeWidth={1.5} />}
       meta={meta}
       illustration={illustration && <RegistryIllustration name={illustration} />}
     />

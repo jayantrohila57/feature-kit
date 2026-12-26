@@ -1,5 +1,10 @@
 @import "@packages/ui/globals.css";
 @import "./docs-api-tables.css";
+@import "./docs-disclosures.css";
+@import "./docs-scroll-fade.css";
+@import "./docs-code-scroll-fade.css";
+@import "./preview-theme.css";
+@import "./preview-expansion.css";
 
 @source "../**/*.{ts,tsx}";
 @source "../../content/**/*.{md,mdx}";
@@ -7,10 +12,15 @@
 @source "../../../../features/**/*.{ts,tsx}";
 
 html {
+  /* Keep horizontal trackpad overscroll at the document boundary; nested
+     code, tables and preview canvases keep their own horizontal scrolling. */
+  overscroll-behavior-x: none;
   scrollbar-gutter: stable;
   scroll-padding-top: calc(var(--site-header-height) + 0.75rem);
   --site-max-width: 90rem;
   --site-gutter: clamp(1rem, 2.5vw, 2rem);
+  --site-panel-header: var(--background);
+  --site-panel-body: color-mix(in oklab, var(--secondary) 65%, var(--background));
   --section-y: clamp(3rem, 5.5vw, 5rem);
   --content-y: clamp(1.5rem, 3vw, 2.75rem);
   --hero-y: clamp(3.5rem, 7vw, 6rem);
@@ -19,11 +29,40 @@ html {
   --docs-sidebar-width: 16rem;
   --docs-toc-width: 14rem;
   --docs-bar-height: var(--chrome-row-height);
+  --docs-content-inset: clamp(1rem, 2vw, 1.5rem);
+  --nav-item-inline: 0.75rem;
+  --nav-item-block: 0.375rem;
+  --nav-item-desktop-height: 2rem;
+  --nav-item-touch-height: 2.75rem;
 }
 
 @media (min-width: 1536px) {
   html {
     --docs-sidebar-width: 17rem;
+  }
+}
+
+/* Lenis's native-scroll opt-out styles contain both axes. Content scrollers
+   must allow vertical wheel chaining to the page when they have no Y range
+   (or reach its edges). Horizontal canvases keep their existing containment;
+   navigation rails, dialogs and menus retain native isolated scrolling. */
+:root
+  main
+  :is(
+    pre[data-lenis-prevent-horizontal],
+    textarea[data-lenis-prevent-horizontal],
+    ul[data-lenis-prevent-horizontal],
+    [data-preview-canvas],
+    [data-slot="table-container"]
+  ) {
+  overscroll-behavior-y: auto;
+}
+
+/* Explicit native fragment clicks animate without changing deep-link or
+   history restoration behavior. Reduced motion remains immediate. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-native-anchor-scroll] {
+    scroll-behavior: smooth;
   }
 }
 
@@ -49,7 +88,7 @@ html:has([data-docs-layout]) {
   );
 }
 
-@media (max-width: 1279px) {
+@media (max-width: 1439px) {
   html:has([data-mobile-toc]) {
     scroll-padding-top: var(
       --docs-anchor-clearance,
@@ -58,14 +97,12 @@ html:has([data-docs-layout]) {
   }
 }
 
-/* Structural dividers belong to the outer cell, not its ghost control. */
-[data-header-actions] > :last-child {
-  border-inline-end: 0;
+html:has([data-builder-secondary-header]) {
+  scroll-padding-top: calc(var(--site-header-height) + var(--docs-bar-height) + 0.75rem);
 }
-
-@media (min-width: 1024px) {
-  [data-header-actions] > :nth-last-child(2) {
-    border-inline-end: 0;
+@media (max-width: 1023px) {
+  html:has([data-builder-mobile-toc]) {
+    scroll-padding-top: calc(var(--site-header-height) + var(--docs-bar-height) * 2 + 0.75rem);
   }
 }
 
@@ -73,6 +110,17 @@ html:has([data-docs-layout]) {
   [data-header-brand] [data-brand-label] {
     display: none;
   }
+}
+
+/* The global header action area and documentation TOC use the same rail. */
+@media (min-width: 1440px) {
+  [data-site-sticky-header] > nav {
+    grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr) var(--docs-toc-width);
+  }
+}
+/* One structural divider between adjacent header actions, not outlined buttons. */
+[data-header-actions] > [data-header-action-cell] + [data-header-action-cell] {
+  border-inline-start: 1px solid var(--border);
 }
 
 /* Structural icon cells stay square even when adjacent text wraps. */
@@ -87,7 +135,7 @@ html:has([data-docs-layout]) {
   justify-content: center;
 }
 
-/* A shared square icon enclosure for application chrome, not field primitives. */
+/* Consistent icon alignment in application chrome, not field primitives. */
 @utility icon-box {
   display: inline-flex;
   inline-size: var(--icon-box-size, 1.25rem);
@@ -95,9 +143,6 @@ html:has([data-docs-layout]) {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 0.8);
-  background: var(--background);
   padding: 2px;
   & > svg {
     inline-size: var(--icon-glyph-size, 0.875rem);
@@ -107,10 +152,19 @@ html:has([data-docs-layout]) {
 }
 
 @utility icon-box-ghost {
-  border-color: transparent;
   background: transparent;
 }
 
+/* Shared compact navigation item rhythm; structural rail/glyph offsets are
+   separate from these internal item paddings. */
+@utility site-nav-item {
+  padding-inline: var(--nav-item-inline);
+  padding-block: var(--nav-item-block);
+  min-block-size: var(--nav-item-touch-height);
+  @media (min-width: 1024px) {
+    min-block-size: var(--nav-item-desktop-height);
+  }
+}
 @utility site-container {
   width: 100%;
   padding-inline: var(--site-gutter);
@@ -144,6 +198,15 @@ html:has([data-docs-layout]) {
 .plotter-grid {
   background-image: radial-gradient(
     color-mix(in oklab, var(--foreground) 20%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 18px 18px;
+}
+/* Responsive decorative remainder: its surface is independent of dot opacity. */
+.plotter-grid-soft {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 8%, transparent) 0.8px,
     transparent 0.8px
   );
   background-position: center;
@@ -260,11 +323,96 @@ html:has([data-docs-layout]) {
 .dark .mdx-content pre.shiki span {
   color: var(--shiki-dark, inherit);
 }
+/* Keep the existing token hues, but improve contrast against the site's
+   slightly differentiated code body background rather than changing code. */
+pre[data-site-code-content].shiki span[style] {
+  color: color-mix(in oklab, var(--shiki-light, var(--foreground)) 80%, var(--foreground));
+}
+.dark pre[data-site-code-content].shiki span[style] {
+  color: color-mix(in oklab, var(--shiki-dark, var(--foreground)) 80%, var(--foreground));
+}
 .mdx-content pre[data-wrap="true"] code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
+/* Shared numbered stepper: a connector joins the centers of distinct compact
+   number nodes; content aligns beneath the step titles, not beneath the guide. */
+[data-step-sequence] {
+  --step-marker-size: 1.5rem;
+  --step-indent: calc(var(--step-marker-size) + 0.5rem);
+  --step-gap: 0.5rem;
+  --step-node-center: 1rem;
+  padding-inline-start: var(--step-indent);
+}
+[data-builder-steps] {
+  --step-gap: 2rem;
+  --step-node-center: 1.5rem;
+}
+[data-step-item] {
+  position: relative;
+}
+[data-step-item]:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline-start: calc(0px - var(--step-indent) + var(--step-marker-size) / 2);
+  inset-block-start: var(--step-node-center);
+  inset-block-end: calc(0px - var(--step-gap) - var(--step-node-center));
+  inline-size: 1px;
+  background: color-mix(in oklab, var(--border) 75%, transparent);
+}
+[data-step-marker] {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: calc(0px - var(--step-indent));
+  inset-block-start: calc((1lh - var(--step-marker-size)) / 2);
+  display: inline-flex;
+  inline-size: var(--step-marker-size);
+  block-size: var(--step-marker-size);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--secondary);
+  color: var(--link);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+[data-step-marker][data-step-counter]::before {
+  content: counter(doc-step, decimal-leading-zero);
+}
+/* The structural TOC rail is the main guide; only actual child lists own
+   an inset guide and rounded logical branches. */
+[data-toc-child-list] {
+  position: relative;
+  --toc-guide: color-mix(in oklab, var(--border) 65%, transparent);
+}
+[data-toc-child-list]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline-start: 0;
+  inset-block: 0;
+  inline-size: 1px;
+  background: var(--toc-guide);
+}
+[data-toc-child-list] > li {
+  position: relative;
+  padding-inline-start: 0.5rem;
+}
+[data-toc-child-list] > li::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  inline-size: 0.5rem;
+  block-size: 1rem;
+  border-inline-start: 1px solid var(--toc-guide);
+  border-block-end: 1px solid var(--toc-guide);
+  border-end-start-radius: var(--radius-sm);
+}
 /* Distinct selected-item marker; not dependent on color alone. */
 [data-docs-layout] :is(a[aria-current="page"], a[aria-current="location"]) {
   position: relative;
@@ -275,9 +423,58 @@ html:has([data-docs-layout]) {
   position: absolute;
   inset-inline-start: 0;
   inset-block: 0.4rem;
-  inline-size: 0.1875rem;
+  inline-size: 0.125rem;
   background: currentColor;
   border-radius: 1px;
+}
+:where(.mdx-content) [data-docs-jump-links] a {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.375rem;
+}
+:where(.mdx-content) [data-docs-jump-links] a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+:where(.mdx-content) [data-docs-jump-links] a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+[data-toc-child-list] > li > a[aria-current="location"]::before {
+  inset-inline-start: -0.5rem;
+}
+/* Opt-in site option strips/tabs share the horizontal active indicator.
+   Published primitives and controls rendered inside examples are unaffected. */
+[data-site-segment] {
+  position: relative;
+}
+[data-site-segment]:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) {
+  background-color: transparent;
+  color: var(--link);
+}
+[data-site-segment]:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]):not(
+  :focus-visible
+) {
+  border-color: transparent;
+}
+[data-site-segment]:is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [aria-current="page"]
+)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline: 0.5rem;
+  inset-block-end: 0;
+  block-size: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 1;
+}
+[data-docs-layout] [data-site-segment][aria-current="page"]::before {
+  content: none;
 }
 /* Explicit keyboard outlines on documentation chrome and its option surfaces.
    The underlying installed component styles are unchanged. */
@@ -291,42 +488,58 @@ html:has([data-docs-layout]) {
   outline: 2px solid var(--ring);
   outline-offset: -2px;
 }
-/* Full-width topic separators frame an inset, readable documentation column. */
-.mdx-content {
-  --docs-content-inset: clamp(1rem, 2.5vw, 2rem);
+/* The shell owns the structural rails; one inset aligns article and prose. */
+.docs-article-header {
+  padding-inline: var(--docs-content-inset, 1rem);
 }
-.mdx-content > :not(h2) {
-  margin-inline: var(--docs-content-inset);
+.mdx-content > * {
+  margin-inline: var(--docs-content-inset, 1rem);
   min-inline-size: 0;
-  max-inline-size: calc(100% - 2 * var(--docs-content-inset));
+  max-inline-size: calc(100% - 2 * var(--docs-content-inset, 1rem));
+}
+/* Reading cards use the same surrounding block and inline inset; nested
+   step bodies keep their own established content spacing instead. */
+.mdx-content > :is([data-layered-surface], .docs-setup-disclosure) {
+  margin-block: var(--docs-content-inset, 1rem);
 }
 .mdx-content > :is(ul, ol):not([data-slot="docs-steps"]) {
-  margin-inline-start: calc(var(--docs-content-inset) + 1.5rem);
-  max-inline-size: calc(100% - 2 * var(--docs-content-inset) - 1.5rem);
+  margin-inline-start: calc(var(--docs-content-inset, 1rem) + 1.5rem);
+  max-inline-size: calc(100% - 2 * var(--docs-content-inset, 1rem) - 1.5rem);
 }
-/* Distinguish topics with a single rule, not a decorative empty chrome row. */
+/* Headings provide their own section rhythm without a duplicate horizontal rule. */
 .mdx-content > h2 {
-  position: relative;
   margin-block-start: 2rem;
-  margin-inline: 0;
-  border-block-start: 1px solid var(--border);
-  padding: 1rem var(--docs-content-inset) 0.25rem;
 }
 .mdx-content > h3 {
   margin-block-start: 1.5rem;
-  border-inline-start: 2px solid var(--link);
-  padding-inline-start: 0.75rem;
-  padding-block: 0.375rem;
+  padding-block: 0.25rem;
 }
-.mdx-content > :is(h4, h5, h6) {
-  padding-inline-start: 0.75rem;
-  border-inline-start: 1px solid var(--border);
+/* The compact TOC becomes a touch-friendly sheet before the sidebar does. */
+nav[aria-label="Mobile table of contents"] .site-nav-item {
+  min-block-size: var(--nav-item-touch-height);
 }
-.mdx-content > :is(figure, section, [data-slot="docs-steps"], [role="note"]) {
-  border-inline-width: 1px;
+/* Registry selection checkboxes need a clear visual boundary on the site;
+   do not change the shared/native Checkbox component or its focus state. */
+[data-builder-steps]
+  [role="checkbox"][aria-checked="false"]:not([aria-disabled="true"]):not([data-disabled]):not(
+    :focus-visible
+  ) {
+  border-color: color-mix(in oklab, var(--muted-foreground) 80%, var(--background));
 }
-.mdx-content > [data-slot="table-container"] {
-  border: 1px solid var(--border);
+/* Only an actual linked cell is interactive, not the entire data row. */
+.docs-table tbody tr:hover {
+  background-color: transparent;
+}
+@media (min-width: 640px) {
+  .docs-table-plugin-catalog {
+    table-layout: fixed;
+  }
+  .docs-table-plugin-catalog thead th:nth-child(1) {
+    inline-size: 29%;
+  }
+  .docs-table-plugin-catalog thead th:nth-child(2) {
+    inline-size: 31%;
+  }
 }
 
 /* API tables stay readable at narrow widths instead of hiding off-screen columns. */
@@ -355,9 +568,6 @@ html:has([data-docs-layout]) {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 0.75rem;
     border-inline-end: 0;
-    border-block-end: 1px solid var(--border);
-  }
-  .docs-table-stacked td:last-child {
     border-block-end: 0;
   }
   .docs-table-stacked td::before {
@@ -366,6 +576,39 @@ html:has([data-docs-layout]) {
     font-weight: 600;
   }
   .docs-table-stacked tr:not(:last-child) {
-    border-block-end: 2px solid var(--border);
+    border-block-end: 1px solid var(--border);
   }
+}
+
+/* Compiled MDX tokens cross a server-component boundary. Number their actual
+   syntax lines without changing text, and omit the generated gutter from speech. */
+pre[data-site-code-content] {
+  counter-reset: site-code-line;
+}
+pre[data-site-code-content] :is(.line, .site-code-line) {
+  counter-increment: site-code-line;
+}
+pre[data-site-code-content] .line:not(.site-code-line) {
+  position: relative;
+  display: inline-block;
+  min-height: 1lh;
+  min-width: 100%;
+  padding-inline-start: var(--site-code-gutter);
+  vertical-align: top;
+  width: max-content;
+}
+pre[data-site-code-content][data-wrap="true"] .line:not(.site-code-line) {
+  width: 100%;
+}
+pre[data-site-code-content] .line:not(.site-code-line)::before {
+  content: counter(site-code-line) / "";
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: calc(var(--site-code-gutter) - 1ch);
+  text-align: end;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
 }

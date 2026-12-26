@@ -7,6 +7,7 @@ import { isValidSlug, SlugField } from "@features/field-kit/fields/slug";
 import { FormKit, useFormKitPending } from "@features/form-kit";
 import { useState } from "react";
 import { z } from "zod";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
 const palette = [
@@ -132,28 +133,32 @@ export function OptionalPluginsForm() {
       <FormKit
         schema={schema}
         defaultValues={defaults}
-        className="space-y-4"
+        className="space-y-4 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
         resetOnSuccess
         onSubmit={(values) => setResult(values)}
       >
-        <PluginFields />
-        <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+        <PreviewFormContent>
+          <PluginFields />
+        </PreviewFormContent>
+        <PreviewFormFooter className="flex flex-wrap justify-end gap-2">
           <FormKit.Reset onClick={() => setResult(null)} />
           <FormKit.Submit>Validate example</FormKit.Submit>
-        </FormKit.Actions>
+        </PreviewFormFooter>
       </FormKit>
       {result && (
-        <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">
-            Validated non-secret values (password omitted)
-          </p>
-          <output
-            aria-live="polite"
-            className="block whitespace-pre-wrap break-words rounded-md bg-secondary p-3 font-mono text-xs"
-          >
-            {JSON.stringify(result, null, 2)}
-          </output>
-        </div>
+        <PreviewFormContent>
+          <div className="space-y-1">
+            <p className="text-xs text-muted-foreground">
+              Validated non-secret values (password omitted)
+            </p>
+            <output
+              aria-live="polite"
+              className="block whitespace-pre-wrap break-words rounded-md bg-secondary p-3 font-mono text-xs"
+            >
+              {JSON.stringify(result, null, 2)}
+            </output>
+          </div>
+        </PreviewFormContent>
       )}
     </div>
   );
@@ -162,6 +167,7 @@ export function OptionalPluginsForm() {
 export function FormOptionalPluginsPreview() {
   return (
     <DocsPreview
+      contentLayout="form"
       mobileFirst
       title="Optional field plugins with typed form values"
       filename="optional-plugins.tsx"

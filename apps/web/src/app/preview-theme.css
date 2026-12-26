@@ -1,0 +1,109 @@
+/* Docs application only: preserve standard dark variants outside previews,
+   exclude explicit light previews and activate explicit dark previews. */
+@custom-variant dark (
+  &:is([data-preview-theme="dark"], [data-preview-theme="dark"] *),
+  &:is(.dark *):not(:where([data-preview-theme="light"], [data-preview-theme="light"] *))
+);
+
+/* Exact current shadcn/site palette from packages/ui/src/styles/globals.css.
+   Keep these scopes aligned with shared root/dark tokens and site accessibility overrides. */
+[data-preview-theme] {
+  --background: oklch(0.985 0.003 95);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(0.97 0 0);
+  --card-foreground: oklch(0.145 0 0);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  --brand-hue: 270;
+
+  --primary: oklch(0.565 0.234 262.1);
+  --link: oklch(0.5 0.21 262.1);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --info: oklch(0.5 0.16 var(--brand-hue));
+
+  --selection-hue: 250;
+  --selection: oklch(0.52 0.19 var(--selection-hue));
+  --selection-foreground: oklch(0.99 0.01 var(--selection-hue));
+  --secondary: oklch(0.967 0.001 286.375);
+  --hover-surface: color-mix(in oklch, var(--secondary), var(--primary) 10%);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.49 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --success: oklch(0.65 0.17 155);
+  --warning: oklch(0.68 0.15 70);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.55 0.09 var(--brand-hue));
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+  --radius: 0.55rem;
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.45 0.015 286);
+  --sidebar-primary: oklch(0.5 0.16 var(--brand-hue) / 0.09);
+  --sidebar-primary-foreground: oklch(0.42 0.16 var(--brand-hue));
+  --sidebar-accent: oklch(0.965 0.003 286);
+  --sidebar-accent-foreground: oklch(0.21 0.006 286);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.55 0.09 var(--brand-hue) / 0.6);
+  --site-panel-header: var(--background);
+  --site-panel-body: color-mix(in oklab, var(--secondary) 65%, var(--background));
+  color: var(--foreground);
+  color-scheme: light;
+}
+
+[data-preview-theme="dark"] {
+  --background: oklch(0.12 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.18 0 0);
+  --card-foreground: oklch(0.985 0 0);
+
+  --popover: oklch(0.18 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.56 0.234 262.1);
+  --link: oklch(0.72 0.16 262.1);
+  --primary-foreground: oklch(0.985 0 0);
+  --info: oklch(0.72 0.13 var(--brand-hue));
+  --selection: oklch(0.68 0.16 var(--selection-hue));
+  --selection-foreground: oklch(0.15 0.02 var(--selection-hue));
+  --secondary: oklch(0.22 0 0);
+  --hover-surface: color-mix(in oklch, var(--secondary), var(--primary) 10%);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.22 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.72 0.16 155);
+  --warning: oklch(0.78 0.14 80);
+  --border: oklch(0.28 0 0);
+  --input: oklch(0.28 0 0);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+
+  --sidebar: oklch(0.1 0 0);
+  --sidebar-foreground: oklch(0.97 0.005 var(--brand-hue));
+  --sidebar-primary: oklch(1 0 0 / 0.11);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(1 0 0 / 0.07);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-ring: oklch(1 0 0 / 0.45);
+  --site-panel-header: var(--background);
+  --site-panel-body: color-mix(in oklab, var(--secondary) 65%, var(--background));
+  color-scheme: dark;
+}

@@ -4,8 +4,6 @@ import type { FieldBaseProps } from "@features/field-kit";
 import { DateRangeField, type DateRangeValue } from "@features/field-kit/fields/date-range";
 import { DateTimeField } from "@features/field-kit/fields/date-time";
 import { QuarterField, type QuarterValue } from "@features/field-kit/fields/quarter";
-import { Button } from "@packages/ui/components/button";
-import { cn } from "@packages/ui/lib/utils";
 import { useState } from "react";
 import { DocsPreview } from "./preview.panel";
 
@@ -43,8 +41,13 @@ const example = {
   },
 };
 
-export function PeriodFieldPreview({ kind }: { kind: keyof typeof example }) {
-  const [state, setState] = useState<(typeof states)[number]["key"]>("default");
+export function PeriodFieldPreview({
+  kind,
+  state = "default",
+}: {
+  kind: keyof typeof example;
+  state?: (typeof states)[number]["key"];
+}) {
   const selected = states.find((option) => option.key === state) ?? states[0];
   const [month, setMonth] = useState<string | null>("2026-06");
   const [range, setRange] = useState<DateRangeValue>({
@@ -57,27 +60,9 @@ export function PeriodFieldPreview({ kind }: { kind: keyof typeof example }) {
     <DocsPreview
       mobileFirst
       registryItems={[kind === "month" ? "field-date-time" : `field-${kind}`]}
-      title={entry.title}
+      title={`${entry.title} · ${selected.label}`}
       code={entry.code.replace(/\s*\/>$/, `${selected.code} />`)}
     >
-      <fieldset className="mb-4 grid grid-cols-2 gap-px border border-border bg-border @lg/preview:grid-cols-3">
-        <legend className="sr-only">Period field state</legend>
-        {states.map((option) => (
-          <Button
-            key={option.key}
-            type="button"
-            variant="ghost"
-            className={cn(
-              "min-w-0 rounded-none bg-background",
-              state === option.key && "bg-primary/10 text-link",
-            )}
-            aria-pressed={state === option.key}
-            onClick={() => setState(option.key)}
-          >
-            {option.label}
-          </Button>
-        ))}
-      </fieldset>
       {kind === "month" ? (
         <DateTimeField
           {...selected.props}

@@ -18,7 +18,13 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SiteLinkCard } from "../catalog/catalog.link-card";
+import {
+  LayeredSurface,
+  layeredSurfaceActions,
+  layeredSurfaceInner,
+  layeredSurfaceInset,
+} from "../catalog/catalog.layered-surface";
+import { SiteLinkCard, SiteLinkCardGroup } from "../catalog/catalog.link-card";
 import { githubUrl, siteRoutes, sponsorUrl } from "../navigation/index";
 import {
   BuilderIllustration,
@@ -28,25 +34,25 @@ import {
   OwnershipIllustration,
   RegistryIllustration,
 } from "./home.illustration";
+import { TechnologyMarquee } from "./home.marquee";
 
 const principles = [
   {
     icon: Code2,
-    title: "Own the source",
+    title: "Install reusable behavior",
     description:
-      "Review, modify and evolve the installed code in your repository. Updates are your decision.",
+      "Use typed fields and forms with validation, state and submission, or install only the plugins you need.",
   },
   {
     icon: Layers3,
     title: "Keep your design system",
     description:
-      "Features compose your Base UI-compatible shadcn components. Your theme and styling stay yours.",
+      "Compose your existing Base UI-compatible shadcn components. Keep your own theme and styling.",
   },
   {
     icon: Workflow,
-    title: "Separate product rules from reusable logic",
-    description:
-      "Connect reusable behavior to your own APIs, data and business rules without prescribing them.",
+    title: "Connect your business logic",
+    description: "Connect the editable source to your own APIs, data and business rules.",
   },
 ] as const;
 
@@ -119,7 +125,7 @@ const techStack: readonly { title: string; technologies: readonly Technology[] }
 function TechnologyIcon({ technology }: { technology: Technology }) {
   const { logo, dark } = technology;
   return (
-    <span aria-hidden className="chrome-icon-cell size-20 border-e border-border">
+    <span aria-hidden className="flex size-8 shrink-0 items-center justify-center">
       {logo ? (
         <>
           <Image
@@ -145,6 +151,31 @@ function TechnologyIcon({ technology }: { technology: Technology }) {
         <ListChecks className="size-5 text-link" />
       )}
     </span>
+  );
+}
+
+function TechnologyLinks({ repeat = false }: { repeat?: boolean }) {
+  return techStack.flatMap(({ title, technologies }) =>
+    technologies.map((technology) => (
+      <Link
+        key={technology.name}
+        href={technology.url}
+        tabIndex={repeat ? -1 : undefined}
+        target="_blank"
+        rel="noreferrer"
+        title={`${title}: ${technology.description}`}
+        className="flex min-h-16 min-w-40 flex-1 items-center gap-2 border-e border-border px-3 text-sm font-medium hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      >
+        <TechnologyIcon technology={technology} />
+        <span className="min-w-0 flex-1">
+          {technology.name}
+          <span className="sr-only">
+            : {technology.description} ({title}; opens in a new tab)
+          </span>
+        </span>
+        <ArrowUpRight aria-hidden className="size-3 shrink-0 text-muted-foreground" />
+      </Link>
+    )),
   );
 }
 
@@ -206,9 +237,9 @@ const faq = [
 
 function SectionLabel({ number, children }: { number: string; children: string }) {
   return (
-    <div className="border-b border-border px-[var(--site-gutter)] py-3 lg:absolute lg:border-0 lg:px-0 lg:py-0 lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)] lg:bg-secondary/40 lg:pt-[var(--chrome-row-height)]">
-      <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[calc(var(--site-header-height)+var(--chrome-row-height))] lg:h-[var(--chrome-row-height)] lg:gap-0 lg:border-y lg:border-border lg:bg-secondary/70">
-        <span className="shrink-0 text-muted-foreground lg:flex lg:h-full lg:w-[var(--chrome-row-height)] lg:items-center lg:justify-center lg:border-e lg:border-border">
+    <div className="px-[var(--site-gutter)] pt-5 lg:absolute lg:px-0 lg:py-0 lg:inset-y-0 lg:start-0 lg:w-[var(--docs-sidebar-width)] lg:bg-secondary/40">
+      <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-wide text-link lg:sticky lg:top-[var(--site-header-height)] lg:min-h-[var(--chrome-row-height)] lg:gap-0 lg:bg-secondary/70">
+        <span className="shrink-0 text-muted-foreground lg:flex lg:h-full lg:w-[var(--chrome-row-height)] lg:items-center lg:justify-center">
           {number} /
         </span>
         <span className="min-w-0 lg:px-3">{children}</span>
@@ -238,13 +269,7 @@ function SectionAction({
       )}
     >
       <span className="min-w-0 flex-1 px-[var(--site-gutter)]">{children}</span>
-      <span
-        aria-hidden
-        className={cn(
-          "chrome-icon-cell border-s",
-          primary ? "border-primary-foreground/25" : "border-border",
-        )}
-      >
+      <span aria-hidden className="chrome-icon-cell">
         {href.startsWith("https://") ? (
           <ArrowUpRight className="size-4" />
         ) : (
@@ -255,11 +280,16 @@ function SectionAction({
   );
 }
 
-function SectionSeparator() {
+/** Breathing room between numbered homepage sections, not between individual items. */
+function SectionGap({ beforeFooter = false }: { beforeFooter?: boolean }) {
   return (
     <div
+      data-home-section-gap
       aria-hidden
-      className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/45"
+      className={cn(
+        "h-[var(--site-header-height)] bg-secondary/30",
+        !beforeFooter && "border-b border-border",
+      )}
     />
   );
 }
@@ -279,30 +309,29 @@ export default function HomePage() {
   ];
   return (
     <main id="main-content" tabIndex={-1} className="flex-1">
-      <SectionSeparator />
+      <SectionGap />
       <section className="relative isolate border-b border-border" aria-labelledby="hero-title">
         <div
           data-home-hero-grid
           className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border"
         >
           <div className="min-w-0">
-            <SectionLabel number="01">Open-source · React + Next.js</SectionLabel>
+            <SectionLabel number="01">Introduction</SectionLabel>
             <h1
               id="hero-title"
-              className="site-container content-space border-b border-border font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[5rem]"
+              className="site-container content-space pb-3 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[5rem]"
             >
               Build once.
               <br />
               <span className="text-link">Own the source.</span>
             </h1>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Stop rebuilding the same application features in every project. Feature Kit extends{" "}
               <InlineLink href="https://ui.shadcn.com/">shadcn</InlineLink>'s{" "}
               <strong className="font-semibold text-foreground">source-code ownership</strong> model
               beyond UI components, so you can install reusable capabilities and{" "}
-              <em>make them your own.</em>
+              <em>make them your own.</em> Free forever and open source.
             </p>
-            <SectionSeparator />
             <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
               <SectionAction href="/docs" primary>
                 Read documentation
@@ -315,72 +344,95 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
+      <SectionGap />
+      <section className="relative isolate border-b border-border" aria-labelledby="stack-title">
+        <div className="min-w-0 lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
+          <SectionLabel number="02">Technology stack</SectionLabel>
+          <h2
+            id="stack-title"
+            className="site-container pt-5 text-2xl font-semibold tracking-tight sm:text-3xl"
+          >
+            Built on the tools you know.
+          </h2>
+          <p className="site-container py-3 text-sm leading-relaxed text-muted-foreground">
+            Feature Kit works with{" "}
+            <strong className="font-semibold text-foreground">React and Next.js</strong> projects.
+            Use your existing stack and install only the dependencies required by your selected
+            capabilities.
+          </p>
+          <LayeredSurface data-home-collection="technology" className={layeredSurfaceInset}>
+            <div className={layeredSurfaceInner}>
+              <TechnologyMarquee cloneChildren={<TechnologyLinks repeat />}>
+                <TechnologyLinks />
+              </TechnologyMarquee>
+            </div>
+          </LayeredSurface>
+        </div>
+      </section>
+      <SectionGap />
       <section className="relative isolate border-b" aria-labelledby="principles-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <OwnershipIllustration />
           </div>
           <div className="order-1 min-w-0 md:order-2 md:border-s md:border-border">
-            <SectionLabel number="02">The principle</SectionLabel>
+            <SectionLabel number="03">Design principles</SectionLabel>
             <h2
               id="principles-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
-              Reusable by design.
+              Reusable application behavior.
               <br />
-              Yours by default.
+              Yours to own.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
-              A feature should accelerate your work, <em>not become another framework</em> you have
-              to work around. Keep your existing{" "}
-              <InlineLink href="/docs">application architecture</InlineLink>.
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
+              Install complete field and form capabilities as editable source, then connect them to
+              your existing <InlineLink href="/docs">application architecture</InlineLink>.
             </p>
-            <dl className="divide-y divide-border">
-              {principles.map(({ icon: Icon, title, description }) => (
-                <div key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                  <span
-                    aria-hidden
-                    className="chrome-icon-cell size-40 border-e border-border text-link lg:size-28"
-                  >
-                    <Icon className="size-5" strokeWidth={1.5} />
-                  </span>
-                  <div className="min-w-0 flex-1 px-4 py-4">
-                    <dt className="font-medium">{title}</dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {description}
-                    </dd>
+            <LayeredSurface data-home-collection="benefits" className={layeredSurfaceInset}>
+              <dl className={cn(layeredSurfaceInner, "divide-y divide-border")}>
+                {principles.map(({ icon: Icon, title, description }) => (
+                  <div key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
+                    <span aria-hidden className="chrome-icon-cell size-16 text-link">
+                      <Icon className="size-5" strokeWidth={1.5} />
+                    </span>
+                    <div className="min-w-0 flex-1 px-4 py-4">
+                      <dt className="font-medium">{title}</dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {description}
+                      </dd>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </dl>
+                ))}
+              </dl>
+            </LayeredSurface>
           </div>
         </div>
       </section>
-      <SectionSeparator />
+      <SectionGap />
       <section className="relative isolate border-b border-border" aria-labelledby="kits-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="min-w-0">
-            <SectionLabel number="03">Available kits</SectionLabel>
+            <SectionLabel number="04">Feature kits</SectionLabel>
             <h2
               id="kits-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Real features. Ready to install.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               Start with the capabilities available today. Each kit owns a focused concern. Install{" "}
               <strong className="font-semibold text-foreground">
                 a full kit or only the capabilities you need
               </strong>
               .
             </p>
-            <div className="site-container grid gap-3 bg-secondary/30 py-3 sm:grid-cols-2">
+            <SiteLinkCardGroup surface data-home-collection="kits" className={layeredSurfaceInset}>
               {kitEntries.map(({ item, icon: Icon, detail }) =>
                 item ? (
                   <SiteLinkCard
                     key={item.name}
-                    href={`/docs/kits/${item.name}`}
+                    href={`/kits/${item.name}/guide`}
                     title={item.title ?? item.name}
                     description={
                       <>
@@ -393,8 +445,7 @@ export default function HomePage() {
                   />
                 ) : null,
               )}
-            </div>
-            <SectionSeparator />
+            </SiteLinkCardGroup>
             <SectionAction href="/kits" primary>
               Explore all available kits
             </SectionAction>
@@ -404,27 +455,31 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <SectionSeparator />
+      <SectionGap />
       <section className="relative isolate border-b bg-muted/15" aria-labelledby="setup-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="order-1 min-w-0 md:order-2 md:border-s md:border-border">
-            <SectionLabel number="04">Installation model</SectionLabel>
+            <SectionLabel number="05">Installation models</SectionLabel>
             <h2
               id="setup-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               One feature.
               <br />
               Two ways to organize it.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               Choose the structure that fits your project. The{" "}
               <InlineLink href="/docs/installation#registry">registry</InlineLink> describes source
               files and dependencies, while{" "}
               <InlineLink href="https://ui.shadcn.com/docs/cli">shadcn CLI</InlineLink> handles the
               installation.
             </p>
-            <div className="site-container grid gap-3 bg-secondary/30 py-3 sm:grid-cols-2">
+            <SiteLinkCardGroup
+              surface
+              data-home-collection="installation-model"
+              className={layeredSurfaceInset}
+            >
               {[
                 {
                   title: "Single application",
@@ -453,173 +508,147 @@ export default function HomePage() {
                   footer={<code className="break-words font-mono text-xs text-link">{path}</code>}
                 />
               ))}
-            </div>
+            </SiteLinkCardGroup>
           </div>
           <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <InstallationIllustration />
           </div>
         </div>
       </section>
-      <SectionSeparator />
+      <SectionGap />
       <section className="relative isolate border-b border-border" aria-labelledby="builder-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="min-w-0">
-            <SectionLabel number="05">Import Builder</SectionLabel>
+            <SectionLabel number="06">Import Builder</SectionLabel>
             <h2
               id="builder-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Build your installation.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               Configure a source-code installation around the project you already have. The{" "}
               <InlineLink href="/import">Import Builder</InlineLink> generates commands and guidance{" "}
               <em>without changing your files.</em>
             </p>
-            <ol className="divide-y divide-border border-b border-border">
-              {[
-                {
-                  icon: Folder,
-                  title: "Choose the destination",
-                  text: "Select a single app or monorepo workspace and the package manager you use.",
-                },
-                {
-                  icon: Package,
-                  title: "Select capabilities",
-                  text: "Choose a full kit or individual components. Review the dependencies before installing.",
-                },
-                {
-                  icon: Terminal,
-                  title: "Generate the workflow",
-                  text: "Get preview and install commands, along with optional guidance for your coding agent.",
-                },
-              ].map(({ icon: Icon, title, text }, index) => (
-                <li key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                  <span className="chrome-icon-cell size-28 border-e border-border bg-secondary/30 font-mono text-xs text-link">
-                    0{index + 1}
-                  </span>
-                  <div className="min-w-0 flex-1 px-4 py-4">
-                    <h3 className="flex items-center gap-2 font-medium">
-                      <Icon aria-hidden className="size-4 text-link" />
-                      {title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <SectionSeparator />
-            <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-              <SectionAction href="/import" primary>
-                Open Import Builder
-              </SectionAction>
-              <SectionAction href="/docs/installation">Installation guide</SectionAction>
-            </div>
+            <LayeredSurface data-home-collection="builder-workflow" className={layeredSurfaceInset}>
+              <div className={layeredSurfaceInner}>
+                <ol className="divide-y divide-border">
+                  {[
+                    {
+                      icon: Folder,
+                      title: "Choose the destination",
+                      text: "Select a single app or monorepo workspace and the package manager you use.",
+                    },
+                    {
+                      icon: Package,
+                      title: "Select capabilities",
+                      text: "Choose a full kit or individual components. Review the dependencies before installing.",
+                    },
+                    {
+                      icon: Terminal,
+                      title: "Generate the workflow",
+                      text: "Get preview and install commands, along with optional guidance for your coding agent.",
+                    },
+                  ].map(({ icon: Icon, title, text }, index) => (
+                    <li key={title} className="flex min-h-[var(--chrome-row-height)] items-stretch">
+                      <span className="chrome-icon-cell size-16 font-mono text-xs text-link">
+                        0{index + 1}
+                      </span>
+                      <div className="min-w-0 flex-1 px-4 py-4">
+                        <h3 className="flex items-center gap-2 font-medium">
+                          <Icon aria-hidden className="size-4 text-link" />
+                          {title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <div
+                  className={cn(
+                    layeredSurfaceActions,
+                    "grid divide-y divide-border border-t border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0",
+                  )}
+                >
+                  <SectionAction href="/import" primary>
+                    Open Import Builder
+                  </SectionAction>
+                  <SectionAction href="/docs/installation">Installation guide</SectionAction>
+                </div>
+              </div>
+            </LayeredSurface>
           </div>
           <div className="site-container content-space plotter-grid bg-secondary/20 flex min-w-0 items-center justify-center border-t border-border md:border-s md:border-t-0">
             <BuilderIllustration />
           </div>
         </div>
       </section>
-      <SectionSeparator />
+      <SectionGap />
       <section className="relative isolate border-b" aria-labelledby="registry-title">
         <div className="grid items-stretch md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <div className="site-container content-space plotter-grid bg-secondary/20 order-2 flex min-w-0 items-center justify-center border-t border-border md:order-1 md:border-t-0">
             <RegistryIllustration />
           </div>
           <div className="order-1 min-w-0 md:order-2 md:border-s md:border-border">
-            <SectionLabel number="06">Developer workflow</SectionLabel>
+            <SectionLabel number="07">Developer workflow</SectionLabel>
             <h2
               id="registry-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               From documentation
               <br />
               to your codebase.
             </h2>
-            <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
+            <p className="site-container py-5 text-base leading-relaxed text-muted-foreground">
               Prepare your project and explore the{" "}
               <InlineLink href="/kits">published registry</InlineLink>. Every kit has its own
               documentation and a clear installation path.{" "}
               <strong className="font-semibold text-foreground">Review before you install.</strong>
             </p>
-            <ul className="divide-y divide-border border-b border-border text-sm">
-              {[
-                "Prepare a React or Next.js project with Base UI shadcn components.",
-                "Choose your project structure and register the namespace.",
-                "Browse published features and install only what you need.",
-              ].map((step) => (
-                <li key={step} className="flex min-h-[var(--chrome-row-height)] items-stretch">
-                  <span
-                    aria-hidden
-                    className="chrome-icon-cell size-16 border-e border-border md:size-12"
-                  >
-                    <Check className="size-4 text-link" />
-                  </span>
-                  <span className="flex min-w-0 flex-1 items-center px-4 py-2">{step}</span>
-                </li>
-              ))}
-            </ul>
-            <SectionSeparator />
-            <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-              <SectionAction href="/docs/installation#requirements" primary>
-                Get started
-              </SectionAction>
-              <SectionAction href="/docs/installation#registry">Registry setup</SectionAction>
-            </div>
-          </div>
-        </div>
-      </section>
-      <SectionSeparator />
-      <section className="relative isolate border-b border-border" aria-labelledby="stack-title">
-        <div className="min-w-0 lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
-          <SectionLabel number="07">Tech stack</SectionLabel>
-          <h2
-            id="stack-title"
-            className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
-          >
-            Built on the tools you know.
-          </h2>
-          <p className="site-container border-b border-border py-5 text-base leading-relaxed text-muted-foreground">
-            Feature Kit works with{" "}
-            <strong className="font-semibold text-foreground">React and Next.js</strong> projects.
-            Use your existing stack and install only the dependencies required by your selected
-            capabilities.
-          </p>
-          <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            {techStack.map(({ title, technologies }) => (
-              <div key={title} className="min-w-0">
-                <h3 className="site-container flex h-[var(--chrome-row-height)] items-center border-b border-border bg-secondary/35 font-medium">
-                  {title}
-                </h3>
-                <dl className="divide-y divide-border">
-                  {technologies.map((technology) => (
-                    <div key={technology.name} className="flex min-w-0 items-stretch">
-                      <TechnologyIcon technology={technology} />
-                      <div className="min-w-0 flex-1 px-4 py-3">
-                        <dt>
-                          <InlineLink href={technology.url}>{technology.name}</InlineLink>
-                        </dt>
-                        <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                          {technology.description}
-                        </dd>
-                      </div>
-                    </div>
+            <LayeredSurface
+              data-home-collection="developer-workflow"
+              className={layeredSurfaceInset}
+            >
+              <div className={layeredSurfaceInner}>
+                <ul className="divide-y divide-border text-sm">
+                  {[
+                    "Prepare a React or Next.js project with Base UI shadcn components.",
+                    "Choose your project structure and register the namespace.",
+                    "Browse published features and install only what you need.",
+                  ].map((step) => (
+                    <li key={step} className="flex min-h-[var(--chrome-row-height)] items-stretch">
+                      <span aria-hidden className="chrome-icon-cell size-12">
+                        <Check className="size-4 text-link" />
+                      </span>
+                      <span className="flex min-w-0 flex-1 items-center px-4 py-2">{step}</span>
+                    </li>
                   ))}
-                </dl>
+                </ul>
+                <div
+                  className={cn(
+                    layeredSurfaceActions,
+                    "grid divide-y divide-border border-t border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0",
+                  )}
+                >
+                  <SectionAction href="/docs/installation#requirements" primary>
+                    Get started
+                  </SectionAction>
+                  <SectionAction href="/docs/installation#registry">Registry setup</SectionAction>
+                </div>
               </div>
-            ))}
+            </LayeredSurface>
           </div>
         </div>
       </section>
-      <SectionSeparator />
+      <SectionGap />
       <section className="relative isolate border-b border-border" aria-labelledby="faq-title">
         <div className="grid min-w-0 md:grid-cols-[minmax(0,3.5fr)_minmax(0,5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
           <SectionLabel number="08">Frequently asked questions</SectionLabel>
           <div className="min-w-0">
             <h2
               id="faq-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               A few things worth knowing.
             </h2>
@@ -629,39 +658,43 @@ export default function HomePage() {
               .
             </p>
           </div>
-          <div className="divide-y divide-border border-t border-border md:border-s md:border-t-0">
-            {faq.map(({ icon: Icon, question, answer }, index) => (
-              <details key={question} className="group" open={index === 0}>
-                <summary className="flex min-h-[var(--chrome-row-height)] cursor-pointer list-none items-stretch font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                  <span aria-hidden className="chrome-icon-cell border-e border-border text-link">
-                    <Icon className="size-4" />
-                  </span>
-                  <span className="flex min-w-0 flex-1 items-center px-3 py-3 text-sm">
-                    {question}
-                  </span>
-                  <span aria-hidden className="chrome-icon-cell border-s border-border">
-                    <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
-                  </span>
-                </summary>
-                <p className="border-t border-border bg-secondary/20 py-4 ps-[calc(var(--chrome-row-height)+0.75rem)] pe-3 text-sm leading-relaxed text-muted-foreground">
-                  {answer}
-                </p>
-              </details>
-            ))}
+          <div className="min-w-0 border-t border-border md:border-s md:border-t-0">
+            <LayeredSurface data-home-collection="faq" className={layeredSurfaceInset}>
+              <div className={cn(layeredSurfaceInner, "divide-y divide-border")}>
+                {faq.map(({ icon: Icon, question, answer }, index) => (
+                  <details key={question} className="group" open={index === 0}>
+                    <summary className="flex min-h-[var(--chrome-row-height)] cursor-pointer list-none items-stretch font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                      <span aria-hidden className="chrome-icon-cell text-link">
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="flex min-w-0 flex-1 items-center px-3 py-3 text-sm">
+                        {question}
+                      </span>
+                      <span aria-hidden className="chrome-icon-cell">
+                        <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
+                      </span>
+                    </summary>
+                    <p className="pb-4 pt-1 ps-[calc(var(--chrome-row-height)+0.75rem)] pe-3 text-sm leading-relaxed text-muted-foreground">
+                      {answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </LayeredSurface>
           </div>
         </div>
       </section>
-      <SectionSeparator />
+      <SectionGap />
       <section
         className="relative isolate border-b border-border"
         aria-labelledby="contribute-title"
       >
         <div className="grid min-w-0 md:grid-cols-[minmax(0,5fr)_minmax(0,3.5fr)] lg:ms-[var(--docs-sidebar-width)] lg:border-s lg:border-border">
-          <SectionLabel number="09">Open source</SectionLabel>
+          <SectionLabel number="09">Contribute</SectionLabel>
           <div className="min-w-0">
             <h2
               id="contribute-title"
-              className="site-container content-space border-b border-border font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+              className="site-container content-space pb-3 font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Build Feature Kit with us.
             </h2>

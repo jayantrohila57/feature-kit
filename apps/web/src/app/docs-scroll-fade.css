@@ -1,0 +1,64 @@
+/* The page itself remains the document scroller. Only the lower edge of its
+   sticky reading chrome fades the article as it passes underneath. */
+@supports (animation-timeline: scroll()) {
+  @keyframes docs-article-scroll-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  :is([data-docs-sticky-bar], [data-mobile-toc], [data-builder-mobile-toc])::after {
+    content: "";
+    position: absolute;
+    /* Absolute positioning resolves against the padding box; clear the
+       existing one-pixel sticky border instead of painting over it. */
+    inset-block-start: calc(100% + 1px);
+    inset-inline: 0;
+    block-size: 12px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--background), transparent);
+    opacity: 0;
+    animation: docs-article-scroll-fade 1ms linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 32px;
+  }
+
+  /* A mobile/tablet TOC extends the sticky stack. Fade below its actual lower
+     boundary, never between two sticky bars. */
+  @media (max-width: 1439px) {
+    [data-mobile-toc]:not([data-toc-stuck])::after {
+      content: none;
+    }
+    html:has([data-mobile-toc][data-toc-stuck]) [data-docs-sticky-bar]::after {
+      content: none;
+    }
+  }
+  @media (max-width: 1023px) {
+    html:has([data-builder-mobile-toc]) [data-docs-sticky-bar]::after {
+      content: none;
+    }
+  }
+
+  /* The fixed right rail has its own native scroll-fade. Do not layer this
+     article-only edge over its heading, links or stationary action cards. */
+  @media (min-width: 1440px) {
+    html:has([data-docs-toc-rail]) [data-docs-sticky-bar]::after {
+      inset-inline-end: var(--docs-toc-width);
+    }
+  }
+  @media (min-width: 1024px) {
+    html:has([data-builder-secondary-header] [data-docs-sticky-bar]):has([data-docs-toc-rail])
+      [data-docs-sticky-bar]::after {
+      inset-inline-end: var(--docs-toc-width);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :is([data-docs-sticky-bar], [data-mobile-toc], [data-builder-mobile-toc])::after {
+      content: none;
+    }
+  }
+}

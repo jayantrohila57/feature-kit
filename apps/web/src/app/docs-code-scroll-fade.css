@@ -1,0 +1,23 @@
+/* shadcn 4.24.1 provides independent scroll-fade-x and scroll-fade-y utilities.
+   Capped, unwrapped preview source scrolls in both axes in the same viewport.
+   Compose their actual masks and keyframes here rather than nesting scrollers. */
+@supports (animation-timeline: scroll()) {
+  @media (forced-colors: none) {
+    pre[data-code-scroll-both]:not(:focus-visible) {
+      --scroll-fade-mask: var(--scroll-fade-inline), var(--scroll-fade-block);
+      mask-composite: intersect;
+      animation:
+        scroll-fade-reveal-s 1ms ease-in-out,
+        scroll-fade-reveal-e 1ms ease-in-out,
+        scroll-fade-reveal-t 1ms ease-in-out,
+        scroll-fade-reveal-b 1ms ease-in-out;
+      animation-timeline: scroll(self inline), scroll(self inline), scroll(self y), scroll(self y);
+      animation-range:
+        0 var(--scroll-fade-reveal),
+        calc(100% - var(--scroll-fade-reveal)) 100%,
+        0 var(--scroll-fade-reveal),
+        calc(100% - var(--scroll-fade-reveal)) 100%;
+      animation-fill-mode: both;
+    }
+  }
+}

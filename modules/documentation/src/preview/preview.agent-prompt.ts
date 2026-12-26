@@ -1,3 +1,4 @@
+import { toSourceDocumentationPath } from "../content/content.routes";
 import { registryNamespace, registryUrlTemplate } from "../install/install.config";
 import type { ConsumerAlias } from "./preview.consumer-code";
 
@@ -17,6 +18,7 @@ export function getExampleAgentPrompt({
   alias?: ConsumerAlias;
 }) {
   const names = [...new Set(items)];
+  pathname = toSourceDocumentationPath(pathname);
   const guide = pathname.match(/^\/kits\/(field-kit|form-kit)(?:-workspace)?$/)?.[1];
   const markdownPath = pathname.startsWith("/docs")
     ? pathname.replace(/^\/docs(?=\/|$)/, "/api/docs/markdown")

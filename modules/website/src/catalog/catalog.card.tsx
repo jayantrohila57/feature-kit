@@ -5,7 +5,6 @@ import {
   getRegistryItemRoleLabel,
   type RegistryCatalogItem,
 } from "@modules/registry";
-import { cn } from "@packages/ui/lib/utils";
 import {
   AlignLeft,
   Box,
@@ -26,7 +25,7 @@ import {
   ToggleRight,
   Type,
 } from "lucide-react";
-import { SiteLinkCard } from "./catalog.link-card";
+import { SiteLinkCard, SiteLinkCardGroup } from "./catalog.link-card";
 
 export function RegistryIllustration({ name }: { name: string }) {
   const type = name.replace(/-workspace$/, "");
@@ -442,33 +441,43 @@ const registryIcons = {
 export function RegistryCard({
   item,
   href,
+  compactCatalog = false,
 }: {
   item: RegistryCatalogItem;
   href?: string | undefined;
+  compactCatalog?: boolean;
 }) {
   const canonical = item.name.replace(/-workspace$/, "");
   const kind = getRegistryItemRoleLabel(item);
   const Icon = registryIcons[canonical as keyof typeof registryIcons] ?? Box;
   const isBoth =
     item.meta?.featureKit?.layout === "both" ||
-    Boolean(getRegisteredItem(`${canonical}-workspace`));
+    Boolean(getRegisteredItem(canonical) && getRegisteredItem(`${canonical}-workspace`));
   return (
     <SiteLinkCard
       href={href ?? `/kits/${encodeURIComponent(item.name)}`}
       title={item.title ?? item.name}
       description={item.description ?? item.name}
       icon={<Icon className="size-4" />}
-      meta={<span className="uppercase tracking-wide">{kind}</span>}
+      meta={
+        compactCatalog ? (
+          `@feature-kit/${item.name}`
+        ) : (
+          <span className="uppercase tracking-wide">{kind}</span>
+        )
+      }
       illustration={<RegistryIllustration name={item.name} />}
       footer={
-        <>
-          <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
-          {isBoth
-            ? "Single app · Monorepo"
-            : item.meta?.featureKit?.layout === "monorepo"
-              ? "Monorepo"
-              : "Single app"}
-        </>
+        compactCatalog && isBoth ? undefined : (
+          <>
+            <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+            {isBoth
+              ? "Single app · Monorepo"
+              : item.meta?.featureKit?.layout === "monorepo"
+                ? "Monorepo"
+                : "Single app"}
+          </>
+        )
       }
     />
   );
@@ -486,17 +495,16 @@ export function RegistryCards({
     return item ? [item] : [];
   });
   return (
-    <div
+    <SiteLinkCardGroup
+      surface
       data-slot="registry-cards"
-      className={cn(
-        "my-4 grid min-w-0 gap-3 bg-secondary/30",
-        items.length > 1 && "sm:grid-cols-2",
-      )}
+      columns={items.length > 1 ? 2 : 1}
+      className="my-4"
     >
       {items.map((item) => (
         <RegistryCard key={item.name} item={item} href={hrefByName?.[item.name]} />
       ))}
-    </div>
+    </SiteLinkCardGroup>
   );
 }
 

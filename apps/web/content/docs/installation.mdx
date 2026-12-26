@@ -107,7 +107,7 @@ Check that the style/preset is Base UI-compatible (for example a base-prefixed s
 
 ## Single application
 
-<details>
+<details className="docs-setup-disclosure" data-docs-setup-anchor="single-application">
 <summary>Detailed single application setup and aliases</summary>
 
 A standalone project owns both its UI primitives and installed features. Run the CLI from the application root, using its existing Base UI shadcn aliases.
@@ -138,7 +138,7 @@ Do not change the application's existing UI aliases to fit a documentation examp
 
 ## Monorepo
 
-<details>
+<details className="docs-setup-disclosure" data-docs-setup-anchor="monorepo">
 <summary>Detailed monorepo package setup and public exports</summary>
 
 Create an official Base UI monorepo for a fresh consumer (or use an existing workspace):
@@ -288,10 +288,28 @@ Review package versions, file placement and the selected workspace's UI before a
 
 Because the installer distributes editable source, local customizations are expected. Treat upgrades as reviewable changes, not automatic replacements.
 
-1. Start from a clean worktree or preserve your existing edits.
-2. Check the [Changelog](/docs/changelog) and the kit's compatibility requirements.
-3. Compare incoming source with your current implementation.
-4. Apply the changes you need on a separate branch, then typecheck and build.
+<Steps>
+  <Step title="Start from a clean worktree">
+
+  Preserve your existing edits before applying upstream changes.
+
+  </Step>
+  <Step title="Review the release and compatibility requirements">
+
+  Check the [Changelog](/docs/changelog) and the kit's compatibility requirements.
+
+  </Step>
+  <Step title="Compare your implementation">
+
+  Compare incoming source with your current implementation.
+
+  </Step>
+  <Step title="Apply and verify the update">
+
+  Apply the changes you need on a separate branch, then typecheck and build.
+
+  </Step>
+</Steps>
 
 <DocsCallout variant="important" title="Preserve application behavior">
 

@@ -1,22 +1,8 @@
 import { cn } from "@packages/ui/lib/utils";
-import {
-  ArrowUpRight,
-  BookOpen,
-  Box,
-  Braces,
-  Download,
-  FileText,
-  GitPullRequest,
-  History,
-  Layers,
-  ListChecks,
-  Package,
-  Scale,
-  Terminal,
-} from "lucide-react";
+import { ArrowUpRight, BookOpen, Box, Braces, Heart, Plus, Scale, Terminal } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { githubUrl, siteRoutes } from "../navigation/index";
+import { LayeredSurface, layeredSurfaceInner } from "../catalog/catalog.layered-surface";
+import { GitHubIcon, githubUrl, siteRoutes, sponsorUrl } from "../navigation/index";
 import { FeatureKitBrandLink, GitHubNavLink, HeaderActionCell } from "./chrome.header";
 
 const footerGroups = [
@@ -24,54 +10,114 @@ const footerGroups = [
     title: "Documentation",
     icon: BookOpen,
     links: [
-      { title: "Introduction", href: siteRoutes.docs.href, icon: FileText },
-      { title: "Installation", href: siteRoutes.installation.href, icon: Download },
-      { title: "Contributing", href: siteRoutes.contributing.href, icon: GitPullRequest },
-      { title: "Changelog", href: siteRoutes.changelog.href, icon: History },
+      { title: "Introduction", href: siteRoutes.docs.href },
+      { title: "Installation", href: siteRoutes.installation.href },
+      { title: "Contributing", href: siteRoutes.contributing.href },
+      { title: "Changelog", href: siteRoutes.changelog.href },
     ],
   },
   {
     title: "Kits",
     icon: Box,
     links: [
-      { title: "Field Kit", href: "/docs/kits/field-kit", icon: Layers },
-      { title: "Form Kit", href: "/docs/kits/form-kit", icon: ListChecks },
-      { title: "Feature catalog", href: siteRoutes.kits.href, icon: Package },
-      { title: "Components", href: siteRoutes.components.href, icon: ListChecks },
-      { title: "Browse blocks", href: siteRoutes.blocks.href, icon: Layers },
-      { title: "Block integration", href: "/docs/blocks", icon: ListChecks },
-      { title: "Examples", href: "/docs/examples", icon: Braces },
+      { title: "Field Kit", href: "/kits/field-kit/guide" },
+      { title: "Form Kit", href: "/kits/form-kit/guide" },
+      { title: "Feature catalog", href: siteRoutes.kits.href },
+      { title: "Components", href: siteRoutes.components.href },
+      { title: "Examples", href: "/docs/examples" },
     ],
   },
   {
     title: "Project",
     icon: Terminal,
     links: [
-      { title: "Import Builder", href: siteRoutes.importer.href, icon: Download },
-      { title: "GitHub repository", href: githubUrl, icon: GitPullRequest },
+      { title: "Import Builder", href: siteRoutes.importer.href },
+      { title: "Pricing", href: siteRoutes.pricing.href },
+      { title: "GitHub repository", href: githubUrl },
     ],
   },
 ] as const;
 
-const row = "flex h-[var(--chrome-row-height)] min-w-0 items-center border-b border-border text-sm";
+const row = "flex h-[var(--chrome-row-height)] min-w-0 items-center text-sm";
 const linkStyle =
   "transition-colors hover:bg-hover-surface hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+const footerLink =
+  "site-nav-item flex min-w-0 items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
-function FooterGroupIcon({ children }: { children: ReactNode }) {
+/** One sitewide sponsorship call to action, outside every page's sticky rails. */
+export function PreFooterSponsor() {
   return (
-    <span className="chrome-icon-cell border-e border-border" aria-hidden>
-      <span className="icon-box icon-box-ghost">{children}</span>
-    </span>
+    <>
+      <div
+        aria-hidden
+        data-site-pre-footer-gap
+        className="h-[var(--site-header-height)] shrink-0 border-t border-border bg-secondary/30"
+      />
+      <section
+        aria-label="Support Feature Kit"
+        data-site-pre-footer-sponsor
+        className="site-container border-t border-border py-[var(--site-gutter)]"
+      >
+        <LayeredSurface className="my-0">
+          <div
+            className={cn(
+              layeredSurfaceInner,
+              "flex flex-col gap-4 bg-primary p-4 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:p-5",
+            )}
+          >
+            <div className="min-w-0 space-y-1">
+              <h2 className="flex items-center gap-2 text-base font-semibold">
+                <Heart aria-hidden className="size-4 shrink-0" />
+                Support Feature Kit
+              </h2>
+              <p className="max-w-2xl text-sm leading-relaxed">
+                If Feature Kit saves you time, help maintain its open-source features and
+                documentation through GitHub Sponsors.
+              </p>
+            </div>
+            <a
+              href={sponsorUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Sponsor Feature Kit on GitHub (opens in a new tab)"
+              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-md bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground sm:self-center"
+            >
+              <GitHubIcon aria-hidden className="size-4 shrink-0" />
+              Sponsor on GitHub <ArrowUpRight aria-hidden className="size-4 shrink-0" />
+            </a>
+          </div>
+        </LayeredSurface>
+        <LayeredSurface className="my-0 mt-3">
+          <div
+            data-site-sponsor-logo-placeholder
+            className={cn(
+              layeredSurfaceInner,
+              "flex flex-col items-center justify-center gap-1 bg-secondary/20 px-4 py-5 text-center",
+            )}
+          >
+            <a
+              href={sponsorUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Add your logo by sponsoring (opens in a new tab)"
+              className="inline-flex size-10 items-center justify-center rounded-md bg-background text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <Plus aria-hidden className="size-5" />
+            </a>
+            <p className="text-lg font-semibold tracking-tight text-foreground">Your logo here</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Support Feature Kit and have your logo featured here.
+            </p>
+          </div>
+        </LayeredSurface>
+      </section>
+    </>
   );
 }
 
 export function LandingFooter() {
   return (
     <footer className="mt-auto border-t border-border bg-background">
-      <div
-        aria-hidden
-        className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/20"
-      />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[var(--docs-sidebar-width)_repeat(3,minmax(0,1fr))] sm:[&>*:nth-child(odd)]:border-e lg:[&>*:not(:last-child)]:border-e">
         <div className="min-w-0 border-b border-border">
           <div className={row}>
@@ -91,27 +137,24 @@ export function LandingFooter() {
           <nav
             key={group.title}
             aria-label={`Footer: ${group.title}`}
-            className="flex min-w-0 flex-col border-b border-border"
+            className="flex min-w-0 flex-col border-b border-border px-3 py-3 lg:px-4"
           >
-            <p className={cn(row, "shrink-0 bg-secondary/35 font-semibold")}>
-              <FooterGroupIcon>
+            <p className="flex min-h-8 shrink-0 items-center gap-2 px-3 text-sm font-semibold">
+              <span className="icon-box icon-box-ghost" aria-hidden>
                 <group.icon />
-              </FooterGroupIcon>
-              <span className="min-w-0 truncate px-3">{group.title}</span>
+              </span>
+              <span className="min-w-0 truncate">{group.title}</span>
             </p>
-            <ul className="relative ms-[var(--chrome-row-height)] flex-1 before:pointer-events-none before:absolute before:inset-y-0 before:-start-px before:w-px before:bg-border">
+            <ul className="mt-1 flex-1">
               {group.links.map((link) => {
                 const external = link.href.startsWith("https://");
                 const contents = (
                   <>
-                    <span className="icon-box icon-box-ghost" aria-hidden>
-                      <link.icon />
-                    </span>
-                    <span className="min-w-0 flex-1 truncate">{link.title}</span>
+                    <span className="min-w-0 flex-1 truncate ps-7">{link.title}</span>
                     {external && <ArrowUpRight className="size-3 shrink-0" aria-hidden />}
                   </>
                 );
-                const className = cn(row, linkStyle, "gap-2 px-3 text-muted-foreground");
+                const className = footerLink;
                 return (
                   <li key={link.href}>
                     {external ? (
@@ -137,10 +180,7 @@ export function LandingFooter() {
         <div className="flex h-[var(--chrome-row-height)] shrink-0 items-stretch">
           <a
             href="/r/registry.json"
-            className={cn(
-              linkStyle,
-              "flex min-w-0 flex-1 items-center gap-2 border-e border-border px-3 sm:flex-none sm:border-s",
-            )}
+            className={cn(linkStyle, "flex min-w-0 flex-1 items-center gap-2 px-3 sm:flex-none")}
           >
             <span className="icon-box icon-box-ghost" aria-hidden>
               <Braces />
@@ -151,25 +191,18 @@ export function LandingFooter() {
             href={`${githubUrl}/blob/main/LICENSE`}
             target="_blank"
             rel="noreferrer"
-            className={cn(
-              linkStyle,
-              "flex min-w-0 flex-1 items-center gap-2 border-e border-border px-3 sm:flex-none",
-            )}
+            className={cn(linkStyle, "flex min-w-0 flex-1 items-center gap-2 px-3 sm:flex-none")}
           >
             <span className="icon-box icon-box-ghost" aria-hidden>
               <Scale />
             </span>
             MIT License <ArrowUpRight aria-hidden className="size-3 shrink-0" />
           </a>
-          <HeaderActionCell className="border-e-0 border-border">
+          <HeaderActionCell className="border-0">
             <GitHubNavLink iconOnly />
           </HeaderActionCell>
         </div>
       </div>
-      <div
-        aria-hidden
-        className="h-[var(--chrome-row-height)] border-y border-border bg-secondary/20"
-      />
     </footer>
   );
 }

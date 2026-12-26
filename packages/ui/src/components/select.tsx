@@ -1,6 +1,11 @@
 "use client";
 
 import { Select as SelectPrimitive } from "@base-ui/react/select";
+import {
+  layeredPopupFrame,
+  layeredPopupInner,
+  layeredPopupScroll,
+} from "@packages/ui/lib/layered-surface";
 import { cn } from "@packages/ui/lib/utils";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import type * as React from "react";
@@ -61,12 +66,13 @@ function SelectContent({
   align = "center",
   alignOffset = 0,
   alignItemWithTrigger = true,
+  layered = false,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
-  >) {
+  > & { layered?: boolean }) {
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -75,20 +81,35 @@ function SelectContent({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
-        className="isolate z-50"
+        className={cn("isolate z-50", layered && "z-[65]")}
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
+          data-site-layered-popup={layered ? "" : undefined}
           className={cn(
             "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-start-2 data-[side=inline-start]:slide-in-from-end-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            layered && "max-w-(--available-width)",
             className,
+            layered && layeredPopupFrame,
           )}
           {...props}
         >
-          <SelectScrollUpButton />
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
-          <SelectScrollDownButton />
+          {layered ? (
+            <div role="presentation" data-site-layered-popup-inner className={layeredPopupInner}>
+              <SelectScrollUpButton className="shrink-0 bg-background" />
+              <SelectPrimitive.List data-site-layered-popup-scroll className={layeredPopupScroll}>
+                {children}
+              </SelectPrimitive.List>
+              <SelectScrollDownButton className="shrink-0 bg-background" />
+            </div>
+          ) : (
+            <>
+              <SelectScrollUpButton />
+              <SelectPrimitive.List>{children}</SelectPrimitive.List>
+              <SelectScrollDownButton />
+            </>
+          )}
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>

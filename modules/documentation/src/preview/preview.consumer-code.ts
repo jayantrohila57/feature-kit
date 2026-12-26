@@ -1,3 +1,5 @@
+import type { RegistryCatalogItem } from "@modules/registry";
+
 export const consumerAliases = [
   { value: "root", label: "Project-root alias", description: "@/src/features" },
   { value: "source", label: "Source-root alias", description: "@/features" },
@@ -24,4 +26,18 @@ export function getConsumerCode(code: string, alias: ConsumerAlias) {
       // If the consumer already uses an equivalent UI primitive, preserve that alias instead.
       .replaceAll("@/components/ui/button", "@features/form-kit/components/ui/button")
   );
+}
+
+/** A published detail route describes one exact registry layout. Guides may choose their own copy target. */
+export function getRegistryRouteAlias(
+  pathname: string,
+  lookup: (name: string) => RegistryCatalogItem | undefined,
+): ConsumerAlias | undefined {
+  const name = pathname.match(/^\/kits\/([a-z0-9-]+)$/)?.[1];
+  const layout = name ? lookup(name)?.meta?.featureKit?.layout : undefined;
+  return layout === "monorepo" ? "workspace" : layout === "single" ? "root" : undefined;
+}
+
+export function getRegistrySourceName(name: string, alias: ConsumerAlias) {
+  return name.replace(/-workspace$/, "") + (alias === "workspace" ? "-workspace" : "");
 }

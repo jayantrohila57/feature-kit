@@ -6,6 +6,7 @@ import { FormKit, useFieldArray, useFormContext, useFormKitPending } from "@feat
 import { Button } from "@packages/ui/components/button";
 import { useState } from "react";
 import { z } from "zod";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
 const schema = z
@@ -95,25 +96,29 @@ export function MemberInviteForm() {
       <FormKit
         schema={schema}
         defaultValues={{ members: [{ email: "" }] }}
-        className="space-y-4"
+        className="space-y-4 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
         onSubmit={async (values) => {
           await new Promise((resolve) => setTimeout(resolve, 600));
           setSubmitted(values);
         }}
       >
-        <MemberRows />
-        <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+        <PreviewFormContent>
+          <MemberRows />
+        </PreviewFormContent>
+        <PreviewFormFooter className="flex flex-wrap justify-end gap-2">
           <FormKit.Reset onClick={() => setSubmitted(null)} />
           <FormKit.Submit pendingChildren="Preparing…">Review invitations</FormKit.Submit>
-        </FormKit.Actions>
+        </PreviewFormFooter>
       </FormKit>
       {submitted ? (
-        <output
-          className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
-          aria-live="polite"
-        >
-          {JSON.stringify(submitted, null, 2)}
-        </output>
+        <PreviewFormContent>
+          <output
+            className="block whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
+            aria-live="polite"
+          >
+            {JSON.stringify(submitted, null, 2)}
+          </output>
+        </PreviewFormContent>
       ) : null}
     </div>
   );
@@ -122,6 +127,7 @@ export function MemberInviteForm() {
 export function FormRepeatablePreview() {
   return (
     <DocsPreview
+      contentLayout="form"
       registryItems={["form-kit", "field-text"]}
       consumerAliases
       sourceHref="/examples/form-repeatable.tsx.txt"

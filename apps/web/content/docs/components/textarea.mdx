@@ -8,7 +8,12 @@ icon: TextCursorInput
 
 Textarea is a plain text control, not a rich text editor. The caller owns state, validation and persistence. The preview shows an explicit character limit and count; validate the accepted length separately at the application boundary.
 
-**Choose the right layer:** Use this primitive for raw UI behavior; choose [TextareaField coordinates text and shared field feedback](/docs/kits/field-kit/basic-fields/textarea) ([form binding](/docs/kits/form-kit/fields/textarea)) when you need a reusable value contract or form lifecycle.
+**Choose the right layer:** Use this primitive for raw UI behavior. Field Kit adds a reusable value contract; Form Kit adds the form lifecycle.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="kit" title="TextareaField" href="/docs/kits/field-kit/basic-fields/textarea" description="Coordinates text and shared field feedback." />
+  <DocsLinkCard icon="kit" title="TextareaField form binding" href="/docs/kits/form-kit/fields/textarea" description="Owns schema validation, submission and reset." />
+</DocsLinkCards>
 
 ## Preview
 

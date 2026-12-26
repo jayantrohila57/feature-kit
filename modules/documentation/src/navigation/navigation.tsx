@@ -18,53 +18,122 @@ import {
 } from "@packages/ui/components/sheet";
 import { cn } from "@packages/ui/lib/utils";
 import {
+  AlignLeft,
+  Binary,
   BookOpen,
   Box,
+  Boxes,
+  Calendar,
+  CalendarDays,
+  CalendarRange,
   Check,
   ChevronDown,
   ChevronsUpDown,
+  CircleDollarSign,
+  CircleDot,
   FileText,
   FolderOpen,
+  Hash,
+  Layers,
+  Link as LinkIcon,
+  ListChecks,
+  ListFilter,
+  LockKeyhole,
+  type LucideIcon,
+  Palette,
+  PanelTop,
+  Puzzle,
+  Rows3,
+  Search,
+  SlidersHorizontal,
+  SquareCheck,
+  TextCursorInput,
+  ToggleLeft,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   getDocumentationBreadcrumbs,
   getDocumentationSpace,
   normalizeDocumentationPath,
 } from "../content/content.selection";
 import type { DocumentationItem, DocumentationSpace } from "../content/index";
-import { GroupIcon, navChildren, navLabel, navLink, navRow } from "./navigation.cells";
+import {
+  DotGrid,
+  GroupIcon,
+  navChildren,
+  navIconColumn,
+  navLabel,
+  navLeafIcon,
+  navLink,
+  navRow,
+  navScrollbar,
+  navScrollFade,
+  navSelected,
+} from "./navigation.cells";
 
 function containsPath(item: DocumentationItem, pathname: string): boolean {
   return item.url === pathname || item.children.some((child) => containsPath(child, pathname));
 }
 
-function NavGroupHeading({
-  title,
-  icon,
-  active,
-}: {
-  title: string;
-  icon?: ReactNode;
-  active?: boolean;
-}) {
-  return (
-    <p
-      className={cn(
-        navRow,
-        "bg-secondary/35 font-semibold text-muted-foreground",
-        active && "text-foreground",
-      )}
-    >
-      <GroupIcon>{icon ?? <FolderOpen />}</GroupIcon>
-      <span className={navLabel}>{title}</span>
-    </p>
-  );
+function NavGroupHeading({ title }: { title: string }) {
+  return <p className="px-3 py-1.5 text-xs font-semibold text-muted-foreground">{title}</p>;
 }
 
-type Expansion = { closed: readonly string[]; toggle: (key: string) => void };
+type Expansion = {
+  closed: readonly string[];
+  currentClosed: readonly string[];
+  toggle: (key: string, current: boolean) => void;
+};
+
+// A field capability has the same visible icon in every guide and registry
+// route. Match the canonical capability rather than inherited generic metadata.
+const fieldIcons: Record<string, LucideIcon> = {
+  text: TextCursorInput,
+  number: Hash,
+  textarea: AlignLeft,
+  checkbox: SquareCheck,
+  "checkbox-group": ListChecks,
+  radio: CircleDot,
+  switch: ToggleLeft,
+  select: ListFilter,
+  "searchable-select": Search,
+  "toggle-group": Rows3,
+  "date-time": Calendar,
+  "date-range": CalendarRange,
+  quarter: CalendarDays,
+  decimal: CircleDollarSign,
+  currency: CircleDollarSign,
+  code: Binary,
+  range: SlidersHorizontal,
+  password: LockKeyhole,
+  slug: LinkIcon,
+  "color-palette": Palette,
+  "optional-plugins": Puzzle,
+};
+
+function navigationIcon(item: DocumentationItem) {
+  const path = item.url ? normalizeDocumentationPath(item.url) : "";
+  const field = path.match(
+    /^\/kits\/(?:field-kit\/guide\/basic-fields|form-kit\/guide\/fields)\/([^/]+)$/,
+  )?.[1];
+  const registry = path.match(/^\/kits\/([^/]+)$/)?.[1]?.replace(/-workspace$/, "");
+  const fieldName = field ?? (registry?.startsWith("field-") ? registry.slice(6) : undefined);
+  const Icon = fieldName ? fieldIcons[fieldName] : undefined;
+  if (Icon) return <Icon />;
+  if (path === "/components/input") return <TextCursorInput />;
+  if (path === "/components/textarea") return <AlignLeft />;
+  if (path === "/kits") return <Boxes />;
+  if (registry === "field-kit") return <TextCursorInput />;
+  if (registry === "form-kit") return <ListChecks />;
+  if (registry === "field-kit-core") return <Layers />;
+  if (registry?.endsWith("-config") || path.endsWith("/configuration"))
+    return <SlidersHorizontal />;
+  if (registry === "form-kit-layout") return <PanelTop />;
+  if (item.icon) return item.icon;
+  return item.children.length ? <FolderOpen /> : <FileText />;
+}
 
 function NavItem({
   item,
@@ -85,25 +154,26 @@ function NavItem({
   const active = item.url === pathname;
   const within = containsPath(item, pathname);
   const isParent = item.children.length > 0;
-  const expanded = within || !expansion.closed.includes(branchKey);
+  const expanded = !(within ? expansion.currentClosed : expansion.closed).includes(branchKey);
   const row = cn(
     navRow,
     within ? "text-foreground" : "text-muted-foreground",
-    group && "bg-secondary/35 font-semibold",
-    active && "bg-secondary/70 font-medium text-link",
+    group && "font-semibold",
+    active && "font-medium text-link",
   );
+  const icon = navigationIcon(item);
   const content = isParent ? (
     <>
-      <GroupIcon>{item.icon ?? <FolderOpen />}</GroupIcon>
+      <GroupIcon>{icon}</GroupIcon>
       <span className={navLabel}>{item.title}</span>
     </>
   ) : (
-    <span className="flex min-w-0 flex-1 items-center gap-2 px-3">
-      <span className="icon-box icon-box-ghost" aria-hidden>
-        {item.icon ?? <FileText />}
+    <>
+      <span className={navLeafIcon} aria-hidden>
+        {icon}
       </span>
-      <span className="min-w-0 flex-1 truncate">{item.title}</span>
-    </span>
+      <span className={navLabel}>{item.title}</span>
+    </>
   );
   return (
     <li>
@@ -113,7 +183,11 @@ function NavItem({
             href={item.url}
             aria-current={active ? "page" : undefined}
             onClick={onNavigate}
-            className={cn("flex h-full min-w-0 flex-1 items-center", navLink)}
+            className={cn(
+              "site-nav-item flex h-full min-w-0 flex-1 items-center ps-0",
+              navLink,
+              active && navSelected,
+            )}
           >
             {content}
           </Link>
@@ -125,13 +199,11 @@ function NavItem({
             type="button"
             variant="ghost"
             size="icon"
-            className="h-full aspect-square shrink-0 rounded-none border-s border-border hover:bg-hover-surface"
+            className="h-full aspect-square shrink-0 hover:bg-hover-surface"
             aria-label={`${expanded ? "Collapse" : "Expand"} ${item.title}`}
             aria-expanded={expanded}
             aria-controls={id}
-            title={within ? "Current section stays open" : undefined}
-            disabled={within}
-            onClick={() => expansion.toggle(branchKey)}
+            onClick={() => expansion.toggle(branchKey, within)}
           >
             <ChevronDown
               className={cn("size-4 transition-transform", expanded && "rotate-180")}
@@ -166,7 +238,7 @@ function SpaceIcon({ space }: { space: DocumentationSpace }) {
   );
 }
 
-function SpaceSwitcher({
+export function SpaceSwitcher({
   spaces,
   selected,
   onNavigate,
@@ -175,6 +247,10 @@ function SpaceSwitcher({
   selected: DocumentationSpace;
   onNavigate: () => void;
 }) {
+  const inKitScope = selected.href === "/kits" || selected.href.startsWith("/kits/");
+  const peerPaths = ["/docs", "/components", "/kits", "/import"];
+  const peers = peerPaths.flatMap((href) => spaces.filter((space) => space.href === href));
+  const guides = inKitScope ? spaces.filter((space) => space.href.startsWith("/kits/")) : [];
   function option(space: DocumentationSpace) {
     return (
       <DropdownMenuItem
@@ -199,29 +275,39 @@ function SpaceSwitcher({
       </DropdownMenuItem>
     );
   }
+  const title = (
+    <>
+      <span className={navIconColumn}>
+        <SpaceIcon space={selected} />
+      </span>
+      <span className={cn(navLabel, "text-sm font-medium")}>{selected.title}</span>
+    </>
+  );
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
         aria-label="Switch documentation section"
-        className="flex h-full w-full min-w-0 items-center gap-2.5 bg-background px-3 text-start text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="flex h-full w-full min-w-0 items-center bg-background text-start text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
-        <SpaceIcon space={selected} />
-        <span className="min-w-0 flex-1 truncate text-sm font-medium">{selected.title}</span>
-        <span className="icon-box icon-box-ghost text-muted-foreground" aria-hidden>
-          <ChevronsUpDown />
+        {title}
+        <span
+          className="flex h-full w-8 shrink-0 items-center justify-center text-muted-foreground"
+          aria-hidden
+        >
+          <ChevronsUpDown className="size-3.5" />
         </span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="min-w-52">
+      <DropdownMenuContent layered align="start" className="min-w-52">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>General</DropdownMenuLabel>
-          {spaces.filter((space) => !space.href.startsWith("/docs/kits/")).map(option)}
+          <DropdownMenuLabel>Explore</DropdownMenuLabel>
+          {peers.map(option)}
         </DropdownMenuGroup>
-        {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
+        {guides.length > 0 && (
           <>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Kits</DropdownMenuLabel>
-              {spaces.filter((space) => space.href.startsWith("/docs/kits/")).map(option)}
+              <DropdownMenuLabel>Kit guides</DropdownMenuLabel>
+              {guides.map(option)}
             </DropdownMenuGroup>
           </>
         )}
@@ -243,6 +329,15 @@ export function DocsNavigation({
   const pathname = normalizeDocumentationPath(route);
   const selected = getDocumentationSpace(spaces, pathname);
   const [closed, setClosed] = useState<string[]>([]);
+  const [currentBranch, setCurrentBranch] = useState<{ pathname: string; closed: string[] }>({
+    pathname,
+    closed: [],
+  });
+  useEffect(() => {
+    // Entering a different route reveals its current ancestors by default.
+    // An explicit disclosure action can still hide them while viewing it.
+    setCurrentBranch({ pathname, closed: [] });
+  }, [pathname]);
   useEffect(() => {
     try {
       const saved: unknown = JSON.parse(
@@ -254,7 +349,17 @@ export function DocsNavigation({
       /* Storage may be unavailable. */
     }
   }, []);
-  function toggle(key: string) {
+  function toggle(key: string, current: boolean) {
+    if (current) {
+      setCurrentBranch((previous) => {
+        const keys = previous.pathname === pathname ? previous.closed : [];
+        return {
+          pathname,
+          closed: keys.includes(key) ? keys.filter((value) => value !== key) : [...keys, key],
+        };
+      });
+      return;
+    }
     const next = closed.includes(key) ? closed.filter((value) => value !== key) : [...closed, key];
     setClosed(next);
     try {
@@ -263,19 +368,18 @@ export function DocsNavigation({
       /* In-memory preference still works. */
     }
   }
-  const expansion = { closed, toggle };
+  const expansion = {
+    closed,
+    currentClosed: currentBranch.pathname === pathname ? currentBranch.closed : [],
+    toggle,
+  };
   if (!selected) return null;
   const fullTrail = getDocumentationBreadcrumbs(spaces, route)
     .map((crumb) => crumb.title)
     .join(" / ");
   const links = (
-    <div>
-      <div
-        aria-hidden
-        className="h-[var(--chrome-row-height)] border-b border-border bg-secondary/20"
-      />
+    <div className="shrink-0 border-b border-border py-2 [&>*+*]:mt-2 [&>*+*]:border-t [&>*+*]:border-border [&>*+*]:pt-2">
       {selected.sections.map((section) => {
-        const active = section.links.some((link) => link.url === pathname);
         const branchKey = `${selected.href}:${section.title}`;
         if (section.url) {
           return (
@@ -297,20 +401,9 @@ export function DocsNavigation({
           );
         }
         return (
-          <section key={section.title}>
-            <NavGroupHeading
-              title={section.title}
-              icon={
-                section.icon ??
-                (section.title === "Overview" || section.title === "Basics" ? (
-                  <BookOpen />
-                ) : (
-                  <FolderOpen />
-                ))
-              }
-              active={active}
-            />
-            <ul className={navChildren}>
+          <section key={section.title} aria-label={section.title}>
+            <NavGroupHeading title={section.title} />
+            <ul>
               {section.items.map((item) => (
                 <NavItem
                   key={item.url ?? item.title}
@@ -325,37 +418,6 @@ export function DocsNavigation({
           </section>
         );
       })}
-      {spaces.some((space) => space.href.startsWith("/docs/kits/")) && (
-        <section aria-label="Kits">
-          <NavGroupHeading title="Kits" icon={<Box />} />
-          <ul className={navChildren}>
-            {spaces
-              .filter((space) => space.href.startsWith("/docs/kits/"))
-              .map((space) => (
-                <li key={space.href}>
-                  <Link
-                    href={space.href}
-                    onClick={onNavigate}
-                    aria-current={selected.href === space.href ? "location" : undefined}
-                    className={cn(
-                      navRow,
-                      navLink,
-                      "text-muted-foreground",
-                      selected.href === space.href && "bg-secondary/70 font-medium text-link",
-                    )}
-                  >
-                    <span className="flex min-w-0 flex-1 items-center gap-2 px-3">
-                      <span className="icon-box icon-box-ghost" aria-hidden>
-                        {space.icon ?? <Box />}
-                      </span>
-                      <span className="min-w-0 flex-1 truncate">{space.title}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </section>
-      )}
     </div>
   );
   return (
@@ -369,7 +431,7 @@ export function DocsNavigation({
       >
         <nav
           aria-label="Documentation navigation"
-          className="sticky top-[var(--site-header-height)] flex max-h-[calc(100dvh-var(--site-header-height))] flex-col bg-background"
+          className="sticky top-[var(--site-header-height)] flex h-full max-h-[calc(100dvh-var(--site-header-height))] flex-col bg-background"
         >
           <div
             data-docs-switcher
@@ -377,8 +439,17 @@ export function DocsNavigation({
           >
             <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
           </div>
-          <div className="min-h-0 overflow-y-auto overscroll-contain" data-lenis-prevent>
+          <div
+            className={cn(
+              "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain overscroll-y-auto!",
+              navScrollbar,
+              navScrollFade,
+            )}
+            data-docs-nav-scroll
+            data-lenis-prevent
+          >
             {links}
+            <DotGrid />
           </div>
         </nav>
       </aside>
@@ -401,8 +472,17 @@ export function DocsNavigation({
           <div className="h-[var(--docs-bar-height)] shrink-0 border-b border-border bg-background">
             <SpaceSwitcher spaces={spaces} selected={selected} onNavigate={onNavigate} />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-lenis-prevent>
+          <div
+            className={cn(
+              "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
+              navScrollbar,
+              navScrollFade,
+            )}
+            data-docs-nav-scroll
+            data-lenis-prevent
+          >
             {links}
+            <DotGrid />
           </div>
         </nav>
       </SheetContent>

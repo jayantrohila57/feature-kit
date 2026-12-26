@@ -15,6 +15,17 @@ const legacyDocumentationRoutes = {
 const nextConfig: NextConfig = {
   redirects() {
     return [
+      { source: "/docs/components/:path*", destination: "/components/:path*", permanent: true },
+      {
+        source: "/docs/kits/field-kit/:path*",
+        destination: "/kits/field-kit/guide/:path*",
+        permanent: true,
+      },
+      {
+        source: "/docs/kits/form-kit/:path*",
+        destination: "/kits/form-kit/guide/:path*",
+        permanent: true,
+      },
       ...Object.entries(legacyDocumentationRoutes).flatMap(([path, destination]) => [
         { source: `/docs/${path}`, destination, permanent: true },
         {

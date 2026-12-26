@@ -7,7 +7,6 @@ import {
   SegmentedField,
   ToggleGroupField,
 } from "@features/field-kit";
-import { Button } from "@packages/ui/components/button";
 import { useState } from "react";
 import { DocsPreview } from "./preview.panel";
 
@@ -117,7 +116,7 @@ const sharedChoices = `const colors = [
   { value: "maple", label: "Maple", description: "Warm amber", group: "Nature", keywords: ["orange"] },
   { value: "sage", label: "Sage", description: "Muted green", group: "Nature" },
   { value: "ocean", label: "Ocean", description: "Deep blue", group: "Water" },
-  { value: "glacier", label: "Glacier", group: "Water", disabled: true },
+  { value: "glacier", label: "Glacier", description: "Pale blue", group: "Water", disabled: true },
 ]`;
 
 const examples: Record<SelectionKind, string> = {
@@ -147,12 +146,18 @@ const stateProps: Record<FieldState, string> = {
   "Options error": ' optionsError="Options unavailable. Try again."',
 };
 
-export function SelectionFieldPreview({ kind }: { kind: SelectionKind }) {
-  const [state, setState] = useState<FieldState>("Default");
+export function SelectionFieldPreview({
+  kind,
+  state = "Default",
+}: {
+  kind: SelectionKind;
+  state?: FieldState;
+}) {
   const searchable = kind !== "segmented" && kind !== "toggle-group";
-  const states = searchable ? searchStates : baseStates;
+  const states: readonly FieldState[] = searchable ? searchStates : baseStates;
+  const selected = states.includes(state) ? state : "Default";
   const optionsCode =
-    state === "Empty options" || state === "Options error"
+    selected === "Empty options" || selected === "Options error"
       ? examples[kind].replace("options={colors}", "options={[]}")
       : examples[kind];
   return (
@@ -163,25 +168,10 @@ export function SelectionFieldPreview({ kind }: { kind: SelectionKind }) {
           ? "field-toggle-group"
           : "field-searchable-select",
       ]}
-      title={labels[kind]}
-      code={optionsCode.replace(/\s*\/>$/, `${stateProps[state]} />`)}
+      title={`${labels[kind]} · ${selected}`}
+      code={optionsCode.replace(/\s*\/>$/, `${stateProps[selected]} />`)}
     >
-      <fieldset className="mb-4 grid grid-cols-2 gap-px border border-border bg-border @lg/preview:grid-cols-3">
-        <legend className="sr-only">Field state</legend>
-        {states.map((item) => (
-          <Button
-            key={item}
-            type="button"
-            variant="ghost"
-            aria-pressed={state === item}
-            className={`min-w-0 rounded-none ${state === item ? "bg-primary/10 text-link" : "bg-background"}`}
-            onClick={() => setState(item)}
-          >
-            {item}
-          </Button>
-        ))}
-      </fieldset>
-      <PreviewState kind={kind} state={state} />
+      <PreviewState kind={kind} state={selected} />
     </DocsPreview>
   );
 }

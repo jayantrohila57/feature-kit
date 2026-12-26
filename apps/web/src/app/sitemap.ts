@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}${siteRoutes.kits.href}` },
     { url: `${origin}${siteRoutes.blocks.href}` },
     { url: `${origin}${siteRoutes.importer.href}` },
+    { url: `${origin}${siteRoutes.pricing.href}` },
     ...docsEntries,
     ...getKitPaths().map((path) => ({ url: `${origin}${path}` })),
   ];

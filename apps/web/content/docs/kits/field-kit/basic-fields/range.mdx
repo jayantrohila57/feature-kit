@@ -6,13 +6,27 @@ icon: SlidersHorizontal
 
 Use RangeField for a bounded, single numeric preference such as an intensity, percentage or level. It uses a native range control, with no extra slider dependency or custom keyboard handling.
 
-**Choose the right layer:** [Native Input exposes browser range behavior](/docs/components/input). RangeField provides a bounded numeric value; [Form Kit binding](/docs/kits/form-kit/fields/range) owns schema validation, submission and reset. [Compare number](/docs/kits/field-kit/basic-fields/number).
+**Choose the right layer:** RangeField provides a bounded numeric value.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Exposes browser range behavior." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/range" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare NumberField" href="/docs/kits/field-kit/basic-fields/number" description="Keeps an editable number or null." />
+</DocsLinkCards>
 
 **Install:** [field-range](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
-<RangeFieldPreview />
+<RangeFieldPreview state="Default" />
+
+<RangeFieldPreview state="Disabled" />
+
+<RangeFieldPreview state="Read only" />
+
+<RangeFieldPreview state="Loading" />
+
+<RangeFieldPreview state="Error" />
 
 ## Installation
 
