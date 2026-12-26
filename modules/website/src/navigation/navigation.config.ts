@@ -11,6 +11,7 @@ export const siteRoutes = {
   components: { title: "Components", href: "/components" },
   blocks: { title: "Browse blocks", href: "/blocks" },
   importer: { title: "Import Builder", href: "/import" },
+  pricing: { title: "Pricing", href: "/pricing" },
 } as const;
 
 export const siteLinks = [
@@ -18,4 +19,5 @@ export const siteLinks = [
   siteRoutes.components,
   siteRoutes.kits,
   siteRoutes.importer,
+  siteRoutes.pricing,
 ] as const;

@@ -17,10 +17,12 @@ import type { DocumentationSpace } from "../content/index";
 import { DocsLayoutHeader } from "../layout/layout.header";
 import { DocsNavigation } from "../navigation/navigation";
 import {
+  DotGrid,
   navLink,
   navScrollbar,
+  navScrollFade,
   navSelected,
-  SidebarRemainder,
+  tocListScroll,
 } from "../navigation/navigation.cells";
 
 import { DocsRailActions } from "../page/page.toc";
@@ -208,6 +210,7 @@ function BuilderMobileToc({ steps, active }: { steps: readonly BuilderStep[]; ac
             className={cn(
               "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
               navScrollbar,
+              navScrollFade,
             )}
             data-lenis-prevent
           >
@@ -219,7 +222,7 @@ function BuilderMobileToc({ steps, active }: { steps: readonly BuilderStep[]; ac
                 setOpen(false);
               }}
             />
-            <SidebarRemainder />
+            <DotGrid />
             <DocsRailActions />
           </div>
         </SheetContent>
@@ -286,9 +289,11 @@ export function BuilderLayout({
             <aside className="relative hidden min-w-0 self-stretch border-s border-border bg-secondary/40 lg:block">
               <div
                 className={cn(
-                  "sticky top-[calc(var(--site-header-height)+var(--docs-bar-height)-1px)] -mt-px flex h-full max-h-[calc(100dvh-var(--site-header-height)-var(--docs-bar-height)+1px)] min-h-0 flex-col overflow-y-auto overscroll-contain border-t border-border bg-background text-sm",
+                  "sticky top-[calc(var(--site-header-height)+var(--docs-bar-height)-1px)] -mt-px flex h-full max-h-[calc(100dvh-var(--site-header-height)-var(--docs-bar-height)+1px)] min-h-0 flex-col overflow-y-auto overscroll-contain overscroll-y-auto! border-t border-border bg-background text-sm",
                   navScrollbar,
+                  navScrollFade,
                 )}
+                data-docs-toc-rail
                 data-lenis-prevent
               >
                 <div className="flex min-h-9 shrink-0 items-center bg-secondary/35 pt-3 pb-2 text-sm">
@@ -299,19 +304,19 @@ export function BuilderLayout({
                     {steps.length}
                   </span>
                 </div>
-                <BuilderStepLinks steps={steps} active={active} />
-                <SidebarRemainder />
+                <div
+                  data-docs-toc-list-scroll
+                  className={cn(tocListScroll, navScrollbar, navScrollFade)}
+                >
+                  <BuilderStepLinks steps={steps} active={active} />
+                </div>
+                <DotGrid />
                 <DocsRailActions />
               </div>
             </aside>
           </div>
         </main>
       </div>
-      <div
-        aria-hidden
-        data-builder-footer-gap
-        className="h-[var(--site-header-height)] shrink-0 border-t border-border bg-secondary/30"
-      />
     </Sheet>
   );
 }

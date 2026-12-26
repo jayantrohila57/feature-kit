@@ -14,6 +14,7 @@ import {
 import { Button } from "@packages/ui/components/button";
 import { useId, useState } from "react";
 import { z } from "zod";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
 const schema = z.object({
@@ -218,7 +219,7 @@ export function NestedCollectionsForm({
       <FormKit
         schema={schema}
         defaultValues={defaults}
-        className="space-y-4"
+        className="space-y-4 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
         mapServerError={(error) =>
           error instanceof ExampleRejection
             ? error.details
@@ -248,9 +249,11 @@ export function NestedCollectionsForm({
           setSaved(values);
         }}
       >
-        <ErrorSummary heading={summaryHeading} />
-        <GroupRows />
-        <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+        <PreviewFormContent>
+          <ErrorSummary heading={summaryHeading} />
+          <GroupRows />
+        </PreviewFormContent>
+        <PreviewFormFooter className="flex flex-wrap justify-end gap-2">
           <FormKit.Reset
             onClick={() => {
               setSaved(null);
@@ -258,24 +261,28 @@ export function NestedCollectionsForm({
             }}
           />
           <FormKit.Submit pendingChildren="Saving…">Save groups</FormKit.Submit>
-        </FormKit.Actions>
+        </PreviewFormFooter>
       </FormKit>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        disabled={failNext}
-        onClick={() => setFailNext(true)}
-      >
-        {failNext ? "Next valid save will fail" : "Simulate temporary failure"}
-      </Button>
-      {saved && (
-        <output
-          aria-live="polite"
-          className="block whitespace-pre-wrap break-words rounded-md bg-secondary p-3 text-xs"
+      <PreviewFormContent>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={failNext}
+          onClick={() => setFailNext(true)}
         >
-          {JSON.stringify(saved, null, 2)}
-        </output>
+          {failNext ? "Next valid save will fail" : "Simulate temporary failure"}
+        </Button>
+      </PreviewFormContent>
+      {saved && (
+        <PreviewFormContent>
+          <output
+            aria-live="polite"
+            className="block whitespace-pre-wrap break-words rounded-md bg-secondary p-3 text-xs"
+          >
+            {JSON.stringify(saved, null, 2)}
+          </output>
+        </PreviewFormContent>
       )}
     </div>
   );
@@ -288,6 +295,7 @@ export function FormNestedCollectionsPreview({
 } = {}) {
   return (
     <DocsPreview
+      contentLayout="form"
       registryItems={["form-kit", "field-text"]}
       title="Nested groups with recoverable errors"
       filename="nested-collections.tsx"

@@ -8,6 +8,7 @@ import { cn } from "@packages/ui/lib/utils";
 import { ArrowDownToLine, BookOpen, PackageOpen } from "lucide-react";
 import Link from "next/link";
 import { getCatalogCards, RegistryCard } from "./catalog.card";
+import { layeredSurfaceHeader } from "./catalog.layered-surface";
 import { SiteLinkCardGroup } from "./catalog.link-card";
 
 export default function CatalogPage() {
@@ -19,14 +20,25 @@ export default function CatalogPage() {
   function capabilityGroup(title: string, capabilities: RegistryCatalogItem[]) {
     if (capabilities.length === 0) return null;
     return (
-      <div className="space-y-3">
-        <h4 className="text-sm font-semibold text-muted-foreground">{title}</h4>
-        <SiteLinkCardGroup columns={capabilities.length > 1 ? 2 : 1}>
-          {capabilities.map((item) => (
-            <RegistryCard key={item.name} item={item} />
-          ))}
-        </SiteLinkCardGroup>
-      </div>
+      <SiteLinkCardGroup
+        surface
+        columns={2}
+        className="my-0"
+        header={
+          <h4
+            className={cn(
+              layeredSurfaceHeader,
+              "border-b border-border px-3 py-2 text-sm font-semibold text-muted-foreground sm:px-4",
+            )}
+          >
+            {title}
+          </h4>
+        }
+      >
+        {capabilities.map((item) => (
+          <RegistryCard key={item.name} item={item} compactCatalog />
+        ))}
+      </SiteLinkCardGroup>
     );
   }
   return (
@@ -40,6 +52,10 @@ export default function CatalogPage() {
               Install the full kit, its shared core, or only the plugins you need. Optional plugins
               remain separate.
             </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Both single-app and monorepo variants are available unless a card indicates one
+              layout.
+            </p>
           </div>
           <a
             href="/r/registry.json"
@@ -50,8 +66,9 @@ export default function CatalogPage() {
         </header>
         <div className="flex flex-wrap items-center justify-between gap-2 py-5">
           <h2 className="text-sm font-semibold">Available kits and plugins</h2>
-          <span className="font-mono text-sm text-muted-foreground">
-            {kits.length} kits · {cores.length} shared cores · {plugins.length} plugins
+          <span dir="ltr" className="font-mono text-sm text-muted-foreground">
+            {kits.length} kits · {cores.length} shared {cores.length === 1 ? "core" : "cores"} ·{" "}
+            {plugins.length} plugins
           </span>
         </div>
         {items.length ? (
@@ -66,7 +83,7 @@ export default function CatalogPage() {
               return (
                 <section
                   key={kit.name}
-                  className="space-y-4 border-b pb-8 last:border-b-0"
+                  className="flex flex-col gap-[var(--site-gutter)] border-b pb-[var(--site-gutter)] last:border-b-0"
                   aria-label={kit.title ?? kit.name}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -86,10 +103,26 @@ export default function CatalogPage() {
                       </Link>
                     </div>
                   </div>
-                  <SiteLinkCardGroup columns={1}>
-                    <RegistryCard item={kit} href={`/kits/${owner}/guide`} />
+                  <SiteLinkCardGroup
+                    surface
+                    columns={2}
+                    className="my-0"
+                    header={
+                      <h4
+                        className={cn(
+                          layeredSurfaceHeader,
+                          "border-b border-border px-3 py-2 text-sm font-semibold text-muted-foreground sm:px-4",
+                        )}
+                      >
+                        {shared.length ? "Full kit and shared core" : "Full kit"}
+                      </h4>
+                    }
+                  >
+                    <RegistryCard item={kit} href={`/kits/${owner}/guide`} compactCatalog />
+                    {shared.map((item) => (
+                      <RegistryCard key={item.name} item={item} compactCatalog />
+                    ))}
                   </SiteLinkCardGroup>
-                  {capabilityGroup("Shared core", shared)}
                   {capabilityGroup("Bundled plugins · included in full kit", bundled)}
                   {capabilityGroup("Optional plugins · install separately", optional)}
                 </section>

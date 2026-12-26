@@ -1,6 +1,13 @@
 "use client";
 
 import type { RegistryInstallLayout, RegistryItemRole } from "@modules/registry";
+import {
+  LayeredSurface,
+  layeredSurfaceBody,
+  layeredSurfaceHeader,
+  layeredSurfaceHeaderBoundary,
+  layeredSurfaceInner,
+} from "@modules/website/catalog";
 import { Button } from "@packages/ui/components/button";
 import { Checkbox } from "@packages/ui/components/checkbox";
 import { Input } from "@packages/ui/components/input";
@@ -89,10 +96,12 @@ function BuilderChoiceInfo({
           <Info className="size-3.5" aria-hidden />
         </PopoverTrigger>
         <PopoverContent
+          layered
           side="top"
           initialFocus={false}
           finalFocus={false}
-          className="w-fit max-w-[min(18rem,calc(100vw-2rem))] gap-1 bg-popover p-3 text-xs"
+          className="w-fit max-w-[min(18rem,calc(100vw-2rem))] text-xs"
+          layeredContentClassName="gap-1 p-3"
         >
           <PopoverTitle className="sr-only">{title}</PopoverTitle>
           <PopoverDescription className="text-foreground leading-relaxed">
@@ -433,110 +442,116 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
             </p>
           </div>
           <div data-builder-step-body className="min-w-0 space-y-3">
-            <fieldset
-              data-builder-config-panel
-              className="min-w-0 overflow-hidden rounded-lg border border-border bg-background"
-            >
-              <legend className="sr-only">Project layout</legend>
-              <div
-                data-builder-config-header
-                className="flex min-h-9 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 bg-secondary/85 px-3 py-1"
+            <LayeredSurface className="my-0">
+              <fieldset
+                data-builder-config-panel
+                className={cn(layeredSurfaceInner, layeredSurfaceBody)}
               >
-                <p
-                  aria-hidden
-                  className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium"
+                <legend className="sr-only">Project layout</legend>
+                <div
+                  data-builder-config-header
+                  className={cn(
+                    "flex min-h-9 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1",
+                    layeredSurfaceHeader,
+                    layeredSurfaceHeaderBoundary,
+                  )}
                 >
-                  <Layers3 className="size-3.5 shrink-0 text-muted-foreground" /> Project layout
-                </p>
-                <div className="order-3 grid w-full grid-cols-2 gap-1 sm:order-none sm:inline-flex sm:w-auto">
-                  {(["single", "monorepo"] as const).map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      data-site-segment
-                      aria-pressed={layout === option}
-                      onClick={() => chooseLayout(option)}
-                      className="min-h-10 min-w-0 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:min-h-9"
+                  <p
+                    aria-hidden
+                    className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium"
+                  >
+                    <Layers3 className="size-3.5 shrink-0 text-muted-foreground" /> Project layout
+                  </p>
+                  <div className="order-3 grid w-full grid-cols-2 gap-1 sm:order-none sm:inline-flex sm:w-auto">
+                    {(["single", "monorepo"] as const).map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        data-site-segment
+                        aria-pressed={layout === option}
+                        onClick={() => chooseLayout(option)}
+                        className="min-h-10 min-w-0 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:min-h-9"
+                      >
+                        {installLayouts[option].label}
+                      </button>
+                    ))}
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="min-h-10 min-w-10 lg:min-h-8 lg:min-w-8"
+                    aria-label="Reset builder"
+                    title="Reset builder"
+                    onClick={reset}
+                  >
+                    <RotateCcw />
+                  </Button>
+                </div>
+                <div className="space-y-1 p-3 text-sm">
+                  <p>{installLayouts[layout].context}</p>
+                  <p className="text-xs text-muted-foreground">
+                    Source: <code className="font-mono">{installLayouts[layout].source}</code>
+                  </p>
+                </div>
+                <div
+                  data-builder-paths
+                  className="grid min-w-0 gap-3 p-3 @min-[40rem]/builder-config:grid-cols-2"
+                >
+                  <div className="min-w-0 space-y-1">
+                    <label htmlFor="builder-workspace" className="text-sm font-medium">
+                      Target workspace directory
+                    </label>
+                    <Input
+                      id="builder-workspace"
+                      value={workspace}
+                      placeholder={layout === "monorepo" ? "features/your-feature" : "."}
+                      onChange={(event) => setWorkspace(event.target.value)}
+                      aria-invalid={!workspaceValid}
+                      aria-describedby="builder-workspace-help"
+                      autoComplete="off"
+                      className="h-9 bg-background font-mono"
+                    />
+                    <p
+                      id="builder-workspace-help"
+                      className={cn(
+                        "text-xs text-muted-foreground",
+                        !workspaceValid && "text-destructive",
+                      )}
                     >
-                      {installLayouts[option].label}
-                    </button>
-                  ))}
+                      {workspaceValid
+                        ? "Relative to the terminal's repository root; the CLI receives this as --cwd."
+                        : "Enter a project-relative directory (for example apps/web or features/my-feature)."}
+                    </p>
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <label htmlFor="builder-source" className="text-sm font-medium">
+                      Intended source directory
+                    </label>
+                    <Input
+                      id="builder-source"
+                      value={source}
+                      onChange={(event) => setSource(event.target.value)}
+                      aria-invalid={!sourceValid}
+                      aria-describedby="builder-source-help"
+                      autoComplete="off"
+                      className="h-9 bg-background font-mono"
+                    />
+                    <p
+                      id="builder-source-help"
+                      className={cn(
+                        "text-xs text-muted-foreground",
+                        !sourceValid && "text-destructive",
+                      )}
+                    >
+                      {sourceValid
+                        ? "Relative to the selected workspace. Used in guidance; actual file targets are declared by each entry."
+                        : "Use a safe project-relative directory."}
+                    </p>
+                  </div>
                 </div>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="min-h-10 min-w-10 lg:min-h-8 lg:min-w-8"
-                  aria-label="Reset builder"
-                  title="Reset builder"
-                  onClick={reset}
-                >
-                  <RotateCcw />
-                </Button>
-              </div>
-              <div className="space-y-1 p-3 text-sm">
-                <p>{installLayouts[layout].context}</p>
-                <p className="text-xs text-muted-foreground">
-                  Source: <code className="font-mono">{installLayouts[layout].source}</code>
-                </p>
-              </div>
-              <div
-                data-builder-paths
-                className="grid min-w-0 gap-3 p-3 @min-[40rem]/builder-config:grid-cols-2"
-              >
-                <div className="min-w-0 space-y-1">
-                  <label htmlFor="builder-workspace" className="text-sm font-medium">
-                    Target workspace directory
-                  </label>
-                  <Input
-                    id="builder-workspace"
-                    value={workspace}
-                    placeholder={layout === "monorepo" ? "features/your-feature" : "."}
-                    onChange={(event) => setWorkspace(event.target.value)}
-                    aria-invalid={!workspaceValid}
-                    aria-describedby="builder-workspace-help"
-                    autoComplete="off"
-                    className="h-9 bg-background font-mono"
-                  />
-                  <p
-                    id="builder-workspace-help"
-                    className={cn(
-                      "text-xs text-muted-foreground",
-                      !workspaceValid && "text-destructive",
-                    )}
-                  >
-                    {workspaceValid
-                      ? "Relative to the terminal's repository root; the CLI receives this as --cwd."
-                      : "Enter a project-relative directory (for example apps/web or features/my-feature)."}
-                  </p>
-                </div>
-                <div className="min-w-0 space-y-1">
-                  <label htmlFor="builder-source" className="text-sm font-medium">
-                    Intended source directory
-                  </label>
-                  <Input
-                    id="builder-source"
-                    value={source}
-                    onChange={(event) => setSource(event.target.value)}
-                    aria-invalid={!sourceValid}
-                    aria-describedby="builder-source-help"
-                    autoComplete="off"
-                    className="h-9 bg-background font-mono"
-                  />
-                  <p
-                    id="builder-source-help"
-                    className={cn(
-                      "text-xs text-muted-foreground",
-                      !sourceValid && "text-destructive",
-                    )}
-                  >
-                    {sourceValid
-                      ? "Relative to the selected workspace. Used in guidance; actual file targets are declared by each entry."
-                      : "Use a safe project-relative directory."}
-                  </p>
-                </div>
-              </div>
-            </fieldset>
+              </fieldset>
+            </LayeredSurface>
           </div>
         </section>
         <section data-step-item className="space-y-2" aria-labelledby="builder-entries-heading">
@@ -557,68 +572,73 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               next step.
             </p>
           </div>
-          <div
-            data-builder-step-body
-            className="min-w-0 overflow-hidden rounded-lg border border-border"
-          >
-            <div className="flex min-h-11 items-center gap-2 bg-secondary/85 px-3 py-2 text-sm font-medium">
-              <Layers3 className="size-4 text-muted-foreground" aria-hidden /> Kits
-            </div>
-            <fieldset className="@container/builder-scopes min-w-0">
-              <legend className="sr-only">Kit scopes</legend>
-              <div className="grid grid-cols-1">
-                {kitScopes.map(({ kit, full, count }) => {
-                  const hasSelection = availableEntries.some(
-                    (entry) => entry.kit === kit && validSelection.includes(entry.name),
-                  );
-                  const title = full?.title ?? (kit === "blocks" ? "Blocks" : kit);
-                  return (
-                    <div
-                      key={kit}
-                      data-builder-choice
-                      className={cn(
-                        builderChoiceClass,
-                        "@min-[38rem]/builder-scopes:max-w-[50%]",
-                        hasSelection
-                          ? "cursor-not-allowed"
-                          : "cursor-pointer hover:bg-hover-surface",
-                      )}
-                    >
-                      <label
-                        htmlFor={`builder-scope-${kit}`}
-                        className="flex min-h-11 min-w-0 flex-1 items-center gap-2 ps-3 py-1.5"
-                      >
-                        <span className={builderChoiceControlClass}>
-                          <Checkbox
-                            id={`builder-scope-${kit}`}
-                            aria-describedby={`builder-scope-info-${kit}`}
-                            aria-label={`Browse ${title}`}
-                            checked={scopes.includes(kit)}
-                            disabled={hasSelection}
-                            onCheckedChange={(checked) =>
-                              setScopes((current) =>
-                                checked
-                                  ? [...new Set([...current, kit])]
-                                  : current.filter((item) => item !== kit),
-                              )
-                            }
-                          />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className={builderChoiceTitleClass}>{title}</span>
-                        </span>
-                      </label>
-                      <BuilderChoiceInfo
-                        id={`builder-scope-info-${kit}`}
-                        title={title}
-                        description={`${full?.description ?? "Browse published installable compositions."} ${hasSelection ? "Deselect its install entries to hide." : `${count} available entries.`}`}
-                      />
-                    </div>
-                  );
-                })}
+          <LayeredSurface className="my-0">
+            <div data-builder-step-body className={cn(layeredSurfaceInner, layeredSurfaceBody)}>
+              <div
+                className={cn(
+                  "flex min-h-11 items-center gap-2 px-3 py-2 text-sm font-medium",
+                  layeredSurfaceHeader,
+                  layeredSurfaceHeaderBoundary,
+                )}
+              >
+                <Layers3 className="size-4 text-muted-foreground" aria-hidden /> Kits
               </div>
-            </fieldset>
-          </div>
+              <fieldset className="@container/builder-scopes min-w-0">
+                <legend className="sr-only">Kit scopes</legend>
+                <div className="grid grid-cols-1">
+                  {kitScopes.map(({ kit, full, count }) => {
+                    const hasSelection = availableEntries.some(
+                      (entry) => entry.kit === kit && validSelection.includes(entry.name),
+                    );
+                    const title = full?.title ?? (kit === "blocks" ? "Blocks" : kit);
+                    return (
+                      <div
+                        key={kit}
+                        data-builder-choice
+                        className={cn(
+                          builderChoiceClass,
+                          "@min-[38rem]/builder-scopes:max-w-[50%]",
+                          hasSelection
+                            ? "cursor-not-allowed"
+                            : "cursor-pointer hover:bg-hover-surface",
+                        )}
+                      >
+                        <label
+                          htmlFor={`builder-scope-${kit}`}
+                          className="flex min-h-11 min-w-0 flex-1 items-center gap-2 ps-3 py-1.5"
+                        >
+                          <span className={builderChoiceControlClass}>
+                            <Checkbox
+                              id={`builder-scope-${kit}`}
+                              aria-describedby={`builder-scope-info-${kit}`}
+                              aria-label={`Browse ${title}`}
+                              checked={scopes.includes(kit)}
+                              disabled={hasSelection}
+                              onCheckedChange={(checked) =>
+                                setScopes((current) =>
+                                  checked
+                                    ? [...new Set([...current, kit])]
+                                    : current.filter((item) => item !== kit),
+                                )
+                              }
+                            />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className={builderChoiceTitleClass}>{title}</span>
+                          </span>
+                        </label>
+                        <BuilderChoiceInfo
+                          id={`builder-scope-info-${kit}`}
+                          title={title}
+                          description={`${full?.description ?? "Browse published installable compositions."} ${hasSelection ? "Deselect its install entries to hide." : `${count} available entries.`}`}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            </div>
+          </LayeredSurface>
         </section>
         <section data-step-item className="space-y-2" aria-labelledby="builder-plugins-heading">
           <div
@@ -645,68 +665,79 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               <div className="min-w-0 space-y-3 pb-3">
                 {groups.length ? (
                   groups.map(({ kit, full, children }) => (
-                    <details
-                      key={kit}
-                      open={!collapsedGroups.includes(kit)}
-                      onToggle={(event) => {
-                        const open = event.currentTarget.open;
-                        setCollapsedGroups((current) =>
-                          open
-                            ? current.filter((item) => item !== kit)
-                            : [...new Set([...current, kit])],
-                        );
-                      }}
-                      data-builder-entry-group={kit}
-                      className="@container/builder-plugins group/builder-disclosure min-w-0 overflow-hidden rounded-lg border border-border bg-background"
-                    >
-                      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 bg-secondary/85 px-3 text-sm font-medium hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                        <PackageOpen
-                          className="size-4 shrink-0 text-muted-foreground"
-                          aria-hidden
-                        />
-                        <span className="min-w-0 flex-1">
-                          {full?.title ?? (kit === "blocks" ? "Blocks" : kit)}
-                        </span>
-                        <span className="shrink-0 text-xs text-muted-foreground">
-                          {
-                            availableEntries.filter(
-                              (entry) => entry.kit === kit && validSelection.includes(entry.name),
-                            ).length
-                          }{" "}
-                          selected
-                        </span>
-                        <ChevronDown
-                          className="size-4 shrink-0 text-muted-foreground transition-transform group-open/builder-disclosure:rotate-180"
-                          aria-hidden
-                        />
-                      </summary>
-                      {full ? entryRow(full) : null}
-                      {children.length ? (
-                        <div className="min-w-0 space-y-2 pb-2">
-                          {groupCapabilities(children).map((capability) => (
-                            <fieldset
-                              key={capability.id}
-                              className="min-w-0"
-                              aria-labelledby={`builder-capability-${kit}-${capability.id}`}
-                              data-builder-capability={capability.id}
-                            >
-                              <legend
-                                id={`builder-capability-${kit}-${capability.id}`}
-                                className="px-3 pb-1 pt-2 text-[11px] font-medium leading-tight text-muted-foreground"
+                    <LayeredSurface key={kit} className="my-0">
+                      <details
+                        open={!collapsedGroups.includes(kit)}
+                        onToggle={(event) => {
+                          const open = event.currentTarget.open;
+                          setCollapsedGroups((current) =>
+                            open
+                              ? current.filter((item) => item !== kit)
+                              : [...new Set([...current, kit])],
+                          );
+                        }}
+                        data-builder-entry-group={kit}
+                        className={cn(
+                          "@container/builder-plugins group/builder-disclosure",
+                          layeredSurfaceInner,
+                          layeredSurfaceBody,
+                        )}
+                      >
+                        <summary
+                          className={cn(
+                            "flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 text-sm font-medium hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden",
+                            layeredSurfaceHeader,
+                            !collapsedGroups.includes(kit) && layeredSurfaceHeaderBoundary,
+                          )}
+                        >
+                          <PackageOpen
+                            className="size-4 shrink-0 text-muted-foreground"
+                            aria-hidden
+                          />
+                          <span className="min-w-0 flex-1">
+                            {full?.title ?? (kit === "blocks" ? "Blocks" : kit)}
+                          </span>
+                          <span className="shrink-0 text-xs text-muted-foreground">
+                            {
+                              availableEntries.filter(
+                                (entry) => entry.kit === kit && validSelection.includes(entry.name),
+                              ).length
+                            }{" "}
+                            selected
+                          </span>
+                          <ChevronDown
+                            className="size-4 shrink-0 text-muted-foreground transition-transform group-open/builder-disclosure:rotate-180"
+                            aria-hidden
+                          />
+                        </summary>
+                        {full ? entryRow(full) : null}
+                        {children.length ? (
+                          <div className="min-w-0 space-y-2 pb-2">
+                            {groupCapabilities(children).map((capability) => (
+                              <fieldset
+                                key={capability.id}
+                                className="min-w-0"
+                                aria-labelledby={`builder-capability-${kit}-${capability.id}`}
+                                data-builder-capability={capability.id}
                               >
-                                {capability.title}
-                              </legend>
-                              <div
-                                data-builder-plugin-grid
-                                className="grid min-w-0 grid-cols-1 @min-[38rem]/builder-plugins:grid-cols-2"
-                              >
-                                {capability.entries.map((entry) => entryRow(entry))}
-                              </div>
-                            </fieldset>
-                          ))}
-                        </div>
-                      ) : null}
-                    </details>
+                                <legend
+                                  id={`builder-capability-${kit}-${capability.id}`}
+                                  className="px-3 pb-1 pt-2 text-[11px] font-medium leading-tight text-muted-foreground"
+                                >
+                                  {capability.title}
+                                </legend>
+                                <div
+                                  data-builder-plugin-grid
+                                  className="grid min-w-0 grid-cols-1 @min-[38rem]/builder-plugins:grid-cols-2"
+                                >
+                                  {capability.entries.map((entry) => entryRow(entry))}
+                                </div>
+                              </fieldset>
+                            ))}
+                          </div>
+                        ) : null}
+                      </details>
+                    </LayeredSurface>
                   ))
                 ) : (
                   <p className="p-4 text-sm text-muted-foreground">
@@ -753,258 +784,268 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                 builder never modifies your repository.
               </p>
             </div>
-            <div
-              data-builder-step-body
-              className="@container/output min-w-0 overflow-hidden rounded-lg border border-border bg-background"
-            >
-              <fieldset data-builder-manager className="min-w-0">
-                <legend className="sr-only">Package manager</legend>
-                <div
-                  data-builder-config-header
-                  className="flex min-h-9 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 bg-secondary/85 px-3 py-1"
-                >
-                  <p
-                    aria-hidden
-                    className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium"
+            <LayeredSurface className="my-0">
+              <div
+                data-builder-step-body
+                className={cn("@container/output", layeredSurfaceInner, layeredSurfaceBody)}
+              >
+                <fieldset data-builder-manager className="min-w-0">
+                  <legend className="sr-only">Package manager</legend>
+                  <div
+                    data-builder-config-header
+                    className={cn(
+                      "flex min-h-9 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1",
+                      layeredSurfaceHeader,
+                      layeredSurfaceHeaderBoundary,
+                    )}
                   >
-                    <PackageOpen className="size-3.5 shrink-0 text-muted-foreground" />
-                    Package manager
-                  </p>
-                  <div className="grid w-full grid-cols-4 gap-1 sm:inline-flex sm:w-auto">
-                    {packageManagers.map((option) => (
-                      <button
-                        key={option.id}
-                        type="button"
-                        data-site-segment
-                        aria-pressed={manager === option.id}
-                        onClick={() => setManager(option.id)}
-                        className="min-h-10 min-w-0 cursor-pointer rounded-md px-3 font-mono text-xs transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:min-h-9"
-                      >
-                        {option.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </fieldset>
-              <div className="min-w-0 space-y-3 p-3 sm:p-4">
-                <div className="flex min-w-0 flex-wrap items-center gap-3">
-                  <p className="text-[13px] font-medium text-foreground">
-                    {validSelection.length
-                      ? `${validSelection.length} ${validSelection.length === 1 ? "entry" : "entries"} selected`
-                      : "No entries selected"}
-                  </p>
-                  <a
-                    href={returnHref}
-                    onClick={() => {
-                      if (!returnEntry) return;
-                      setCollapsedGroups((current) =>
-                        current.filter((kit) => kit !== returnEntry.kit),
-                      );
-                      // A collapsed native details target may open after the native
-                      // hash navigation attempts focus. Restore focus after React
-                      // exposes the checkbox; leave scrolling/history to the anchor.
-                      requestAnimationFrame(() => {
-                        if (window.location.hash !== returnHref) return;
-                        const target = document.getElementById(returnHref.slice(1));
-                        if (target?.getClientRects().length) target.focus({ preventScroll: true });
-                      });
-                    }}
-                    className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-sm font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring"
-                  >
-                    <ArrowUp className="size-3.5" aria-hidden />
-                    Return to selection
-                  </a>
-                </div>
-                {output ? (
-                  <div className="space-y-2">
-                    <dl
-                      data-builder-output-summary
-                      className="grid min-w-0 gap-x-4 gap-y-2 @min-[36rem]/output:grid-cols-3"
+                    <p
+                      aria-hidden
+                      className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium"
                     >
-                      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-2 @min-[36rem]/output:block">
-                        <dt className="text-[13px] font-medium text-muted-foreground">
-                          Project layout
-                        </dt>
-                        <dd className="break-words text-[14px] font-medium">
-                          {installLayouts[layout].label}
-                        </dd>
-                      </div>
-                      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-2 @min-[36rem]/output:block">
-                        <dt className="text-[13px] font-medium text-muted-foreground">
-                          Target workspace (--cwd)
-                        </dt>
-                        <dd className="break-all font-mono text-[13px]">
-                          <code>{output.cwd}</code>
-                        </dd>
-                      </div>
-                      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-2 @min-[36rem]/output:block">
-                        <dt className="text-[13px] font-medium text-muted-foreground">
-                          Source directory (guidance)
-                        </dt>
-                        <dd className="break-all font-mono text-[13px]">
-                          <code>{output.sourceDirectory}</code>
-                        </dd>
-                      </div>
-                    </dl>
-                    {targetDirectories.length ? (
-                      <details className="group/output-dirs">
-                        <summary className="flex min-h-8 cursor-pointer list-none items-center gap-2 rounded-md text-[13px] font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                          <ChevronDown
-                            className="size-3.5 transition-transform group-open/output-dirs:rotate-180"
-                            aria-hidden
-                          />
-                          Declared Feature Kit directories ({targetDirectories.length})
-                        </summary>
-                        <ul className="space-y-1 break-all pb-2 ps-5 font-mono text-xs">
-                          {targetDirectories.map((directory) => (
-                            <li key={directory} className="break-all">
-                              {output.cwd === "."
-                                ? directory
-                                : directory === "."
-                                  ? output.cwd
-                                  : `${output.cwd}/${directory}`}
-                            </li>
-                          ))}
-                        </ul>
-                        <p className="ps-5 text-xs text-muted-foreground">
-                          Includes declared Feature Kit dependencies; review the CLI dry run for UI
-                          alias paths and resolved files.
-                        </p>
-                      </details>
-                    ) : null}
+                      <PackageOpen className="size-3.5 shrink-0 text-muted-foreground" />
+                      Package manager
+                    </p>
+                    <div className="grid w-full grid-cols-4 gap-1 sm:inline-flex sm:w-auto">
+                      {packageManagers.map((option) => (
+                        <button
+                          key={option.id}
+                          type="button"
+                          data-site-segment
+                          aria-pressed={manager === option.id}
+                          onClick={() => setManager(option.id)}
+                          className="min-h-10 min-w-0 cursor-pointer rounded-md px-3 font-mono text-xs transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:min-h-9"
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                ) : null}
-                {prerequisites.length > 0 && (
-                  <div role="note" className="bg-secondary/25 px-3 py-3 text-xs">
-                    Install and expose these separate workspace packages first:{" "}
-                    {prerequisites.join(", ")}. See the item documentation for the exact package
-                    exports. Do not copy an existing kit into another workspace.
-                  </div>
-                )}
-                {!output ? (
-                  <div role="status" className="bg-secondary/35 p-4 text-sm">
-                    Enter valid project and source directories to generate commands.
-                  </div>
-                ) : (
-                  <Tabs defaultValue="cli" className="min-w-0 gap-3">
-                    <TabsList
-                      aria-label="Output format"
-                      className="grid min-h-[var(--chrome-row-height)] w-full min-w-0 grid-cols-3 gap-1 group-data-horizontal/tabs:h-auto rounded-md bg-secondary/85 p-1"
+                </fieldset>
+                <div className="min-w-0 space-y-3 p-3 sm:p-4">
+                  <div className="flex min-w-0 flex-wrap items-center gap-3">
+                    <p className="text-[13px] font-medium text-foreground">
+                      {validSelection.length
+                        ? `${validSelection.length} ${validSelection.length === 1 ? "entry" : "entries"} selected`
+                        : "No entries selected"}
+                    </p>
+                    <a
+                      href={returnHref}
+                      onClick={() => {
+                        if (!returnEntry) return;
+                        setCollapsedGroups((current) =>
+                          current.filter((kit) => kit !== returnEntry.kit),
+                        );
+                        // A collapsed native details target may open after the native
+                        // hash navigation attempts focus. Restore focus after React
+                        // exposes the checkbox; leave scrolling/history to the anchor.
+                        requestAnimationFrame(() => {
+                          if (window.location.hash !== returnHref) return;
+                          const target = document.getElementById(returnHref.slice(1));
+                          if (target?.getClientRects().length)
+                            target.focus({ preventScroll: true });
+                        });
+                      }}
+                      className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-sm font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring"
                     >
-                      <TabsTrigger
-                        data-site-segment
-                        value="cli"
-                        className="h-full min-w-0 cursor-pointer whitespace-normal border-0 px-1 text-center leading-tight hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                      <ArrowUp className="size-3.5" aria-hidden />
+                      Return to selection
+                    </a>
+                  </div>
+                  {output ? (
+                    <div className="space-y-2">
+                      <dl
+                        data-builder-output-summary
+                        className="grid min-w-0 gap-x-4 gap-y-2 @min-[36rem]/output:grid-cols-3"
                       >
-                        CLI commands
-                      </TabsTrigger>
-                      <TabsTrigger
-                        data-site-segment
-                        value="json"
-                        className="h-full min-w-0 cursor-pointer whitespace-normal border-0 px-1 text-center leading-tight hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
-                      >
-                        Registry config
-                      </TabsTrigger>
-                      <TabsTrigger
-                        data-site-segment
-                        value="agent"
-                        className="h-full min-w-0 cursor-pointer whitespace-normal border-0 px-1 text-center leading-tight hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
-                      >
-                        Agent prompt
-                      </TabsTrigger>
-                    </TabsList>
-                    <TabsContent
-                      value="cli"
-                      className={cn(builderOutputPanelClass, "[&_figure]:my-3")}
-                    >
-                      <div className="flex min-h-[var(--chrome-row-height)] flex-wrap items-center justify-between gap-2 text-sm font-medium">
-                        <p className="flex items-center gap-2">
-                          <Terminal className="size-4 text-link" aria-hidden />
-                          Run from the repository root
-                        </p>
-                        <CopyButton
-                          label="Copy all commands"
-                          displayLabel="Copy all commands"
-                          text={[output.projectInfo, output.setup, output.preview, output.install]
-                            .filter(Boolean)
-                            .join("\n")}
-                        />
-                      </div>
-                      <CodeViewer defaultWrap title="Inspect the workspace" data-language="Shell">
-                        <code>{output.projectInfo}</code>
-                      </CodeViewer>
-                      <CodeViewer defaultWrap title="Register namespace" data-language="Shell">
-                        <code>{output.setup}</code>
-                      </CodeViewer>
-                      {output.preview && output.install ? (
-                        <>
-                          <CodeViewer
-                            defaultWrap
-                            title="Preview before writing"
-                            data-language="Shell"
-                          >
-                            <code>{output.preview}</code>
-                          </CodeViewer>
-                          <CodeViewer
-                            defaultWrap
-                            title="Install selected entries"
-                            data-language="Shell"
-                          >
-                            <code>{output.install}</code>
-                          </CodeViewer>
-                          <p className="px-3 py-3 text-xs text-muted-foreground">
-                            Review the dry run and dependencies before installing.
+                        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-2 @min-[36rem]/output:block">
+                          <dt className="text-[13px] font-medium text-muted-foreground">
+                            Project layout
+                          </dt>
+                          <dd className="break-words text-[14px] font-medium">
+                            {installLayouts[layout].label}
+                          </dd>
+                        </div>
+                        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-2 @min-[36rem]/output:block">
+                          <dt className="text-[13px] font-medium text-muted-foreground">
+                            Target workspace (--cwd)
+                          </dt>
+                          <dd className="break-all font-mono text-[13px]">
+                            <code>{output.cwd}</code>
+                          </dd>
+                        </div>
+                        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-2 @min-[36rem]/output:block">
+                          <dt className="text-[13px] font-medium text-muted-foreground">
+                            Source directory (guidance)
+                          </dt>
+                          <dd className="break-all font-mono text-[13px]">
+                            <code>{output.sourceDirectory}</code>
+                          </dd>
+                        </div>
+                      </dl>
+                      {targetDirectories.length ? (
+                        <details className="group/output-dirs">
+                          <summary className="flex min-h-8 cursor-pointer list-none items-center gap-2 rounded-md text-[13px] font-medium text-link hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                            <ChevronDown
+                              className="size-3.5 transition-transform group-open/output-dirs:rotate-180"
+                              aria-hidden
+                            />
+                            Declared Feature Kit directories ({targetDirectories.length})
+                          </summary>
+                          <ul className="space-y-1 break-all pb-2 ps-5 font-mono text-xs">
+                            {targetDirectories.map((directory) => (
+                              <li key={directory} className="break-all">
+                                {output.cwd === "."
+                                  ? directory
+                                  : directory === "."
+                                    ? output.cwd
+                                    : `${output.cwd}/${directory}`}
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="ps-5 text-xs text-muted-foreground">
+                            Includes declared Feature Kit dependencies; review the CLI dry run for
+                            UI alias paths and resolved files.
                           </p>
-                        </>
-                      ) : (
-                        <p className="px-3 py-3 text-xs text-muted-foreground">
-                          No entries selected. These commands only inspect the workspace and
-                          register the namespace.
+                        </details>
+                      ) : null}
+                    </div>
+                  ) : null}
+                  {prerequisites.length > 0 && (
+                    <div role="note" className="bg-secondary/25 px-3 py-3 text-xs">
+                      Install and expose these separate workspace packages first:{" "}
+                      {prerequisites.join(", ")}. See the item documentation for the exact package
+                      exports. Do not copy an existing kit into another workspace.
+                    </div>
+                  )}
+                  {!output ? (
+                    <div role="status" className="bg-secondary/35 p-4 text-sm">
+                      Enter valid project and source directories to generate commands.
+                    </div>
+                  ) : (
+                    <Tabs defaultValue="cli" className="min-w-0 gap-3">
+                      <TabsList
+                        aria-label="Output format"
+                        className={cn(
+                          "grid min-h-[var(--chrome-row-height)] w-full min-w-0 grid-cols-3 gap-1 group-data-horizontal/tabs:h-auto rounded-md p-1",
+                          layeredSurfaceHeader,
+                        )}
+                      >
+                        <TabsTrigger
+                          data-site-segment
+                          value="cli"
+                          className="h-full min-w-0 cursor-pointer whitespace-normal border-0 px-1 text-center leading-tight hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                        >
+                          CLI commands
+                        </TabsTrigger>
+                        <TabsTrigger
+                          data-site-segment
+                          value="json"
+                          className="h-full min-w-0 cursor-pointer whitespace-normal border-0 px-1 text-center leading-tight hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                        >
+                          Registry config
+                        </TabsTrigger>
+                        <TabsTrigger
+                          data-site-segment
+                          value="agent"
+                          className="h-full min-w-0 cursor-pointer whitespace-normal border-0 px-1 text-center leading-tight hover:bg-hover-surface data-active:bg-primary/10 data-active:text-link dark:data-active:bg-primary/10 dark:data-active:text-link"
+                        >
+                          Agent prompt
+                        </TabsTrigger>
+                      </TabsList>
+                      <TabsContent
+                        value="cli"
+                        className={cn(builderOutputPanelClass, "[&_[data-site-code-viewer]]:my-3")}
+                      >
+                        <div className="flex min-h-[var(--chrome-row-height)] flex-wrap items-center justify-between gap-2 text-sm font-medium">
+                          <p className="flex items-center gap-2">
+                            <Terminal className="size-4 text-link" aria-hidden />
+                            Run from the repository root
+                          </p>
+                          <CopyButton
+                            label="Copy all commands"
+                            displayLabel="Copy all commands"
+                            text={[output.projectInfo, output.setup, output.preview, output.install]
+                              .filter(Boolean)
+                              .join("\n")}
+                          />
+                        </div>
+                        <CodeViewer defaultWrap title="Inspect the workspace" data-language="Shell">
+                          <code>{output.projectInfo}</code>
+                        </CodeViewer>
+                        <CodeViewer defaultWrap title="Register namespace" data-language="Shell">
+                          <code>{output.setup}</code>
+                        </CodeViewer>
+                        {output.preview && output.install ? (
+                          <>
+                            <CodeViewer
+                              defaultWrap
+                              title="Preview before writing"
+                              data-language="Shell"
+                            >
+                              <code>{output.preview}</code>
+                            </CodeViewer>
+                            <CodeViewer
+                              defaultWrap
+                              title="Install selected entries"
+                              data-language="Shell"
+                            >
+                              <code>{output.install}</code>
+                            </CodeViewer>
+                            <p className="px-3 py-3 text-xs text-muted-foreground">
+                              Review the dry run and dependencies before installing.
+                            </p>
+                          </>
+                        ) : (
+                          <p className="px-3 py-3 text-xs text-muted-foreground">
+                            No entries selected. These commands only inspect the workspace and
+                            register the namespace.
+                          </p>
+                        )}
+                      </TabsContent>
+                      <TabsContent
+                        value="json"
+                        className={cn(builderOutputPanelClass, "[&_[data-site-code-viewer]]:my-3")}
+                      >
+                        <p className="px-3 py-3 text-sm text-muted-foreground">
+                          Merge this into the existing <code>components.json</code> in{" "}
+                          <code>{output.cwd}</code>. Do not replace your current configuration.
                         </p>
-                      )}
-                    </TabsContent>
-                    <TabsContent
-                      value="json"
-                      className={cn(builderOutputPanelClass, "[&_figure]:my-3")}
-                    >
-                      <p className="px-3 py-3 text-sm text-muted-foreground">
-                        Merge this into the existing <code>components.json</code> in{" "}
-                        <code>{output.cwd}</code>. Do not replace your current configuration.
-                      </p>
-                      <CodeViewer defaultWrap title="components.json" data-language="JSON">
-                        <code>{getRegistryJson()}</code>
-                      </CodeViewer>
-                    </TabsContent>
-                    <TabsContent value="agent" className={builderOutputPanelClass}>
-                      <div className="flex min-h-[var(--chrome-row-height)] items-center justify-between gap-2 px-3">
-                        <p className="text-sm font-medium">
-                          Copy-ready implementation instructions
-                        </p>
-                        <CopyButton
-                          text={
-                            output.agent +
+                        <CodeViewer defaultWrap title="components.json" data-language="JSON">
+                          <code>{getRegistryJson()}</code>
+                        </CodeViewer>
+                      </TabsContent>
+                      <TabsContent value="agent" className={builderOutputPanelClass}>
+                        <div className="flex min-h-[var(--chrome-row-height)] items-center justify-between gap-2 px-3">
+                          <p className="text-sm font-medium">
+                            Copy-ready implementation instructions
+                          </p>
+                          <CopyButton
+                            text={
+                              output.agent +
+                              (prerequisites.length
+                                ? `\nWorkspace prerequisites: ${prerequisites.join(", ")}. Install them separately and expose the documented exports before installing this item.`
+                                : "")
+                            }
+                            label="Copy installation prompt"
+                            displayLabel="Copy prompt"
+                          />
+                        </div>
+                        <pre
+                          className="whitespace-pre-wrap break-words rounded-lg bg-secondary/20 p-4 font-mono text-xs leading-relaxed"
+                          data-lenis-prevent-horizontal
+                        >
+                          {output.agent +
                             (prerequisites.length
                               ? `\nWorkspace prerequisites: ${prerequisites.join(", ")}. Install them separately and expose the documented exports before installing this item.`
-                              : "")
-                          }
-                          label="Copy installation prompt"
-                          displayLabel="Copy prompt"
-                        />
-                      </div>
-                      <pre
-                        className="whitespace-pre-wrap break-words rounded-lg bg-secondary/20 p-4 font-mono text-xs leading-relaxed"
-                        data-lenis-prevent-horizontal
-                      >
-                        {output.agent +
-                          (prerequisites.length
-                            ? `\nWorkspace prerequisites: ${prerequisites.join(", ")}. Install them separately and expose the documented exports before installing this item.`
-                            : "")}
-                      </pre>
-                    </TabsContent>
-                  </Tabs>
-                )}
+                              : "")}
+                        </pre>
+                      </TabsContent>
+                    </Tabs>
+                  )}
+                </div>
               </div>
-            </div>
+            </LayeredSurface>
           </div>
         </section>
       </div>

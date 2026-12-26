@@ -39,7 +39,9 @@ Use `FieldDescriptorFor<T>` when a descriptor must be compatible with an already
 
 ## One state owner
 
-<FieldConfigPreview kind="typed" />
+<FieldConfigPreview kind="typed" state="default" />
+
+<FieldConfigPreview kind="typed" state="readOnly" />
 
 Direct JSX and descriptors may share the same controlled state. Runtime flags (`disabled`, `readOnly`, `loading`, `hidden`) override corresponding descriptor flags when supplied. Pass validation errors, blur handlers, focus refs, and value handlers as live props so they are never serialized. Use the original controls directly for custom callbacks or arbitrary React content.
 

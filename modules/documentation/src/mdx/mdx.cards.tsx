@@ -1,7 +1,6 @@
 import { RegistryIllustration, SiteLinkCard, SiteLinkCardGroup } from "@modules/website/catalog";
 import { BookOpen, CodeXml, Download, History, PackagePlus } from "lucide-react";
 import { Children, type ReactNode } from "react";
-
 import { toPublicDocumentationPath } from "../content/content.routes";
 
 const icons = {
@@ -14,10 +13,20 @@ const icons = {
   component: PackagePlus,
 } as const;
 
-export function DocsLinkCards({ children }: { children: ReactNode }) {
+/** All documentation groups share the contained surface; retain the authored prop for compatibility. */
+export function DocsLinkCards({
+  children,
+  iconTone = "accent",
+}: {
+  children: ReactNode;
+  contained?: boolean;
+  iconTone?: "accent" | "neutral";
+}) {
   return (
     <SiteLinkCardGroup
       data-slot="docs-link-cards"
+      surface
+      iconTone={iconTone}
       className="my-5"
       columns={Children.count(children) > 1 ? 2 : 1}
     >
@@ -47,7 +56,7 @@ export function DocsLinkCard({
       href={toPublicDocumentationPath(href)}
       title={title}
       description={description}
-      icon={<Icon className="size-5" strokeWidth={1.5} />}
+      icon={<Icon className="size-4" strokeWidth={1.5} />}
       meta={meta}
       illustration={illustration && <RegistryIllustration name={illustration} />}
     />

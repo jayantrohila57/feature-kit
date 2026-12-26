@@ -29,6 +29,7 @@ import {
 } from "@features/form-kit";
 import { type ReactNode, useState } from "react";
 import { z } from "zod";
+import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";
 import { DocsPreview } from "./preview.panel";
 
 // One shared form shell for every family. The individual controllers render existing Field Kit controls.
@@ -48,25 +49,27 @@ function FormFieldExample<TInput extends FieldValues, TOutput extends FieldValue
         schema={schema}
         defaultValues={defaultValues}
         onSubmit={setResult}
-        className="space-y-3"
+        className="space-y-3 [&>[data-slot=form-kit-error]]:mx-(--card-spacing)"
       >
         {(form) => (
           <>
-            {renderField(form)}
-            <FormKit.Actions className="flex flex-wrap justify-end gap-2">
+            <PreviewFormContent>{renderField(form)}</PreviewFormContent>
+            <PreviewFormFooter className="flex flex-wrap justify-end gap-2">
               <FormKit.Reset onClick={() => setResult(null)} />
               <FormKit.Submit>Submit</FormKit.Submit>
-            </FormKit.Actions>
+            </PreviewFormFooter>
           </>
         )}
       </FormKit>
       {result ? (
-        <output
-          aria-live="polite"
-          className="block min-w-0 break-all whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
-        >
-          {JSON.stringify(result, null, 2)}
-        </output>
+        <PreviewFormContent>
+          <output
+            aria-live="polite"
+            className="block min-w-0 break-all whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs"
+          >
+            {JSON.stringify(result, null, 2)}
+          </output>
+        </PreviewFormContent>
       ) : null}
     </div>
   );
@@ -1771,6 +1774,7 @@ export function FormFieldPreview({ family }: { family: FormFieldFamily }) {
   const { title, item, code, Example } = examples[family];
   return (
     <DocsPreview
+      contentLayout="form"
       mobileFirst
       title={title}
       filename={`${family}.tsx`}

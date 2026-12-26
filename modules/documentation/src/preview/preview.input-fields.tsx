@@ -4,48 +4,25 @@ import { CodeField } from "@features/field-kit/fields/code";
 import { DecimalField, parseDecimalInput } from "@features/field-kit/fields/decimal";
 import { RangeField } from "@features/field-kit/fields/range";
 import { TextField } from "@features/field-kit/fields/text";
-import { Button } from "@packages/ui/components/button";
 import { useState } from "react";
 import { DocsPreview } from "./preview.panel";
 
 const states = [
-  { name: "Default", props: {} },
-  { name: "Disabled", props: { disabled: true } },
-  { name: "Read only", props: { readOnly: true } },
-  { name: "Loading", props: { loading: true } },
-  { name: "Error", props: { error: "Review this value." } },
+  { name: "Default", props: {}, code: "" },
+  { name: "Disabled", props: { disabled: true }, code: " disabled" },
+  { name: "Read only", props: { readOnly: true }, code: " readOnly" },
+  { name: "Loading", props: { loading: true }, code: " loading" },
+  { name: "Error", props: { error: "Review this value." }, code: ' error="Review this value."' },
 ] as const;
 
 type StateName = (typeof states)[number]["name"];
 
-function StatePicker({
-  active,
-  onChange,
-}: {
-  active: StateName;
-  onChange: (next: StateName) => void;
-}) {
-  return (
-    <fieldset className="mb-4 flex flex-wrap gap-2">
-      <legend className="sr-only">Field state</legend>
-      {states.map(({ name }) => (
-        <Button
-          key={name}
-          type="button"
-          size="sm"
-          variant={active === name ? "secondary" : "outline"}
-          aria-pressed={active === name}
-          onClick={() => onChange(name)}
-        >
-          {name}
-        </Button>
-      ))}
-    </fieldset>
-  );
-}
-
 function stateProps(active: StateName) {
-  return states.find((item) => item.name === active)?.props ?? {};
+  return states.find((state) => state.name === active)?.props ?? {};
+}
+function stateCode(example: string, component: string, active: StateName) {
+  const suffix = states.find((state) => state.name === active)?.code ?? "";
+  return example.replace(`<${component}`, `<${component}${suffix}`);
 }
 
 const decimalExample = `import { DecimalField, parseDecimalInput } from "@/src/features/field-kit/fields/field-decimal";
@@ -68,15 +45,15 @@ export function Example() {
         value={amount}
         onValueChange={setAmount}
         required
+        description="Try 12,50, a trailing comma, or an invalid letter. The original draft remains editable."
       />
       <output>{JSON.stringify(parsed)}</output>
     </>
   );
 }`;
 
-export function DecimalFieldPreview() {
+export function DecimalFieldPreview({ state = "Default" }: { state?: StateName }) {
   const [amount, setAmount] = useState("12,50");
-  const [active, setActive] = useState<StateName>("Default");
   const parsed = parseDecimalInput(amount, {
     locale: "de-DE",
     maxFractionDigits: 2,
@@ -86,12 +63,11 @@ export function DecimalFieldPreview() {
     <DocsPreview
       mobileFirst
       registryItems={["field-decimal"]}
-      title="Decimal draft with explicit EUR locale"
-      code={decimalExample}
+      title={`Decimal draft with explicit EUR locale · ${state}`}
+      code={stateCode(decimalExample, "DecimalField", state)}
     >
-      <StatePicker active={active} onChange={setActive} />
       <DecimalField
-        {...stateProps(active)}
+        {...stateProps(state)}
         label="Example amount"
         currency="EUR"
         locale="de-DE"
@@ -124,26 +100,24 @@ export function Example() {
         value={code}
         onValueChange={setCode}
         required
-        description="Enter six sample digits only."
+        description="Enter only sample digits, never a real verification code. Try a leading zero or pasted spaces."
       />
       <output>{code.length} of 6 digits</output>
     </>
   );
 }`;
 
-export function CodeFieldPreview() {
+export function CodeFieldPreview({ state = "Default" }: { state?: StateName }) {
   const [code, setCode] = useState("");
-  const [active, setActive] = useState<StateName>("Default");
   return (
     <DocsPreview
       mobileFirst
       registryItems={["field-code"]}
-      title="Six-digit local practice code"
-      code={codeExample}
+      title={`Six-digit local practice code · ${state}`}
+      code={stateCode(codeExample, "CodeField", state)}
     >
-      <StatePicker active={active} onChange={setActive} />
       <CodeField
-        {...stateProps(active)}
+        {...stateProps(state)}
         label="Practice code"
         length={6}
         autoComplete="off"
@@ -178,19 +152,17 @@ export function Example() {
   );
 }`;
 
-export function RangeFieldPreview() {
+export function RangeFieldPreview({ state = "Default" }: { state?: StateName }) {
   const [intensity, setIntensity] = useState(35);
-  const [active, setActive] = useState<StateName>("Default");
   return (
     <DocsPreview
       mobileFirst
       registryItems={["field-range"]}
-      title="Integer slider with five-point steps"
-      code={rangeExample}
+      title={`Integer slider with five-point steps · ${state}`}
+      code={stateCode(rangeExample, "RangeField", state)}
     >
-      <StatePicker active={active} onChange={setActive} />
       <RangeField
-        {...stateProps(active)}
+        {...stateProps(state)}
         label="Intensity"
         min={0}
         max={100}

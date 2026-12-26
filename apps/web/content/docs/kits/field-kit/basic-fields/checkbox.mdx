@@ -6,13 +6,29 @@ icon: TextCursorInput
 
 Use a boolean value for an explicit choice. `required` marks a necessary selection and `readOnly` prevents changes without changing the displayed value.
 
-**Choose the right layer:** [Native Checkbox provides the binary interaction](/docs/components/checkbox). CheckboxField exposes a boolean and shared feedback; [Form Kit binding](/docs/kits/form-kit/fields/checkbox) owns schema validation, submission and reset. [Compare checkbox group](/docs/kits/field-kit/basic-fields/checkbox-group).
+**Choose the right layer:** CheckboxField exposes a boolean and shared feedback.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Checkbox" href="/docs/components/checkbox" description="Provides the binary interaction." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/checkbox" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare CheckboxGroupField" href="/docs/kits/field-kit/basic-fields/checkbox-group" description="Coordinates a set of selected IDs." />
+</DocsLinkCards>
 
 **Install:** [field-checkbox](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
-<BasicFieldPreview kind="checkbox" />
+<BasicFieldPreview kind="checkbox" state="default" />
+
+<BasicFieldPreview kind="checkbox" state="disabled" />
+
+<BasicFieldPreview kind="checkbox" state="readOnly" />
+
+<BasicFieldPreview kind="checkbox" state="loading" />
+
+<BasicFieldPreview kind="checkbox" state="error" />
+
+<BasicFieldPreview kind="checkbox" state="required" />
 
 ## Installation
 

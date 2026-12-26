@@ -6,7 +6,12 @@ icon: TextCursorInput
 
 Use the existing [Field Kit textarea](/docs/kits/field-kit/basic-fields/textarea) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
 
-**Choose the right layer:** [Native Textarea owns ordinary multiline input](/docs/components/textarea); [TextareaField coordinates text and shared field feedback](/docs/kits/field-kit/basic-fields/textarea) if you only need an editable standalone control; use this binding for schema validation, submission and reset.
+**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Textarea" href="/docs/components/textarea" description="Owns ordinary multiline input." />
+  <DocsLinkCard icon="kit" title="TextareaField" href="/docs/kits/field-kit/basic-fields/textarea" description="Coordinates text and shared field feedback." />
+</DocsLinkCards>
 
 **Install:** [Form Kit + field-textarea](#installation) · [Project setup](/docs/installation)
 

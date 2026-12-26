@@ -6,13 +6,27 @@ icon: Hash
 
 Use CodeField for a fixed-length digit sequence such as a short reference or verification code. It is intentionally a single native text input, so keyboard navigation, screen readers, paste and browser autofill don't need to coordinate separate digit boxes.
 
-**Choose the right layer:** [Native Input edits strings](/docs/components/input). CodeField preserves leading zeroes and constrained characters; [Form Kit binding](/docs/kits/form-kit/fields/code) owns schema validation, submission and reset. [Compare text](/docs/kits/field-kit/basic-fields/text).
+**Choose the right layer:** CodeField preserves leading zeroes and constrained characters.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Edits strings." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/code" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare TextField" href="/docs/kits/field-kit/basic-fields/text" description="Adds shared value and feedback contracts." />
+</DocsLinkCards>
 
 **Install:** [field-code](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
-<CodeFieldPreview />
+<CodeFieldPreview state="Default" />
+
+<CodeFieldPreview state="Disabled" />
+
+<CodeFieldPreview state="Read only" />
+
+<CodeFieldPreview state="Loading" />
+
+<CodeFieldPreview state="Error" />
 
 ## Installation
 

@@ -16,7 +16,7 @@ Feature Kit is designed to work with a coding agent that can inspect your projec
 | [Kit catalog](/kits) | Browse installable capabilities and their installation instructions. |
 | [Import Builder](/import) | Generate commands and tailored agent guidance for a selected project layout. |
 
-Every documentation page has a Markdown link and copy action. The exact authored content is available as plain text under the [Markdown API](/api/docs/markdown), with a separate URL for each page linked by the generated index. These documents include examples and type contracts; some MDX markup identifies interactive previews or related registry items.
+Every documentation page has a Markdown link and copy action. Readable Markdown is available under the [Markdown API](/api/docs/markdown), with a separate URL for each page linked by the generated index. Interactive previews include their reference code, agent prompts and related registry items in text form.
 
 Read the targeted pages and exact registry payloads before changing source. The registry index links names to metadata, and each entry's payload at `/r/{name}.json` defines its actual files and install targets.
 
@@ -28,9 +28,14 @@ Examples below use pnpm. Use the equivalent runner for your existing package man
 
 ### Single application
 
-In the app root, inspect setup, register the namespace, search the published items and inspect the desired item. Then preview the installation without writing source.
+Run these steps from the app root. Namespace registration writes configuration; the dry run previews source changes without applying them.
 
-```bash
+<Steps>
+<Step title="Inspect the project and preview selected files">
+
+Inspect setup, register the namespace, search the published items and inspect the desired item. Review the installation preview before applying any source changes.
+
+```bash title="Inspect, discover and preview"
 pnpm dlx shadcn@latest info --cwd .
 pnpm dlx shadcn@latest registry add '@feature-kit=https://feature-kits.vercel.app/r/{name}.json' --cwd .
 pnpm dlx shadcn@latest search @feature-kit --query text --cwd .
@@ -38,15 +43,21 @@ pnpm dlx shadcn@latest view @feature-kit/field-text --cwd .
 pnpm dlx shadcn@latest add @feature-kit/field-text --cwd . --dry-run
 ```
 
+</Step>
+<Step title="Install the selected capability">
+
 When the proposed files and dependencies are correct, install only that capability.
 
-```bash
+```bash title="Install the text field"
 pnpm dlx shadcn@latest add @feature-kit/field-text --cwd .
 ```
 
-The namespace configuration is equivalent to merging this entry into existing components.json without removing other registries or altering aliases:
+</Step>
+<Step title="Verify the namespace configuration">
 
-```json
+Registration is equivalent to merging this entry into existing components.json without removing other registries or altering aliases:
+
+```json title="components.json — registry entry"
 {
   "registries": {
     "@feature-kit": "https://feature-kits.vercel.app/r/{name}.json"
@@ -56,24 +67,39 @@ The namespace configuration is equivalent to merging this entry into existing co
 
 Registration changes the project configuration; it does not install a kit.
 
+</Step>
+</Steps>
+
 ### Monorepo
 
 Use the [monorepo setup](/docs/installation#monorepo) to prepare a feature package with its own manifest, components.json, feature-qualified aliases and source exports. Run the CLI from that package, not the consuming app or shared UI package. Select the corresponding workspace variant of each entry.
 
-```bash
+<Steps>
+<Step title="Inspect the target workspace and preview">
+
+```bash title="Inspect and preview the workspace"
 pnpm dlx shadcn@latest info --cwd features/field-kit
 pnpm dlx shadcn@latest registry add '@feature-kit=https://feature-kits.vercel.app/r/{name}.json' --cwd features/field-kit
 pnpm dlx shadcn@latest view @feature-kit/field-text-workspace --cwd features/field-kit
 pnpm dlx shadcn@latest add @feature-kit/field-text-workspace --cwd features/field-kit --dry-run
 ```
 
+</Step>
+<Step title="Install in the selected workspace">
+
 Install into the selected feature only after reviewing the preview.
 
-```bash
+```bash title="Install the workspace text field"
 pnpm dlx shadcn@latest add @feature-kit/field-text-workspace --cwd features/field-kit
 ```
 
+</Step>
+<Step title="Connect the installed source to the consumer">
+
 Install Form Kit separately under its own feature workspace. For a partial install, import the installed source directly or expose its specific path through the package's own exports; a full-kit barrel may not exist. Ensure the consuming app resolves/transpiles the selected package and scans its source for Tailwind classes.
+
+</Step>
+</Steps>
 
 See the [official shadcn CLI reference](https://ui.shadcn.com/docs/cli) for current flags and command behavior.
 
@@ -89,7 +115,7 @@ Install only the instructions relevant to your agent and task. Skills are plain 
 
 Review each selected file and copy it into its own directory in your coding agent's supported skills location. For a project-scoped setup using the .agents convention:
 
-```text
+```text title="Project skill directories"
 .agents/skills/
   feature-kit/SKILL.md
   field-kit/SKILL.md
@@ -104,13 +130,13 @@ The official shadcn MCP server can discover and inspect registered items. Featur
 
 Register the namespace in the target components.json using the native CLI first. For a supported client such as Claude Code or Cursor, initialize the official MCP configuration from the intended project and review the change:
 
-```bash
+```bash title="Initialize the shadcn MCP client"
 pnpm dlx shadcn@latest mcp init --client claude
 ```
 
 Use the appropriate client name instead of claude (for example cursor or vscode). The [official shadcn MCP guide](https://ui.shadcn.com/docs/mcp) describes each client configuration. For Codex, the documented manual configuration is:
 
-```toml
+```toml title="~/.codex/config.toml"
 [mcp_servers.shadcn]
 command = "npx"
 args = ["shadcn@latest", "mcp"]
@@ -128,7 +154,7 @@ These are requests to hand to your coding agent. Replace the target workspace, f
 
 ### Inspect a project
 
-```text
+```text title="Prompt: inspect a project"
 Read https://feature-kits.vercel.app/llms.txt and inspect my repository.
 Identify the existing project layout, package manager, shadcn Base UI
 configuration, aliases and target workspace. List the selected registry
@@ -138,7 +164,7 @@ Do not modify the project yet.
 
 ### Install one reusable field
 
-```text
+```text title="Prompt: install one field"
 Use the Feature Kit documentation and published registry to add only the
 reusable control that satisfies the requested field behavior. Check whether
 it is already present. Use the native shadcn CLI, select the correct
@@ -149,7 +175,7 @@ resulting changes with the existing typecheck and build.
 
 ### Compose a form
 
-```text
+```text title="Prompt: compose a form"
 Read the Form Kit and Field Kit documentation for the intended form.
 Use an explicit typed schema and initial values. Install Form Kit and only
 the necessary reusable fields; do not install unrelated controls. Keep API

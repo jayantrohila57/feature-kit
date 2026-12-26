@@ -17,7 +17,39 @@ import {
   SheetTitle,
 } from "@packages/ui/components/sheet";
 import { cn } from "@packages/ui/lib/utils";
-import { BookOpen, Box, Check, ChevronDown, ChevronsUpDown, FolderOpen } from "lucide-react";
+import {
+  AlignLeft,
+  Binary,
+  BookOpen,
+  Box,
+  Boxes,
+  Calendar,
+  CalendarDays,
+  CalendarRange,
+  Check,
+  ChevronDown,
+  ChevronsUpDown,
+  CircleDollarSign,
+  CircleDot,
+  FileText,
+  FolderOpen,
+  Hash,
+  Layers,
+  Link as LinkIcon,
+  ListChecks,
+  ListFilter,
+  LockKeyhole,
+  type LucideIcon,
+  Palette,
+  PanelTop,
+  Puzzle,
+  Rows3,
+  Search,
+  SlidersHorizontal,
+  SquareCheck,
+  TextCursorInput,
+  ToggleLeft,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
@@ -28,6 +60,7 @@ import {
 } from "../content/content.selection";
 import type { DocumentationItem, DocumentationSpace } from "../content/index";
 import {
+  DotGrid,
   GroupIcon,
   navChildren,
   navIconColumn,
@@ -36,8 +69,8 @@ import {
   navLink,
   navRow,
   navScrollbar,
+  navScrollFade,
   navSelected,
-  SidebarRemainder,
 } from "./navigation.cells";
 
 function containsPath(item: DocumentationItem, pathname: string): boolean {
@@ -48,7 +81,59 @@ function NavGroupHeading({ title }: { title: string }) {
   return <p className="px-3 py-1.5 text-xs font-semibold text-muted-foreground">{title}</p>;
 }
 
-type Expansion = { closed: readonly string[]; toggle: (key: string) => void };
+type Expansion = {
+  closed: readonly string[];
+  currentClosed: readonly string[];
+  toggle: (key: string, current: boolean) => void;
+};
+
+// A field capability has the same visible icon in every guide and registry
+// route. Match the canonical capability rather than inherited generic metadata.
+const fieldIcons: Record<string, LucideIcon> = {
+  text: TextCursorInput,
+  number: Hash,
+  textarea: AlignLeft,
+  checkbox: SquareCheck,
+  "checkbox-group": ListChecks,
+  radio: CircleDot,
+  switch: ToggleLeft,
+  select: ListFilter,
+  "searchable-select": Search,
+  "toggle-group": Rows3,
+  "date-time": Calendar,
+  "date-range": CalendarRange,
+  quarter: CalendarDays,
+  decimal: CircleDollarSign,
+  currency: CircleDollarSign,
+  code: Binary,
+  range: SlidersHorizontal,
+  password: LockKeyhole,
+  slug: LinkIcon,
+  "color-palette": Palette,
+  "optional-plugins": Puzzle,
+};
+
+function navigationIcon(item: DocumentationItem) {
+  const path = item.url ? normalizeDocumentationPath(item.url) : "";
+  const field = path.match(
+    /^\/kits\/(?:field-kit\/guide\/basic-fields|form-kit\/guide\/fields)\/([^/]+)$/,
+  )?.[1];
+  const registry = path.match(/^\/kits\/([^/]+)$/)?.[1]?.replace(/-workspace$/, "");
+  const fieldName = field ?? (registry?.startsWith("field-") ? registry.slice(6) : undefined);
+  const Icon = fieldName ? fieldIcons[fieldName] : undefined;
+  if (Icon) return <Icon />;
+  if (path === "/components/input") return <TextCursorInput />;
+  if (path === "/components/textarea") return <AlignLeft />;
+  if (path === "/kits") return <Boxes />;
+  if (registry === "field-kit") return <TextCursorInput />;
+  if (registry === "form-kit") return <ListChecks />;
+  if (registry === "field-kit-core") return <Layers />;
+  if (registry?.endsWith("-config") || path.endsWith("/configuration"))
+    return <SlidersHorizontal />;
+  if (registry === "form-kit-layout") return <PanelTop />;
+  if (item.icon) return item.icon;
+  return item.children.length ? <FolderOpen /> : <FileText />;
+}
 
 function NavItem({
   item,
@@ -69,22 +154,23 @@ function NavItem({
   const active = item.url === pathname;
   const within = containsPath(item, pathname);
   const isParent = item.children.length > 0;
-  const expanded = within || !expansion.closed.includes(branchKey);
+  const expanded = !(within ? expansion.currentClosed : expansion.closed).includes(branchKey);
   const row = cn(
     navRow,
     within ? "text-foreground" : "text-muted-foreground",
     group && "font-semibold",
     active && "font-medium text-link",
   );
+  const icon = navigationIcon(item);
   const content = isParent ? (
     <>
-      <GroupIcon>{item.icon ?? <FolderOpen />}</GroupIcon>
+      <GroupIcon>{icon}</GroupIcon>
       <span className={navLabel}>{item.title}</span>
     </>
   ) : (
     <>
       <span className={navLeafIcon} aria-hidden>
-        {item.icon}
+        {icon}
       </span>
       <span className={navLabel}>{item.title}</span>
     </>
@@ -117,9 +203,7 @@ function NavItem({
             aria-label={`${expanded ? "Collapse" : "Expand"} ${item.title}`}
             aria-expanded={expanded}
             aria-controls={id}
-            title={within ? "Current section stays open" : undefined}
-            disabled={within}
-            onClick={() => expansion.toggle(branchKey)}
+            onClick={() => expansion.toggle(branchKey, within)}
           >
             <ChevronDown
               className={cn("size-4 transition-transform", expanded && "rotate-180")}
@@ -213,7 +297,7 @@ export function SpaceSwitcher({
           <ChevronsUpDown className="size-3.5" />
         </span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="min-w-52">
+      <DropdownMenuContent layered align="start" className="min-w-52">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Explore</DropdownMenuLabel>
           {peers.map(option)}
@@ -245,6 +329,15 @@ export function DocsNavigation({
   const pathname = normalizeDocumentationPath(route);
   const selected = getDocumentationSpace(spaces, pathname);
   const [closed, setClosed] = useState<string[]>([]);
+  const [currentBranch, setCurrentBranch] = useState<{ pathname: string; closed: string[] }>({
+    pathname,
+    closed: [],
+  });
+  useEffect(() => {
+    // Entering a different route reveals its current ancestors by default.
+    // An explicit disclosure action can still hide them while viewing it.
+    setCurrentBranch({ pathname, closed: [] });
+  }, [pathname]);
   useEffect(() => {
     try {
       const saved: unknown = JSON.parse(
@@ -256,7 +349,17 @@ export function DocsNavigation({
       /* Storage may be unavailable. */
     }
   }, []);
-  function toggle(key: string) {
+  function toggle(key: string, current: boolean) {
+    if (current) {
+      setCurrentBranch((previous) => {
+        const keys = previous.pathname === pathname ? previous.closed : [];
+        return {
+          pathname,
+          closed: keys.includes(key) ? keys.filter((value) => value !== key) : [...keys, key],
+        };
+      });
+      return;
+    }
     const next = closed.includes(key) ? closed.filter((value) => value !== key) : [...closed, key];
     setClosed(next);
     try {
@@ -265,7 +368,11 @@ export function DocsNavigation({
       /* In-memory preference still works. */
     }
   }
-  const expansion = { closed, toggle };
+  const expansion = {
+    closed,
+    currentClosed: currentBranch.pathname === pathname ? currentBranch.closed : [],
+    toggle,
+  };
   if (!selected) return null;
   const fullTrail = getDocumentationBreadcrumbs(spaces, route)
     .map((crumb) => crumb.title)
@@ -334,13 +441,15 @@ export function DocsNavigation({
           </div>
           <div
             className={cn(
-              "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
+              "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain overscroll-y-auto!",
               navScrollbar,
+              navScrollFade,
             )}
+            data-docs-nav-scroll
             data-lenis-prevent
           >
             {links}
-            <SidebarRemainder />
+            <DotGrid />
           </div>
         </nav>
       </aside>
@@ -367,11 +476,13 @@ export function DocsNavigation({
             className={cn(
               "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
               navScrollbar,
+              navScrollFade,
             )}
+            data-docs-nav-scroll
             data-lenis-prevent
           >
             {links}
-            <SidebarRemainder />
+            <DotGrid />
           </div>
         </nav>
       </SheetContent>

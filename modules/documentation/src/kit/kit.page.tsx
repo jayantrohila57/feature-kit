@@ -266,7 +266,7 @@ function KitInstallation({
               <span className="flex items-center">Included files</span>
             </h2>
             <ul
-              className="max-h-80 divide-y overflow-y-auto font-mono text-xs"
+              className="max-h-80 divide-y overflow-y-auto supports-[animation-timeline:scroll()]:scroll-fade-y scroll-fade-3 [--scroll-fade-reveal:32px] font-mono text-xs focus-visible:scroll-fade-none forced-colors:scroll-fade-none"
               data-lenis-prevent-horizontal
             >
               {item.files.map((file) => (

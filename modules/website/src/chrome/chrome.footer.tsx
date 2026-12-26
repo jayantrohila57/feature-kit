@@ -1,21 +1,8 @@
 import { cn } from "@packages/ui/lib/utils";
-import {
-  ArrowUpRight,
-  BookOpen,
-  Box,
-  Braces,
-  Download,
-  FileText,
-  GitPullRequest,
-  History,
-  Layers,
-  ListChecks,
-  Package,
-  Scale,
-  Terminal,
-} from "lucide-react";
+import { ArrowUpRight, BookOpen, Box, Braces, Heart, Plus, Scale, Terminal } from "lucide-react";
 import Link from "next/link";
-import { githubUrl, siteRoutes } from "../navigation/index";
+import { LayeredSurface, layeredSurfaceInner } from "../catalog/catalog.layered-surface";
+import { GitHubIcon, githubUrl, siteRoutes, sponsorUrl } from "../navigation/index";
 import { FeatureKitBrandLink, GitHubNavLink, HeaderActionCell } from "./chrome.header";
 
 const footerGroups = [
@@ -23,29 +10,30 @@ const footerGroups = [
     title: "Documentation",
     icon: BookOpen,
     links: [
-      { title: "Introduction", href: siteRoutes.docs.href, icon: FileText },
-      { title: "Installation", href: siteRoutes.installation.href, icon: Download },
-      { title: "Contributing", href: siteRoutes.contributing.href, icon: GitPullRequest },
-      { title: "Changelog", href: siteRoutes.changelog.href, icon: History },
+      { title: "Introduction", href: siteRoutes.docs.href },
+      { title: "Installation", href: siteRoutes.installation.href },
+      { title: "Contributing", href: siteRoutes.contributing.href },
+      { title: "Changelog", href: siteRoutes.changelog.href },
     ],
   },
   {
     title: "Kits",
     icon: Box,
     links: [
-      { title: "Field Kit", href: "/kits/field-kit/guide", icon: Layers },
-      { title: "Form Kit", href: "/kits/form-kit/guide", icon: ListChecks },
-      { title: "Feature catalog", href: siteRoutes.kits.href, icon: Package },
-      { title: "Components", href: siteRoutes.components.href, icon: ListChecks },
-      { title: "Examples", href: "/docs/examples", icon: Braces },
+      { title: "Field Kit", href: "/kits/field-kit/guide" },
+      { title: "Form Kit", href: "/kits/form-kit/guide" },
+      { title: "Feature catalog", href: siteRoutes.kits.href },
+      { title: "Components", href: siteRoutes.components.href },
+      { title: "Examples", href: "/docs/examples" },
     ],
   },
   {
     title: "Project",
     icon: Terminal,
     links: [
-      { title: "Import Builder", href: siteRoutes.importer.href, icon: Download },
-      { title: "GitHub repository", href: githubUrl, icon: GitPullRequest },
+      { title: "Import Builder", href: siteRoutes.importer.href },
+      { title: "Pricing", href: siteRoutes.pricing.href },
+      { title: "GitHub repository", href: githubUrl },
     ],
   },
 ] as const;
@@ -55,6 +43,77 @@ const linkStyle =
   "transition-colors hover:bg-hover-surface hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 const footerLink =
   "site-nav-item flex min-w-0 items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+
+/** One sitewide sponsorship call to action, outside every page's sticky rails. */
+export function PreFooterSponsor() {
+  return (
+    <>
+      <div
+        aria-hidden
+        data-site-pre-footer-gap
+        className="h-[var(--site-header-height)] shrink-0 border-t border-border bg-secondary/30"
+      />
+      <section
+        aria-label="Support Feature Kit"
+        data-site-pre-footer-sponsor
+        className="site-container border-t border-border py-[var(--site-gutter)]"
+      >
+        <LayeredSurface className="my-0">
+          <div
+            className={cn(
+              layeredSurfaceInner,
+              "flex flex-col gap-4 bg-primary p-4 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:p-5",
+            )}
+          >
+            <div className="min-w-0 space-y-1">
+              <h2 className="flex items-center gap-2 text-base font-semibold">
+                <Heart aria-hidden className="size-4 shrink-0" />
+                Support Feature Kit
+              </h2>
+              <p className="max-w-2xl text-sm leading-relaxed">
+                If Feature Kit saves you time, help maintain its open-source features and
+                documentation through GitHub Sponsors.
+              </p>
+            </div>
+            <a
+              href={sponsorUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Sponsor Feature Kit on GitHub (opens in a new tab)"
+              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-md bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground sm:self-center"
+            >
+              <GitHubIcon aria-hidden className="size-4 shrink-0" />
+              Sponsor on GitHub <ArrowUpRight aria-hidden className="size-4 shrink-0" />
+            </a>
+          </div>
+        </LayeredSurface>
+        <LayeredSurface className="my-0 mt-3">
+          <div
+            data-site-sponsor-logo-placeholder
+            className={cn(
+              layeredSurfaceInner,
+              "flex flex-col items-center justify-center gap-1 bg-secondary/20 px-4 py-5 text-center",
+            )}
+          >
+            <a
+              href={sponsorUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Add your logo by sponsoring (opens in a new tab)"
+              className="inline-flex size-10 items-center justify-center rounded-md bg-background text-foreground transition-colors hover:bg-hover-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <Plus aria-hidden className="size-5" />
+            </a>
+            <p className="text-lg font-semibold tracking-tight text-foreground">Your logo here</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Support Feature Kit and have your logo featured here.
+            </p>
+          </div>
+        </LayeredSurface>
+      </section>
+    </>
+  );
+}
 
 export function LandingFooter() {
   return (
@@ -91,10 +150,7 @@ export function LandingFooter() {
                 const external = link.href.startsWith("https://");
                 const contents = (
                   <>
-                    <span className="icon-box icon-box-ghost" aria-hidden>
-                      <link.icon />
-                    </span>
-                    <span className="min-w-0 flex-1 truncate">{link.title}</span>
+                    <span className="min-w-0 flex-1 truncate ps-7">{link.title}</span>
                     {external && <ArrowUpRight className="size-3 shrink-0" aria-hidden />}
                   </>
                 );

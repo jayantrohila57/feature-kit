@@ -6,7 +6,13 @@ icon: Link
 
 SlugField builds on TextField and retains its string value contract. It does not generate routes, guarantee uniqueness or change a draft automatically while typing. Turn on blur normalization only for an application that deliberately uses ASCII path segments.
 
-**Choose the right layer:** [Native Input edits a string](/docs/components/input). SlugField optionally normalizes an editable path segment; [Form Kit binding](/docs/kits/form-kit/fields/optional-plugins) owns schema validation, submission and reset. [Compare text](/docs/kits/field-kit/basic-fields/text).
+**Choose the right layer:** SlugField optionally normalizes an editable path segment.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Edits a string." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/optional-plugins" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare TextField" href="/docs/kits/field-kit/basic-fields/text" description="Adds shared value and feedback contracts." />
+</DocsLinkCards>
 
 **Install:** [field-slug](#installation) · [Project setup](/docs/installation)
 

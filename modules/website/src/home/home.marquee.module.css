@@ -1,0 +1,59 @@
+.viewport {
+  min-width: 0;
+  overflow-x: hidden;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+.group {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+}
+/* Hover pauses in place; keyboard and explicit pause reveal the real links in
+   a stable native scroll view so a mid-loop transformed item cannot be hidden. */
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+[data-home-marquee][data-paused="true"] .viewport,
+.viewport:has([data-marquee-original]:focus-within) {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+[data-home-marquee][data-paused="true"] .track,
+.viewport:has([data-marquee-original]:focus-within) .track {
+  animation: none;
+  transform: none;
+}
+[data-home-marquee][data-paused="true"] .clone,
+.viewport:has([data-marquee-original]:focus-within) .clone {
+  display: none;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--marquee-direction, -1) * 50%));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+  .group {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .clone,
+  .controls {
+    display: none;
+  }
+  .viewport {
+    overflow-x: auto;
+  }
+}

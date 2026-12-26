@@ -68,3 +68,11 @@ test("headings grouped under canonical page; snippets are plain text", () => {
 test("empty and unmatched queries yield no results", () => {
   for (const q of ["", "   ", "💡", "qznotarealfeaturex"]) assert.deepEqual(destinations(q), []);
 });
+
+test("pricing is discoverable as a public page without changing the documentation index", () => {
+  for (const query of ["pricing", "price", "cost", "free", "free forever", "sponsorship"]) {
+    const [first] = searchDocs(query).items;
+    assert.equal(first?.url, "/pricing", query);
+    assert.equal(first?.context, "Project");
+  }
+});

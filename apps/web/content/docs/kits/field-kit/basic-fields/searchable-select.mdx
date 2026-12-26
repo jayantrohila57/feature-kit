@@ -6,13 +6,33 @@ icon: Search
 
 Use searchable selection when a list is too large for an ordinary select, labels need context, or users should discover choices by typing. SearchableSelectField stores a single stable identifier or null; SearchableMultiSelectField stores an array of identifiers. Neither depends on Form Kit.
 
-**Choose the right layer:** [Native Combobox owns search and popup interaction](/docs/components/combobox). Searchable selection plugins keep stable single or multiple IDs; [Form Kit binding](/docs/kits/form-kit/fields/searchable-select) owns schema validation, submission and reset. [Compare select](/docs/kits/field-kit/basic-fields/select).
+**Choose the right layer:** Searchable selection plugins keep stable single or multiple IDs.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Combobox" href="/docs/components/combobox" description="Owns search and popup interaction." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/searchable-select" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="Compare SelectField" href="/docs/kits/field-kit/basic-fields/select" description="Owns one stable selected ID." />
+</DocsLinkCards>
 
 **Install:** [field-searchable-select](#installation) · [Project setup](/docs/installation)
 
 ## Single choice, grouped and rich options
 
-<SelectionFieldPreview kind="searchable" />
+<SelectionFieldPreview kind="searchable" state="Default" />
+
+<SelectionFieldPreview kind="searchable" state="Disabled" />
+
+<SelectionFieldPreview kind="searchable" state="Read only" />
+
+<SelectionFieldPreview kind="searchable" state="Loading" />
+
+<SelectionFieldPreview kind="searchable" state="Error" />
+
+<SelectionFieldPreview kind="searchable" state="Required" />
+
+<SelectionFieldPreview kind="searchable" state="Empty options" />
+
+<SelectionFieldPreview kind="searchable" state="Options error" />
 
 Search for "orange" to find Maple by keyword. Search for "blue" to match the descriptions. Select an option, try an invalid query, or experiment with disabled, empty and error states.
 
@@ -91,12 +111,40 @@ All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) ap
 
 ## Multiple choices
 
-<SelectionFieldPreview kind="searchable-multiple" />
+<SelectionFieldPreview kind="searchable-multiple" state="Default" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Disabled" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Read only" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Loading" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Error" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Required" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Empty options" />
+
+<SelectionFieldPreview kind="searchable-multiple" state="Options error" />
 
 Select two or more colors. Choose a selected item again to remove it, remove an individual displayed value, or clear the complete selection.
 
 ## Optional creation
 
-<SelectionFieldPreview kind="creatable" />
+<SelectionFieldPreview kind="creatable" state="Default" />
+
+<SelectionFieldPreview kind="creatable" state="Disabled" />
+
+<SelectionFieldPreview kind="creatable" state="Read only" />
+
+<SelectionFieldPreview kind="creatable" state="Loading" />
+
+<SelectionFieldPreview kind="creatable" state="Error" />
+
+<SelectionFieldPreview kind="creatable" state="Required" />
+
+<SelectionFieldPreview kind="creatable" state="Empty options" />
+
+<SelectionFieldPreview kind="creatable" state="Options error" />
 
 Type a new color name and explicitly choose the Create row. No network request occurs. The selected string is returned; the application can store or validate it as needed.

@@ -6,13 +6,30 @@ icon: TextCursorInput
 
 Use `type` to select `text`, `email`, `password`, `search`, `tel` or `url`. Values stay as strings, including phone numbers and leading zeroes. Pass `autoComplete`, `inputMode` and `maxLength` where appropriate.
 
-**Choose the right layer:** [Native Input controls browser text/keyboard behavior](/docs/components/input); use TextField for shared field state; [Form Kit binding](/docs/kits/form-kit/fields/text) owns schema validation, submission and reset. For an accessible reveal toggle, [PasswordField](/docs/kits/field-kit/basic-fields/password); for authentication, [Sign in block](/docs/blocks/sign-in).
+**Choose the right layer:** Use TextField for shared field state.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Controls browser text/keyboard behavior." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/text" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="PasswordField" href="/docs/kits/field-kit/basic-fields/password" description="Adds an accessible reveal toggle." />
+  <DocsLinkCard icon="kit" title="Sign in block" href="/docs/blocks/sign-in" description="Complete credential form interaction." />
+</DocsLinkCards>
 
 **Install:** [field-text](#installation) · [Project setup](/docs/installation)
 
 ## Preview
 
-<BasicFieldPreview kind="text" />
+<BasicFieldPreview kind="text" state="default" />
+
+<BasicFieldPreview kind="text" state="disabled" />
+
+<BasicFieldPreview kind="text" state="readOnly" />
+
+<BasicFieldPreview kind="text" state="loading" />
+
+<BasicFieldPreview kind="text" state="error" />
+
+<BasicFieldPreview kind="text" state="required" />
 
 ## Installation
 

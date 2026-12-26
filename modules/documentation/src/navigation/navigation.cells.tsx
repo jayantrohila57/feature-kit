@@ -1,3 +1,4 @@
+import { DotGrid as SharedDotGrid } from "@modules/website/catalog";
 import type { ReactNode } from "react";
 
 export const navRow =
@@ -22,15 +23,26 @@ export const navChildren = "ms-3";
 export const navIconColumn =
   "flex h-full w-[var(--chrome-row-height)] shrink-0 items-center justify-center";
 
-// Keep the shared alignment column but do not repeat the generic glyph on every
-// sibling. Only leaf icons use this rule; owners and disclosure headings keep
-// their icon, and meaningful distinct leaf glyphs remain visible.
-export const navLeafIcon = `${navIconColumn} [&>svg]:size-3.5 [&:has(svg.lucide-text-cursor-input)]:invisible [&:has(svg.lucide-blocks)]:invisible [&:has(svg.lucide-file-text)]:invisible`;
+// Every clickable row retains its meaningful glyph in the aligned column.
+// Non-interactive section captions remain text-only.
+export const navLeafIcon = `${navIconColumn} [&>svg]:size-3.5`;
 
 // Native scrolling remains operable by pointer/keyboard; the rail is simply
 // narrower, with a contrasting thumb and the forced-colors system fallback.
 export const navScrollbar =
   "[scrollbar-width:thin] [scrollbar-color:var(--muted-foreground)_transparent] forced-colors:[scrollbar-color:auto]";
+
+// The installed shadcn utility uses a scroll-driven mask, not an overlapping
+// gradient element. Unsupported engines keep ordinary unmasked native scroll;
+// keyboard focus and forced-colors always show the full visible foreground.
+export const navScrollFade =
+  "supports-[animation-timeline:scroll()]:scroll-fade-y scroll-fade-3 [--scroll-fade-reveal:32px] has-[:focus-visible]:scroll-fade-none forced-colors:scroll-fade-none";
+
+// Action cards stay outside the list's scrollport. At short effective heights
+// its minimum usable area forces the outer rail to scroll instead of clipping
+// those actions or collapsing all headings to a zero-height viewport.
+export const tocListScroll =
+  "min-h-24 shrink overflow-y-auto overscroll-y-auto scroll-py-3 [@media(max-height:720px)]:min-h-0 [@media(max-height:720px)]:shrink-0 [@media(max-height:720px)]:overflow-visible [@media(max-height:720px)]:scroll-fade-none";
 
 export function GroupIcon({ children }: { children: ReactNode }) {
   return (
@@ -42,12 +54,6 @@ export function GroupIcon({ children }: { children: ReactNode }) {
 
 // The decorative grid owns only the remainder after real navigation. It never
 // adds scroll height or sits behind a link, and is ignored by assistive tech.
-export function SidebarRemainder() {
-  return (
-    <div
-      data-nav-empty-fill
-      aria-hidden="true"
-      className="plotter-grid pointer-events-none min-h-0 flex-1 opacity-40 forced-colors:hidden"
-    />
-  );
+export function DotGrid({ className }: { className?: string }) {
+  return <SharedDotGrid data-nav-empty-fill className={className} />;
 }
