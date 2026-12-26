@@ -1,26 +1,24 @@
 ---
 title: Select
-description: Bind select to Form Kit with typed schema validation, native field feedback, and reset.
+description: Check the selected option.
 icon: ListFilter
 ---
 
-Use the existing [Field Kit select](/docs/kits/field-kit/basic-fields/select) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
-
-**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+Connect the [standalone field](/docs/kits/field-kit/basic-fields/select) with [Controller](/docs/kits/form-kit/fields#shared-integration-contract).
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Select" href="/docs/components/select" description="Provides the choice trigger." />
-  <DocsLinkCard icon="kit" title="SelectField" href="/docs/kits/field-kit/basic-fields/select" description="Owns one stable selected ID." />
-  <DocsLinkCard icon="kit" title="Compare Searchable selection plugins" href="/docs/kits/field-kit/basic-fields/searchable-select" description="Keep stable single or multiple IDs." />
+  <DocsLinkCard icon="component" title="Native Select" href="/docs/components/select" description="Pick one option from a dropdown." />
+  <DocsLinkCard icon="kit" title="SelectField" href="/docs/kits/field-kit/basic-fields/select" description="Choose one option from a dropdown." />
+  <DocsLinkCard icon="kit" title="Compare Searchable selection plugins" href="/docs/kits/field-kit/basic-fields/searchable-select" description="Search and select one or more options." />
 </DocsLinkCards>
 
 **Install:** [Form Kit + field-select](#installation) · [Project setup](/docs/installation)
 
 ## Select preview
 
-Validate the selected option ID against a fixed vocabulary, rather than submitting its display label.
+Submit a valid option ID instead of its label.
 
-Submit without a selection, choose Warm or Cool, then submit. Reset returns null. All submissions in this preview are local simulations.
+Submit without a selection, choose Warm or Cool, then submit. Reset returns null. This preview runs locally.
 
 <FormFieldPreview family="select" />
 
@@ -44,10 +42,8 @@ type Output = z.output<typeof schema>;
 
 <RegistryCards names={["form-kit", "field-select"]} />
 
-These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
-
 ## Controller behavior
 
 Localize labels but store stable IDs. Match the option vocabulary in the trusted schema; do not validate labels or silently replace an unknown server value.
 
-Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-switch-workspace",
   "title": "Switch field",
-  "description": "Boolean setting with accessible field state.",
+  "description": "Turn a setting on or off.",
   "registryDependencies": [
     "@feature-kit/field-kit-core-workspace",
     "switch"

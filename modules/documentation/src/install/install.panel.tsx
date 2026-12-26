@@ -186,7 +186,7 @@ export function InstallPanel({
               <code>{command}</code>
             </CodeViewer>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              This registers the namespace only; it does not overwrite or install feature source.
+              This only registers the namespace. Your source files stay unchanged.
             </p>
           </Step>
           {selectedItem ? (
@@ -244,7 +244,7 @@ export function InstallPanel({
               </CodeViewer>
               <p className="text-xs">
                 <a className="text-link underline" href="/kits/field-kit/guide/basic-fields/text">
-                  Open the text field for a complete runnable example and matching copy targets.
+                  Open the text field example to copy the code.
                 </a>
               </p>
             </Step>

@@ -1,17 +1,15 @@
 ---
 title: Currency
-description: Optional exact-currency editing and localized display without floating-point conversion, built on DecimalField.
+description: Enter exact amounts and display them in local currency format.
 icon: CircleDollarSign
 ---
 
 CurrencyField extends [DecimalField](/docs/kits/field-kit/basic-fields/decimal) when a draft also needs a clearly labeled monetary display. The input remains editable text; the formatted amount is shown separately and is never submitted as the field value.
 
-**Choose the right layer:** CurrencyField preserves exact decimal values and localized currency display.
-
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Edits a number-like string." />
-  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/optional-plugins" description="Owns schema validation, submission and reset." />
-  <DocsLinkCard icon="kit" title="Compare DecimalField" href="/docs/kits/field-kit/basic-fields/decimal" description="Preserves an exact decimal draft." />
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Enter a value with a native HTML input." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/optional-plugins" description="Validate, submit, and reset." />
+  <DocsLinkCard icon="kit" title="Compare DecimalField" href="/docs/kits/field-kit/basic-fields/decimal" description="Enter exact decimals using local separators." />
 </DocsLinkCards>
 
 **Install:** [field-currency](#installation) · [Project setup](/docs/installation)

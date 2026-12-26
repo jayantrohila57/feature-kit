@@ -1,10 +1,10 @@
 ---
 title: Form fields
-description: Individually installable Field Kit controls composed into Form Kit with typed validation and reset.
+description: Validate and reset Field Kit inputs in a form.
 icon: TextCursorInput
 ---
 
-These examples bridge the existing Field Kit controls into one Form Kit lifecycle with React Hook Form Controller and Zod. No duplicate form-specific input implementation is installed. Choose an individual field and the Form Kit core, or install all fields in Field Kit.
+Connect each field to React Hook Form with Controller and validate it with Zod. Install Form Kit and just the fields you need.
 
 ## Shared field plugins
 
@@ -15,23 +15,23 @@ Each field page includes a live compact form, validated payload output, reset, a
 ## Available controls
 
 <DocsLinkCards>
-  <DocsLinkCard icon="kit" title="Text" description="Bind a string input, retain the editable text, and trim whitespace before validating the email." href="/docs/kits/form-kit/fields/text" />
-  <DocsLinkCard icon="kit" title="Number" description="Keep the editable number nullable until it is provided, then validate and produce a number." href="/docs/kits/form-kit/fields/number" />
-  <DocsLinkCard icon="kit" title="Textarea" description="Bind a multiline string and enforce length through the schema, independent of the displayed input limit." href="/docs/kits/form-kit/fields/textarea" />
-  <DocsLinkCard icon="kit" title="Checkbox" description="Bind the checked boolean rather than interpreting a native checkbox string." href="/docs/kits/form-kit/fields/checkbox" />
-  <DocsLinkCard icon="kit" title="Switch" description="Bind a boolean preference; off must remain a valid, explicit value." href="/docs/kits/form-kit/fields/switch" />
-  <DocsLinkCard icon="kit" title="Select" description="Validate the selected option ID against a fixed vocabulary, rather than submitting its display label." href="/docs/kits/form-kit/fields/select" />
-  <DocsLinkCard icon="kit" title="Radio group" description="Bind exactly one option ID and preserve its keyboard and screen reader group associations." href="/docs/kits/form-kit/fields/radio" />
-  <DocsLinkCard icon="kit" title="Date and time" description="Keep a native calendar-date string and validate its format. Do not silently convert a local date to a timestamp." href="/docs/kits/form-kit/fields/date-time" />
-  <DocsLinkCard icon="kit" title="Checkbox group" description="Bind an array of option IDs and apply group-level selection rules." href="/docs/kits/form-kit/fields/checkbox-group" />
-  <DocsLinkCard icon="kit" title="Date range" description="Treat both dates as one composite editable value and validate their relationship together." href="/docs/kits/form-kit/fields/date-range" />
-  <DocsLinkCard icon="kit" title="Quarter" description="Bind the local year/quarter object, retain partial input, and validate the complete period." href="/docs/kits/form-kit/fields/quarter" />
-  <DocsLinkCard icon="kit" title="Decimal" description="Preserve the locale-dependent raw string and transform it through the exact-decimal parser at submission." href="/docs/kits/form-kit/fields/decimal" />
-  <DocsLinkCard icon="kit" title="Code" description="Preserve leading zeros and validate code length using a string schema." href="/docs/kits/form-kit/fields/code" />
-  <DocsLinkCard icon="kit" title="Range" description="Bind the numeric range directly and use a schema for domain-specific bounds stricter than the UI bounds." href="/docs/kits/form-kit/fields/range" />
-  <DocsLinkCard icon="kit" title="Searchable selections" description="Bind the current option ID, not the search query. Validate the ID against the known vocabulary." href="/docs/kits/form-kit/fields/searchable-select" />
-  <DocsLinkCard icon="kit" title="Segmented and toggle groups" description="Bind one selected toggle ID, while allowing its empty state until validated." href="/docs/kits/form-kit/fields/toggle-group" />
-  <DocsLinkCard icon="kit" title="Optional field plugins" description="Use password, slug, exact currency, and a color palette in a single typed form, without logging secret values." href="/docs/kits/form-kit/fields/optional-plugins" />
+  <DocsLinkCard icon="kit" title="Text" description="Validate text before submission." href="/docs/kits/form-kit/fields/text" />
+  <DocsLinkCard icon="kit" title="Number" description="Require a whole number from 1 to 10." href="/docs/kits/form-kit/fields/number" />
+  <DocsLinkCard icon="kit" title="Textarea" description="Check the length of a message." href="/docs/kits/form-kit/fields/textarea" />
+  <DocsLinkCard icon="kit" title="Checkbox" description="Require a checked box before submission." href="/docs/kits/form-kit/fields/checkbox" />
+  <DocsLinkCard icon="kit" title="Switch" description="Submit an on or off setting." href="/docs/kits/form-kit/fields/switch" />
+  <DocsLinkCard icon="kit" title="Select" description="Check the selected option." href="/docs/kits/form-kit/fields/select" />
+  <DocsLinkCard icon="kit" title="Radio group" description="Require one radio selection." href="/docs/kits/form-kit/fields/radio" />
+  <DocsLinkCard icon="kit" title="Date and time" description="Validate local dates and times." href="/docs/kits/form-kit/fields/date-time" />
+  <DocsLinkCard icon="kit" title="Checkbox group" description="Validate a list of checked options." href="/docs/kits/form-kit/fields/checkbox-group" />
+  <DocsLinkCard icon="kit" title="Date range" description="Check the start and end dates together." href="/docs/kits/form-kit/fields/date-range" />
+  <DocsLinkCard icon="kit" title="Quarter" description="Validate a year and quarter together." href="/docs/kits/form-kit/fields/quarter" />
+  <DocsLinkCard icon="kit" title="Decimal" description="Validate decimals without rounding." href="/docs/kits/form-kit/fields/decimal" />
+  <DocsLinkCard icon="kit" title="Code" description="Validate a code without losing leading zeros." href="/docs/kits/form-kit/fields/code" />
+  <DocsLinkCard icon="kit" title="Range" description="Check the slider value before submission." href="/docs/kits/form-kit/fields/range" />
+  <DocsLinkCard icon="kit" title="Searchable selections" description="Validate one or more search selections." href="/docs/kits/form-kit/fields/searchable-select" />
+  <DocsLinkCard icon="kit" title="Segmented and toggle groups" description="Validate single or multiple button selections." href="/docs/kits/form-kit/fields/toggle-group" />
+  <DocsLinkCard icon="kit" title="Optional field plugins" description="Use password, slug, currency, and color fields in a form." href="/docs/kits/form-kit/fields/optional-plugins" />
 </DocsLinkCards>
 
 ## Underlying Field Kit plugins

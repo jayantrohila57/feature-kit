@@ -1,26 +1,24 @@
 ---
 title: Range
-description: Bind range to Form Kit with typed schema validation, native field feedback, and reset.
+description: Check the slider value before submission.
 icon: SlidersHorizontal
 ---
 
-Use the existing [Field Kit range](/docs/kits/field-kit/basic-fields/range) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
-
-**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+Connect the [standalone field](/docs/kits/field-kit/basic-fields/range) with [Controller](/docs/kits/form-kit/fields#shared-integration-contract).
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Exposes browser range behavior." />
-  <DocsLinkCard icon="kit" title="RangeField" href="/docs/kits/field-kit/basic-fields/range" description="Provides a bounded numeric value." />
-  <DocsLinkCard icon="kit" title="Compare NumberField" href="/docs/kits/field-kit/basic-fields/number" description="Keeps an editable number or null." />
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Enter a value with a native HTML input." />
+  <DocsLinkCard icon="kit" title="RangeField" href="/docs/kits/field-kit/basic-fields/range" description="Adjust a number with a slider." />
+  <DocsLinkCard icon="kit" title="Compare NumberField" href="/docs/kits/field-kit/basic-fields/number" description="Enter a number with optional limits and steps." />
 </DocsLinkCards>
 
 **Install:** [Form Kit + field-range](#installation) · [Project setup](/docs/installation)
 
 ## Range preview
 
-Bind the numeric range directly and use a schema for domain-specific bounds stricter than the UI bounds.
+Use the schema to enforce tighter limits than the slider allows.
 
-Submit the default 0 to show the rule; use the slider or arrow keys to set 30–100, then submit. Reset returns 0. All submissions in this preview are local simulations.
+Submit the default 0 to show the rule; use the slider or arrow keys to set 30–100, then submit. Reset returns 0. This preview runs locally.
 
 <FormFieldPreview family="range" />
 
@@ -44,10 +42,8 @@ type Output = z.output<typeof schema>;
 
 <RegistryCards names={["form-kit", "field-range"]} />
 
-These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
-
 ## Controller behavior
 
 The UI bounds guide editing, while the schema independently enforces accepted range, integer and step. Zero is a real numeric value, not an empty sentinel.
 
-Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

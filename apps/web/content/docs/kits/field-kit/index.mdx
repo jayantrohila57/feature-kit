@@ -1,16 +1,16 @@
 ---
 title: Field Kit
-description: Independently installable field behavior for small editors, filters and larger forms.
+description: Add individual fields to filters, editors, and forms.
 icon: BookOpen
 ---
 
-Field Kit adds reusable behavior to the shadcn controls already in your project. A field manages one editable value, accessible states, labels and feedback. It is not a form engine or styling framework.
+Each field pairs a shadcn control with a label, help text, and errors. Use it on its own or inside a form.
 
 **Jump to:** [Installation](#installation) · [Field contract](#shared-field-contracts) · [Field plugins](#field-plugins) · [Configuration](#typed-configuration) · [Localization](#localization-and-direction) · [Integration](#integration-patterns)
 
 ## Live field group preview
 
-Use `FieldKit` to group controls and `useFieldKit` for optional typed state. Edit the search, select a status or toggle the switch below. No submit cycle, resolver or server mutation is required.
+Group inputs with `FieldKit`. Use `useFieldKit` to track values as you edit them.
 
 <FieldGroupPreview />
 
@@ -30,7 +30,7 @@ Complete the [installation setup](/docs/installation) and review the dry run. Ex
 | Descriptor-driven rendering | [Field Kit configuration](/kits/field-kit-config), installed separately. |
 | Validation and submission lifecycle | [Form Kit](/kits/form-kit), installed separately. |
 
-The full kit bundles its actual dependency graph, and additional specialist plugins are optional. Registry entries automatically include declared dependencies; existing local Base UI shadcn primitives are reused.
+The CLI reuses your Base UI shadcn components and installs required dependencies. Install optional plugins separately.
 
 ## Shared field contracts
 

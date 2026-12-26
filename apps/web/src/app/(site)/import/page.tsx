@@ -5,5 +5,5 @@ export { default } from "@modules/documentation/install";
 export const metadata = publicPageMetadata({
   path: "/import",
   title: "Import Builder",
-  description: "Generate Feature Kit registry commands and project-specific installation guidance.",
+  description: "Get install commands for your project.",
 });

@@ -1,26 +1,24 @@
 ---
 title: Decimal
-description: Bind decimal to Form Kit with typed schema validation, native field feedback, and reset.
+description: Validate decimals without rounding.
 icon: CircleDollarSign
 ---
 
-Use the existing [Field Kit decimal](/docs/kits/field-kit/basic-fields/decimal) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
-
-**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+Connect the [standalone field](/docs/kits/field-kit/basic-fields/decimal) with [Controller](/docs/kits/form-kit/fields#shared-integration-contract).
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Edits text." />
-  <DocsLinkCard icon="kit" title="DecimalField" href="/docs/kits/field-kit/basic-fields/decimal" description="Preserves an exact decimal draft." />
-  <DocsLinkCard icon="kit" title="Compare CurrencyField" href="/docs/kits/field-kit/basic-fields/currency" description="Preserves exact decimal values and localized currency display." />
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Enter a value with a native HTML input." />
+  <DocsLinkCard icon="kit" title="DecimalField" href="/docs/kits/field-kit/basic-fields/decimal" description="Enter exact decimals using local separators." />
+  <DocsLinkCard icon="kit" title="Compare CurrencyField" href="/docs/kits/field-kit/basic-fields/currency" description="Enter exact amounts and display them in local currency format." />
 </DocsLinkCards>
 
 **Install:** [Form Kit + field-decimal](#installation) · [Project setup](/docs/installation)
 
 ## Decimal preview
 
-Preserve the locale-dependent raw string and transform it through the exact-decimal parser at submission.
+Keep the original text until submission, then parse it using the locale.
 
-Submit 12, (incomplete), or 12,345 (too precise). Then enter 12,50 to get canonical 12.50. Reset clears the raw draft. All submissions in this preview are local simulations.
+Submit 12, (incomplete), or 12,345 (too precise). Then enter 12,50 to get canonical 12.50. Reset clears the raw draft. This preview runs locally.
 
 <FormFieldPreview family="decimal" />
 
@@ -51,10 +49,8 @@ type Output = z.output<typeof schema>;
 
 <RegistryCards names={["form-kit", "field-decimal"]} />
 
-These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
-
 ## Controller behavior
 
 Keep the localized raw input intact, parse at submission using the declared locale and precision, and never use floating-point coercion for exact decimals.
 
-Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

@@ -1,16 +1,16 @@
 ---
 title: Form Kit
-description: Independently installable form orchestration for React and Next.js.
+description: Validate and submit React forms.
 icon: BookOpen
 ---
 
-Form Kit coordinates validation and submission with React Hook Form and Zod. It works with ordinary shadcn inputs, custom controls and optional Field Kit controls. The same lifecycle supports a small profile editor, a settings form or a multi-step workflow.
+Form Kit uses React Hook Form and Zod. Use shadcn inputs, Field Kit, or your own controls.
 
 **Jump to:** [Installation](#installation) · [Field bindings](#form-fields-and-custom-controls) · [Layout](#form-shell-and-sections) · [Configuration](#typed-configuration) · [Localization](#localization-and-direction) · [Workflow examples](#production-workflow-examples) · [API](#api-reference)
 
 ## Live form preview
 
-Submit with empty fields to see validation, complete them, then reset. The preview is local only: no data is sent. The Code tab contains the complete runnable three-field form with name, email, updates preference, validation, result, and reset. Select the copy target that matches your consumer.
+Submit the empty form to see errors. Fill it in, submit again, then reset. No data leaves this preview. Copy the full example from the Code tab.
 
 <FormKitPreview />
 
@@ -18,7 +18,7 @@ Submit with empty fields to see validation, complete them, then reset. The previ
 
 <RegistryCards names={["form-kit", "field-text", "field-checkbox"]} />
 
-Complete the [installation setup](/docs/installation) and review your CLI dry run. The profile example uses Form Kit, TextField and CheckboxField (the three entries above). Form Kit alone does not install Field Kit; when using only native or app-owned inputs, install Form Kit core by itself. Configuration and layout are optional [registry entries](/kits/form-kit-config), with their own install commands.
+[Set up your project](/docs/installation) and check the dry run. The example uses all three entries above. For your own inputs, install Form Kit alone. [Configuration](/kits/form-kit-config) and layout are optional.
 
 The examples use standalone source paths under `@/src/features/form-kit` (the default shadcn Next.js template maps `@/*` to the project root). If your alias maps to `src/*`, import from `@/features/form-kit`. In a feature workspace, expose the installed public `src/index.ts` and import from that package.
 

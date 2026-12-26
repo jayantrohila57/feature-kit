@@ -1,10 +1,10 @@
 ---
 title: Edit an existing record
-description: Retain unsaved edits, reset to accepted defaults and resolve a changed server revision explicitly.
+description: Keep unsaved changes when server data changes.
 icon: Pencil
 ---
 
-Editing existing data is different from creating a blank record. The application owns the latest persisted record; the form owns the user's editable snapshot. These must not be synchronized blindly.
+Keep the saved record separate from the form draft. Check for edits before loading a newer version.
 
 ## Project editor
 

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "form-kit-config-workspace",
   "title": "Form Kit configuration",
-  "description": "Typed configurable forms composed with Field Kit and the existing Form Kit lifecycle.",
+  "description": "Build forms from Field Kit settings.",
   "registryDependencies": [
     "@feature-kit/form-kit-workspace"
   ],

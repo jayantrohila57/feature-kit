@@ -1,26 +1,24 @@
 ---
 title: Segmented and toggle groups
-description: Bind segmented and toggle groups to Form Kit with typed schema validation, native field feedback, and reset.
+description: Validate single or multiple button selections.
 icon: PanelTop
 ---
 
-Use the existing [Field Kit segmented and toggle groups](/docs/kits/field-kit/basic-fields/toggle-group) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
-
-**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+Connect the [standalone field](/docs/kits/field-kit/basic-fields/toggle-group) with [Controller](/docs/kits/form-kit/fields#shared-integration-contract).
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Toggle Group" href="/docs/components/toggle-group" description="Provides pressed options." />
-  <DocsLinkCard icon="kit" title="SegmentedField and ToggleGroupField" href="/docs/kits/field-kit/basic-fields/toggle-group" description="Model single or multiple choices." />
-  <DocsLinkCard icon="kit" title="Compare RadioField" href="/docs/kits/field-kit/basic-fields/radio" description="Exposes a nullable selected ID." />
+  <DocsLinkCard icon="component" title="Native Toggle Group" href="/docs/components/toggle-group" description="Select one or more buttons." />
+  <DocsLinkCard icon="kit" title="SegmentedField and ToggleGroupField" href="/docs/kits/field-kit/basic-fields/toggle-group" description="Choose one or more options with buttons." />
+  <DocsLinkCard icon="kit" title="Compare RadioField" href="/docs/kits/field-kit/basic-fields/radio" description="Choose one option from a list." />
 </DocsLinkCards>
 
 **Install:** [Form Kit + field-toggle-group](#installation) · [Project setup](/docs/installation)
 
 ## Segmented choice preview
 
-Bind one selected toggle ID, while allowing its empty state until validated.
+Allow an empty selection until validation, then require one ID.
 
-Submit the unselected state, pick a density and submit. Reset returns null. All submissions in this preview are local simulations.
+Submit the unselected state, pick a density and submit. Reset returns null. This preview runs locally.
 
 <FormFieldPreview family="segmented" />
 
@@ -44,19 +42,17 @@ type Output = z.output<typeof schema>;
 
 <RegistryCards names={["form-kit", "field-toggle-group"]} />
 
-These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
-
 ## Controller behavior
 
 Choose the single segmented binding or the multiple toggle array. Keep the group ref, keyboard interactions and button semantics from the Field Kit control.
 
-Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.
 
 ## Toggle group preview
 
-Bind independent toggles as an array of selected IDs; the form validates the complete group.
+Validate all selected IDs together.
 
-Submit without choices, choose one or more decorations and submit. Reset restores []. All submissions in this preview are local simulations.
+Submit without choices, choose one or more decorations and submit. Reset restores []. This preview runs locally.
 
 <FormFieldPreview family="toggle-group" />
 

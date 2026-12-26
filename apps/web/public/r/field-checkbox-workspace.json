@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-checkbox-workspace",
   "title": "Checkbox field",
-  "description": "Boolean selection with accessible field state.",
+  "description": "Check or uncheck a single option.",
   "registryDependencies": [
     "@feature-kit/field-kit-core-workspace",
     "checkbox"

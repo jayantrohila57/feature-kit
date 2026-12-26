@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "form-kit-layout",
   "title": "Form Kit layout",
-  "description": "Semantic, optional shell, header, body, sections and footer.",
+  "description": "Group form fields into sections with a header and footer.",
   "registryDependencies": [
     "@feature-kit/form-kit"
   ],

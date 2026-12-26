@@ -14,8 +14,7 @@ import Link from "next/link";
 export const metadata = publicPageMetadata({
   path: "/pricing",
   title: "Pricing",
-  description:
-    "Feature Kit is free forever. Install, customize and use open-source kits without a Feature Kit subscription or license fee.",
+  description: "Feature Kit is free and open source.",
 });
 
 const included = [
@@ -32,8 +31,7 @@ export default function PricingPage() {
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">Pricing</p>
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Free forever</h1>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-          Feature Kit is free and open source. Install only the capabilities you need, keep the
-          source in your own project, and customize it to fit your application.
+          Use and edit every kit for free.
         </p>
       </header>
       <div
@@ -51,7 +49,7 @@ export default function PricingPage() {
                 <span className="text-sm text-muted-foreground">forever</span>
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
-                No Feature Kit subscription, account or license fee.
+                No account or subscription required.
               </p>
             </div>
             <div className={cn("p-4 sm:p-5", layeredSurfaceBody)}>
@@ -96,9 +94,8 @@ export default function PricingPage() {
             >
               MIT license
             </a>
-            . Use, modify and distribute the source, including in commercial projects, according to
-            the license terms. Separate third-party dependencies, hosting and services retain their
-            own terms and costs.
+            . You can use, edit, and share the code commercially under these terms. Third-party
+            tools and hosting may have separate terms and fees.
           </p>
         </section>
         <section aria-labelledby="pricing-funding" className="mt-5 space-y-2">
@@ -112,8 +109,7 @@ export default function PricingPage() {
             >
               GitHub sponsorship
             </a>{" "}
-            is entirely voluntary. Every published capability is available whether or not you
-            sponsor Feature Kit.
+            is optional. All kits are free.
           </p>
         </section>
       </div>

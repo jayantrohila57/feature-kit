@@ -1,25 +1,23 @@
 ---
 title: Textarea
-description: Bind textarea to Form Kit with typed schema validation, native field feedback, and reset.
+description: Check the length of a message.
 icon: TextCursorInput
 ---
 
-Use the existing [Field Kit textarea](/docs/kits/field-kit/basic-fields/textarea) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
-
-**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+Connect the [standalone field](/docs/kits/field-kit/basic-fields/textarea) with [Controller](/docs/kits/form-kit/fields#shared-integration-contract).
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Textarea" href="/docs/components/textarea" description="Owns ordinary multiline input." />
-  <DocsLinkCard icon="kit" title="TextareaField" href="/docs/kits/field-kit/basic-fields/textarea" description="Coordinates text and shared field feedback." />
+  <DocsLinkCard icon="component" title="Native Textarea" href="/docs/components/textarea" description="Enter multiple lines of text." />
+  <DocsLinkCard icon="kit" title="TextareaField" href="/docs/kits/field-kit/basic-fields/textarea" description="Enter multiple lines of text." />
 </DocsLinkCards>
 
 **Install:** [Form Kit + field-textarea](#installation) · [Project setup](/docs/installation)
 
 ## Textarea preview
 
-Bind a multiline string and enforce length through the schema, independent of the displayed input limit.
+Check the message length in the schema even if the input has a limit.
 
-Submit blank, type one character and submit, then write a short note. Reset clears the value. All submissions in this preview are local simulations.
+Submit blank, type one character and submit, then write a short note. Reset clears the value. This preview runs locally.
 
 <FormFieldPreview family="textarea" />
 
@@ -43,10 +41,8 @@ type Output = z.output<typeof schema>;
 
 <RegistryCards names={["form-kit", "field-textarea"]} />
 
-These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
-
 ## Controller behavior
 
 The display limit and multiline input are separate from schema validation. Validate the trimmed length independently; forward the textarea ref for error focus.
 
-Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

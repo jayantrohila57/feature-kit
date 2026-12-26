@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "form-kit",
   "title": "Form Kit",
-  "description": "Typed, accessible form lifecycle with React Hook Form and Zod.",
+  "description": "Validate and submit forms with React Hook Form and Zod.",
   "dependencies": [
     "react-hook-form@7.91.0",
     "@hookform/resolvers@5.9.2",

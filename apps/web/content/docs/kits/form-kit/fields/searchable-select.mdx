@@ -1,26 +1,24 @@
 ---
 title: Searchable selections
-description: Bind searchable selections to Form Kit with typed schema validation, native field feedback, and reset.
+description: Validate one or more search selections.
 icon: Search
 ---
 
-Use the existing [Field Kit searchable selections](/docs/kits/field-kit/basic-fields/searchable-select) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
-
-**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+Connect the [standalone field](/docs/kits/field-kit/basic-fields/searchable-select) with [Controller](/docs/kits/form-kit/fields#shared-integration-contract).
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Combobox" href="/docs/components/combobox" description="Owns search and popup interaction." />
-  <DocsLinkCard icon="kit" title="Searchable selection plugins" href="/docs/kits/field-kit/basic-fields/searchable-select" description="Keep stable single or multiple IDs." />
-  <DocsLinkCard icon="kit" title="Compare SelectField" href="/docs/kits/field-kit/basic-fields/select" description="Owns one stable selected ID." />
+  <DocsLinkCard icon="component" title="Native Combobox" href="/docs/components/combobox" description="Search a list and pick an option." />
+  <DocsLinkCard icon="kit" title="Searchable selection plugins" href="/docs/kits/field-kit/basic-fields/searchable-select" description="Search and select one or more options." />
+  <DocsLinkCard icon="kit" title="Compare SelectField" href="/docs/kits/field-kit/basic-fields/select" description="Choose one option from a dropdown." />
 </DocsLinkCards>
 
 **Install:** [Form Kit + field-searchable-select](#installation) · [Project setup](/docs/installation)
 
 ## Searchable select preview
 
-Bind the current option ID, not the search query. Validate the ID against the known vocabulary.
+Check the selected ID against the available options. Ignore the search text.
 
-Search for a shape, choose one, submit, then clear the selection and validate again. Reset returns null. All submissions in this preview are local simulations.
+Search for a shape, choose one, submit, then clear the selection and validate again. Reset returns null. This preview runs locally.
 
 <FormFieldPreview family="searchable-select" />
 
@@ -44,19 +42,17 @@ type Output = z.output<typeof schema>;
 
 <RegistryCards names={["form-kit", "field-searchable-select"]} />
 
-These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
-
 ## Controller behavior
 
 Use the correct single or multiple controller type. The option query can be local or remote, but the schema validates selected IDs independently of search results.
 
-Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.
 
 ## Searchable multiple select preview
 
-Bind selected IDs as one array and validate list limits separately from option searching.
+Check the number of selected IDs independently of the search.
 
-Choose all three to show a max-selection error, remove one and submit. Reset restores an empty array. All submissions in this preview are local simulations.
+Choose all three to show a max-selection error, remove one and submit. Reset restores an empty array. This preview runs locally.
 
 <FormFieldPreview family="searchable-multiple" />
 

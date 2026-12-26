@@ -6,7 +6,7 @@
     {
       "name": "field-kit-core",
       "title": "Field Kit core",
-      "description": "Shared field shell, types, group and optional state hook.",
+      "description": "Labels, errors, and shared field state.",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -48,7 +48,7 @@
     {
       "name": "field-text",
       "title": "Text field",
-      "description": "Native text, email, password, search, phone and URL inputs.",
+      "description": "Enter text, email, passwords, phone numbers, URLs, or search terms.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "input"
@@ -72,7 +72,7 @@
     {
       "name": "field-number",
       "title": "Number field",
-      "description": "Nullable numeric input, min/max and step.",
+      "description": "Enter a number with optional limits and steps.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "input"
@@ -96,7 +96,7 @@
     {
       "name": "field-textarea",
       "title": "Textarea field",
-      "description": "Multiline text with configurable rows and length.",
+      "description": "Enter multiple lines of text.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "textarea"
@@ -120,7 +120,7 @@
     {
       "name": "field-checkbox",
       "title": "Checkbox field",
-      "description": "Boolean selection with accessible field state.",
+      "description": "Check or uncheck a single option.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "checkbox"
@@ -144,7 +144,7 @@
     {
       "name": "field-switch",
       "title": "Switch field",
-      "description": "Boolean setting with accessible field state.",
+      "description": "Turn a setting on or off.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "switch"
@@ -168,7 +168,7 @@
     {
       "name": "field-select",
       "title": "Select field",
-      "description": "Single-value selection with options, descriptions and loading errors.",
+      "description": "Choose one option from a dropdown.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "select"
@@ -192,7 +192,7 @@
     {
       "name": "field-radio",
       "title": "Radio field",
-      "description": "Single-choice group with labels and descriptions.",
+      "description": "Choose one option from a list.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "radio-group"
@@ -216,7 +216,7 @@
     {
       "name": "field-date-time",
       "title": "Date and time field",
-      "description": "Native date, time, local date-time and month values without timezone conversion.",
+      "description": "Enter local dates and times without timezone conversion.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "input"
@@ -240,7 +240,7 @@
     {
       "name": "field-checkbox-group",
       "title": "Checkbox group field",
-      "description": "Multiple choices with accessible labels and array state.",
+      "description": "Select multiple options with checkboxes.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "checkbox"
@@ -264,7 +264,7 @@
     {
       "name": "field-date-range",
       "title": "Date range field",
-      "description": "Editable local calendar interval with independent nullable endpoints.",
+      "description": "Pick a start date, an end date, or both.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "input"
@@ -288,7 +288,7 @@
     {
       "name": "field-quarter",
       "title": "Quarter field",
-      "description": "Select a calendar year and quarter with typed value and clear semantics.",
+      "description": "Choose a year and quarter.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "input",
@@ -313,7 +313,7 @@
     {
       "name": "field-decimal",
       "title": "Decimal field",
-      "description": "Exact decimal draft strings, locale-aware parsing and optional currency labels.",
+      "description": "Enter exact decimals using local separators.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "input"
@@ -337,7 +337,7 @@
     {
       "name": "field-code",
       "title": "Code field",
-      "description": "Accessible single-input code entry preserving leading zeros.",
+      "description": "Enter a digit code and keep leading zeros.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "input"
@@ -361,7 +361,7 @@
     {
       "name": "field-range",
       "title": "Range field",
-      "description": "Bounded accessible numeric slider with integer steps and formatted values.",
+      "description": "Adjust a number with a slider.",
       "registryDependencies": [
         "@feature-kit/field-kit-core"
       ],
@@ -384,7 +384,7 @@
     {
       "name": "field-searchable-select",
       "title": "Searchable selection fields",
-      "description": "Searchable single and multiple choices, grouping, rich labels, creation and clear states.",
+      "description": "Search and select one or more options.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "combobox",
@@ -409,7 +409,7 @@
     {
       "name": "field-toggle-group",
       "title": "Segmented and toggle group fields",
-      "description": "Visible single or multiple option toggles with keyboard interaction.",
+      "description": "Choose one or more options with buttons.",
       "registryDependencies": [
         "@feature-kit/field-kit-core",
         "toggle-group"
@@ -433,7 +433,7 @@
     {
       "name": "field-kit",
       "title": "Field Kit",
-      "description": "Complete collection of core, native, period, formatted and selection fields.",
+      "description": "Add labels, errors, and loading states to your inputs.",
       "registryDependencies": [
         "@feature-kit/field-text",
         "@feature-kit/field-number",
@@ -471,7 +471,7 @@
     {
       "name": "field-kit-core-workspace",
       "title": "Field Kit core",
-      "description": "Shared field shell, types, group and optional state hook.",
+      "description": "Labels, errors, and shared field state.",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -513,7 +513,7 @@
     {
       "name": "field-text-workspace",
       "title": "Text field",
-      "description": "Native text, email, password, search, phone and URL inputs.",
+      "description": "Enter text, email, passwords, phone numbers, URLs, or search terms.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "input"
@@ -537,7 +537,7 @@
     {
       "name": "field-number-workspace",
       "title": "Number field",
-      "description": "Nullable numeric input, min/max and step.",
+      "description": "Enter a number with optional limits and steps.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "input"
@@ -561,7 +561,7 @@
     {
       "name": "field-textarea-workspace",
       "title": "Textarea field",
-      "description": "Multiline text with configurable rows and length.",
+      "description": "Enter multiple lines of text.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "textarea"
@@ -585,7 +585,7 @@
     {
       "name": "field-checkbox-workspace",
       "title": "Checkbox field",
-      "description": "Boolean selection with accessible field state.",
+      "description": "Check or uncheck a single option.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "checkbox"
@@ -609,7 +609,7 @@
     {
       "name": "field-switch-workspace",
       "title": "Switch field",
-      "description": "Boolean setting with accessible field state.",
+      "description": "Turn a setting on or off.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "switch"
@@ -633,7 +633,7 @@
     {
       "name": "field-select-workspace",
       "title": "Select field",
-      "description": "Single-value selection with options, descriptions and loading errors.",
+      "description": "Choose one option from a dropdown.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "select"
@@ -657,7 +657,7 @@
     {
       "name": "field-radio-workspace",
       "title": "Radio field",
-      "description": "Single-choice group with labels and descriptions.",
+      "description": "Choose one option from a list.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "radio-group"
@@ -681,7 +681,7 @@
     {
       "name": "field-date-time-workspace",
       "title": "Date and time field",
-      "description": "Native date, time, local date-time and month values without timezone conversion.",
+      "description": "Enter local dates and times without timezone conversion.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "input"
@@ -705,7 +705,7 @@
     {
       "name": "field-checkbox-group-workspace",
       "title": "Checkbox group field",
-      "description": "Multiple choices with accessible labels and array state.",
+      "description": "Select multiple options with checkboxes.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "checkbox"
@@ -729,7 +729,7 @@
     {
       "name": "field-date-range-workspace",
       "title": "Date range field",
-      "description": "Editable local calendar interval with independent nullable endpoints.",
+      "description": "Pick a start date, an end date, or both.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "input"
@@ -753,7 +753,7 @@
     {
       "name": "field-quarter-workspace",
       "title": "Quarter field",
-      "description": "Select a calendar year and quarter with typed value and clear semantics.",
+      "description": "Choose a year and quarter.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "input",
@@ -778,7 +778,7 @@
     {
       "name": "field-decimal-workspace",
       "title": "Decimal field",
-      "description": "Exact decimal draft strings, locale-aware parsing and optional currency labels.",
+      "description": "Enter exact decimals using local separators.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "input"
@@ -802,7 +802,7 @@
     {
       "name": "field-code-workspace",
       "title": "Code field",
-      "description": "Accessible single-input code entry preserving leading zeros.",
+      "description": "Enter a digit code and keep leading zeros.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "input"
@@ -826,7 +826,7 @@
     {
       "name": "field-range-workspace",
       "title": "Range field",
-      "description": "Bounded accessible numeric slider with integer steps and formatted values.",
+      "description": "Adjust a number with a slider.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace"
       ],
@@ -849,7 +849,7 @@
     {
       "name": "field-searchable-select-workspace",
       "title": "Searchable selection fields",
-      "description": "Searchable single and multiple choices, grouping, rich labels, creation and clear states.",
+      "description": "Search and select one or more options.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "combobox",
@@ -874,7 +874,7 @@
     {
       "name": "field-toggle-group-workspace",
       "title": "Segmented and toggle group fields",
-      "description": "Visible single or multiple option toggles with keyboard interaction.",
+      "description": "Choose one or more options with buttons.",
       "registryDependencies": [
         "@feature-kit/field-kit-core-workspace",
         "toggle-group"
@@ -898,7 +898,7 @@
     {
       "name": "field-kit-workspace",
       "title": "Field Kit",
-      "description": "Complete collection of core, native, period, formatted and selection fields.",
+      "description": "Add labels, errors, and loading states to your inputs.",
       "registryDependencies": [
         "@feature-kit/field-text-workspace",
         "@feature-kit/field-number-workspace",
@@ -936,7 +936,7 @@
     {
       "name": "field-kit-config",
       "title": "Field Kit configuration",
-      "description": "Optional typed JSON-safe dispatcher for existing controls.",
+      "description": "Render fields from typed settings or JSON.",
       "registryDependencies": [
         "@feature-kit/field-kit",
         "@feature-kit/field-password",
@@ -978,7 +978,7 @@
     {
       "name": "field-kit-config-workspace",
       "title": "Field Kit configuration",
-      "description": "Optional typed JSON-safe dispatcher for existing controls.",
+      "description": "Render fields from typed settings or JSON.",
       "registryDependencies": [
         "@feature-kit/field-kit-workspace",
         "@feature-kit/field-password-workspace",
@@ -1020,7 +1020,7 @@
     {
       "name": "field-currency",
       "title": "Currency field",
-      "description": "Exact decimal draft with localized currency display and no floating-point conversion.",
+      "description": "Enter exact amounts and display them in local currency format.",
       "registryDependencies": [
         "@feature-kit/field-decimal"
       ],
@@ -1043,7 +1043,7 @@
     {
       "name": "field-currency-workspace",
       "title": "Currency field",
-      "description": "Exact decimal draft with localized currency display and no floating-point conversion.",
+      "description": "Enter exact amounts and display them in local currency format.",
       "registryDependencies": [
         "@feature-kit/field-decimal-workspace"
       ],
@@ -1066,7 +1066,7 @@
     {
       "name": "field-color-palette",
       "title": "Color palette field",
-      "description": "Named token selection with decorative swatches and accessible radio labels.",
+      "description": "Choose a color by name or swatch.",
       "registryDependencies": [
         "@feature-kit/field-radio"
       ],
@@ -1089,7 +1089,7 @@
     {
       "name": "field-color-palette-workspace",
       "title": "Color palette field",
-      "description": "Named token selection with decorative swatches and accessible radio labels.",
+      "description": "Choose a color by name or swatch.",
       "registryDependencies": [
         "@feature-kit/field-radio-workspace"
       ],
@@ -1112,7 +1112,7 @@
     {
       "name": "field-password",
       "title": "Password field",
-      "description": "Masked text with accessible local visibility control.",
+      "description": "Show or hide a password.",
       "registryDependencies": [
         "@feature-kit/field-text",
         "button"
@@ -1136,7 +1136,7 @@
     {
       "name": "field-password-workspace",
       "title": "Password field",
-      "description": "Masked text with accessible local visibility control.",
+      "description": "Show or hide a password.",
       "registryDependencies": [
         "@feature-kit/field-text-workspace",
         "button"
@@ -1160,7 +1160,7 @@
     {
       "name": "field-slug",
       "title": "Slug field",
-      "description": "String path segment with optional blur normalization.",
+      "description": "Edit a URL slug and optionally format it on blur.",
       "registryDependencies": [
         "@feature-kit/field-text"
       ],
@@ -1183,7 +1183,7 @@
     {
       "name": "field-slug-workspace",
       "title": "Slug field",
-      "description": "String path segment with optional blur normalization.",
+      "description": "Edit a URL slug and optionally format it on blur.",
       "registryDependencies": [
         "@feature-kit/field-text-workspace"
       ],
@@ -1206,7 +1206,7 @@
     {
       "name": "form-kit",
       "title": "Form Kit",
-      "description": "Typed, accessible form lifecycle with React Hook Form and Zod.",
+      "description": "Validate and submit forms with React Hook Form and Zod.",
       "dependencies": [
         "react-hook-form@7.91.0",
         "@hookform/resolvers@5.9.2",
@@ -1255,7 +1255,7 @@
     {
       "name": "form-kit-workspace",
       "title": "Form Kit",
-      "description": "Typed, accessible form lifecycle with React Hook Form and Zod.",
+      "description": "Validate and submit forms with React Hook Form and Zod.",
       "dependencies": [
         "react-hook-form@7.91.0",
         "@hookform/resolvers@5.9.2",
@@ -1304,7 +1304,7 @@
     {
       "name": "form-kit-config",
       "title": "Form Kit configuration",
-      "description": "Typed configurable forms composed with Field Kit and the existing Form Kit lifecycle.",
+      "description": "Build forms from Field Kit settings.",
       "registryDependencies": [
         "@feature-kit/form-kit",
         "@feature-kit/field-kit-config"
@@ -1348,7 +1348,7 @@
     {
       "name": "form-kit-layout",
       "title": "Form Kit layout",
-      "description": "Semantic, optional shell, header, body, sections and footer.",
+      "description": "Group form fields into sections with a header and footer.",
       "registryDependencies": [
         "@feature-kit/form-kit"
       ],
@@ -1371,7 +1371,7 @@
     {
       "name": "form-kit-config-workspace",
       "title": "Form Kit configuration",
-      "description": "Typed configurable forms composed with Field Kit and the existing Form Kit lifecycle.",
+      "description": "Build forms from Field Kit settings.",
       "registryDependencies": [
         "@feature-kit/form-kit-workspace"
       ],
@@ -1417,7 +1417,7 @@
     {
       "name": "form-kit-layout-workspace",
       "title": "Form Kit layout",
-      "description": "Semantic, optional shell, header, body, sections and footer.",
+      "description": "Group form fields into sections with a header and footer.",
       "registryDependencies": [
         "@feature-kit/form-kit-workspace"
       ],
@@ -1440,7 +1440,7 @@
     {
       "name": "block-account-settings",
       "title": "Account settings",
-      "description": "A profile editor with notification preference, validation and reset.",
+      "description": "Edit a profile and notification settings.",
       "dependencies": [
         "zod@4.6.7"
       ],
@@ -1484,7 +1484,7 @@
     {
       "name": "block-account-settings-workspace",
       "title": "Account settings",
-      "description": "A profile editor with notification preference, validation and reset.",
+      "description": "Edit a profile and notification settings.",
       "dependencies": [
         "zod@4.6.7"
       ],
@@ -1527,7 +1527,7 @@
     {
       "name": "block-sign-in",
       "title": "Sign in",
-      "description": "Email and password credentials with validation and pending state.",
+      "description": "Sign in with email and password.",
       "dependencies": [
         "zod@4.6.7"
       ],
@@ -1571,7 +1571,7 @@
     {
       "name": "block-sign-in-workspace",
       "title": "Sign in",
-      "description": "Email and password credentials with validation and pending state.",
+      "description": "Sign in with email and password.",
       "dependencies": [
         "zod@4.6.7"
       ],
@@ -1614,7 +1614,7 @@
     {
       "name": "block-sign-up",
       "title": "Create account",
-      "description": "Registration with confirmed password and safe submission shape.",
+      "description": "Create an account and confirm the password.",
       "dependencies": [
         "zod@4.6.7"
       ],
@@ -1652,7 +1652,7 @@
     {
       "name": "block-sign-up-workspace",
       "title": "Create account",
-      "description": "Registration with confirmed password and safe submission shape.",
+      "description": "Create an account and confirm the password.",
       "dependencies": [
         "zod@4.6.7"
       ],
@@ -1690,7 +1690,7 @@
     {
       "name": "block-password-reset",
       "title": "Request password reset",
-      "description": "Email-based reset request with neutral acknowledgement.",
+      "description": "Request a password reset by email.",
       "dependencies": [
         "zod@4.6.7"
       ],
@@ -1728,7 +1728,7 @@
     {
       "name": "block-password-reset-workspace",
       "title": "Request password reset",
-      "description": "Email-based reset request with neutral acknowledgement.",
+      "description": "Request a password reset by email.",
       "dependencies": [
         "zod@4.6.7"
       ],
@@ -1766,7 +1766,7 @@
     {
       "name": "block-workspace-setup",
       "title": "Workspace setup",
-      "description": "An organization or workspace setup form with a validated slug.",
+      "description": "Set a workspace name and URL.",
       "dependencies": [
         "zod@4.6.7"
       ],
@@ -1810,7 +1810,7 @@
     {
       "name": "block-workspace-setup-workspace",
       "title": "Workspace setup",
-      "description": "An organization or workspace setup form with a validated slug.",
+      "description": "Set a workspace name and URL.",
       "dependencies": [
         "zod@4.6.7"
       ],

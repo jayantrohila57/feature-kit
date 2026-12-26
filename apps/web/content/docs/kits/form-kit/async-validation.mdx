@@ -1,10 +1,10 @@
 ---
 title: Asynchronous validation
-description: Await cross-field validation, track pending checks and recover from path-specific validation failures.
+description: Check related values while the form waits.
 icon: Timer
 ---
 
-Some validation rules depend on multiple input values or an asynchronous calculation. Zod's asynchronous refinement and the React Hook Form resolver already support this without a second validation framework.
+Use a Zod async refinement with the React Hook Form resolver when a check depends on several fields or takes time.
 
 ## Validate a numeric interval
 

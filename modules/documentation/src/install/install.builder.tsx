@@ -438,7 +438,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               <span className="sr-only">Step 1: </span>Project configuration
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Choose the project layout and where the kit source should be installed.
+              Choose a layout and install location.
             </p>
           </div>
           <div data-builder-step-body className="min-w-0 space-y-3">
@@ -568,8 +568,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               <span className="sr-only">Step 2: </span>Select kits
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Choose the kits whose plugins you want to browse. Installation choices come in the
-              next step.
+              Pick kits to see their plugins.
             </p>
           </div>
           <LayeredSurface className="my-0">
@@ -654,7 +653,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
               <span className="sr-only">Step 3: </span>Select plugins
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Choose individual capabilities from the selected kits, or install a full kit.
+              Choose a full kit or individual plugins.
               {layout === "monorepo"
                 ? " Select one kit per feature workspace and install cross-kit prerequisites separately."
                 : null}
@@ -740,9 +739,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                     </LayeredSurface>
                   ))
                 ) : (
-                  <p className="p-4 text-sm text-muted-foreground">
-                    Choose a kit in step 2 to browse its installable entries.
-                  </p>
+                  <p className="p-4 text-sm text-muted-foreground">Select a kit in step 2.</p>
                 )}
               </div>
             ) : (
@@ -751,8 +748,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                 <div>
                   <p className="text-sm font-medium">No kits published yet</p>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    You can prepare your installation environment now. Only entries from the real
-                    registry will be selectable here.
+                    No kits available yet. You can still set up your project.
                   </p>
                   <Link
                     href="/kits"
@@ -780,8 +776,8 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                 <span className="sr-only">Step 4: </span>Installation output
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Choose your package manager, then review and copy commands or an agent prompt. This
-                builder never modifies your repository.
+                Pick a package manager and copy the commands or agent prompt. This page leaves your
+                files unchanged.
               </p>
             </div>
             <LayeredSurface className="my-0">
@@ -904,8 +900,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                             ))}
                           </ul>
                           <p className="ps-5 text-xs text-muted-foreground">
-                            Includes declared Feature Kit dependencies; review the CLI dry run for
-                            UI alias paths and resolved files.
+                            Check the dry run for UI aliases and file paths.
                           </p>
                         </details>
                       ) : null}

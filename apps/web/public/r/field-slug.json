@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-slug",
   "title": "Slug field",
-  "description": "String path segment with optional blur normalization.",
+  "description": "Edit a URL slug and optionally format it on blur.",
   "registryDependencies": [
     "@feature-kit/field-text"
   ],

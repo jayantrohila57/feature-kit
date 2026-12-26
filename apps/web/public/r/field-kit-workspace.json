@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-kit-workspace",
   "title": "Field Kit",
-  "description": "Complete collection of core, native, period, formatted and selection fields.",
+  "description": "Add labels, errors, and loading states to your inputs.",
   "registryDependencies": [
     "@feature-kit/field-text-workspace",
     "@feature-kit/field-number-workspace",

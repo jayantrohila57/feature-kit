@@ -1,18 +1,14 @@
 ---
 title: Textarea
-description: Edit multi-line text with native textarea behavior and explicit length limits.
+description: Enter multiple lines of text.
 icon: TextCursorInput
 ---
 
-**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
-
-Textarea is a plain text control, not a rich text editor. The caller owns state, validation and persistence. The preview shows an explicit character limit and count; validate the accepted length separately at the application boundary.
-
-**Choose the right layer:** Use this primitive for raw UI behavior. Field Kit adds a reusable value contract; Form Kit adds the form lifecycle.
+The preview shows a character count and limit. Check the length again before saving.
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="kit" title="TextareaField" href="/docs/kits/field-kit/basic-fields/textarea" description="Coordinates text and shared field feedback." />
-  <DocsLinkCard icon="kit" title="TextareaField form binding" href="/docs/kits/form-kit/fields/textarea" description="Owns schema validation, submission and reset." />
+  <DocsLinkCard icon="kit" title="TextareaField" href="/docs/kits/field-kit/basic-fields/textarea" description="Enter multiple lines of text." />
+  <DocsLinkCard icon="kit" title="TextareaField form binding" href="/docs/kits/form-kit/fields/textarea" description="Validate, submit, and reset." />
 </DocsLinkCards>
 
 ## Preview
@@ -21,18 +17,18 @@ Textarea is a plain text control, not a rich text editor. The caller owns state,
 
 ## Installation
 
-Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+Preview changes in your UI workspace with --dry-run. Keep your aliases and package manager.
 
 ```bash
 pnpm dlx shadcn@latest add textarea --dry-run
 pnpm dlx shadcn@latest add textarea
 ```
 
-**Native registry item:** `textarea`. **Example items:** textarea. The local preview implementation uses shared cn utility only; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+Install `textarea` directly from shadcn. The preview uses textarea with shared cn utility only.
 
 ## API reference
 
-Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
+These props apply to the preview. See shadcn for the full API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -43,13 +39,13 @@ Selected contracts for the local preview wrapper. See the linked upstream docume
 
 ### Integration
 
-The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+Update imports in Code to match your UI alias. Use Agent prompt for CLI steps or Source for the live example.
 
 ## Source and related capabilities
 
 <DocsLinkCards>
-  <DocsLinkCard icon="kit" title="Official shadcn Base UI documentation" href="https://ui.shadcn.com/docs/components/base/textarea" description="full upstream API, installation and examples." />
-  <DocsLinkCard icon="source" title="Local preview primitive source" href="https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/textarea.tsx" description="the site's themed wrapper at the reviewed revision." />
-  <DocsLinkCard icon="kit" title="Textarea field" href="/docs/kits/field-kit/basic-fields/textarea" description="related reusable behavior in Feature Kit." />
-  <DocsLinkCard icon="kit" title="Components index" href="/docs/components" description="ownership and installation boundaries." />
+  <DocsLinkCard icon="kit" title="Official shadcn Base UI documentation" href="https://ui.shadcn.com/docs/components/base/textarea" description="API and examples." />
+  <DocsLinkCard icon="source" title="Local preview primitive source" href="https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/textarea.tsx" description="View the preview code." />
+  <DocsLinkCard icon="kit" title="Textarea field" href="/docs/kits/field-kit/basic-fields/textarea" description="Enter multiple lines of text." />
+  <DocsLinkCard icon="kit" title="Components index" href="/docs/components" description="Browse shadcn components." />
 </DocsLinkCards>

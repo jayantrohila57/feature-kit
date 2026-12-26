@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-kit-core-workspace",
   "title": "Field Kit core",
-  "description": "Shared field shell, types, group and optional state hook.",
+  "description": "Labels, errors, and shared field state.",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

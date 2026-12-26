@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-currency",
   "title": "Currency field",
-  "description": "Exact decimal draft with localized currency display and no floating-point conversion.",
+  "description": "Enter exact amounts and display them in local currency format.",
   "registryDependencies": [
     "@feature-kit/field-decimal"
   ],

@@ -1,23 +1,23 @@
 # Feature Kit
 
-Reusable, editable features for React and Next.js, distributed through the native shadcn registry. Install the capabilities you need into your own application or monorepo, then own and customize the source.
+Add fields and forms to React or Next.js with the shadcn CLI. The source lives in your project, so you can edit it.
 
 [Documentation](https://feature-kits.vercel.app/docs) · [Installation](https://feature-kits.vercel.app/docs/installation) · [Kit catalog](https://feature-kits.vercel.app/kits) · [Import Builder](https://feature-kits.vercel.app/import)
 
 ## Available kits
 
-| Kit       | What it provides                                                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Field Kit | Independently installable input and selection controls, shared field contracts and accessible field composition         |
-| Form Kit  | Typed form orchestration, validation, submission and lifecycle handling; compose it with Field Kit or your own controls |
+| Kit       | What it does                                                   |
+| --------- | -------------------------------------------------------------- |
+| Field Kit | Adds labels, feedback, and state to individual inputs.         |
+| Form Kit  | Validates and submits forms with your own inputs or Field Kit. |
 
-This registry includes 62 standalone and monorepo entries, 20 field plugins with 22 controls, interactive form workflows, five blocks, and three optional agent skills. See the [changelog](CHANGELOG.md) for released and upcoming changes. Examples and documentation are not silently installed into your application.
+Try the [examples](https://feature-kits.vercel.app/docs/examples) or start with one of five [form blocks](https://feature-kits.vercel.app/blocks). See the [changelog](CHANGELOG.md) for updates.
 
-Feature Kit currently supports TypeScript, React, Next.js and shadcn's Base UI primitives. Radix UI is not currently supported.
+Use TypeScript and Base UI shadcn components. Radix UI is unsupported.
 
 ## Install in an existing project
 
-With a working Base UI shadcn configuration, register the namespace from your consumer project's root:
+Register the namespace from your project root.
 
 ```sh
 pnpm dlx shadcn@latest registry add '@feature-kit=https://feature-kits.vercel.app/r/{name}.json' --cwd .

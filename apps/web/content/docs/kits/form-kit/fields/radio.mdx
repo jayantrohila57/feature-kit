@@ -1,26 +1,24 @@
 ---
 title: Radio group
-description: Bind radio group to Form Kit with typed schema validation, native field feedback, and reset.
+description: Require one radio selection.
 icon: CircleDot
 ---
 
-Use the existing [Field Kit radio group](/docs/kits/field-kit/basic-fields/radio) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
-
-**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+Connect the [standalone field](/docs/kits/field-kit/basic-fields/radio) with [Controller](/docs/kits/form-kit/fields#shared-integration-contract).
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Radio Group" href="/docs/components/radio-group" description="Supplies exclusive choices." />
-  <DocsLinkCard icon="kit" title="RadioField" href="/docs/kits/field-kit/basic-fields/radio" description="Exposes a nullable selected ID." />
-  <DocsLinkCard icon="kit" title="Compare SegmentedField and ToggleGroupField" href="/docs/kits/field-kit/basic-fields/toggle-group" description="Model single or multiple choices." />
+  <DocsLinkCard icon="component" title="Native Radio Group" href="/docs/components/radio-group" description="Choose one of several visible options." />
+  <DocsLinkCard icon="kit" title="RadioField" href="/docs/kits/field-kit/basic-fields/radio" description="Choose one option from a list." />
+  <DocsLinkCard icon="kit" title="Compare SegmentedField and ToggleGroupField" href="/docs/kits/field-kit/basic-fields/toggle-group" description="Choose one or more options with buttons." />
 </DocsLinkCards>
 
 **Install:** [Form Kit + field-radio](#installation) · [Project setup](/docs/installation)
 
 ## Radio group preview
 
-Bind exactly one option ID and preserve its keyboard and screen reader group associations.
+Store one option ID. Keep the group accessible to keyboard and screen reader users.
 
-Submit the empty radio group, choose an alignment using the keyboard or pointer, then submit. Reset clears it. All submissions in this preview are local simulations.
+Submit the empty radio group, choose an alignment using the keyboard or pointer, then submit. Reset clears it. This preview runs locally.
 
 <FormFieldPreview family="radio" />
 
@@ -44,10 +42,8 @@ type Output = z.output<typeof schema>;
 
 <RegistryCards names={["form-kit", "field-radio"]} />
 
-These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
-
 ## Controller behavior
 
 Forward the group ref to support focusing the first enabled option on validation failure. Validate the selected ID, not several independent boolean fields.
 
-Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

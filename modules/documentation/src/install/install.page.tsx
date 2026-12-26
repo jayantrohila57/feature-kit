@@ -66,8 +66,7 @@ export default function ImportBuilderPage() {
             Import Builder
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Configure a source-code installation for your existing application. Choose the layout,
-            select kits, plugins or blocks, and generate commands for your workflow.{" "}
+            Choose a layout and what to install. Then copy your commands.{" "}
             <strong className="font-medium text-foreground">No files are changed here.</strong>{" "}
             <Link href="/docs/installation" className="text-link underline underline-offset-4">
               Installation guide

@@ -1,26 +1,24 @@
 ---
 title: Text
-description: Bind text to Form Kit with typed schema validation, native field feedback, and reset.
+description: Validate text before submission.
 icon: TextCursorInput
 ---
 
-Use the existing [Field Kit text](/docs/kits/field-kit/basic-fields/text) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
-
-**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+Connect the [standalone field](/docs/kits/field-kit/basic-fields/text) with [Controller](/docs/kits/form-kit/fields#shared-integration-contract).
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Controls browser text/keyboard behavior." />
-  <DocsLinkCard icon="kit" title="TextField" href="/docs/kits/field-kit/basic-fields/text" description="Adds shared value and feedback contracts." />
-  <DocsLinkCard icon="kit" title="Compare PasswordField" href="/docs/kits/field-kit/basic-fields/password" description="Adds a local accessible reveal action." />
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Enter a value with a native HTML input." />
+  <DocsLinkCard icon="kit" title="TextField" href="/docs/kits/field-kit/basic-fields/text" description="Enter text, email, passwords, phone numbers, URLs, or search terms." />
+  <DocsLinkCard icon="kit" title="Compare PasswordField" href="/docs/kits/field-kit/basic-fields/password" description="Show or hide a password." />
 </DocsLinkCards>
 
 **Install:** [Form Kit + field-text](#installation) · [Project setup](/docs/installation)
 
 ## Text preview
 
-Bind a string input, retain the editable text, and trim whitespace before validating the email.
+Trim spaces before checking the email address.
 
-Submit empty or enter an invalid email, then enter a valid address. Reset restores an empty string. All submissions in this preview are local simulations.
+Submit empty or enter an invalid email, then enter a valid address. Reset restores an empty string. This preview runs locally.
 
 <FormFieldPreview family="text" />
 
@@ -44,10 +42,8 @@ type Output = z.output<typeof schema>;
 
 <RegistryCards names={["form-kit", "field-text"]} />
 
-These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
-
 ## Controller behavior
 
 Use native email, text, password, search, tel or URL modes without changing the Controller binding. Select the schema for the actual application rule; a browser input type alone is not trusted validation.
 
-Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

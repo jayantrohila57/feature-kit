@@ -1,12 +1,10 @@
 ---
 title: Field
-description: Associate a control with its label, description and validation feedback.
+description: Connect an input to its label, help text, and errors.
 icon: Layers
 ---
 
-**Availability:** Upstream Base UI shadcn component. The preview uses the site's local themed version. There is no separate Feature Kit registry ID for this primitive.
-
-Field is a visual and semantic composition primitive. It does not generate IDs, validate, own editable values or create a form provider. Field Kit adds those common field contracts and a loading shell. Make errors meaningful and associate them with the actual focusable control rather than using color alone.
+Pair each control with a label and a clear error message. Connect them with IDs so users can identify errors without relying on color. Field Kit adds IDs, state, and loading feedback.
 
 ## Preview
 
@@ -14,18 +12,18 @@ Field is a visual and semantic composition primitive. It does not generate IDs, 
 
 ## Installation
 
-Preview the native installation from the intended UI workspace. Keep existing configured aliases and use the project's package manager.
+Preview changes in your UI workspace with --dry-run. Keep your aliases and package manager.
 
 ```bash
 pnpm dlx shadcn@latest add field input --dry-run
 pnpm dlx shadcn@latest add field input
 ```
 
-**Native registry item:** `field`. **Example items:** field, input. The local preview implementation uses label, separator, class-variance-authority; the upstream CLI resolves its own declared dependencies. Do not register an @feature-kit namespace for a native UI-only install.
+Install `field` directly from shadcn. The preview uses field, input with label, separator, class-variance-authority.
 
 ## API reference
 
-Selected contracts for the local preview wrapper. See the linked upstream documentation for the complete primitive API.
+These props apply to the preview. See shadcn for the full API.
 
 | Prop or contract | Type or value | Notes |
 | --- | --- | --- |
@@ -36,13 +34,13 @@ Selected contracts for the local preview wrapper. See the linked upstream docume
 
 ### Integration
 
-The Code tab uses the default consumer alias; adapt imports to the actual configured UI alias. The Agent prompt tab gives the same native CLI workflow to a coding agent. The Source tab/link exposes the exact live example source, not an installable registry item.
+Update imports in Code to match your UI alias. Use Agent prompt for CLI steps or Source for the live example.
 
 ## Source and related capabilities
 
 <DocsLinkCards>
-  <DocsLinkCard icon="kit" title="Official shadcn Base UI documentation" href="https://ui.shadcn.com/docs/components/base/field" description="full upstream API, installation and examples." />
-  <DocsLinkCard icon="source" title="Local preview primitive source" href="https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/field.tsx" description="the site's themed wrapper at the reviewed revision." />
-  <DocsLinkCard icon="kit" title="Field Kit core" href="/docs/kits/field-kit/concepts" description="related reusable behavior in Feature Kit." />
-  <DocsLinkCard icon="kit" title="Components index" href="/docs/components" description="ownership and installation boundaries." />
+  <DocsLinkCard icon="kit" title="Official shadcn Base UI documentation" href="https://ui.shadcn.com/docs/components/base/field" description="API and examples." />
+  <DocsLinkCard icon="source" title="Local preview primitive source" href="https://github.com/jayantrohila57/feature-kit/blob/5847fd2/packages/ui/src/components/field.tsx" description="View the preview code." />
+  <DocsLinkCard icon="kit" title="Field Kit core" href="/docs/kits/field-kit/concepts" description="Use this control in Field Kit." />
+  <DocsLinkCard icon="kit" title="Components index" href="/docs/components" description="Browse shadcn components." />
 </DocsLinkCards>

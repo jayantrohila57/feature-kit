@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-color-palette",
   "title": "Color palette field",
-  "description": "Named token selection with decorative swatches and accessible radio labels.",
+  "description": "Choose a color by name or swatch.",
   "registryDependencies": [
     "@feature-kit/field-radio"
   ],

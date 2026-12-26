@@ -1,27 +1,25 @@
 ---
 title: Quarter
-description: Bind quarter to Form Kit with typed schema validation, native field feedback, and reset.
+description: Validate a year and quarter together.
 icon: CalendarDays
 ---
 
-Use the existing [Field Kit quarter](/docs/kits/field-kit/basic-fields/quarter) control with Form Kit's typed Controller. See the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) for the lifecycle and controller wiring.
-
-**Choose the right layer:** Use this Form Kit binding for schema validation, submission and reset. Use the standalone Field Kit control when you only need an editable value.
+Connect the [standalone field](/docs/kits/field-kit/basic-fields/quarter) with [Controller](/docs/kits/form-kit/fields#shared-integration-contract).
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Supplies year entry." />
-  <DocsLinkCard icon="component" title="Native Radio Group" href="/docs/components/radio-group" description="Supplies quarter selection." />
-  <DocsLinkCard icon="kit" title="QuarterField" href="/docs/kits/field-kit/basic-fields/quarter" description="Models a year and Gregorian quarter." />
-  <DocsLinkCard icon="kit" title="Compare DateTimeField" href="/docs/kits/field-kit/basic-fields/date-time" description="Preserves local calendar strings." />
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Enter a value with a native HTML input." />
+  <DocsLinkCard icon="component" title="Native Radio Group" href="/docs/components/radio-group" description="Choose one of several visible options." />
+  <DocsLinkCard icon="kit" title="QuarterField" href="/docs/kits/field-kit/basic-fields/quarter" description="Choose a year and quarter." />
+  <DocsLinkCard icon="kit" title="Compare DateTimeField" href="/docs/kits/field-kit/basic-fields/date-time" description="Enter local dates and times without timezone conversion." />
 </DocsLinkCards>
 
 **Install:** [Form Kit + field-quarter](#installation) · [Project setup](/docs/installation)
 
 ## Quarter preview
 
-Bind the local year/quarter object, retain partial input, and validate the complete period.
+Allow partial input, then validate the year and quarter together.
 
-Submit without a complete quarter, choose a valid year and quarter, then submit. Reset clears both values. All submissions in this preview are local simulations.
+Submit without a complete quarter, choose a valid year and quarter, then submit. Reset clears both values. This preview runs locally.
 
 <FormFieldPreview family="quarter" />
 
@@ -49,10 +47,8 @@ type Output = z.output<typeof schema>;
 
 <RegistryCards names={["form-kit", "field-quarter"]} />
 
-These are the exact entries for this example. Use the [shared installation and controller workflow](/docs/kits/form-kit/fields#shared-integration-contract) for either project layout.
-
 ## Controller behavior
 
 Retain partial year/quarter values without constructing dates. Validate year bounds and quarter membership at the form boundary.
 
-Read the [shared integration contract](/docs/kits/form-kit/fields#shared-integration-contract) and [Form Kit API](/docs/kits/form-kit/api) for common pending state, accessible errors, and submission recovery.
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

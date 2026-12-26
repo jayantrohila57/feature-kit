@@ -1,17 +1,15 @@
 ---
 title: Slug
-description: Editable URL path-segment strings with optional explicit ASCII normalization.
+description: Edit a URL slug and optionally format it on blur.
 icon: Link
 ---
 
-SlugField builds on TextField and retains its string value contract. It does not generate routes, guarantee uniqueness or change a draft automatically while typing. Turn on blur normalization only for an application that deliberately uses ASCII path segments.
-
-**Choose the right layer:** SlugField optionally normalizes an editable path segment.
+SlugField keeps the text as typed. Enable formatting on blur for ASCII slugs. Your app creates routes and checks uniqueness.
 
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Edits a string." />
-  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/optional-plugins" description="Owns schema validation, submission and reset." />
-  <DocsLinkCard icon="kit" title="Compare TextField" href="/docs/kits/field-kit/basic-fields/text" description="Adds shared value and feedback contracts." />
+  <DocsLinkCard icon="component" title="Native Input" href="/docs/components/input" description="Enter a value with a native HTML input." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/optional-plugins" description="Validate, submit, and reset." />
+  <DocsLinkCard icon="kit" title="Compare TextField" href="/docs/kits/field-kit/basic-fields/text" description="Enter text, email, passwords, phone numbers, URLs, or search terms." />
 </DocsLinkCards>
 
 **Install:** [field-slug](#installation) · [Project setup](/docs/installation)

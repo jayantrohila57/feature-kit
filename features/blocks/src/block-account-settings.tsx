@@ -49,7 +49,7 @@ export function AccountSettingsBlock({
           {localized.text("Account settings")}
         </Heading>
         <p className="text-sm text-muted-foreground">
-          {localized.text("A profile editor with notification preference, validation and reset.")}
+          {localized.text("Edit a profile and notification settings.")}
         </p>
       </div>
       <FormKit

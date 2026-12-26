@@ -49,12 +49,10 @@ export default function CatalogPage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-link">Registry</p>
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Feature catalog</h1>
             <p className="mt-3 text-base text-muted-foreground">
-              Install the full kit, its shared core, or only the plugins you need. Optional plugins
-              remain separate.
+              Choose a kit, its core, or individual plugins. Install optional plugins separately.
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Both single-app and monorepo variants are available unless a card indicates one
-              layout.
+              Cards list any layout restrictions.
             </p>
           </div>
           <a
@@ -138,8 +136,7 @@ export default function CatalogPage() {
               No kits published yet
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-              The registry foundation is ready for future capabilities. Until the first release, use
-              the documentation to understand the installation model and prepare your project.
+              See the setup guide to prepare your project.
             </p>
             <Link
               href="/docs/installation#requirements"

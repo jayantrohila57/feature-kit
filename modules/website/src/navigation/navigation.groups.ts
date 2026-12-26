@@ -54,7 +54,7 @@ export const siteNavigationGroups: Readonly<Record<string, readonly SiteNavigati
         {
           title: "AI agents",
           href: "/docs/ai-agents",
-          description: "Give agents installation context",
+          description: "Set up a coding agent",
           icon: Bot,
         },
       ],
@@ -65,7 +65,7 @@ export const siteNavigationGroups: Readonly<Record<string, readonly SiteNavigati
         {
           title: "Examples",
           href: "/docs/examples",
-          description: "Explore working feature patterns",
+          description: "Try examples",
           icon: Braces,
         },
         {
@@ -130,7 +130,7 @@ export const siteNavigationGroups: Readonly<Record<string, readonly SiteNavigati
         {
           title: "Button",
           href: "/components/button",
-          description: "Trigger an application action",
+          description: "Run an action",
           icon: MousePointerClick,
         },
       ],
@@ -201,7 +201,7 @@ export const siteNavigationGroups: Readonly<Record<string, readonly SiteNavigati
         {
           title: "Install Field Kit",
           href: "/kits/field-kit",
-          description: "Get the registry source",
+          description: "Install the kit",
           icon: Download,
         },
       ],
@@ -218,7 +218,7 @@ export const siteNavigationGroups: Readonly<Record<string, readonly SiteNavigati
         {
           title: "Install Form Kit",
           href: "/kits/form-kit",
-          description: "Get the registry source",
+          description: "Install the kit",
           icon: Download,
         },
       ],

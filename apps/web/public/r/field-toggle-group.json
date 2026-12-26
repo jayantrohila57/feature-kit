@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-toggle-group",
   "title": "Segmented and toggle group fields",
-  "description": "Visible single or multiple option toggles with keyboard interaction.",
+  "description": "Choose one or more options with buttons.",
   "registryDependencies": [
     "@feature-kit/field-kit-core",
     "toggle-group"

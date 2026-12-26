@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-number",
   "title": "Number field",
-  "description": "Nullable numeric input, min/max and step.",
+  "description": "Enter a number with optional limits and steps.",
   "registryDependencies": [
     "@feature-kit/field-kit-core",
     "input"

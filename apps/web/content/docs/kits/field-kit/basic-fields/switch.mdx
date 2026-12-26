@@ -1,17 +1,15 @@
 ---
 title: Switch
-description: Boolean control for preferences and settings.
+description: Track a preference as true or false.
 icon: TextCursorInput
 ---
 
 Use this for immediate on/off preferences. The component reports a boolean change; the consuming application decides whether to save it immediately.
 
-**Choose the right layer:** SwitchField exposes a boolean preference.
-
 <DocsLinkCards contained iconTone="neutral">
-  <DocsLinkCard icon="component" title="Native Switch" href="/docs/components/switch" description="Provides the toggle interaction." />
-  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/switch" description="Owns schema validation, submission and reset." />
-  <DocsLinkCard icon="kit" title="Compare CheckboxField" href="/docs/kits/field-kit/basic-fields/checkbox" description="Exposes a boolean and shared feedback." />
+  <DocsLinkCard icon="component" title="Native Switch" href="/docs/components/switch" description="Turn a setting on or off." />
+  <DocsLinkCard icon="kit" title="Form Kit binding" href="/docs/kits/form-kit/fields/switch" description="Validate, submit, and reset." />
+  <DocsLinkCard icon="kit" title="Compare CheckboxField" href="/docs/kits/field-kit/basic-fields/checkbox" description="Check or uncheck a single option." />
 </DocsLinkCards>
 
 **Install:** [field-switch](#installation) · [Project setup](/docs/installation)
@@ -34,7 +32,7 @@ Use this for immediate on/off preferences. The component reports a boolean chang
 
 <RegistryCards names={["field-switch"]} />
 
-Install only this field or use the complete Field Kit. The shared core and required UI primitive are included automatically.
+Installing this field includes its core and UI dependencies.
 
 ## When to use
 
@@ -42,7 +40,7 @@ Use for binary preferences and reversible settings. Use a checkbox for an explic
 
 ## Controlled example
 
-In a client component, import the installed control directly. The following example assumes React state is owned by the parent.
+The parent component stores the value.
 
 ```tsx
 "use client";
@@ -64,11 +62,11 @@ export function Example() {
 }
 ```
 
-For an uncontrolled field, pass defaultValue instead of value. The initial value is not a reactive reset. See [value ownership](/docs/kits/field-kit/concepts#value-ownership).
+For an [uncontrolled field](/docs/kits/field-kit/concepts#value-ownership), use defaultValue. Changing it later won’t reset the field.
 
 ## API reference
 
-The editable value is **boolean**. The underlying shadcn primitive is Switch. Shared state and accessibility props are documented in the [common field contract](/docs/kits/field-kit/concepts#shared-field-contract).
+The field wraps Switch and accepts **boolean**. See [shared props](/docs/kits/field-kit/concepts#shared-field-contract) for state and accessibility.
 
 | Prop | Type | Default | Purpose |
 | --- | --- | --- | --- |

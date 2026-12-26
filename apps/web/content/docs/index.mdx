@@ -1,44 +1,33 @@
 ---
 title: Introduction
-description: A reusable feature system for React and Next.js.
+description: Editable fields and forms for React and Next.js.
 icon: BookOpen
 ---
 
-Feature Kit currently ships **Field Kit**, **Form Kit** and ready-to-use **Blocks** for React and Next.js. It brings shadcn’s source-code ownership model to application features: install the generic input and form behavior or a complete composition, then connect it to your own domain.
+Use **Field Kit** for inputs, **Form Kit** for validation and submission, or **Blocks** for complete forms. Install the code with shadcn and edit it in your project.
 
 ## Choose a kit
 
 <DocsLinkCards contained>
-  <DocsLinkCard icon="kit" title="Field Kit" description="Reusable controls for a single input, standalone filters or larger forms. Browse individually installable field plugins." href="/kits/field-kit/guide" />
-  <DocsLinkCard icon="kit" title="Form Kit" description="Compose fields into validated forms with submission, reset and recovery. Browse real interactive form workflows." href="/kits/form-kit/guide" />
-  <DocsLinkCard icon="component" title="Components" description="Explore the upstream UI primitives used by the kits." href="/components" />
-  <DocsLinkCard icon="kit" title="Registry catalog" description="Browse full kits, shared core and independently installable field plugins." href="/kits" />
+  <DocsLinkCard icon="kit" title="Field Kit" description="Add a single input or a group of fields." href="/kits/field-kit/guide" />
+  <DocsLinkCard icon="kit" title="Form Kit" description="Validate, submit, and reset forms." href="/kits/form-kit/guide" />
+  <DocsLinkCard icon="component" title="Components" description="Try the shadcn controls." href="/components" />
+  <DocsLinkCard icon="kit" title="Registry catalog" description="Browse kits and plugins." href="/kits" />
 </DocsLinkCards>
-
-<DocsCallout variant="note" title="Source ownership">
-
-Every capability declares its dependencies explicitly. Installing a feature copies the reusable source into your project; it does not introduce a separate UI framework.
-
-</DocsCallout>
 
 ## How it fits into a project
 
-- **UI primitives:** your project's own shadcn components, theme and styling.
-- **Features:** reusable application capabilities with explicit dependencies. Kits share core source, and optional plugins provide installable capabilities across kits.
-- **Modules:** your product-specific rules, data access and workflows.
-- **Apps:** the routes and composition that connect everything.
+Keep your shadcn components and theme. The CLI installs each kit and its dependencies. Your app handles routing, permissions, and data storage.
 
-The installed source belongs to your project. You can read it, adapt it and review changes before updating.
-
-The same architecture can support future features such as table controls, list filtering or other reusable workflows. These are design examples, not currently published Table or Listing Kits. Browse the [registry catalog](/kits) for the actual installable capabilities.
+Table and listing kits are possible future additions. Check the [registry](/kits) for available kits.
 
 ## Explore the ecosystem
 
 <DocsLinkCards contained>
-  <DocsLinkCard icon="installation" title="Installation" description="Prepare a single application or a monorepo and install source-owned capabilities." href="/docs/installation" />
-  <DocsLinkCard icon="kit" title="Examples" description="Find the right interactive field, form workflow or ready-to-use block." href="/docs/examples" />
-  <DocsLinkCard icon="import" title="AI agents" description="Give your coding assistant the documentation, registry and safe installation workflow." href="/docs/ai-agents" />
-  <DocsLinkCard icon="import" title="Import Builder" description="Choose registry entries and generate a layout-aware installation plan." href="/import" />
-  <DocsLinkCard icon="contributing" title="Contributing" description="Understand the architecture and author independently installable features." href="/docs/contributing" />
-  <DocsLinkCard icon="changelog" title="Changelog" description="Follow verified development milestones and improvements." href="/docs/changelog" />
+  <DocsLinkCard icon="installation" title="Installation" description="Install Feature Kit with the shadcn CLI." href="/docs/installation" />
+  <DocsLinkCard icon="kit" title="Examples" description="Try a field, form, or block." href="/docs/examples" />
+  <DocsLinkCard icon="import" title="AI agents" description="Help your coding agent install Feature Kit." href="/docs/ai-agents" />
+  <DocsLinkCard icon="import" title="Import Builder" description="Generate commands for your project." href="/import" />
+  <DocsLinkCard icon="contributing" title="Contributing" description="Build and share a reusable feature." href="/docs/contributing" />
+  <DocsLinkCard icon="changelog" title="Changelog" description="See what changed in Feature Kit." href="/docs/changelog" />
 </DocsLinkCards>

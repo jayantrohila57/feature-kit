@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-range",
   "title": "Range field",
-  "description": "Bounded accessible numeric slider with integer steps and formatted values.",
+  "description": "Adjust a number with a slider.",
   "registryDependencies": [
     "@feature-kit/field-kit-core"
   ],
