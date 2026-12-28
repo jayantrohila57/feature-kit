@@ -584,8 +584,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                   layeredSurfaceHeaderBoundary,
                 )}
               >
-                <Layers3 className="size-4 text-muted-foreground" aria-hidden /> Kits, plugins, and
-                blocks
+                <Layers3 className="size-4 text-muted-foreground" aria-hidden /> Kits and plugins
               </div>
               <fieldset className="@container/builder-scopes min-w-0">
                 <legend className="sr-only">Catalog sections</legend>
@@ -594,9 +593,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                     const hasSelection = availableEntries.some(
                       (entry) => entry.scope === kit && validSelection.includes(entry.name),
                     );
-                    const title =
-                      full?.title ??
-                      (kit === "blocks" ? "Blocks" : kit === "plugins" ? "Plugins" : kit);
+                    const title = full?.title ?? (kit === "plugins" ? "Plugins" : kit);
                     return (
                       <div
                         key={kit}
@@ -701,8 +698,7 @@ export function ImportBuilder({ entries }: { entries: readonly PublishedEntry[] 
                             aria-hidden
                           />
                           <span className="min-w-0 flex-1">
-                            {full?.title ??
-                              (kit === "blocks" ? "Blocks" : kit === "plugins" ? "Plugins" : kit)}
+                            {full?.title ?? (kit === "plugins" ? "Plugins" : kit)}
                           </span>
                           <span className="shrink-0 text-xs text-muted-foreground">
                             {

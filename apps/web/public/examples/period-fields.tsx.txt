@@ -1,9 +1,9 @@
 "use client";
 
 import type { FieldBaseProps } from "@features/field-kit";
-import { DateRangeField, type DateRangeValue } from "@features/field-kit/fields/date-range";
-import { DateTimeField } from "@features/field-kit/fields/date-time";
-import { QuarterField, type QuarterValue } from "@features/field-kit/fields/quarter";
+import { DateRangeField, type DateRangeValue } from "@features/plugins/fields/date-range";
+import { DateTimeField } from "@features/plugins/fields/date-time";
+import { QuarterField, type QuarterValue } from "@features/plugins/fields/quarter";
 import { useState } from "react";
 import { DocsPreview } from "./preview.panel";
 

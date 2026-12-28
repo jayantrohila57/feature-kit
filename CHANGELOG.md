@@ -4,6 +4,10 @@ Track user-visible changes and releases. The [website changelog](https://feature
 
 ## Unreleased
 
+- Separate all twenty field plugin families and the opt-in configuration renderer into an independent plugin workspace, retaining compatible registry IDs and install targets.
+- Add Shell Kit for responsive sidebars, application headers, insets, sections, and content states in single-app and workspace layouts.
+- Retire the five optional Blocks and their ten registry entries, keeping Field Kit and Form Kit available.
+
 - Inline Form Kit and Field Kit landing guides with live examples, API/field contracts and exact layout-specific installation.
 - Object-based ConfiguredForm reference examples for all five blocks, alongside their existing JSX previews.
 - Illustrated component/block catalogs and compact source links, mobile-first field preview sizing, and persistent localization controls in the preview toolbar.

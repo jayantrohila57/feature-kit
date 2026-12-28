@@ -1,10 +1,10 @@
 "use client";
 
-import { colorPalettePlugin } from "@features/field-kit/fields/color-palette";
-import { currencyPlugin, formatCurrencyDraft } from "@features/field-kit/fields/currency";
-import { passwordPlugin } from "@features/field-kit/fields/password";
-import { slugPlugin } from "@features/field-kit/fields/slug";
 import { FormKit, useFormKitPending } from "@features/form-kit";
+import { colorPalettePlugin } from "@features/plugins/fields/color-palette";
+import { currencyPlugin, formatCurrencyDraft } from "@features/plugins/fields/currency";
+import { passwordPlugin } from "@features/plugins/fields/password";
+import { slugPlugin } from "@features/plugins/fields/slug";
 import { useState } from "react";
 import { z } from "zod";
 import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";

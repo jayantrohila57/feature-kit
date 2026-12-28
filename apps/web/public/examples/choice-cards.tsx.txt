@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  CheckboxField,
-  CheckboxGroupField,
-  FieldKit,
-  RadioField,
-  SwitchField,
-} from "@features/field-kit";
+import { FieldKit } from "@features/field-kit";
+import { CheckboxField, CheckboxGroupField, RadioField, SwitchField } from "@features/plugins";
 import { DocsPreview } from "./preview.panel";
 
 const card =

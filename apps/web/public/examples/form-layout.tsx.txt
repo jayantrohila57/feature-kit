@@ -1,9 +1,6 @@
 "use client";
 
 import { FieldKit } from "@features/field-kit/core";
-import { CheckboxField } from "@features/field-kit/fields/checkbox";
-import { RadioField } from "@features/field-kit/fields/radio";
-import { TextField } from "@features/field-kit/fields/text";
 import { FormKit } from "@features/form-kit";
 import {
   FormBody,
@@ -12,6 +9,9 @@ import {
   FormSection,
   FormShell,
 } from "@features/form-kit/layout";
+import { CheckboxField } from "@features/plugins/fields/checkbox";
+import { RadioField } from "@features/plugins/fields/radio";
+import { TextField } from "@features/plugins/fields/text";
 import { useState } from "react";
 import { z } from "zod";
 import { DocsPreview } from "./preview.panel";

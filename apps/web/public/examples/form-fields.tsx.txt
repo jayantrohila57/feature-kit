@@ -1,6 +1,12 @@
 "use client";
 
 import {
+  type FieldValues,
+  FormKit,
+  type FormKitProps,
+  type UseFormReturn,
+} from "@features/form-kit";
+import {
   CheckboxField,
   CheckboxGroupField,
   CodeField,
@@ -20,13 +26,7 @@ import {
   TextareaField,
   TextField,
   ToggleGroupField,
-} from "@features/field-kit";
-import {
-  type FieldValues,
-  FormKit,
-  type FormKitProps,
-  type UseFormReturn,
-} from "@features/form-kit";
+} from "@features/plugins";
 import { type ReactNode, useState } from "react";
 import { z } from "zod";
 import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";

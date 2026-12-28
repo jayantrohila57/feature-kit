@@ -137,9 +137,9 @@ function previewText(descriptor, url, symbols) {
 function contextFor(slug) {
   if (slug === "plugins" || slug.startsWith("plugins/")) return "Plugins";
   if (slug === "components" || slug.startsWith("components/")) return "Components";
-  if (slug === "blocks" || slug.startsWith("blocks/")) return "Blocks";
   if (slug.startsWith("kits/field-kit")) return "Field Kit";
   if (slug.startsWith("kits/form-kit")) return "Form Kit";
+  if (slug.startsWith("kits/shell-kit")) return "Shell Kit";
   return "Documentation";
 }
 async function renderDocument(filename) {

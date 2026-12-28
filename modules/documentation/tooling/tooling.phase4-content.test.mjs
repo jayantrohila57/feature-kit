@@ -90,47 +90,23 @@ test("the published stable-ID remapping example rejects stale and obsolete error
 });
 
 test("shipped catalog scope and public headings are explicit", () => {
-  for (const directory of ["blocks", "components"]) {
+  for (const directory of ["components"]) {
     const files = fs
       .readdirSync(path.join(docsRoot, directory))
       .filter((file) => file.endsWith(".mdx") && file !== "index.mdx");
-    assert.equal(files.length, directory === "blocks" ? 5 : 11);
+    assert.equal(files.length, 11);
     for (const file of files) {
       const doc = readDoc(path.join(directory, file));
       assert.match(doc, /^## API reference$/m, file);
       assert.doesNotMatch(doc, /^## API(?: and behavior| and integration)?$/m, file);
-      if (directory === "blocks") assert.match(doc, /^## Installation$/m, file);
     }
   }
   for (const file of ["password", "slug"]) {
     assert.match(readDoc(`plugins/${file}.mdx`), /^## API reference$/m);
   }
   const introduction = readDoc("index.mdx");
-  assert.match(introduction, /Field Kit.*Form Kit.*Blocks/);
+  assert.match(introduction, /Field Kit.*Form Kit.*Shell Kit/);
   assert.match(introduction, /future/i);
-});
-
-test("both registry layouts publish the same optional block heading contract", () => {
-  for (const block of [
-    "account-settings",
-    "password-reset",
-    "sign-in",
-    "sign-up",
-    "workspace-setup",
-  ]) {
-    const sourceName = `features/blocks/src/block-${block}.tsx`;
-    const source = fs.readFileSync(path.join(root, sourceName), "utf8");
-    assert.match(source, /heading\?: "h2" \| "h3" \| "h4" \| "h5" \| "h6"/);
-    assert.match(source, /heading: Heading = "h2"/);
-    assert.match(source, /aria-labelledby=\{headingId\}/);
-    for (const suffix of ["", "-workspace"]) {
-      const json = JSON.parse(
-        fs.readFileSync(path.join(root, `apps/web/public/r/block-${block}${suffix}.json`), "utf8"),
-      );
-      const file = json.files.find((file) => file.path === sourceName);
-      assert.equal(file?.content, source, block + suffix);
-    }
-  }
 });
 
 test("every renamed canonical heading retains its exact legacy alias", () => {
@@ -149,16 +125,6 @@ test("every renamed canonical heading retains its exact legacy alias", () => {
     assert.deepEqual(sourceAliases(toPublicDocumentationPath(pathname)), value, pathname);
     return value;
   };
-  const blockAliases = { installation: ["install"], "api-reference": ["api-and-behavior"] };
-  for (const file of [
-    "account-settings",
-    "password-reset",
-    "sign-in",
-    "sign-up",
-    "workspace-setup",
-  ]) {
-    assert.deepEqual(aliases(`/docs/blocks/${file}`), blockAliases);
-  }
   for (const file of [
     "button",
     "checkbox",

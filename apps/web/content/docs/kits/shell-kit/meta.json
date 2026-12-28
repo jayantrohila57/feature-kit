@@ -1,0 +1,7 @@
+{
+  "title": "Shell Kit",
+  "description": "Composable application frames and stable content states.",
+  "icon": "PanelsTopLeft",
+  "root": true,
+  "pages": ["---Overview---", "index"]
+}

@@ -6,7 +6,7 @@ Previous implementations remain in Git history.
 
 ## Field plugins
 
-Write one control in `field-kit/src/plugins` and declare it once in [the plugin catalog](plugins/catalog.json). Run `pnpm registry:build` to generate both layouts. Keep `field-kit/src/registry.json` generated. The four original plugins also ship compatibility re-exports under `fields/`.
+Write one control in `plugins/src/fields` (or a custom plugin definition in `plugins/src/plugins`) and declare it once in [the plugin catalog](plugins/catalog.json). Run `pnpm registry:build` to generate both layouts. Keep `plugins/registry.json` generated. The Field Kit core has no dependency on the plugin package, and all existing registry consumer paths stay compatible.
 
 See the [custom plugin example](../apps/web/content/docs/plugins/custom.mdx).
 

@@ -19,9 +19,6 @@
   "exports": {
     ".": "./src/index.ts",
     "./core": "./src/field-kit.tsx",
-    "./fields/*": "./src/fields/field-*.tsx",
-    "./config": "./src/config/index.ts",
-    "./plugins/*": "./src/plugins/*.tsx",
-    "./plugins/contract": "./src/plugins/contract.ts"
+    "./contract": "./src/plugins/contract.ts"
   }
 }

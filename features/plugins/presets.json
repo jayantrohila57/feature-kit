@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-field-presets",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "field-kit",
+      "type": "registry:block",
+      "title": "Field Kit",
+      "description": "Add labels, errors, and loading states to your inputs.",
+      "registryDependencies": [
+        "@feature-kit/field-text",
+        "@feature-kit/field-number",
+        "@feature-kit/field-textarea",
+        "@feature-kit/field-checkbox",
+        "@feature-kit/field-switch",
+        "@feature-kit/field-select",
+        "@feature-kit/field-radio",
+        "@feature-kit/field-date-time",
+        "@feature-kit/field-checkbox-group",
+        "@feature-kit/field-date-range",
+        "@feature-kit/field-quarter",
+        "@feature-kit/field-decimal",
+        "@feature-kit/field-code",
+        "@feature-kit/field-range",
+        "@feature-kit/field-searchable-select",
+        "@feature-kit/field-toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/field-kit.index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      }
+    },
+    {
+      "name": "field-kit-workspace",
+      "type": "registry:block",
+      "title": "Field Kit",
+      "description": "Add labels, errors, and loading states to your inputs.",
+      "registryDependencies": [
+        "@feature-kit/field-text-workspace",
+        "@feature-kit/field-number-workspace",
+        "@feature-kit/field-textarea-workspace",
+        "@feature-kit/field-checkbox-workspace",
+        "@feature-kit/field-switch-workspace",
+        "@feature-kit/field-select-workspace",
+        "@feature-kit/field-radio-workspace",
+        "@feature-kit/field-date-time-workspace",
+        "@feature-kit/field-checkbox-group-workspace",
+        "@feature-kit/field-date-range-workspace",
+        "@feature-kit/field-quarter-workspace",
+        "@feature-kit/field-decimal-workspace",
+        "@feature-kit/field-code-workspace",
+        "@feature-kit/field-range-workspace",
+        "@feature-kit/field-searchable-select-workspace",
+        "@feature-kit/field-toggle-group-workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/field-kit.index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      }
+    },
+    {
+      "name": "field-kit-config",
+      "type": "registry:block",
+      "title": "Field Kit configuration",
+      "description": "Render fields from typed settings or JSON.",
+      "registryDependencies": [
+        "@feature-kit/field-kit",
+        "@feature-kit/field-password",
+        "@feature-kit/field-slug",
+        "@feature-kit/field-currency",
+        "@feature-kit/field-color-palette"
+      ],
+      "files": [
+        {
+          "path": "src/config/field-config.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/config/field-config.tsx"
+        },
+        {
+          "path": "src/config/field-config.parse.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/config/field-config.parse.ts"
+        },
+        {
+          "path": "src/config/field-config.types.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/config/field-config.types.ts"
+        },
+        {
+          "path": "src/config/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/config/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single",
+          "role": "plugin"
+        }
+      }
+    },
+    {
+      "name": "field-kit-config-workspace",
+      "type": "registry:block",
+      "title": "Field Kit configuration",
+      "description": "Render fields from typed settings or JSON.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-workspace",
+        "@feature-kit/field-password-workspace",
+        "@feature-kit/field-slug-workspace",
+        "@feature-kit/field-currency-workspace",
+        "@feature-kit/field-color-palette-workspace"
+      ],
+      "files": [
+        {
+          "path": "src/config/field-config.tsx",
+          "type": "registry:component",
+          "target": "~/src/config/field-config.tsx"
+        },
+        {
+          "path": "src/config/field-config.parse.ts",
+          "type": "registry:file",
+          "target": "~/src/config/field-config.parse.ts"
+        },
+        {
+          "path": "src/config/field-config.types.ts",
+          "type": "registry:file",
+          "target": "~/src/config/field-config.types.ts"
+        },
+        {
+          "path": "src/config/index.ts",
+          "type": "registry:file",
+          "target": "~/src/config/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo",
+          "role": "plugin"
+        }
+      }
+    }
+  ]
+}

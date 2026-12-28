@@ -185,7 +185,7 @@
           "target": "~/src/config/index.ts"
         },
         {
-          "path": "src/config/field-config.bridge.ts",
+          "path": "registry/workspace/field-config.bridge.ts",
           "type": "registry:file",
           "target": "~/src/config/field-config.bridge.ts"
         }

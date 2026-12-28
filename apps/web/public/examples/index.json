@@ -3,26 +3,6 @@
   "items": [
     {
       "components": [
-        "BlockPreview"
-      ],
-      "source": "/examples/blocks.tsx.txt",
-      "documentation": [
-        "/api/docs/markdown/blocks/account-settings",
-        "/api/docs/markdown/blocks/password-reset",
-        "/api/docs/markdown/blocks/sign-in",
-        "/api/docs/markdown/blocks/sign-up",
-        "/api/docs/markdown/blocks/workspace-setup"
-      ],
-      "publicDocumentation": [
-        "/docs/blocks/account-settings",
-        "/docs/blocks/password-reset",
-        "/docs/blocks/sign-in",
-        "/docs/blocks/sign-up",
-        "/docs/blocks/workspace-setup"
-      ]
-    },
-    {
-      "components": [
         "ChoiceCardsPreview"
       ],
       "source": "/examples/choice-cards.tsx.txt",
@@ -395,6 +375,18 @@
       "publicDocumentation": [
         "/plugins/searchable-select",
         "/plugins/toggle-group"
+      ]
+    },
+    {
+      "components": [
+        "ShellKitPreview"
+      ],
+      "source": "/examples/shell-kit.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/shell-kit"
+      ],
+      "publicDocumentation": [
+        "/kits/shell-kit/guide"
       ]
     },
     {

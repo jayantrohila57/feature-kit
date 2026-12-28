@@ -10,7 +10,6 @@ export const siteRoutes = {
   kits: { title: "Kits", href: "/kits" },
   plugins: { title: "Plugins", href: "/plugins" },
   components: { title: "Components", href: "/components" },
-  blocks: { title: "Browse blocks", href: "/blocks" },
   importer: { title: "Import Builder", href: "/import" },
   pricing: { title: "Pricing", href: "/pricing" },
 } as const;

@@ -1,9 +1,9 @@
 "use client";
 
 import { FieldKit } from "@features/field-kit/core";
-import { CheckboxField } from "@features/field-kit/fields/checkbox";
-import { TextField } from "@features/field-kit/fields/text";
 import { FormKit } from "@features/form-kit";
+import { CheckboxField } from "@features/plugins/fields/checkbox";
+import { TextField } from "@features/plugins/fields/text";
 import { useState } from "react";
 import { z } from "zod";
 import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";

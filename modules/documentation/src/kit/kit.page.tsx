@@ -43,7 +43,6 @@ function documentationHref(item: RegistryCatalogItem): string {
   const baseName = item.name.replace(/-workspace$/, "");
   if (isFieldPlugin(item))
     return kitGuideSlug(item) ? `/plugins/${fieldPluginSlug(item)}` : "/plugins/integration";
-  if (kit === "blocks") return `/docs/blocks/${baseName.replace(/^block-/, "")}`;
   if (baseName === "field-kit-core") return "/docs/kits/field-kit/concepts";
   if (baseName === "field-kit-config") return "/docs/kits/field-kit/configuration";
   if (baseName === "form-kit-config") return "/docs/kits/form-kit/configuration";
@@ -56,7 +55,10 @@ function documentationHref(item: RegistryCatalogItem): string {
  * controls its own installation, not the guide's default registry card. */
 function kitGuideSlug(item: RegistryCatalogItem): string[] | undefined {
   const kit = item.meta?.featureKit?.kit;
-  if (getRegistryItemRole(item) === "kit" && (kit === "field-kit" || kit === "form-kit")) {
+  if (
+    getRegistryItemRole(item) === "kit" &&
+    (kit === "field-kit" || kit === "form-kit" || kit === "shell-kit")
+  ) {
     return ["kits", kit];
   }
   if (isFieldPlugin(item)) {

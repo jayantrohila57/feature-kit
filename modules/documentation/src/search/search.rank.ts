@@ -39,11 +39,8 @@ const publicPages: Document[] = [
 ];
 const installationAliases = ["install", "setup", "registry", "project setup", "getting started"];
 const namedAliases: Record<string, string[]> = {
-  "/docs/blocks/sign-in": ["login", "log in", "signin"],
-  "/docs/blocks/sign-up": ["signup", "register account", "registration"],
   "/docs/installation": installationAliases,
   "/plugins/checkbox": ["checkbox", "form kit checkbox", "form checkbox", "checkbox binding"],
-  "/docs/blocks": ["blocks", "block integration"],
   "/plugins": ["fields", "field plugins", "all plugins", "field catalog"],
   "/pricing": ["price", "cost", "free", "free forever", "pricing", "sponsorship"],
 };

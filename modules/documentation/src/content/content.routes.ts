@@ -4,6 +4,7 @@ const routePrefixes = [
   ["/docs/components", "/components"],
   ["/docs/kits/field-kit", "/kits/field-kit/guide"],
   ["/docs/kits/form-kit", "/kits/form-kit/guide"],
+  ["/docs/kits/shell-kit", "/kits/shell-kit/guide"],
 ] as const;
 
 function remap(path: string, reverse: boolean): string {

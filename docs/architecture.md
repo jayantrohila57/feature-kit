@@ -22,17 +22,23 @@ Use public package exports (`@packages/*`, `@features/*`, `@modules/*`) between 
 - `apps/web`: website routes and authored MDX content. Layouts/pages compose module exports.
 - `features/field-kit` provides the field shell, value props, localization, and primitives.
 - `features/form-kit` owns the React Hook Form controller, schema, submission, and reset. Its core has no field registry dependency.
-- `features/blocks` combines fields and forms into ready-to-use screens.
+- `features/plugins` owns all installed field plugins and their optional configuration renderer.
 
-## Shared plugins
+## Independent field plugins
 
-The original JSX controls already served both kits. The configuration switch repeated their rendering logic, each form example wired the same controller props, and each installation layout had its own copy of the plugin metadata.
+- `features/field-kit` owns the shared shell, base props, localization, state and plugin contract. Its root and core exports contain no individual field controls and its package never depends on the plugin catalog.
+- `features/plugins` is an independent workspace (`@features/plugins`) containing all twenty field families and their canonical catalog. Each plugin is individually reusable with local state, Field Kit and Form Kit. It depends on Field Kit core, not Form Kit. Its optional typed JSON renderer owns the complete plugin set; direct imports do not pull in that renderer.
+- `features/form-kit` owns form behavior and recognizes field bindings without requiring the plugin catalog at runtime for ordinary forms. The optional configuration bridge depends on the separate plugin renderer.
+- The existing individual registry names and consumer install targets stay compatible with deployed consumers. The plugin registry manifest belongs to the plugin workspace. Its `kit` metadata identifies the existing install destination, not source ownership; `collection: "field-plugins"` identifies the independent plugin catalog. A small core bridge lets the exact same plugin source import the core in either a repository workspace or a copied single-app/monorepo layout.
+- The historic `field-kit` preset and `field-kit-config` entry are retained as opt-in compatibility bundles. New partial installs can choose `field-kit-core` or an individual plugin, without installing all controls.
 
-Each optional field now has one module in `features/field-kit/src/plugins` and one entry in `features/plugins/catalog.json`. The module depends on the field rendering contract and its primitive. It has no form dependency. Direct components, the opt-in configuration map, and FormKit.bindField all use the same control. The form schema decides when to run a plugin check and how to transform the draft.
-
-The registry generator expands each definition into single-app and workspace items. The plugin ID controls discovery. The kit name still controls file placement and workspace isolation. Legacy field paths re-export the same implementation. New plugins need only their own module. Keep the full JSON renderer separate from individual installs so custom JSX does not pull in unrelated controls.
+The canonical source lives only in the plugin workspace. Existing registry consumers keep their public field paths, and the source repository uses `@features/plugins/fields/<id>` or `@features/plugins/config`. The application examples continue to show the selected consumer's actual paths. Do not hand-edit generated payloads.
 
 See the [authoring example](../apps/web/content/docs/plugins/custom.mdx) and [integration guide](../apps/web/content/docs/plugins/integration.mdx).
+
+## Shell Kit
+
+An independent, application-neutral Shell Kit will own the composable application frame: provider and responsive sidebar, header and inset, optional secondary header, sections and stable loading/error/empty/data slots. Route code supplies content, links, session information and actions; Shell Kit performs no fetching or authentication. The sidebar is keyboard-accessible, mobile-safe, and can be controlled by a host. Installation uses its own standalone/workspace registry entries; docs and import builder discover it as a kit.
 
 ## Installation contract
 

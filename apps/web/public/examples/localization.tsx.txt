@@ -1,19 +1,21 @@
 "use client";
 
 import {
-  DateRangeField,
-  DecimalField,
   FieldKit,
   FieldKitProvider,
   type FieldKitTranslator,
+  useFieldKitLocalization,
+} from "@features/field-kit";
+import { FormKit, FormKitProvider } from "@features/form-kit";
+import {
+  DateRangeField,
+  DecimalField,
   QuarterField,
   RangeField,
   SearchableMultiSelectField,
   SelectField,
   TextField,
-  useFieldKitLocalization,
-} from "@features/field-kit";
-import { FormKit, FormKitProvider } from "@features/form-kit";
+} from "@features/plugins";
 import { Input } from "@packages/ui/components/input";
 import { useId, useState } from "react";
 import { z } from "zod";

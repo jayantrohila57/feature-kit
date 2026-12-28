@@ -6,7 +6,7 @@
   "include": [
     "features/field-kit/registry.json",
     "features/form-kit/registry.json",
-    "features/blocks/registry.json",
-    "features/field-kit/src/registry.json"
+    "features/plugins/registry.json",
+    "features/shell-kit/registry.json"
   ]
 }

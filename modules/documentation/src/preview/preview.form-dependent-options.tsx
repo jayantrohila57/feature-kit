@@ -1,8 +1,8 @@
 "use client";
 
 import { FieldKit } from "@features/field-kit/core";
-import { SelectField, type SelectFieldProps } from "@features/field-kit/fields/select";
 import { FormKit, useFormContext, useFormKitPending, useWatch } from "@features/form-kit";
+import { SelectField, type SelectFieldProps } from "@features/plugins/fields/select";
 import { Button } from "@packages/ui/components/button";
 import { useEffect, useState } from "react";
 import { z } from "zod";

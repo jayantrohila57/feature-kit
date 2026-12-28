@@ -32,7 +32,7 @@
       "target": "~/src/config/index.ts"
     },
     {
-      "path": "features/form-kit/src/config/field-config.bridge.ts",
+      "path": "features/form-kit/registry/workspace/field-config.bridge.ts",
       "content": "export {\n  FieldConfig,\n  type FieldDescriptor,\n  type FieldDescriptorFor,\n  type FieldValueOf,\n  parseFieldDescriptor,\n} from \"@features/field-kit/config\";\n",
       "type": "registry:file",
       "target": "~/src/config/field-config.bridge.ts"

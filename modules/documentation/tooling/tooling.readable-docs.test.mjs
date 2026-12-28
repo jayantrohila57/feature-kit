@@ -132,7 +132,6 @@ test("peer documentation search and discovery map canonical links without changi
     ["/docs/kits/form-kit?preview=1", "/kits/form-kit/guide?preview=1"],
     ["/kits/form-kit", "/kits/form-kit"],
     ["/api/docs/markdown/kits/form-kit", "/api/docs/markdown/kits/form-kit"],
-    ["/docs/blocks/sign-in", "/docs/blocks/sign-in"],
     ["https://external.example/docs/components", "https://external.example/docs/components"],
   ]) {
     assert.equal(toPublicDocumentationPath(legacy), canonical);

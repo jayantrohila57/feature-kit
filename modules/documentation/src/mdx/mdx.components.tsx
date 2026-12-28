@@ -28,7 +28,6 @@ import { CodeViewer } from "../code/index";
 import { toPublicDocumentationPath, toSourceDocumentationPath } from "../content/content.routes";
 import { InstallPanel } from "../install/index";
 import { DocsPreview } from "../preview/index";
-import { BlockPreview } from "../preview/preview.blocks";
 import { ChoiceCardsPreview } from "../preview/preview.choice-cards";
 import { ComponentPreview } from "../preview/preview.components";
 import { FieldConfigPreview } from "../preview/preview.field-config";
@@ -60,6 +59,7 @@ import {
 import { PasswordFieldPreview, SlugFieldPreview } from "../preview/preview.password-slug";
 import { PeriodFieldPreview } from "../preview/preview.period-fields";
 import { SelectionFieldPreview } from "../preview/preview.selection-fields";
+import { ShellKitPreview } from "../preview/preview.shell-kit";
 import { TextVariantsPreview } from "../preview/preview.text-variants";
 import { DocsCallout } from "./mdx.callout";
 import { DocsLinkCard, DocsLinkCards } from "./mdx.cards";
@@ -161,13 +161,6 @@ export function getDocHeadingAliases(pathname: string): HeadingAliases | undefin
       "single-value-contract": ["value-contract"],
       "multiple-value-contract": ["value-contract-1"],
     };
-  }
-  if (
-    /^\/docs\/blocks\/(account-settings|password-reset|sign-in|sign-up|workspace-setup)$/.test(
-      pathname,
-    )
-  ) {
-    return { installation: ["install"], "api-reference": ["api-and-behavior"] };
   }
   if (/^\/docs\/plugins\/(password|slug)$/.test(pathname)) {
     return { "api-reference": ["api"] };
@@ -410,6 +403,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     FormStepsPreview,
     FormAsyncValidationPreview,
     PeriodFieldPreview,
+    ShellKitPreview,
     SelectionFieldPreview,
     DecimalFieldPreview,
     CodeFieldPreview,
@@ -417,7 +411,6 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     TextTransformPreview,
     ChoiceCardsPreview,
     ComponentPreview,
-    BlockPreview,
     FieldConfigPreview,
     FormConfigPreview,
     FormLayoutPreview,

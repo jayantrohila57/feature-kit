@@ -22,6 +22,7 @@ const footerGroups = [
     links: [
       { title: "Field Kit", href: "/kits/field-kit/guide" },
       { title: "Form Kit", href: "/kits/form-kit/guide" },
+      { title: "Shell Kit", href: "/kits/shell-kit/guide" },
       siteRoutes.plugins,
       { title: "Feature catalog", href: siteRoutes.kits.href },
       { title: "Components", href: siteRoutes.components.href },
