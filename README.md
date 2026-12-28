@@ -66,3 +66,12 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 Licensed under [MIT](LICENSE).
 
 [Support open-source maintenance on GitHub Sponsors](https://github.com/sponsors/jayantrohila57).
+
+
+## Project completion
+
+**MVP: 100% (4/4)** · **Overall: 75% (6/8)** — milestone-based estimate, 2026-12-28.
+
+The MVP includes the released Field Kit, Form Kit, independently installable plugin registry and installation documentation. Overall completion also credits examples and the import builder. Remaining checkpoints: broader asynchronous/failure-path regression coverage and additional real consumer integrations. The estimate covers the current two-kit scope, not unapproved future kits.
+
+Milestones are equally weighted; this is an evidence-based scope snapshot, not a time estimate or certification of untested functionality.
