@@ -67,7 +67,6 @@ Licensed under [MIT](LICENSE).
 
 [Support open-source maintenance on GitHub Sponsors](https://github.com/sponsors/jayantrohila57).
 
-
 ## Project completion
 
 **MVP: 100% (4/4)** · **Overall: 75% (6/8)** — milestone-based estimate, 2026-12-28.
