@@ -19,7 +19,7 @@
     "react-dom": "catalog:",
     "react-hook-form": "7.91.0",
     "zod": "4.6.7",
-    "@features/field-kit": "workspace:*"
+    "@features/plugins": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

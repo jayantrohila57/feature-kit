@@ -14,7 +14,50 @@ const legacyDocumentationRoutes = {
 
 const nextConfig: NextConfig = {
   redirects() {
+    const movedFields = [
+      ...["/docs/kits/field-kit/basic-fields", "/kits/field-kit/guide/basic-fields"].flatMap(
+        (source) => [
+          { source, destination: "/plugins", permanent: true },
+          { source: `${source}/:field`, destination: "/plugins/:field", permanent: true },
+        ],
+      ),
+      ...["/docs/kits/form-kit/fields", "/kits/form-kit/guide/fields"].flatMap((source) => [
+        { source, destination: "/kits/form-kit/guide/field-binding", permanent: true },
+        {
+          source: `${source}/optional-plugins`,
+          destination: "/kits/form-kit/guide/plugin-form",
+          permanent: true,
+        },
+        { source: `${source}/:field`, destination: "/plugins/:field", permanent: true },
+      ]),
+      {
+        source: "/api/docs/markdown/kits/field-kit/basic-fields",
+        destination: "/api/docs/markdown/plugins",
+        permanent: true,
+      },
+      {
+        source: "/api/docs/markdown/kits/field-kit/basic-fields/:field",
+        destination: "/api/docs/markdown/plugins/:field",
+        permanent: true,
+      },
+      {
+        source: "/api/docs/markdown/kits/form-kit/fields",
+        destination: "/api/docs/markdown/kits/form-kit/field-binding",
+        permanent: true,
+      },
+      {
+        source: "/api/docs/markdown/kits/form-kit/fields/optional-plugins",
+        destination: "/api/docs/markdown/kits/form-kit/plugin-form",
+        permanent: true,
+      },
+      {
+        source: "/api/docs/markdown/kits/form-kit/fields/:field",
+        destination: "/api/docs/markdown/plugins/:field",
+        permanent: true,
+      },
+    ];
     return [
+      ...movedFields,
       { source: "/docs/plugins/:path*", destination: "/plugins/:path*", permanent: true },
       { source: "/docs/components/:path*", destination: "/components/:path*", permanent: true },
       {
@@ -25,6 +68,11 @@ const nextConfig: NextConfig = {
       {
         source: "/docs/kits/form-kit/:path*",
         destination: "/kits/form-kit/guide/:path*",
+        permanent: true,
+      },
+      {
+        source: "/docs/kits/shell-kit/:path*",
+        destination: "/kits/shell-kit/guide/:path*",
         permanent: true,
       },
       ...Object.entries(legacyDocumentationRoutes).flatMap(([path, destination]) => [
@@ -46,8 +94,9 @@ const nextConfig: NextConfig = {
     "@modules/website",
     "@modules/registry",
     "@features/field-kit",
+    "@features/plugins",
     "@features/form-kit",
-    "@features/blocks",
+    "@features/shell-kit",
   ],
 };
 

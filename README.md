@@ -10,14 +10,15 @@ Add fields and forms to React or Next.js with the shadcn CLI. The source lives i
 | --------- | -------------------------------------------------------------- |
 | Field Kit | Adds labels, feedback, and state to individual inputs.         |
 | Form Kit  | Validates and submits forms with your own inputs or Field Kit. |
+| Shell Kit | Composes a responsive application frame and content states.    |
 
-Try the [examples](https://feature-kits.vercel.app/docs/examples) or start with one of five [form blocks](https://feature-kits.vercel.app/blocks). See the [changelog](CHANGELOG.md) for updates.
+Try the [examples](https://feature-kits.vercel.app/docs/examples). See the [changelog](CHANGELOG.md) for updates.
 
 Use TypeScript and Base UI shadcn components. Radix UI is unsupported.
 
 ## Plugins
 
-[Browse plugins](https://feature-kits.vercel.app/plugins) or [create one](apps/web/content/docs/plugins/custom.mdx). Each plugin works with local state and Form Kit. Install only its registry entry for standalone use.
+[Browse plugins](https://feature-kits.vercel.app/plugins) or [create one](apps/web/content/docs/plugins/custom.mdx). The independent plugin workspace owns all twenty field families and their catalog. Each plugin works with local state and Form Kit. Existing registry install paths remain compatible. Install only its registry entry for standalone use.
 
 ## Install in an existing project
 
@@ -66,3 +67,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 Licensed under [MIT](LICENSE).
 
 [Support open-source maintenance on GitHub Sponsors](https://github.com/sponsors/jayantrohila57).
+
+## Project completion
+
+**MVP: 100% (4/4)** · **Overall: 75% (6/8)** — milestone-based estimate, 2026-12-28.
+
+The MVP includes the released Field Kit, Form Kit, independently installable plugin registry and installation documentation. Overall completion also credits examples and the import builder. Remaining checkpoints: broader asynchronous/failure-path regression coverage and additional real consumer integrations. The estimate covers the released Field and Form Kit scope (Shell Kit development tracked separately), not unapproved future kits.
+
+Milestones are equally weighted; this is an evidence-based scope snapshot, not a time estimate or certification of untested functionality.

@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-shell-kit",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "shell-kit",
+      "title": "Shell Kit",
+      "description": "Compose a responsive application shell with navigation, headers, sections, and stable content states.",
+      "type": "registry:block",
+      "dependencies": ["lucide-react@1.96.0"],
+      "registryDependencies": ["button", "sheet", "skeleton"],
+      "files": [
+        {
+          "path": "src/shell-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/shell-kit/shell-kit.tsx"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/shell-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "shell-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      }
+    },
+    {
+      "name": "shell-kit-workspace",
+      "title": "Shell Kit",
+      "description": "Compose a responsive application shell with navigation, headers, sections, and stable content states.",
+      "type": "registry:block",
+      "dependencies": ["lucide-react@1.96.0"],
+      "registryDependencies": ["button", "sheet", "skeleton"],
+      "files": [
+        {
+          "path": "src/shell-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/shell-kit.tsx"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "shell-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      }
+    }
+  ]
+}

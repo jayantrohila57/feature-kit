@@ -3,7 +3,7 @@ import type { SearchPage, SearchResponse } from "./search.types.ts";
 
 type Document = (typeof index)[number];
 
-// Public site pages can be searched without changing the 82 authored MDX entries.
+// Public site pages can be searched without changing the authored MDX entries.
 const publicPages: Document[] = [
   {
     url: "/pricing",
@@ -39,16 +39,9 @@ const publicPages: Document[] = [
 ];
 const installationAliases = ["install", "setup", "registry", "project setup", "getting started"];
 const namedAliases: Record<string, string[]> = {
-  "/docs/blocks/sign-in": ["login", "log in", "signin"],
-  "/docs/blocks/sign-up": ["signup", "register account", "registration"],
   "/docs/installation": installationAliases,
-  "/kits/form-kit/guide/fields/checkbox": [
-    "checkbox",
-    "form kit checkbox",
-    "form checkbox",
-    "checkbox binding",
-  ],
-  "/docs/blocks": ["blocks", "block integration"],
+  "/plugins/checkbox": ["checkbox", "form kit checkbox", "form checkbox", "checkbox binding"],
+  "/plugins": ["fields", "field plugins", "all plugins", "field catalog"],
   "/pricing": ["price", "cost", "free", "free forever", "pricing", "sponsorship"],
 };
 
@@ -83,6 +76,15 @@ function aliases(document: Document) {
         : "";
   return [
     ...(namedAliases[document.url] ?? []),
+    ...(context === "Plugins" && document.url !== "/plugins"
+      ? [
+          `${title} plugin`,
+          `${title} field`,
+          `${title} binding`,
+          `form kit ${title}`,
+          `field kit ${title}`,
+        ]
+      : []),
     ...(owner ? [`${owner} ${title}`, `${title} ${owner}`] : []),
     ...(owner === "field" ? [`field kit ${title}`, `${title} plugin`, `${title} field`] : []),
     ...(owner === "form" ? [`form kit ${title}`, `${title} binding`, `form ${title} field`] : []),
@@ -91,7 +93,7 @@ function aliases(document: Document) {
 }
 function ownerOrder(document: Document) {
   if (document.context === "Components") return 0;
-  if (document.context.startsWith("Field Kit")) return 1;
+  if (document.context === "Plugins" || document.context.startsWith("Field Kit")) return 1;
   if (document.context.startsWith("Form Kit")) return 2;
   return 3;
 }
@@ -108,6 +110,7 @@ function rank(document: Document, query: string, words: string[], raw: string) {
   const code = document.symbols.some((symbol) => symbol.toLowerCase() === raw.toLowerCase());
   if (code && (/[A-Z.]/.test(raw.slice(1)) || /field$/i.test(raw))) {
     const base = normalize(raw.replace(/Field$/i, ""));
+    if (title === base && document.context === "Plugins") return 900;
     if (title === base && document.context.startsWith("Field Kit")) return 900;
     if (title === base && document.context.startsWith("Form Kit")) return 875;
     return 850;

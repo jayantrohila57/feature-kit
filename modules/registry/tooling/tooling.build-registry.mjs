@@ -118,8 +118,12 @@ export async function buildRegistry({ root = ROOT, mode = "build" } = {}) {
       await fs.readFile(path.join(root, "features/plugins/catalog.json"), "utf8"),
     );
     const pluginManifest = pluginRegistry(plugins);
+    const presets = JSON.parse(
+      await fs.readFile(path.join(root, "features/plugins/presets.json"), "utf8"),
+    );
+    pluginManifest.items.push(...presets.items);
     await syncFile(
-      path.join(root, "features/field-kit/src/registry.json"),
+      path.join(root, "features/plugins/registry.json"),
       `${JSON.stringify(pluginManifest, null, 2)}\n`,
       mode !== "build",
     );

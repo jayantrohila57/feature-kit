@@ -243,7 +243,7 @@ export function InstallPanel({
                 </code>
               </CodeViewer>
               <p className="text-xs">
-                <a className="text-link underline" href="/kits/field-kit/guide/basic-fields/text">
+                <a className="text-link underline" href="/plugins/text">
                   Open the text field example to copy the code.
                 </a>
               </p>

@@ -18,6 +18,7 @@ export type RegistryCatalogItem = {
       layout: RegistryInstallLayout;
       role?: RegistryItemRole;
       pluginId?: string;
+      collection?: string;
     };
     workspacePrerequisites?: string[];
     blockCategory?: string;

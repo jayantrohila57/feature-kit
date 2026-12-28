@@ -39,6 +39,11 @@
           "path": "features/field-kit/src/plugins/contract.ts",
           "type": "registry:file",
           "target": "~/src/features/field-kit/plugins/contract.ts"
+        },
+        {
+          "path": "features/field-kit/registry/core.bridge.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/core.ts"
         }
       ],
       "meta": {
@@ -46,429 +51,6 @@
           "kit": "field-kit",
           "layout": "single",
           "role": "core"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-text",
-      "title": "Text field",
-      "description": "Enter text, email, passwords, phone numbers, URLs, or search terms.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-text.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-text.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-number",
-      "title": "Number field",
-      "description": "Enter a number with optional limits and steps.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-number.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-number.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-textarea",
-      "title": "Textarea field",
-      "description": "Enter multiple lines of text.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "textarea"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-textarea.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-textarea.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-checkbox",
-      "title": "Checkbox field",
-      "description": "Check or uncheck a single option.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "checkbox"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-checkbox.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-checkbox.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-switch",
-      "title": "Switch field",
-      "description": "Turn a setting on or off.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "switch"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-switch.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-switch.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-select",
-      "title": "Select field",
-      "description": "Choose one option from a dropdown.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "select"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-select.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-select.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-radio",
-      "title": "Radio field",
-      "description": "Choose one option from a list.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "radio-group"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-radio.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-radio.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-date-time",
-      "title": "Date and time field",
-      "description": "Enter local dates and times without timezone conversion.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-date-time.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-date-time.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-checkbox-group",
-      "title": "Checkbox group field",
-      "description": "Select multiple options with checkboxes.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "checkbox"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-checkbox-group.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-checkbox-group.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-date-range",
-      "title": "Date range field",
-      "description": "Pick a start date, an end date, or both.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-date-range.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-date-range.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-quarter",
-      "title": "Quarter field",
-      "description": "Choose a year and quarter.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "input",
-        "radio-group"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-quarter.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-quarter.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-decimal",
-      "title": "Decimal field",
-      "description": "Enter exact decimals using local separators.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-decimal.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-decimal.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-code",
-      "title": "Code field",
-      "description": "Enter a digit code and keep leading zeros.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-code.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-code.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-range",
-      "title": "Range field",
-      "description": "Adjust a number with a slider.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-range.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-range.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-searchable-select",
-      "title": "Searchable selection fields",
-      "description": "Search and select one or more options.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "combobox",
-        "button"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-searchable-select.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-searchable-select.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-toggle-group",
-      "title": "Segmented and toggle group fields",
-      "description": "Choose one or more options with buttons.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core",
-        "toggle-group"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-toggle-group.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/fields/field-toggle-group.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-kit",
-      "title": "Field Kit",
-      "description": "Add labels, errors, and loading states to your inputs.",
-      "registryDependencies": [
-        "@feature-kit/field-text",
-        "@feature-kit/field-number",
-        "@feature-kit/field-textarea",
-        "@feature-kit/field-checkbox",
-        "@feature-kit/field-switch",
-        "@feature-kit/field-select",
-        "@feature-kit/field-radio",
-        "@feature-kit/field-date-time",
-        "@feature-kit/field-checkbox-group",
-        "@feature-kit/field-date-range",
-        "@feature-kit/field-quarter",
-        "@feature-kit/field-decimal",
-        "@feature-kit/field-code",
-        "@feature-kit/field-range",
-        "@feature-kit/field-searchable-select",
-        "@feature-kit/field-toggle-group"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/index.ts",
-          "type": "registry:file",
-          "target": "~/src/features/field-kit/index.ts"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "kit"
         }
       },
       "type": "registry:block"
@@ -509,6 +91,11 @@
           "path": "features/field-kit/src/plugins/contract.ts",
           "type": "registry:file",
           "target": "~/src/plugins/contract.ts"
+        },
+        {
+          "path": "features/field-kit/registry/core.bridge.ts",
+          "type": "registry:file",
+          "target": "~/src/core.ts"
         }
       ],
       "meta": {
@@ -516,513 +103,6 @@
           "kit": "field-kit",
           "layout": "monorepo",
           "role": "core"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-text-workspace",
-      "title": "Text field",
-      "description": "Enter text, email, passwords, phone numbers, URLs, or search terms.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-text.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-text.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-number-workspace",
-      "title": "Number field",
-      "description": "Enter a number with optional limits and steps.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-number.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-number.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-textarea-workspace",
-      "title": "Textarea field",
-      "description": "Enter multiple lines of text.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "textarea"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-textarea.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-textarea.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-checkbox-workspace",
-      "title": "Checkbox field",
-      "description": "Check or uncheck a single option.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "checkbox"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-checkbox.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-checkbox.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-switch-workspace",
-      "title": "Switch field",
-      "description": "Turn a setting on or off.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "switch"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-switch.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-switch.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-select-workspace",
-      "title": "Select field",
-      "description": "Choose one option from a dropdown.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "select"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-select.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-select.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-radio-workspace",
-      "title": "Radio field",
-      "description": "Choose one option from a list.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "radio-group"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-radio.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-radio.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-date-time-workspace",
-      "title": "Date and time field",
-      "description": "Enter local dates and times without timezone conversion.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-date-time.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-date-time.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-checkbox-group-workspace",
-      "title": "Checkbox group field",
-      "description": "Select multiple options with checkboxes.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "checkbox"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-checkbox-group.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-checkbox-group.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-date-range-workspace",
-      "title": "Date range field",
-      "description": "Pick a start date, an end date, or both.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-date-range.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-date-range.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-quarter-workspace",
-      "title": "Quarter field",
-      "description": "Choose a year and quarter.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "input",
-        "radio-group"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-quarter.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-quarter.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-decimal-workspace",
-      "title": "Decimal field",
-      "description": "Enter exact decimals using local separators.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-decimal.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-decimal.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-code-workspace",
-      "title": "Code field",
-      "description": "Enter a digit code and keep leading zeros.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "input"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-code.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-code.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-range-workspace",
-      "title": "Range field",
-      "description": "Adjust a number with a slider.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-range.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-range.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-searchable-select-workspace",
-      "title": "Searchable selection fields",
-      "description": "Search and select one or more options.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "combobox",
-        "button"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-searchable-select.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-searchable-select.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-toggle-group-workspace",
-      "title": "Segmented and toggle group fields",
-      "description": "Choose one or more options with buttons.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-core-workspace",
-        "toggle-group"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/fields/field-toggle-group.tsx",
-          "type": "registry:component",
-          "target": "~/src/fields/field-toggle-group.tsx"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-kit-workspace",
-      "title": "Field Kit",
-      "description": "Add labels, errors, and loading states to your inputs.",
-      "registryDependencies": [
-        "@feature-kit/field-text-workspace",
-        "@feature-kit/field-number-workspace",
-        "@feature-kit/field-textarea-workspace",
-        "@feature-kit/field-checkbox-workspace",
-        "@feature-kit/field-switch-workspace",
-        "@feature-kit/field-select-workspace",
-        "@feature-kit/field-radio-workspace",
-        "@feature-kit/field-date-time-workspace",
-        "@feature-kit/field-checkbox-group-workspace",
-        "@feature-kit/field-date-range-workspace",
-        "@feature-kit/field-quarter-workspace",
-        "@feature-kit/field-decimal-workspace",
-        "@feature-kit/field-code-workspace",
-        "@feature-kit/field-range-workspace",
-        "@feature-kit/field-searchable-select-workspace",
-        "@feature-kit/field-toggle-group-workspace"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/index.ts",
-          "type": "registry:file",
-          "target": "~/src/index.ts"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "kit"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-kit-config",
-      "title": "Field Kit configuration",
-      "description": "Render fields from typed settings or JSON.",
-      "registryDependencies": [
-        "@feature-kit/field-kit",
-        "@feature-kit/field-password",
-        "@feature-kit/field-slug",
-        "@feature-kit/field-currency",
-        "@feature-kit/field-color-palette"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/config/field-config.tsx",
-          "type": "registry:component",
-          "target": "~/src/features/field-kit/config/field-config.tsx"
-        },
-        {
-          "path": "features/field-kit/src/config/field-config.parse.ts",
-          "type": "registry:file",
-          "target": "~/src/features/field-kit/config/field-config.parse.ts"
-        },
-        {
-          "path": "features/field-kit/src/config/field-config.types.ts",
-          "type": "registry:file",
-          "target": "~/src/features/field-kit/config/field-config.types.ts"
-        },
-        {
-          "path": "features/field-kit/src/config/index.ts",
-          "type": "registry:file",
-          "target": "~/src/features/field-kit/config/index.ts"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "single",
-          "role": "plugin"
-        }
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "field-kit-config-workspace",
-      "title": "Field Kit configuration",
-      "description": "Render fields from typed settings or JSON.",
-      "registryDependencies": [
-        "@feature-kit/field-kit-workspace",
-        "@feature-kit/field-password-workspace",
-        "@feature-kit/field-slug-workspace",
-        "@feature-kit/field-currency-workspace",
-        "@feature-kit/field-color-palette-workspace"
-      ],
-      "files": [
-        {
-          "path": "features/field-kit/src/config/field-config.tsx",
-          "type": "registry:component",
-          "target": "~/src/config/field-config.tsx"
-        },
-        {
-          "path": "features/field-kit/src/config/field-config.parse.ts",
-          "type": "registry:file",
-          "target": "~/src/config/field-config.parse.ts"
-        },
-        {
-          "path": "features/field-kit/src/config/field-config.types.ts",
-          "type": "registry:file",
-          "target": "~/src/config/field-config.types.ts"
-        },
-        {
-          "path": "features/field-kit/src/config/index.ts",
-          "type": "registry:file",
-          "target": "~/src/config/index.ts"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "field-kit",
-          "layout": "monorepo",
-          "role": "plugin"
         }
       },
       "type": "registry:block"
@@ -1221,7 +301,7 @@
           "target": "~/src/config/index.ts"
         },
         {
-          "path": "features/form-kit/src/config/field-config.bridge.ts",
+          "path": "features/form-kit/registry/workspace/field-config.bridge.ts",
           "type": "registry:file",
           "target": "~/src/config/field-config.bridge.ts"
         }
@@ -1262,415 +342,836 @@
       "type": "registry:block"
     },
     {
-      "name": "block-account-settings",
-      "title": "Account settings",
-      "description": "Edit a profile and notification settings.",
-      "dependencies": [
-        "zod@4.6.7"
-      ],
+      "name": "field-text",
+      "title": "Text field",
+      "description": "Enter text, email, passwords, phone numbers, URLs, or search terms.",
       "registryDependencies": [
-        "@feature-kit/form-kit",
-        "@feature-kit/field-text",
-        "@feature-kit/field-checkbox"
+        "@feature-kit/field-kit-core",
+        "input"
       ],
       "files": [
         {
-          "path": "features/blocks/src/block-account-settings.tsx",
+          "path": "features/plugins/src/fields/field-text.tsx",
           "type": "registry:component",
-          "target": "~/src/features/blocks/block-account-settings.tsx"
-        },
-        {
-          "path": "features/blocks/registry/single/form.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/registry/single/text.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/text.ts"
-        },
-        {
-          "path": "features/blocks/registry/single/checkbox.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/checkbox.ts"
+          "target": "~/src/features/field-kit/fields/field-text.tsx"
         }
       ],
       "meta": {
         "featureKit": {
-          "kit": "blocks",
+          "kit": "field-kit",
+          "role": "plugin",
           "layout": "single",
-          "role": "block"
-        },
-        "blockCategory": "Account"
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "block-account-settings-workspace",
-      "title": "Account settings",
-      "description": "Edit a profile and notification settings.",
-      "dependencies": [
-        "zod@4.6.7"
-      ],
-      "files": [
-        {
-          "path": "features/blocks/src/block-account-settings.tsx",
-          "type": "registry:component",
-          "target": "~/src/block-account-settings.tsx"
-        },
-        {
-          "path": "features/blocks/src/kit/form.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/src/kit/text.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/text.ts"
-        },
-        {
-          "path": "features/blocks/src/kit/checkbox.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/checkbox.ts"
+          "pluginId": "text",
+          "collection": "field-plugins"
         }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "blocks",
-          "layout": "monorepo",
-          "role": "block"
-        },
-        "blockCategory": "Account",
-        "workspacePrerequisites": [
-          "@features/field-kit",
-          "@features/form-kit"
-        ]
       },
       "type": "registry:block"
     },
     {
-      "name": "block-sign-in",
-      "title": "Sign in",
-      "description": "Sign in with email and password.",
-      "dependencies": [
-        "zod@4.6.7"
-      ],
+      "name": "field-text-workspace",
+      "title": "Text field",
+      "description": "Enter text, email, passwords, phone numbers, URLs, or search terms.",
       "registryDependencies": [
-        "@feature-kit/form-kit",
-        "@feature-kit/field-text",
-        "@feature-kit/field-checkbox"
+        "@feature-kit/field-kit-core-workspace",
+        "input"
       ],
       "files": [
         {
-          "path": "features/blocks/src/block-sign-in.tsx",
+          "path": "features/plugins/src/fields/field-text.tsx",
           "type": "registry:component",
-          "target": "~/src/features/blocks/block-sign-in.tsx"
-        },
-        {
-          "path": "features/blocks/registry/single/form.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/registry/single/text.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/text.ts"
-        },
-        {
-          "path": "features/blocks/registry/single/checkbox.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/checkbox.ts"
+          "target": "~/src/fields/field-text.tsx"
         }
       ],
       "meta": {
         "featureKit": {
-          "kit": "blocks",
-          "layout": "single",
-          "role": "block"
-        },
-        "blockCategory": "Authentication"
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "block-sign-in-workspace",
-      "title": "Sign in",
-      "description": "Sign in with email and password.",
-      "dependencies": [
-        "zod@4.6.7"
-      ],
-      "files": [
-        {
-          "path": "features/blocks/src/block-sign-in.tsx",
-          "type": "registry:component",
-          "target": "~/src/block-sign-in.tsx"
-        },
-        {
-          "path": "features/blocks/src/kit/form.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/src/kit/text.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/text.ts"
-        },
-        {
-          "path": "features/blocks/src/kit/checkbox.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/checkbox.ts"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "blocks",
+          "kit": "field-kit",
+          "role": "plugin",
           "layout": "monorepo",
-          "role": "block"
-        },
-        "blockCategory": "Authentication",
-        "workspacePrerequisites": [
-          "@features/field-kit",
-          "@features/form-kit"
-        ]
+          "pluginId": "text",
+          "collection": "field-plugins"
+        }
       },
       "type": "registry:block"
     },
     {
-      "name": "block-sign-up",
-      "title": "Create account",
-      "description": "Create an account and confirm the password.",
-      "dependencies": [
-        "zod@4.6.7"
-      ],
+      "name": "field-number",
+      "title": "Number field",
+      "description": "Enter a number with optional limits and steps.",
       "registryDependencies": [
-        "@feature-kit/form-kit",
-        "@feature-kit/field-text"
+        "@feature-kit/field-kit-core",
+        "input"
       ],
       "files": [
         {
-          "path": "features/blocks/src/block-sign-up.tsx",
+          "path": "features/plugins/src/fields/field-number.tsx",
           "type": "registry:component",
-          "target": "~/src/features/blocks/block-sign-up.tsx"
-        },
-        {
-          "path": "features/blocks/registry/single/form.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/registry/single/text.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/text.ts"
+          "target": "~/src/features/field-kit/fields/field-number.tsx"
         }
       ],
       "meta": {
         "featureKit": {
-          "kit": "blocks",
+          "kit": "field-kit",
+          "role": "plugin",
           "layout": "single",
-          "role": "block"
-        },
-        "blockCategory": "Authentication"
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "block-sign-up-workspace",
-      "title": "Create account",
-      "description": "Create an account and confirm the password.",
-      "dependencies": [
-        "zod@4.6.7"
-      ],
-      "files": [
-        {
-          "path": "features/blocks/src/block-sign-up.tsx",
-          "type": "registry:component",
-          "target": "~/src/block-sign-up.tsx"
-        },
-        {
-          "path": "features/blocks/src/kit/form.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/src/kit/text.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/text.ts"
+          "pluginId": "number",
+          "collection": "field-plugins"
         }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "blocks",
-          "layout": "monorepo",
-          "role": "block"
-        },
-        "blockCategory": "Authentication",
-        "workspacePrerequisites": [
-          "@features/field-kit",
-          "@features/form-kit"
-        ]
       },
       "type": "registry:block"
     },
     {
-      "name": "block-password-reset",
-      "title": "Request password reset",
-      "description": "Request a password reset by email.",
-      "dependencies": [
-        "zod@4.6.7"
-      ],
+      "name": "field-number-workspace",
+      "title": "Number field",
+      "description": "Enter a number with optional limits and steps.",
       "registryDependencies": [
-        "@feature-kit/form-kit",
-        "@feature-kit/field-text"
+        "@feature-kit/field-kit-core-workspace",
+        "input"
       ],
       "files": [
         {
-          "path": "features/blocks/src/block-password-reset.tsx",
+          "path": "features/plugins/src/fields/field-number.tsx",
           "type": "registry:component",
-          "target": "~/src/features/blocks/block-password-reset.tsx"
-        },
-        {
-          "path": "features/blocks/registry/single/form.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/registry/single/text.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/text.ts"
+          "target": "~/src/fields/field-number.tsx"
         }
       ],
       "meta": {
         "featureKit": {
-          "kit": "blocks",
-          "layout": "single",
-          "role": "block"
-        },
-        "blockCategory": "Authentication"
-      },
-      "type": "registry:block"
-    },
-    {
-      "name": "block-password-reset-workspace",
-      "title": "Request password reset",
-      "description": "Request a password reset by email.",
-      "dependencies": [
-        "zod@4.6.7"
-      ],
-      "files": [
-        {
-          "path": "features/blocks/src/block-password-reset.tsx",
-          "type": "registry:component",
-          "target": "~/src/block-password-reset.tsx"
-        },
-        {
-          "path": "features/blocks/src/kit/form.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/src/kit/text.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/text.ts"
-        }
-      ],
-      "meta": {
-        "featureKit": {
-          "kit": "blocks",
+          "kit": "field-kit",
+          "role": "plugin",
           "layout": "monorepo",
-          "role": "block"
-        },
-        "blockCategory": "Authentication",
-        "workspacePrerequisites": [
-          "@features/field-kit",
-          "@features/form-kit"
-        ]
+          "pluginId": "number",
+          "collection": "field-plugins"
+        }
       },
       "type": "registry:block"
     },
     {
-      "name": "block-workspace-setup",
-      "title": "Workspace setup",
-      "description": "Set a workspace name and URL.",
-      "dependencies": [
-        "zod@4.6.7"
-      ],
+      "name": "field-textarea",
+      "title": "Textarea field",
+      "description": "Enter multiple lines of text.",
       "registryDependencies": [
-        "@feature-kit/form-kit",
-        "@feature-kit/field-text",
-        "@feature-kit/field-textarea"
+        "@feature-kit/field-kit-core",
+        "textarea"
       ],
       "files": [
         {
-          "path": "features/blocks/src/block-workspace-setup.tsx",
+          "path": "features/plugins/src/fields/field-textarea.tsx",
           "type": "registry:component",
-          "target": "~/src/features/blocks/block-workspace-setup.tsx"
-        },
-        {
-          "path": "features/blocks/registry/single/form.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/registry/single/text.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/text.ts"
-        },
-        {
-          "path": "features/blocks/registry/single/textarea.ts",
-          "type": "registry:file",
-          "target": "~/src/features/blocks/kit/textarea.ts"
+          "target": "~/src/features/field-kit/fields/field-textarea.tsx"
         }
       ],
       "meta": {
         "featureKit": {
-          "kit": "blocks",
+          "kit": "field-kit",
+          "role": "plugin",
           "layout": "single",
-          "role": "block"
-        },
-        "blockCategory": "Workspace"
+          "pluginId": "textarea",
+          "collection": "field-plugins"
+        }
       },
       "type": "registry:block"
     },
     {
-      "name": "block-workspace-setup-workspace",
-      "title": "Workspace setup",
-      "description": "Set a workspace name and URL.",
-      "dependencies": [
-        "zod@4.6.7"
+      "name": "field-textarea-workspace",
+      "title": "Textarea field",
+      "description": "Enter multiple lines of text.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "textarea"
       ],
       "files": [
         {
-          "path": "features/blocks/src/block-workspace-setup.tsx",
+          "path": "features/plugins/src/fields/field-textarea.tsx",
           "type": "registry:component",
-          "target": "~/src/block-workspace-setup.tsx"
-        },
-        {
-          "path": "features/blocks/src/kit/form.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/form.ts"
-        },
-        {
-          "path": "features/blocks/src/kit/text.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/text.ts"
-        },
-        {
-          "path": "features/blocks/src/kit/textarea.ts",
-          "type": "registry:file",
-          "target": "~/src/kit/textarea.ts"
+          "target": "~/src/fields/field-textarea.tsx"
         }
       ],
       "meta": {
         "featureKit": {
-          "kit": "blocks",
+          "kit": "field-kit",
+          "role": "plugin",
           "layout": "monorepo",
-          "role": "block"
-        },
-        "blockCategory": "Workspace",
-        "workspacePrerequisites": [
-          "@features/field-kit",
-          "@features/form-kit"
-        ]
+          "pluginId": "textarea",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-checkbox",
+      "title": "Checkbox field",
+      "description": "Check or uncheck a single option.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-checkbox.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-checkbox.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "checkbox",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-checkbox-workspace",
+      "title": "Checkbox field",
+      "description": "Check or uncheck a single option.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-checkbox.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-checkbox.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "checkbox",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-switch",
+      "title": "Switch field",
+      "description": "Turn a setting on or off.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-switch.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-switch.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "switch",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-switch-workspace",
+      "title": "Switch field",
+      "description": "Turn a setting on or off.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-switch.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-switch.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "switch",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-select",
+      "title": "Select field",
+      "description": "Choose one option from a dropdown.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-select.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-select.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "select",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-select-workspace",
+      "title": "Select field",
+      "description": "Choose one option from a dropdown.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-select.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-select.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "select",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-radio",
+      "title": "Radio field",
+      "description": "Choose one option from a list.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-radio.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-radio.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "radio",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-radio-workspace",
+      "title": "Radio field",
+      "description": "Choose one option from a list.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-radio.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-radio.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "radio",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-date-time",
+      "title": "Date and time field",
+      "description": "Enter local dates and times without timezone conversion.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-date-time.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-date-time.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "date-time",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-date-time-workspace",
+      "title": "Date and time field",
+      "description": "Enter local dates and times without timezone conversion.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-date-time.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-date-time.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "date-time",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-checkbox-group",
+      "title": "Checkbox group field",
+      "description": "Select multiple options with checkboxes.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-checkbox-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-checkbox-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "checkbox-group",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-checkbox-group-workspace",
+      "title": "Checkbox group field",
+      "description": "Select multiple options with checkboxes.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-checkbox-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-checkbox-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "checkbox-group",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-date-range",
+      "title": "Date range field",
+      "description": "Pick a start date, an end date, or both.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-date-range.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-date-range.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "date-range",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-date-range-workspace",
+      "title": "Date range field",
+      "description": "Pick a start date, an end date, or both.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-date-range.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-date-range.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "date-range",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-quarter",
+      "title": "Quarter field",
+      "description": "Choose a year and quarter.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-quarter.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-quarter.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "quarter",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-quarter-workspace",
+      "title": "Quarter field",
+      "description": "Choose a year and quarter.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-quarter.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-quarter.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "quarter",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-decimal",
+      "title": "Decimal field",
+      "description": "Enter exact decimals using local separators.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-decimal.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-decimal.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "decimal",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-decimal-workspace",
+      "title": "Decimal field",
+      "description": "Enter exact decimals using local separators.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-decimal.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-decimal.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "decimal",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-code",
+      "title": "Code field",
+      "description": "Enter a digit code and keep leading zeros.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-code.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-code.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "code",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-code-workspace",
+      "title": "Code field",
+      "description": "Enter a digit code and keep leading zeros.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-code.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-code.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "code",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-range",
+      "title": "Range field",
+      "description": "Adjust a number with a slider.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-range.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-range.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "range",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-range-workspace",
+      "title": "Range field",
+      "description": "Adjust a number with a slider.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-range.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-range.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "range",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-searchable-select",
+      "title": "Searchable selection fields",
+      "description": "Search and select one or more options.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "combobox",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-searchable-select.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-searchable-select.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "searchable-select",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-searchable-select-workspace",
+      "title": "Searchable selection fields",
+      "description": "Search and select one or more options.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "combobox",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-searchable-select.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-searchable-select.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "searchable-select",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-toggle-group",
+      "title": "Segmented and toggle group fields",
+      "description": "Choose one or more options with buttons.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-toggle-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/fields/field-toggle-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "single",
+          "pluginId": "toggle-group",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-toggle-group-workspace",
+      "title": "Segmented and toggle group fields",
+      "description": "Choose one or more options with buttons.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-core-workspace",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/fields/field-toggle-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/fields/field-toggle-group.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "role": "plugin",
+          "layout": "monorepo",
+          "pluginId": "toggle-group",
+          "collection": "field-plugins"
+        }
       },
       "type": "registry:block"
     },
@@ -1683,12 +1184,12 @@
       ],
       "files": [
         {
-          "path": "features/field-kit/src/plugins/currency.tsx",
+          "path": "features/plugins/src/plugins/currency.tsx",
           "type": "registry:component",
           "target": "~/src/features/field-kit/plugins/currency.tsx"
         },
         {
-          "path": "features/field-kit/src/fields/field-currency.tsx",
+          "path": "features/plugins/src/fields/field-currency.tsx",
           "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-currency.tsx"
         }
@@ -1698,7 +1199,8 @@
           "kit": "field-kit",
           "role": "plugin",
           "layout": "single",
-          "pluginId": "currency"
+          "pluginId": "currency",
+          "collection": "field-plugins"
         }
       },
       "type": "registry:block"
@@ -1712,12 +1214,12 @@
       ],
       "files": [
         {
-          "path": "features/field-kit/src/plugins/currency.tsx",
+          "path": "features/plugins/src/plugins/currency.tsx",
           "type": "registry:component",
           "target": "~/src/plugins/currency.tsx"
         },
         {
-          "path": "features/field-kit/src/fields/field-currency.tsx",
+          "path": "features/plugins/src/fields/field-currency.tsx",
           "type": "registry:component",
           "target": "~/src/fields/field-currency.tsx"
         }
@@ -1727,7 +1229,8 @@
           "kit": "field-kit",
           "role": "plugin",
           "layout": "monorepo",
-          "pluginId": "currency"
+          "pluginId": "currency",
+          "collection": "field-plugins"
         }
       },
       "type": "registry:block"
@@ -1741,12 +1244,12 @@
       ],
       "files": [
         {
-          "path": "features/field-kit/src/plugins/color-palette.tsx",
+          "path": "features/plugins/src/plugins/color-palette.tsx",
           "type": "registry:component",
           "target": "~/src/features/field-kit/plugins/color-palette.tsx"
         },
         {
-          "path": "features/field-kit/src/fields/field-color-palette.tsx",
+          "path": "features/plugins/src/fields/field-color-palette.tsx",
           "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-color-palette.tsx"
         }
@@ -1756,7 +1259,8 @@
           "kit": "field-kit",
           "role": "plugin",
           "layout": "single",
-          "pluginId": "color-palette"
+          "pluginId": "color-palette",
+          "collection": "field-plugins"
         }
       },
       "type": "registry:block"
@@ -1770,12 +1274,12 @@
       ],
       "files": [
         {
-          "path": "features/field-kit/src/plugins/color-palette.tsx",
+          "path": "features/plugins/src/plugins/color-palette.tsx",
           "type": "registry:component",
           "target": "~/src/plugins/color-palette.tsx"
         },
         {
-          "path": "features/field-kit/src/fields/field-color-palette.tsx",
+          "path": "features/plugins/src/fields/field-color-palette.tsx",
           "type": "registry:component",
           "target": "~/src/fields/field-color-palette.tsx"
         }
@@ -1785,7 +1289,8 @@
           "kit": "field-kit",
           "role": "plugin",
           "layout": "monorepo",
-          "pluginId": "color-palette"
+          "pluginId": "color-palette",
+          "collection": "field-plugins"
         }
       },
       "type": "registry:block"
@@ -1800,12 +1305,12 @@
       ],
       "files": [
         {
-          "path": "features/field-kit/src/plugins/password.tsx",
+          "path": "features/plugins/src/plugins/password.tsx",
           "type": "registry:component",
           "target": "~/src/features/field-kit/plugins/password.tsx"
         },
         {
-          "path": "features/field-kit/src/fields/field-password.tsx",
+          "path": "features/plugins/src/fields/field-password.tsx",
           "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-password.tsx"
         }
@@ -1815,7 +1320,8 @@
           "kit": "field-kit",
           "role": "plugin",
           "layout": "single",
-          "pluginId": "password"
+          "pluginId": "password",
+          "collection": "field-plugins"
         }
       },
       "type": "registry:block"
@@ -1830,12 +1336,12 @@
       ],
       "files": [
         {
-          "path": "features/field-kit/src/plugins/password.tsx",
+          "path": "features/plugins/src/plugins/password.tsx",
           "type": "registry:component",
           "target": "~/src/plugins/password.tsx"
         },
         {
-          "path": "features/field-kit/src/fields/field-password.tsx",
+          "path": "features/plugins/src/fields/field-password.tsx",
           "type": "registry:component",
           "target": "~/src/fields/field-password.tsx"
         }
@@ -1845,7 +1351,8 @@
           "kit": "field-kit",
           "role": "plugin",
           "layout": "monorepo",
-          "pluginId": "password"
+          "pluginId": "password",
+          "collection": "field-plugins"
         }
       },
       "type": "registry:block"
@@ -1859,12 +1366,12 @@
       ],
       "files": [
         {
-          "path": "features/field-kit/src/plugins/slug.tsx",
+          "path": "features/plugins/src/plugins/slug.tsx",
           "type": "registry:component",
           "target": "~/src/features/field-kit/plugins/slug.tsx"
         },
         {
-          "path": "features/field-kit/src/fields/field-slug.tsx",
+          "path": "features/plugins/src/fields/field-slug.tsx",
           "type": "registry:component",
           "target": "~/src/features/field-kit/fields/field-slug.tsx"
         }
@@ -1874,7 +1381,8 @@
           "kit": "field-kit",
           "role": "plugin",
           "layout": "single",
-          "pluginId": "slug"
+          "pluginId": "slug",
+          "collection": "field-plugins"
         }
       },
       "type": "registry:block"
@@ -1888,12 +1396,12 @@
       ],
       "files": [
         {
-          "path": "features/field-kit/src/plugins/slug.tsx",
+          "path": "features/plugins/src/plugins/slug.tsx",
           "type": "registry:component",
           "target": "~/src/plugins/slug.tsx"
         },
         {
-          "path": "features/field-kit/src/fields/field-slug.tsx",
+          "path": "features/plugins/src/fields/field-slug.tsx",
           "type": "registry:component",
           "target": "~/src/fields/field-slug.tsx"
         }
@@ -1903,7 +1411,234 @@
           "kit": "field-kit",
           "role": "plugin",
           "layout": "monorepo",
-          "pluginId": "slug"
+          "pluginId": "slug",
+          "collection": "field-plugins"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-kit",
+      "title": "Field Kit",
+      "description": "Add labels, errors, and loading states to your inputs.",
+      "registryDependencies": [
+        "@feature-kit/field-text",
+        "@feature-kit/field-number",
+        "@feature-kit/field-textarea",
+        "@feature-kit/field-checkbox",
+        "@feature-kit/field-switch",
+        "@feature-kit/field-select",
+        "@feature-kit/field-radio",
+        "@feature-kit/field-date-time",
+        "@feature-kit/field-checkbox-group",
+        "@feature-kit/field-date-range",
+        "@feature-kit/field-quarter",
+        "@feature-kit/field-decimal",
+        "@feature-kit/field-code",
+        "@feature-kit/field-range",
+        "@feature-kit/field-searchable-select",
+        "@feature-kit/field-toggle-group"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/registry/field-kit.index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-kit-workspace",
+      "title": "Field Kit",
+      "description": "Add labels, errors, and loading states to your inputs.",
+      "registryDependencies": [
+        "@feature-kit/field-text-workspace",
+        "@feature-kit/field-number-workspace",
+        "@feature-kit/field-textarea-workspace",
+        "@feature-kit/field-checkbox-workspace",
+        "@feature-kit/field-switch-workspace",
+        "@feature-kit/field-select-workspace",
+        "@feature-kit/field-radio-workspace",
+        "@feature-kit/field-date-time-workspace",
+        "@feature-kit/field-checkbox-group-workspace",
+        "@feature-kit/field-date-range-workspace",
+        "@feature-kit/field-quarter-workspace",
+        "@feature-kit/field-decimal-workspace",
+        "@feature-kit/field-code-workspace",
+        "@feature-kit/field-range-workspace",
+        "@feature-kit/field-searchable-select-workspace",
+        "@feature-kit/field-toggle-group-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/registry/field-kit.index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-kit-config",
+      "title": "Field Kit configuration",
+      "description": "Render fields from typed settings or JSON.",
+      "registryDependencies": [
+        "@feature-kit/field-kit",
+        "@feature-kit/field-password",
+        "@feature-kit/field-slug",
+        "@feature-kit/field-currency",
+        "@feature-kit/field-color-palette"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/config/field-config.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/field-kit/config/field-config.tsx"
+        },
+        {
+          "path": "features/plugins/src/config/field-config.parse.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/config/field-config.parse.ts"
+        },
+        {
+          "path": "features/plugins/src/config/field-config.types.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/config/field-config.types.ts"
+        },
+        {
+          "path": "features/plugins/src/config/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/field-kit/config/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "single",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "field-kit-config-workspace",
+      "title": "Field Kit configuration",
+      "description": "Render fields from typed settings or JSON.",
+      "registryDependencies": [
+        "@feature-kit/field-kit-workspace",
+        "@feature-kit/field-password-workspace",
+        "@feature-kit/field-slug-workspace",
+        "@feature-kit/field-currency-workspace",
+        "@feature-kit/field-color-palette-workspace"
+      ],
+      "files": [
+        {
+          "path": "features/plugins/src/config/field-config.tsx",
+          "type": "registry:component",
+          "target": "~/src/config/field-config.tsx"
+        },
+        {
+          "path": "features/plugins/src/config/field-config.parse.ts",
+          "type": "registry:file",
+          "target": "~/src/config/field-config.parse.ts"
+        },
+        {
+          "path": "features/plugins/src/config/field-config.types.ts",
+          "type": "registry:file",
+          "target": "~/src/config/field-config.types.ts"
+        },
+        {
+          "path": "features/plugins/src/config/index.ts",
+          "type": "registry:file",
+          "target": "~/src/config/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "field-kit",
+          "layout": "monorepo",
+          "role": "plugin"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "shell-kit",
+      "title": "Shell Kit",
+      "description": "Compose a responsive application shell with navigation, headers, sections, and stable content states.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "sheet",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "features/shell-kit/src/shell-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/shell-kit/shell-kit.tsx"
+        },
+        {
+          "path": "features/shell-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/shell-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "shell-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "shell-kit-workspace",
+      "title": "Shell Kit",
+      "description": "Compose a responsive application shell with navigation, headers, sections, and stable content states.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "sheet",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "features/shell-kit/src/shell-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/shell-kit.tsx"
+        },
+        {
+          "path": "features/shell-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "shell-kit",
+          "layout": "monorepo",
+          "role": "kit"
         }
       },
       "type": "registry:block"

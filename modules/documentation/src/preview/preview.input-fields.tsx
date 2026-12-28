@@ -1,9 +1,9 @@
 "use client";
 
-import { CodeField } from "@features/field-kit/fields/code";
-import { DecimalField, parseDecimalInput } from "@features/field-kit/fields/decimal";
-import { RangeField } from "@features/field-kit/fields/range";
-import { TextField } from "@features/field-kit/fields/text";
+import { CodeField } from "@features/plugins/fields/code";
+import { DecimalField, parseDecimalInput } from "@features/plugins/fields/decimal";
+import { RangeField } from "@features/plugins/fields/range";
+import { TextField } from "@features/plugins/fields/text";
 import { useState } from "react";
 import { DocsPreview } from "./preview.panel";
 

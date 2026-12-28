@@ -1,8 +1,8 @@
 "use client";
 
 import { FieldKit } from "@features/field-kit/core";
-import { TextField } from "@features/field-kit/fields/text";
 import { FormKit, useFieldArray, useFormContext, useFormKitPending } from "@features/form-kit";
+import { TextField } from "@features/plugins/fields/text";
 import { Button } from "@packages/ui/components/button";
 import { useState } from "react";
 import { z } from "zod";

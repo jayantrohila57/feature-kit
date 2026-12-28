@@ -36,6 +36,7 @@ test("single and workspace plugin installs share primitives and omit unrelated k
     for (const { id } of plugins) {
       const entry = item(id);
       assert.equal(entry.meta.featureKit.pluginId, id);
+      assert.equal(entry.meta.featureKit.collection, "field-plugins");
       assert.ok(deps(entry).includes(item("kit-core").name));
       assert.ok(
         deps(entry).every(
@@ -53,7 +54,7 @@ test("single and workspace plugin installs share primitives and omit unrelated k
 });
 
 // Load the documented custom module next to the real plugin sources without writing into the checkout.
-const customURL = new URL("features/field-kit/src/plugins/initials.tsx", root).href;
+const customURL = new URL("features/plugins/src/plugins/initials.tsx", root).href;
 const hooks = registerHooks({
   resolve(specifier, context, next) {
     if (specifier === customURL) return { url: customURL, shortCircuit: true };
@@ -134,10 +135,14 @@ test("one custom plugin works in Field Kit, Form Kit, and localized validation",
   assert.match(form, /disabled/);
 });
 
-test("legacy imports and configuration render the same plugin controls", async () => {
-  const { FieldConfig, parseFieldDescriptor } = await import("@features/field-kit/config");
-  for (const { id } of plugins.filter((entry) => entry.legacy)) {
-    const fields = await import(`@features/field-kit/fields/${id}`);
+const { FieldConfig, parseFieldDescriptor } = await import("@features/plugins/config");
+const legacyFields = await Promise.all(
+  plugins
+    .filter((entry) => entry.legacy)
+    .map(async ({ id }) => ({ id, fields: await import(`@features/plugins/fields/${id}`) })),
+);
+test("legacy imports and configuration render the same plugin controls", () => {
+  for (const { id, fields } of legacyFields) {
     const plugin = Object.values(fields).find((value) => value?.id === id);
     assert.ok(plugin);
     assert.ok(Object.values(fields).includes(plugin.Component));

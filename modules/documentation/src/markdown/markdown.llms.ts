@@ -25,10 +25,9 @@ function groupTitle(slug: string) {
 export function getLlmsText(origin: string): string {
   const pages = getDocumentationPages();
   const general = pages.filter(
-    (page) => !["kits", "components", "blocks", "plugins"].includes(page.slugs[0] ?? ""),
+    (page) => !["kits", "components", "plugins"].includes(page.slugs[0] ?? ""),
   );
   const components = pages.filter((page) => page.slugs[0] === "components");
-  const blocks = pages.filter((page) => page.slugs[0] === "blocks");
   const kitGroups = new Map<string, Page[]>();
   for (const page of pages) {
     if (page.slugs[0] !== "kits" || !page.slugs[1]) continue;
@@ -112,9 +111,7 @@ export function getLlmsText(origin: string): string {
         ...group.sort((a, b) => a.url.localeCompare(b.url)).map((page) => pageLink(page, origin)),
       ]),
     "",
-    "## Blocks (reference Markdown)",
     "",
-    ...blocks.sort((a, b) => a.url.localeCompare(b.url)).map((page) => pageLink(page, origin)),
     "",
   ].join("\n");
 }

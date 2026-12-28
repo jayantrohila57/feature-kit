@@ -9,33 +9,27 @@ test("installation title and setup synonyms lead", () => {
     assert.equal(destinations(q)[0], "/docs/installation", q);
   }
 });
-test("same-name checkbox destinations remain distinct and ordered", () => {
+test("checkbox primitive and plugin remain distinct, with no duplicate kit guide", () => {
   const result = searchDocs("checkbox");
   assert.deepEqual(
-    result.items.slice(0, 3).map((item) => item.url),
-    [
-      "/components/checkbox",
-      "/kits/field-kit/guide/basic-fields/checkbox",
-      "/kits/form-kit/guide/fields/checkbox",
-    ],
+    result.items.slice(0, 2).map((item) => item.url),
+    ["/components/checkbox", "/plugins/checkbox"],
   );
   assert.deepEqual(
-    result.items.slice(0, 3).map((item) => item.context),
-    ["Components", "Field Kit / Field plugins", "Form Kit / Form fields"],
+    result.items.slice(0, 2).map((item) => item.context),
+    ["Components", "Plugins"],
   );
   assert.equal(new Set(destinations("checkbox")).size, result.items.length);
+  assert.ok(result.items.every((item) => !/\/(basic-fields|fields)\//.test(item.url)));
 });
 test("other exact titles and owner-qualified matches", () => {
   for (const [query, url] of [
-    ["text", "/kits/field-kit/guide/basic-fields/text"],
+    ["text", "/plugins/text"],
     ["select", "/components/select"],
-    ["sign in", "/docs/blocks/sign-in"],
-    ["sign-in", "/docs/blocks/sign-in"],
-    ["login", "/docs/blocks/sign-in"],
-    ["checkbox field", "/kits/field-kit/guide/basic-fields/checkbox"],
-    ["checkbox binding", "/kits/form-kit/guide/fields/checkbox"],
+    ["checkbox field", "/plugins/checkbox"],
+    ["checkbox binding", "/plugins/checkbox"],
     ["checkbox primitive", "/components/checkbox"],
-    ["CheckboxField", "/kits/field-kit/guide/basic-fields/checkbox"],
+    ["CheckboxField", "/plugins/checkbox"],
   ])
     assert.equal(destinations(query ?? "")[0], url, query);
 });

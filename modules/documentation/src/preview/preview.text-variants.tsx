@@ -1,7 +1,7 @@
 "use client";
 
 import { FieldKit } from "@features/field-kit/core";
-import { TextField } from "@features/field-kit/fields/text";
+import { TextField } from "@features/plugins/fields/text";
 import { DocsPreview } from "./preview.panel";
 
 const example = `"use client";

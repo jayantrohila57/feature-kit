@@ -1,10 +1,10 @@
 "use client";
 
 import { FieldKit } from "@features/field-kit/core";
-import { CheckboxField } from "@features/field-kit/fields/checkbox";
-import { RadioField } from "@features/field-kit/fields/radio";
-import { TextField } from "@features/field-kit/fields/text";
 import { type FieldPath, FormKit, useFormContext, useFormKitPending } from "@features/form-kit";
+import { CheckboxField } from "@features/plugins/fields/checkbox";
+import { RadioField } from "@features/plugins/fields/radio";
+import { TextField } from "@features/plugins/fields/text";
 import { Button } from "@packages/ui/components/button";
 import { useRef, useState } from "react";
 import { z } from "zod";

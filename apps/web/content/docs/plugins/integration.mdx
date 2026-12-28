@@ -6,7 +6,15 @@ icon: Puzzle
 
 ## Standalone
 
-Install [Slug](/kits/field-slug). The plugin exposes its component, initial value, and a validation function. You choose when to validate.
+Every [field plugin](/plugins) exposes an independently usable React control. Install [Text](/plugins/text) for example, then use it with local state or an uncontrolled default:
+
+```tsx
+import { TextField } from "@/src/features/field-kit/fields/field-text";
+
+<TextField label="Display name" defaultValue="" />
+```
+
+Specialist plugins such as [Slug](/plugins/slug) also expose a typed descriptor with their component, initial value, and validation function. You choose when to validate.
 
 ```tsx
 "use client";
@@ -27,7 +35,7 @@ export function SlugEditor() {
 
 ## Form Kit
 
-Add [Form Kit](/kits/form-kit) to validate and submit. The schema decides which plugin checks to apply. FormKit.bindField forwards the name, value, change handler, blur, focus ref, error, and disabled state.
+Add [Form Kit](/kits/form-kit) to validate and submit. The same [field binding contract](/kits/form-kit/guide/field-binding) works for every field plugin. The schema decides which plugin checks to apply. FormKit.bindField forwards the name, value, change handler, blur, focus ref, error, and disabled state.
 
 ```tsx
 "use client";

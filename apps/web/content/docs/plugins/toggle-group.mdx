@@ -1,0 +1,175 @@
+---
+title: Segmented and toggle group
+description: Choose one or more options with buttons.
+icon: Rows3
+---
+
+A segmented control is useful when a small set of alternatives should remain visible. Use a toggle group when independent options can be combined. Both controls share the same local shadcn Toggle Group primitive and are installed together.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Toggle Group" href="/docs/components/toggle-group" description="Select one or more buttons." />
+  <DocsLinkCard icon="kit" title="Compare RadioField" href="/plugins/radio" description="Choose one option from a list." />
+</DocsLinkCards>
+
+**Install:** [field-toggle-group](#installation) · [Project setup](/docs/installation)
+
+## Segmented choice
+
+<SelectionFieldPreview kind="segmented" state="Default" />
+
+<SelectionFieldPreview kind="segmented" state="Disabled" />
+
+<SelectionFieldPreview kind="segmented" state="Read only" />
+
+<SelectionFieldPreview kind="segmented" state="Loading" />
+
+<SelectionFieldPreview kind="segmented" state="Error" />
+
+<SelectionFieldPreview kind="segmented" state="Required" />
+
+## Installation
+
+<RegistryCards names={["field-toggle-group"]} />
+
+The entry installs the two independently usable controls, shared Field Kit core, Toggle Group and its Toggle dependency. A Form Kit provider is not required.
+
+## Controlled example
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { SegmentedField, ToggleGroupField } from "@/src/features/field-kit/fields/field-toggle-group";
+
+const views = [{ value: "grid", label: "Grid" }, { value: "list", label: "List" }];
+const features = [
+  { value: "captions", label: "Captions" },
+  { value: "autoplay", label: "Autoplay" },
+  { value: "loop", label: "Loop" },
+];
+
+export function DisplaySettings() {
+  const [view, setView] = useState<string | null>("grid");
+  const [enabled, setEnabled] = useState<string[]>(["captions"]);
+
+  return (
+    <>
+      <SegmentedField label="View" name="view" options={views} value={view} onValueChange={setView} />
+      <ToggleGroupField label="Playback options" name="features" options={features}
+        value={enabled} onValueChange={setEnabled} />
+    </>
+  );
+}
+```
+
+Use defaultValue for initial uncontrolled state; pass value with onValueChange when the application owns the selection. SegmentedField emits one string or null. ToggleGroupField emits a string array, including an empty array.
+
+## API reference
+
+All [shared field props](/docs/kits/field-kit/concepts#shared-field-contract) apply.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| options | readonly FieldOption array | Required | Stable values with labels, optional descriptions and disabled states. |
+| orientation | horizontal or vertical | horizontal | Keyboard navigation axis. |
+| value | string or null / string array | Uncontrolled | Selected item or items. |
+| defaultValue | string or null / string array | Empty | Initial uncontrolled selection. |
+| onValueChange | Callback | None | Receives the exact next selection. |
+| ref | Ref of HTMLButtonElement | None | Focus recovery on first enabled option. |
+
+## Behavior and validation
+
+- SegmentedField uses exclusive pressed-state selection. Press the selected option again to clear it.
+- ToggleGroupField retains earlier choices when another is pressed.
+- Arrow-key navigation and toggle state are managed by Base UI. Labels remain accessible when visual text wraps.
+- Read-only mode renders the selection and disables changes. Disabled and loading controls omit the hidden native form values; read-only selections remain represented.
+- Native FormData contains one entry per selected item under name. Use getAll(name) for multiple values.
+- Required mode supplies an accessible instruction; validate the single value or array in your application or Form Kit schema. It does not force all options to be pressed.
+
+<DocsCallout variant="note" title="Segmented controls are toggle buttons">
+  Use this compact pattern for a preference that can be cleared. For a strictly required radio choice or longer descriptions, consider RadioField; do not force a toggle group to mimic tabs or navigation.
+</DocsCallout>
+
+## Integration cases
+
+- Layout or display mode: choose one compact value.
+- Playback preferences: select independent options.
+- Vertical arrangement: preserve keyboard orientation for narrow layouts.
+- Disabled options: show choices that cannot currently be changed without clearing existing selections.
+- Required and invalid state: provide schema feedback and focus the first enabled option.
+
+## Multiple toggles
+
+<SelectionFieldPreview kind="toggle-group" state="Default" />
+
+<SelectionFieldPreview kind="toggle-group" state="Disabled" />
+
+<SelectionFieldPreview kind="toggle-group" state="Read only" />
+
+<SelectionFieldPreview kind="toggle-group" state="Loading" />
+
+<SelectionFieldPreview kind="toggle-group" state="Error" />
+
+<SelectionFieldPreview kind="toggle-group" state="Required" />
+
+## Form Kit usage
+
+Use the same plugin with a [Form Kit controller](/kits/form-kit/guide/field-binding). The schema controls submission; the field owns editing.
+
+## Segmented choice preview
+
+Allow an empty selection until validation, then require one ID.
+
+Submit the unselected state, pick a density and submit. Reset returns null. This preview runs locally.
+
+<FormFieldPreview family="segmented" />
+
+### Single-value contract
+
+- **Editable type:** `"compact" | "comfortable" | null`; the field accepts a string ID or null.
+- **Empty/default:** `null`.
+- **Event adapter:** `onValueChange={field.onChange}` receives one selected ID or `null` when cleared. Choice buttons never submit the form.
+- **Submitted type:** `"compact" | "comfortable"`; the schema rejects the empty state.
+- **Reset:** `null` and clears the displayed result; success leaves the selected segment.
+
+```tsx
+const schema = z.object({
+  value: z.enum(["compact", "comfortable"]).nullable().refine((value) => value !== null, "Choose a density."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+## Form Kit installation
+
+<RegistryCards names={["form-kit", "field-toggle-group"]} />
+
+## Controller behavior
+
+Choose the single segmented binding or the multiple toggle array. Keep the group ref, keyboard interactions and button semantics from the Field Kit control.
+
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.
+
+## Toggle group preview
+
+Validate all selected IDs together.
+
+Submit without choices, choose one or more decorations and submit. Reset restores []. This preview runs locally.
+
+<FormFieldPreview family="toggle-group" />
+
+### Multiple-value contract
+
+- **Editable type:** An array of decoration IDs (`"bold" | "italic" | "underline"`); the field accepts `string[]`.
+- **Empty/default:** `[]`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the new whole array after a toggle, not a per-toggle boolean.
+- **Submitted type:** `("bold" | "italic" | "underline")[]`, with at least one ID.
+- **Reset:** `[]` and clears the displayed result; success leaves the toggle choices.
+
+```tsx
+const schema = z.object({
+  value: z.array(z.enum(["bold", "italic", "underline"])).min(1, "Choose at least one decoration."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```

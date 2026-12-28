@@ -2,6 +2,7 @@ import {
   getRegisteredItems,
   getRegistryDependencyNames,
   getRegistryItemRole,
+  isFieldPlugin,
 } from "@modules/registry";
 import Link from "next/link";
 import { getDocumentationSpaces } from "../content/index";
@@ -48,7 +49,7 @@ export default function ImportBuilderPage() {
           }),
         ),
       ].sort(),
-      scope: meta?.featureKit?.pluginId ? "plugins" : (meta?.featureKit?.kit ?? name),
+      scope: isFieldPlugin(item) ? "plugins" : (meta?.featureKit?.kit ?? name),
       kit: meta?.featureKit?.kit ?? name,
       layout: meta?.featureKit?.layout ?? "both",
       ...(meta?.workspacePrerequisites?.length

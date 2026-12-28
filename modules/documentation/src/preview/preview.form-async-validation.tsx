@@ -1,8 +1,8 @@
 "use client";
 
 import { FieldKit } from "@features/field-kit/core";
-import { NumberField } from "@features/field-kit/fields/number";
 import { FormKit, useFormContext, useFormKitPending, useFormState } from "@features/form-kit";
+import { NumberField } from "@features/plugins/fields/number";
 import { useState } from "react";
 import { z } from "zod";
 import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";

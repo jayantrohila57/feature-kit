@@ -2,6 +2,7 @@ import {
   getRegisteredItems,
   getRegistryDependencyNames,
   getRegistryItemRole,
+  isFieldPlugin,
   type RegistryCatalogItem,
 } from "@modules/registry";
 import { BookOpen, Bot, Boxes, PackagePlus } from "lucide-react";
@@ -151,7 +152,7 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
   );
   const groups = new Map<string, RegistryCatalogItem[]>();
   for (const item of canonical) {
-    const kit = item.meta?.featureKit?.kit ?? item.name;
+    const kit = isFieldPlugin(item) ? "plugins" : (item.meta?.featureKit?.kit ?? item.name);
     const items = groups.get(kit) ?? [];
     items.push(item);
     groups.set(kit, items);
@@ -164,6 +165,18 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
     sections: [
       { title: "Overview", items: catalogOverview, links: flatten(catalogOverview) },
       ...Array.from(groups, ([kit, items]) => {
+        if (kit === "plugins") {
+          const links = items.map((item) => ({
+            title: item.title ?? item.name,
+            url: `/kits/${item.name}`,
+          }));
+          return {
+            title: "Plugins",
+            kit,
+            items: [{ title: "Browse field plugins", url: "/plugins", children: [] }],
+            links,
+          };
+        }
         const full = items.find((item) => getRegistryItemRole(item) === "kit");
         const included = new Set(full ? getRegistryDependencyNames(full) : []);
         const link = (item: RegistryCatalogItem): DocumentationItem => ({
@@ -181,10 +194,15 @@ export function getDocumentationSpaces(): DocumentationSpace[] {
         const tree: DocumentationItem[] = [
           ...(full ? [{ ...link(full), title: "Full kit" }] : []),
           ...(shared.length ? [{ title: "Shared core", children: shared }] : []),
-          ...(bundled.length ? [{ title: "Bundled plugins", children: bundled }] : []),
-          ...(optional.length ? [{ title: "Optional plugins", children: optional }] : []),
+          ...(bundled.length ? [{ title: "Bundled capabilities", children: bundled }] : []),
+          ...(optional.length ? [{ title: "Optional capabilities", children: optional }] : []),
         ];
-        return { title: full?.title ?? kit, kit, items: tree, links: flatten(tree) };
+        return {
+          title: kit === "plugins" ? "Plugins" : (full?.title ?? kit),
+          kit,
+          items: tree,
+          links: flatten(tree),
+        };
       }),
     ],
   });

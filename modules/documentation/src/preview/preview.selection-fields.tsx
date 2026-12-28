@@ -6,7 +6,7 @@ import {
   SearchableSelectField,
   SegmentedField,
   ToggleGroupField,
-} from "@features/field-kit";
+} from "@features/plugins";
 import { useState } from "react";
 import { DocsPreview } from "./preview.panel";
 

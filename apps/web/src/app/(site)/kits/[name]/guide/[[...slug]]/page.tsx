@@ -6,8 +6,8 @@ import { notFound } from "next/navigation";
 
 type GuidePageProps = { params: Promise<{ name: string; slug?: string[] }> };
 
-function isGuideKit(name: string | undefined): name is "field-kit" | "form-kit" {
-  return name === "field-kit" || name === "form-kit";
+function isGuideKit(name: string | undefined): name is "field-kit" | "form-kit" | "shell-kit" {
+  return name === "field-kit" || name === "form-kit" || name === "shell-kit";
 }
 
 function sourceProps({ params }: GuidePageProps) {

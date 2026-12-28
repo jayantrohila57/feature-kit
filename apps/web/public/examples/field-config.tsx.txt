@@ -1,12 +1,12 @@
 "use client";
 
-import { TextField } from "@features/field-kit";
+import { TextField } from "@features/plugins";
 import {
   FieldConfig,
   type FieldDescriptor,
   type FieldValueOf,
   parseFieldDescriptor,
-} from "@features/field-kit/config";
+} from "@features/plugins/config";
 import { Button } from "@packages/ui/components/button";
 import { useState } from "react";
 import { DocsPreview } from "./preview.panel";

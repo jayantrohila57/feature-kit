@@ -81,9 +81,9 @@ test("installation and Text binding can be used without executing MDX", () => {
     /shadcn@4\.24\.1 add @feature-kit\/field-text-workspace --cwd 'features\/field-kit' --dry-run/,
   );
   assert.match(install, /import \{ TextField \} from "@features\/field-kit\/fields\/text"/);
-  const text = docs["kits/form-kit/fields/text"];
+  const text = docs["plugins/text"];
   assert.ok(text.includes("@/src/features/field-kit/fields/field-text"));
-  const variants = docs["kits/field-kit/basic-fields/text"];
+  const variants = docs["plugins/text"];
   for (const target of [
     "@/src/features/field-kit/fields/field-text",
     "@/features/field-kit/fields/field-text",
@@ -128,17 +128,13 @@ test("peer documentation search and discovery map canonical links without changi
       "/docs/components/checkbox?tab=code#api-reference",
       "/components/checkbox?tab=code#api-reference",
     ],
-    [
-      "/docs/kits/field-kit/basic-fields/text#states",
-      "/kits/field-kit/guide/basic-fields/text#states",
-    ],
+    ["/docs/kits/field-kit/basic-fields/text#states", "/plugins/text#states"],
     ["/docs/kits/form-kit?preview=1", "/kits/form-kit/guide?preview=1"],
     ["/kits/form-kit", "/kits/form-kit"],
     ["/api/docs/markdown/kits/form-kit", "/api/docs/markdown/kits/form-kit"],
-    ["/docs/blocks/sign-in", "/docs/blocks/sign-in"],
     ["https://external.example/docs/components", "https://external.example/docs/components"],
   ]) {
     assert.equal(toPublicDocumentationPath(legacy), canonical);
-    assert.equal(toSourceDocumentationPath(canonical), legacy);
+    assert.equal(toPublicDocumentationPath(toSourceDocumentationPath(canonical)), canonical);
   }
 });

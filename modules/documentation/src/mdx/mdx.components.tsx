@@ -1,4 +1,10 @@
-import { getRegisteredItems } from "@modules/registry";
+import {
+  type FieldPluginCategory,
+  fieldPluginSlug,
+  getFieldPluginCategory,
+  getRegisteredItems,
+  isFieldPlugin,
+} from "@modules/registry";
 import {
   LayeredSurface,
   layeredSurfaceBody,
@@ -22,7 +28,6 @@ import { CodeViewer } from "../code/index";
 import { toPublicDocumentationPath, toSourceDocumentationPath } from "../content/content.routes";
 import { InstallPanel } from "../install/index";
 import { DocsPreview } from "../preview/index";
-import { BlockPreview } from "../preview/preview.blocks";
 import { ChoiceCardsPreview } from "../preview/preview.choice-cards";
 import { ComponentPreview } from "../preview/preview.components";
 import { FieldConfigPreview } from "../preview/preview.field-config";
@@ -54,6 +59,7 @@ import {
 import { PasswordFieldPreview, SlugFieldPreview } from "../preview/preview.password-slug";
 import { PeriodFieldPreview } from "../preview/preview.period-fields";
 import { SelectionFieldPreview } from "../preview/preview.selection-fields";
+import { ShellKitPreview } from "../preview/preview.shell-kit";
 import { TextVariantsPreview } from "../preview/preview.text-variants";
 import { DocsCallout } from "./mdx.callout";
 import { DocsLinkCard, DocsLinkCards } from "./mdx.cards";
@@ -130,26 +136,33 @@ function heading(
 /** Existing inbound links are kept as invisible aliases, never as duplicate TOC headings. */
 export function getDocHeadingAliases(pathname: string): HeadingAliases | undefined {
   pathname = toSourceDocumentationPath(pathname);
+  if (pathname === "/docs/kits/field-kit") {
+    return {
+      "field-plugins": ["searchable-selection", "dates-and-periods", "optional-specialist-fields"],
+    };
+  }
+  if (pathname === "/docs/kits/form-kit/field-binding") {
+    return {
+      "bind-a-controlled-input": [
+        "shared-field-plugins",
+        "available-controls",
+        "underlying-field-kit-plugins",
+      ],
+    };
+  }
+  if (pathname === "/docs/plugins") {
+    return { "text-and-identifiers": ["compare-the-controls", "try-a-plugin"] };
+  }
   if (pathname === "/docs/kits/form-kit/localization") {
     return { "try-english-and-urdu": ["try-english-and-arabic"] };
   }
-  if (
-    pathname === "/docs/kits/form-kit/fields/searchable-select" ||
-    pathname === "/docs/kits/form-kit/fields/toggle-group"
-  ) {
+  if (pathname === "/docs/plugins/searchable-select" || pathname === "/docs/plugins/toggle-group") {
     return {
       "single-value-contract": ["value-contract"],
       "multiple-value-contract": ["value-contract-1"],
     };
   }
-  if (
-    /^\/docs\/blocks\/(account-settings|password-reset|sign-in|sign-up|workspace-setup)$/.test(
-      pathname,
-    )
-  ) {
-    return { installation: ["install"], "api-reference": ["api-and-behavior"] };
-  }
-  if (/^\/docs\/kits\/field-kit\/basic-fields\/(password|slug)$/.test(pathname)) {
+  if (/^\/docs\/plugins\/(password|slug)$/.test(pathname)) {
     return { "api-reference": ["api"] };
   }
   if (
@@ -248,11 +261,21 @@ function DocsTable({ children, className, ...props }: ComponentProps<"table">) {
   );
 }
 
-function PluginCatalog() {
+function PluginCatalog({ category }: { category: FieldPluginCategory }) {
   const plugins = getRegisteredItems().filter(
-    (item) => item.meta?.featureKit?.pluginId && item.meta.featureKit.layout === "single",
+    (item) =>
+      isFieldPlugin(item) &&
+      item.meta?.featureKit?.layout === "single" &&
+      getFieldPluginCategory(item) === category,
   );
-  return <RegistryCards names={plugins.map((item) => item.name)} />;
+  return (
+    <RegistryCards
+      names={plugins.map((item) => item.name)}
+      hrefByName={Object.fromEntries(
+        plugins.map((item) => [item.name, `/plugins/${fieldPluginSlug(item)}`]),
+      )}
+    />
+  );
 }
 
 function DocsRegistryCards({ hrefByName, ...props }: ComponentProps<typeof RegistryCards>) {
@@ -380,6 +403,7 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     FormStepsPreview,
     FormAsyncValidationPreview,
     PeriodFieldPreview,
+    ShellKitPreview,
     SelectionFieldPreview,
     DecimalFieldPreview,
     CodeFieldPreview,
@@ -387,7 +411,6 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     TextTransformPreview,
     ChoiceCardsPreview,
     ComponentPreview,
-    BlockPreview,
     FieldConfigPreview,
     FormConfigPreview,
     FormLayoutPreview,

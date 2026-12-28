@@ -4,4 +4,4 @@ export {
   type FieldDescriptorFor,
   type FieldValueOf,
   parseFieldDescriptor,
-} from "@features/field-kit/config";
+} from "@features/plugins/config";

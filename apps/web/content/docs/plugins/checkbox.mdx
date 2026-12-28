@@ -1,0 +1,126 @@
+---
+title: Checkbox
+description: Check or uncheck a single option.
+icon: TextCursorInput
+---
+
+Use a boolean value for an explicit choice. `required` marks a necessary selection and `readOnly` prevents changes without changing the displayed value.
+
+<DocsLinkCards contained iconTone="neutral">
+  <DocsLinkCard icon="component" title="Native Checkbox" href="/docs/components/checkbox" description="Turn one option on or off." />
+  <DocsLinkCard icon="kit" title="Compare CheckboxGroupField" href="/plugins/checkbox-group" description="Select multiple options with checkboxes." />
+</DocsLinkCards>
+
+**Install:** [field-checkbox](#installation) · [Project setup](/docs/installation)
+
+## Preview
+
+<BasicFieldPreview kind="checkbox" state="default" />
+
+<BasicFieldPreview kind="checkbox" state="disabled" />
+
+<BasicFieldPreview kind="checkbox" state="readOnly" />
+
+<BasicFieldPreview kind="checkbox" state="loading" />
+
+<BasicFieldPreview kind="checkbox" state="error" />
+
+<BasicFieldPreview kind="checkbox" state="required" />
+
+## Installation
+
+<RegistryCards names={["field-checkbox"]} />
+
+Installing this field includes its core and UI dependencies.
+
+## When to use
+
+Use for explicit selections, checklist items and independent opt-in actions. Use SwitchField for a reversible on/off preference.
+
+## Controlled example
+
+The parent component stores the value.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { CheckboxField } from "@/src/features/field-kit/fields/field-checkbox";
+
+export function Example() {
+  const [accepted, setAccepted] = useState(false);
+  return (
+    <CheckboxField
+      label="I accept the project terms"
+      name="accepted"
+      value={accepted}
+      onValueChange={setAccepted}
+      required
+    />
+  );
+}
+```
+
+For an [uncontrolled field](/docs/kits/field-kit/concepts#value-ownership), use defaultValue. Changing it later won’t reset the field.
+
+## API reference
+
+The field wraps Checkbox and accepts **boolean**. See [shared props](/docs/kits/field-kit/concepts#shared-field-contract) for state and accessibility.
+
+| Prop | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | `boolean` | Uncontrolled when omitted | Checked state. |
+| `defaultValue` | `boolean` | Primitive default | Initial uncontrolled checked state. |
+| `onValueChange` | `(checked: boolean) => void` | None | Reports changed checked state. |
+| `ref` | `Ref<HTMLElement>` | None | Focusable checkbox primitive. |
+
+## Behavior and validation
+
+- Represent unchecked as false. A native form may omit an unchecked checkbox; map it intentionally if using FormData.
+- Required is a native semantic; use a schema literal true or refinement when acceptance is mandatory.
+- For consent, keep the wording specific and retain the relevant version and timestamp at the application boundary. Do not pre-check optional consent.
+- The current contract is boolean only. An indeterminate bulk selection requires a dedicated adapter.
+
+## Edge cases
+
+Test label clicks, Space key, required acceptance, disabled and read-only controls. A checkbox state by itself is not an authorization decision.
+
+For schema-controlled submission, use a [Form Kit controller](/docs/kits/field-kit/integration#connect-to-form-kit).
+
+## Form Kit usage
+
+Use the same plugin with a [Form Kit controller](/kits/form-kit/guide/field-binding). The schema controls submission; the field owns editing.
+
+## Checkbox preview
+
+Use true for checked and false for unchecked.
+
+Submit unchecked to show the explicit confirmation rule, then check the box and submit. Reset unchecks. This preview runs locally.
+
+<FormFieldPreview family="checkbox" />
+
+### Value contract
+
+- **Editable type:** `boolean`, even when unchecked.
+- **Empty/default:** `false`.
+- **Event adapter:** `onValueChange={field.onChange}` receives the checked boolean, not a native checkbox string.
+- **Submitted type:** `boolean`; this confirmation schema accepts `true` only, not an omitted property.
+- **Reset:** `false` and clears the displayed result; success leaves the checkbox checked.
+
+```tsx
+const schema = z.object({
+  value: z.boolean().refine((value) => value, "Confirm before continuing."),
+});
+type Input = z.input<typeof schema>;
+type Output = z.output<typeof schema>;
+```
+
+## Form Kit installation
+
+<RegistryCards names={["form-kit", "field-checkbox"]} />
+
+## Controller behavior
+
+Only use the true-only refinement for a deliberate confirmation rule. For ordinary booleans, an unchecked input is a valid value.
+
+See the [Form Kit API](/docs/kits/form-kit/api) for pending states and errors.

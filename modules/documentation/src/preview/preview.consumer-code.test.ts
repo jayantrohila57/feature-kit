@@ -13,6 +13,7 @@ const read = (directory: string, file: string) => readFileSync(resolve(directory
 const registry = (name: string) =>
   JSON.parse(read(resolve(root, "apps/web/public/r"), `${name}.json`)) as {
     name: string;
+    meta?: { featureKit?: { kit?: string } };
     registryDependencies?: string[];
     files: { path: string; target?: string }[];
   };
@@ -24,12 +25,7 @@ const cases = [
     "Sectioned reading-view form",
     ["form-kit", "form-kit-layout", "field-text", "field-radio", "field-checkbox"],
   ],
-  [
-    "text-variants",
-    "kits/field-kit/basic-fields/text",
-    "Native text input variants",
-    ["field-text"],
-  ],
+  ["text-variants", "plugins/text", "Native text input variants", ["field-text"]],
   [
     "form-async-validation",
     "kits/form-kit/async-validation",
@@ -148,12 +144,12 @@ function getPreview(fileName: string, title: string) {
 function closure(names: readonly string[]) {
   const items = new Set<string>();
   const primitives = new Set<string>();
-  const files: { path: string; target?: string }[] = [];
+  const files: { path: string; target?: string; owner?: string }[] = [];
   function resolveItem(name: string) {
     if (items.has(name)) return;
     items.add(name);
     const item = registry(name);
-    files.push(...item.files);
+    files.push(...item.files.map((file) => ({ ...file, owner: item.meta?.featureKit?.kit })));
     for (const dep of item.registryDependencies ?? []) {
       if (dep.startsWith("@feature-kit/")) resolveItem(dep.slice("@feature-kit/".length));
       else primitives.add(dep);
@@ -169,8 +165,8 @@ function resolvesLocal(
   workspaceOwner?: string,
 ) {
   return files.some(
-    ({ path, target = "" }) =>
-      (!workspaceOwner || path.startsWith(`features/${workspaceOwner}/`)) &&
+    ({ owner, target = "" }) =>
+      (!workspaceOwner || owner === workspaceOwner) &&
       [".tsx", ".ts", "/index.ts", "/index.tsx"].some((ext) => target === `${sourcePath}${ext}`),
   );
 }
@@ -195,7 +191,13 @@ for (const [file, slug, title, items] of cases) {
         items.map((item) => (alias === "workspace" ? `${item}-workspace` : item)),
       );
       assert(!graph.items.has("field-kit") && !graph.items.has("field-kit-workspace"));
-      assert(!graph.files.some((file) => file.path === "features/field-kit/src/index.ts"));
+      assert(
+        !graph.files.some(
+          (file) =>
+            file.target === "~/src/features/field-kit/index.ts" ||
+            (file.owner === "field-kit" && file.target === "~/src/index.ts"),
+        ),
+      );
       const source = ts.createSourceFile(
         "example.tsx",
         code,
@@ -236,9 +238,10 @@ for (const [file, slug, title, items] of cases) {
 }
 
 test("all field and binding guides lead with a compact install link and a preview before full install", () => {
-  for (const folder of ["kits/field-kit/basic-fields", "kits/form-kit/fields"]) {
+  for (const folder of ["plugins"]) {
     for (const name of readdirSync(resolve(guides, folder)).filter(
-      (name) => name.endsWith(".mdx") && name !== "index.mdx",
+      (name) =>
+        name.endsWith(".mdx") && !["index.mdx", "integration.mdx", "custom.mdx"].includes(name),
     )) {
       const mdx = read(guides, `${folder}/${name}`);
       const preview = mdx.search(/<[A-Za-z]+Preview\b/);
@@ -249,40 +252,5 @@ test("all field and binding guides lead with a compact install link and a previe
         `${folder}/${name}: install link, first preview, exact install`,
       );
     }
-  }
-});
-
-test("five block guides use concrete quoted workspace dependencies and primary JSX install before optional object rendering", () => {
-  for (const kind of [
-    "sign-in",
-    "sign-up",
-    "password-reset",
-    "account-settings",
-    "workspace-setup",
-  ]) {
-    const mdx = read(guides, `blocks/${kind}.mdx`);
-    assert(
-      mdx.includes(
-        "pnpm --filter @features/blocks add '@features/field-kit@workspace:*' '@features/form-kit@workspace:*'",
-      ),
-    );
-    assert(!mdx.includes("<your-blocks-package>"));
-    const quickLink = mdx.indexOf("](#installation)");
-    const jsxPreview = mdx.indexOf(`<BlockPreview kind="${kind}" />`);
-    const fullInstall = mdx.search(/^## Installation$/m);
-    const objectExample = mdx.search(/^## Object-based rendering$/m);
-    assert(
-      quickLink >= 0 &&
-        quickLink < jsxPreview &&
-        jsxPreview < fullInstall &&
-        fullInstall < objectExample,
-      `blocks/${kind}: canonical install link, JSX preview, full installation, optional object example`,
-    );
-    assert(mdx.indexOf(`block-${kind}-workspace --dry-run`) > 0);
-    assert(mdx.includes(`"./${kind}": "./src/block-${kind}.tsx"`));
-    assert(mdx.includes("pnpm --filter web add '@features/blocks@workspace:*'"));
-    assert(mdx.includes(`from "@features/blocks/${kind}"`));
-    assert(mdx.includes(`from "@/src/features/blocks/block-${kind}"`));
-    assert(mdx.includes(`from "@/features/blocks/block-${kind}"`));
   }
 });

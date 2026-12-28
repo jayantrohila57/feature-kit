@@ -11,20 +11,13 @@ const items: { items: RegistryCatalogItem[] } = JSON.parse(
   readFileSync(new URL("../../../../apps/web/public/r/registry.json", import.meta.url), "utf8"),
 );
 
-test("three checkbox task identities retain distinct owner-aware metadata", () => {
+test("primitive and plugin task identities retain distinct owner-aware metadata", () => {
   assert.equal(documentationTitle("Checkbox", ["components", "checkbox"]), "Checkbox · Components");
-  assert.equal(
-    documentationTitle("Checkbox", ["kits", "field-kit", "basic-fields", "checkbox"]),
-    "Checkbox field · Field Kit",
-  );
-  assert.equal(
-    documentationTitle("Checkbox binding", ["kits", "form-kit", "fields", "checkbox"]),
-    "Checkbox binding · Form Kit",
-  );
+  assert.equal(documentationTitle("Checkbox", ["plugins", "checkbox"]), "Checkbox · Plugins");
   assert.equal(documentationTitle("Field Kit", ["kits", "field-kit"]), "Field Kit guide");
   assert.equal(
-    documentationTitle("Form fields", ["kits", "form-kit", "fields"]),
-    "Form fields · Form Kit",
+    documentationTitle("Field binding", ["kits", "form-kit", "field-binding"]),
+    "Field binding · Form Kit",
   );
 });
 
@@ -33,11 +26,11 @@ test("every documentation title and registry variant describes its own public ro
     title: documentationTitle(page.title, toSourceDocumentationPath(page.url).split("/").slice(2)),
     description: page.description,
   }));
-  assert.equal(docs.length, 85);
+  assert.equal(docs.length, 63);
   const registry = items.items.map(registryMetadataText);
   assert.equal(
     registry.length,
-    54 + items.items.filter((item) => item.meta?.featureKit?.pluginId).length,
+    14 + items.items.filter((item) => item.meta?.featureKit?.pluginId).length,
   );
   for (const item of items.items) {
     const text = registryMetadataText(item);

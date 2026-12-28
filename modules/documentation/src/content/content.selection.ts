@@ -20,7 +20,11 @@ export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: st
       section.links.some((link) => link.url === pathname),
     );
     const docs = installation?.kit
-      ? spaces.find((space) => space.href === `/kits/${installation.kit}/guide`)
+      ? spaces.find(
+          (space) =>
+            space.href ===
+            (installation.kit === "plugins" ? "/plugins" : `/kits/${installation.kit}/guide`),
+        )
       : undefined;
     if (docs && installation) {
       // Keep the catalog route context for breadcrumbs, but give installation pages
@@ -33,7 +37,23 @@ export function getDocumentationSpace(spaces: DocumentationSpace[], pathname: st
             .filter((section) => !section.kit)
             .map((section) => ({ ...section, title: "Catalog" })),
           ...docs.sections,
-          installation,
+          ...(installation.kit === "plugins"
+            ? [
+                {
+                  title: "Installation",
+                  items: [
+                    {
+                      title:
+                        installation.links.find((link) => link.url === pathname)?.title ??
+                        "Install plugin",
+                      url: pathname,
+                      children: [],
+                    },
+                  ],
+                  links: installation.links.filter((link) => link.url === pathname),
+                },
+              ]
+            : [installation]),
         ],
       };
     }
@@ -74,7 +94,6 @@ export function getDocumentationBreadcrumbs(
     kitScope ||
     space?.href === "/components" ||
     space?.href === "/plugins" ||
-    space?.href === "/docs/blocks" ||
     space?.href === "/import";
   const crumbs: Crumb[] =
     kitScope && space?.href !== "/kits"
@@ -140,16 +159,16 @@ export function getCompactDocumentationBreadcrumbs(
   const leaf = crumbs.at(-1);
   const [first] = crumbs;
   if (!first || !leaf || crumbs.length < 2) return crumbs;
-  const ownerLabel = pathname.startsWith("/kits/form-kit/guide")
-    ? "Form Kit"
-    : pathname.startsWith("/kits/field-kit/guide")
-      ? "Field Kit"
-      : pathname.startsWith("/plugins")
-        ? "Plugins"
-        : pathname.startsWith("/components")
-          ? "Components"
-          : pathname.startsWith("/docs/blocks")
-            ? "Block integration"
+  const ownerLabel = pathname.startsWith("/kits/shell-kit/guide")
+    ? "Shell Kit"
+    : pathname.startsWith("/kits/form-kit/guide")
+      ? "Form Kit"
+      : pathname.startsWith("/kits/field-kit/guide")
+        ? "Field Kit"
+        : pathname.startsWith("/plugins")
+          ? "Plugins"
+          : pathname.startsWith("/components")
+            ? "Components"
             : pathname.startsWith("/kits/")
               ? crumbs[1]?.title
               : undefined;
