@@ -1,5 +1,117 @@
 [
   {
+    "id": "text",
+    "source": "field",
+    "title": "Text field",
+    "description": "Enter text, email, passwords, phone numbers, URLs, or search terms.",
+    "dependencies": ["@feature-kit/field-kit-core", "input"]
+  },
+  {
+    "id": "number",
+    "source": "field",
+    "title": "Number field",
+    "description": "Enter a number with optional limits and steps.",
+    "dependencies": ["@feature-kit/field-kit-core", "input"]
+  },
+  {
+    "id": "textarea",
+    "source": "field",
+    "title": "Textarea field",
+    "description": "Enter multiple lines of text.",
+    "dependencies": ["@feature-kit/field-kit-core", "textarea"]
+  },
+  {
+    "id": "checkbox",
+    "source": "field",
+    "title": "Checkbox field",
+    "description": "Check or uncheck a single option.",
+    "dependencies": ["@feature-kit/field-kit-core", "checkbox"]
+  },
+  {
+    "id": "switch",
+    "source": "field",
+    "title": "Switch field",
+    "description": "Turn a setting on or off.",
+    "dependencies": ["@feature-kit/field-kit-core", "switch"]
+  },
+  {
+    "id": "select",
+    "source": "field",
+    "title": "Select field",
+    "description": "Choose one option from a dropdown.",
+    "dependencies": ["@feature-kit/field-kit-core", "select"]
+  },
+  {
+    "id": "radio",
+    "source": "field",
+    "title": "Radio field",
+    "description": "Choose one option from a list.",
+    "dependencies": ["@feature-kit/field-kit-core", "radio-group"]
+  },
+  {
+    "id": "date-time",
+    "source": "field",
+    "title": "Date and time field",
+    "description": "Enter local dates and times without timezone conversion.",
+    "dependencies": ["@feature-kit/field-kit-core", "input"]
+  },
+  {
+    "id": "checkbox-group",
+    "source": "field",
+    "title": "Checkbox group field",
+    "description": "Select multiple options with checkboxes.",
+    "dependencies": ["@feature-kit/field-kit-core", "checkbox"]
+  },
+  {
+    "id": "date-range",
+    "source": "field",
+    "title": "Date range field",
+    "description": "Pick a start date, an end date, or both.",
+    "dependencies": ["@feature-kit/field-kit-core", "input"]
+  },
+  {
+    "id": "quarter",
+    "source": "field",
+    "title": "Quarter field",
+    "description": "Choose a year and quarter.",
+    "dependencies": ["@feature-kit/field-kit-core", "input", "radio-group"]
+  },
+  {
+    "id": "decimal",
+    "source": "field",
+    "title": "Decimal field",
+    "description": "Enter exact decimals using local separators.",
+    "dependencies": ["@feature-kit/field-kit-core", "input"]
+  },
+  {
+    "id": "code",
+    "source": "field",
+    "title": "Code field",
+    "description": "Enter a digit code and keep leading zeros.",
+    "dependencies": ["@feature-kit/field-kit-core", "input"]
+  },
+  {
+    "id": "range",
+    "source": "field",
+    "title": "Range field",
+    "description": "Adjust a number with a slider.",
+    "dependencies": ["@feature-kit/field-kit-core"]
+  },
+  {
+    "id": "searchable-select",
+    "source": "field",
+    "title": "Searchable selection fields",
+    "description": "Search and select one or more options.",
+    "dependencies": ["@feature-kit/field-kit-core", "combobox", "button"]
+  },
+  {
+    "id": "toggle-group",
+    "source": "field",
+    "title": "Segmented and toggle group fields",
+    "description": "Choose one or more options with buttons.",
+    "dependencies": ["@feature-kit/field-kit-core", "toggle-group"]
+  },
+  {
     "id": "currency",
     "legacy": true,
     "title": "Currency field",

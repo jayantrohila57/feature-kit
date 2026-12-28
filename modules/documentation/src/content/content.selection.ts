@@ -94,7 +94,6 @@ export function getDocumentationBreadcrumbs(
     kitScope ||
     space?.href === "/components" ||
     space?.href === "/plugins" ||
-    space?.href === "/docs/blocks" ||
     space?.href === "/import";
   const crumbs: Crumb[] =
     kitScope && space?.href !== "/kits"
@@ -160,16 +159,16 @@ export function getCompactDocumentationBreadcrumbs(
   const leaf = crumbs.at(-1);
   const [first] = crumbs;
   if (!first || !leaf || crumbs.length < 2) return crumbs;
-  const ownerLabel = pathname.startsWith("/kits/form-kit/guide")
-    ? "Form Kit"
-    : pathname.startsWith("/kits/field-kit/guide")
-      ? "Field Kit"
-      : pathname.startsWith("/plugins")
-        ? "Plugins"
-        : pathname.startsWith("/components")
-          ? "Components"
-          : pathname.startsWith("/docs/blocks")
-            ? "Block integration"
+  const ownerLabel = pathname.startsWith("/kits/shell-kit/guide")
+    ? "Shell Kit"
+    : pathname.startsWith("/kits/form-kit/guide")
+      ? "Form Kit"
+      : pathname.startsWith("/kits/field-kit/guide")
+        ? "Field Kit"
+        : pathname.startsWith("/plugins")
+          ? "Plugins"
+          : pathname.startsWith("/components")
+            ? "Components"
             : pathname.startsWith("/kits/")
               ? crumbs[1]?.title
               : undefined;

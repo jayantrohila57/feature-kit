@@ -1,10 +1,7 @@
 "use client";
 
-import {
-  ColorPaletteField,
-  type ColorPaletteOption,
-} from "@features/field-kit/fields/color-palette";
-import { CurrencyField, formatCurrencyDraft } from "@features/field-kit/fields/currency";
+import { ColorPaletteField, type ColorPaletteOption } from "@features/plugins/fields/color-palette";
+import { CurrencyField, formatCurrencyDraft } from "@features/plugins/fields/currency";
 import { useState } from "react";
 import { DocsPreview } from "./preview.panel";
 

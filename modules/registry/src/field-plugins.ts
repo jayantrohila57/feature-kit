@@ -2,12 +2,12 @@ import type { RegistryCatalogItem } from "./catalog/catalog.count";
 
 export type FieldPluginCategory = "text" | "selection" | "numeric" | "date" | "specialized";
 
-/** A field plugin belongs to the field workspace but is not a kit-level configuration entry. */
+/** The independent collection retains the existing Field Kit consumer install owner. */
 export function isFieldPlugin(item: RegistryCatalogItem): boolean {
   const meta = item.meta?.featureKit;
   const name = item.name.replace(/-workspace$/, "");
   return (
-    meta?.kit === "field-kit" &&
+    (meta?.collection === "field-plugins" || meta?.kit === "field-kit") &&
     meta.role === "plugin" &&
     (Boolean(meta.pluginId) ||
       (name.startsWith("field-") && !name.startsWith("field-kit-") && name !== "field-kit"))

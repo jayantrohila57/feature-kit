@@ -40,6 +40,12 @@
       "content": "import type { FunctionComponent } from \"react\";\nimport type { FieldKitTranslator } from \"../field.localization\";\nimport type { FieldBaseProps, FieldValueProps } from \"../field.types\";\n\n/** Options belong to the plugin. Its host owns the draft and decides when to validate. */\nexport type PluginOptions<Props> = Omit<\n  Props,\n  keyof FieldBaseProps | keyof FieldValueProps<unknown> | \"ref\"\n> &\n  Pick<FieldBaseProps, \"locale\" | \"dir\" | \"required\">;\n\nexport type PluginIssue = { key: string; fallback: string };\nexport type FieldPlugin<Value, Props extends FieldBaseProps & FieldValueProps<Value>> = {\n  readonly id: string;\n  readonly Component: FunctionComponent<Props>;\n  readonly empty: Value;\n  readonly validate: (value: Value, options: PluginOptions<Props>) => PluginIssue | undefined;\n};\n\nexport function defineFieldPlugin<Value, Props extends FieldBaseProps & FieldValueProps<Value>>(\n  definition: FieldPlugin<Value, Props>,\n): FieldPlugin<Value, Props> {\n  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(definition.id))\n    throw new TypeError(\"Invalid field plugin ID.\");\n  return Object.freeze(definition);\n}\n\nexport function pluginMessage(issue: PluginIssue | undefined, translate?: FieldKitTranslator) {\n  return issue && (translate?.(issue.key, issue.fallback) ?? issue.fallback);\n}\n\nexport const requiredIssue = { key: \"field.required\", fallback: \"Enter a value.\" } as const;\n",
       "type": "registry:file",
       "target": "~/src/plugins/contract.ts"
+    },
+    {
+      "path": "features/field-kit/registry/core.bridge.ts",
+      "content": "export {\n  type FieldKitLocalizationOptions,\n  type FieldKitMessageKey,\n  type FieldKitMessageValues,\n  FieldKitProvider,\n  type FieldKitTranslator,\n  fieldKitMessages,\n  useFieldKitLocalization,\n} from \"./field.localization\";\nexport type { FieldBaseProps, FieldOption, FieldValueProps } from \"./field.types\";\nexport { FieldKit, useFieldKit } from \"./field-kit\";\nexport { FieldShell } from \"./field-shell\";\nexport * from \"./plugins/contract\";\n",
+      "type": "registry:file",
+      "target": "~/src/core.ts"
     }
   ],
   "meta": {

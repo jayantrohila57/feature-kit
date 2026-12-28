@@ -123,808 +123,6 @@
     ]
   },
   {
-    "url": "/docs/blocks/account-settings",
-    "title": "Account settings",
-    "description": "Edit a profile and notification settings.",
-    "context": "Blocks",
-    "sections": [
-      {
-        "title": "",
-        "anchor": "",
-        "paragraphs": [
-          "Users can save their changes or reset the form to its starting values.",
-          "Install: block-account-settings (JSX) · Project setup"
-        ]
-      },
-      {
-        "title": "Preview",
-        "anchor": "preview",
-        "paragraphs": [
-          "The local preview only reports submission success after validation. It never calls a service."
-        ]
-      },
-      {
-        "title": "Installation",
-        "anchor": "installation",
-        "paragraphs": [
-          "Register the namespace, then choose your layout.",
-          "In a single app, the CLI includes Form Kit and the required fields. Import the block from src/features/blocks/block-account-settings.tsx.",
-          "In a monorepo, set up separate @features/field-kit, @features/form-kit, and @features/blocks workspaces and register the namespace in each. This block requires Form Kit's root export @features/form-kit and exactly these field exports: @features/field-kit/fields/text, @features/field-kit/fields/checkbox. Export just those fields in the workspace manifest.",
-          "In each workspace, review the dry run before installing.",
-          "From the repository root declare the block workspace dependencies. The filter must match your actual blocks package name; this example uses @features/blocks. Quotes keep the workspace ranges literal.",
-          "Then install the workspace block into its own package, not into Field Kit or Form Kit.",
-          "The workspace block writes src/block-account-settings.tsx and small import adapters; it does not install another field or form system.",
-          "Merge this public subpath into the existing @features/blocks package manifest; preserve exports for other installed blocks.",
-          "With the example consuming app named web, add the workspace dependency from the repository root (change the filter to the app's actual package name):"
-        ]
-      },
-      {
-        "title": "Consumer imports",
-        "anchor": "consumer-imports",
-        "paragraphs": [
-          "Choose the one path matching your installation and project's alias."
-        ]
-      },
-      {
-        "title": "Integrate",
-        "anchor": "integrate",
-        "paragraphs": [
-          "The onSubmit callback receives validated output. It can return a promise. Add mapServerError to turn backend validation failures into field or form errors; do not expose raw internal server errors to users.",
-          "Always verify identity, permissions and editable attributes on the server before saving."
-        ]
-      },
-      {
-        "title": "API reference",
-        "anchor": "api-reference",
-        "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (displayName: string, email: string, updates: boolean); optionally returns a Promise. isPending Set to true while pending. Defaults to false. mapServerError Turn server errors into safe field or form messages. Additional props Optional partial initial values. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Match the page hierarchy."
-        ]
-      },
-      {
-        "title": "Behavior",
-        "anchor": "behavior",
-        "paragraphs": [
-          "The block supports keyboard navigation and focuses fields with errors. Keep the surrounding page accessible and validate submissions on the server."
-        ]
-      },
-      {
-        "title": "Edge cases",
-        "anchor": "edge-cases",
-        "paragraphs": [
-          "Try an invalid email then correct it. Reset restores the initial record; it never undoes an already saved change. To edit a different record, provide a new intentional key or manage the baseline at the application boundary.",
-          "Next: Form Kit error handling and all examples."
-        ]
-      },
-      {
-        "title": "Object-based rendering",
-        "anchor": "object-based-rendering",
-        "paragraphs": [
-          "Only this example needs the configuration plugin. Open Code for the typed settings, Zod schema, mock submission, and JSON checks. The object config renders the editable name, email and notification preference from trusted defaults. Save retains the values; Reset restores the initial defaults.",
-          "For a single app, install form-kit-config with its dependencies. In a monorepo, install field-kit-config-workspace and export its config. Add Field Kit as a Form Kit dependency, then install form-kit-config-workspace and export its config. See Form configuration."
-        ]
-      }
-    ],
-    "symbols": [
-      "Account",
-      "AccountSettingsBlock",
-      "AccountSettingsBlockProps",
-      "AccountSettingsInput",
-      "AccountSettingsValues",
-      "Changes",
-      "CheckboxField",
-      "Choose",
-      "ConfiguredBlock",
-      "ConfiguredForm",
-      "Connect",
-      "Demo",
-      "Display",
-      "Edit",
-      "Email",
-      "Enter",
-      "For",
-      "FormFieldDefinition",
-      "FormKit",
-      "FormKit.Actions",
-      "FormKit.Field",
-      "FormKit.Reset",
-      "FormKit.Submit",
-      "FormKitServerErrors",
-      "Heading",
-      "Input",
-      "JSON",
-      "JSON.parse",
-      "JSON.stringify",
-      "Local",
-      "Monorepo",
-      "Never",
-      "Partial",
-      "Preview",
-      "Product",
-      "Promise",
-      "Receive",
-      "Replace",
-      "Reset",
-      "Save",
-      "Saving",
-      "Simulate",
-      "Standalone",
-      "TextField",
-      "The",
-      "User",
-      "autoComplete",
-      "className",
-      "defaultValues",
-      "displayName",
-      "fieldState",
-      "fieldState.error",
-      "formState",
-      "formState.isSubmitting",
-      "headingId",
-      "initialValues",
-      "inputType",
-      "isPending",
-      "mapServerError",
-      "onBlur",
-      "onChange",
-      "onClick",
-      "onSubmit",
-      "onValueChange",
-      "parseFormConfig",
-      "pendingChildren",
-      "setFeedback",
-      "setTimeout",
-      "useFormKitLocalization",
-      "useId",
-      "useState"
-    ]
-  },
-  {
-    "url": "/docs/blocks",
-    "title": "Block integration",
-    "description": "Install a complete form.",
-    "context": "Blocks",
-    "sections": [
-      {
-        "title": "",
-        "anchor": "",
-        "paragraphs": [
-          "Install the JSX block or adapt the ConfiguredForm example. Your app handles sessions, permissions, and storage.",
-          "Browse all blocks."
-        ]
-      },
-      {
-        "title": "Account",
-        "anchor": "account",
-        "paragraphs": [
-          "Account settings Edit a profile and notification settings."
-        ]
-      },
-      {
-        "title": "Authentication",
-        "anchor": "authentication",
-        "paragraphs": [
-          "Sign in Sign in with email and password. Create account Create an account and confirm the password. Request password reset Request a password reset by email."
-        ]
-      },
-      {
-        "title": "Workspace",
-        "anchor": "workspace",
-        "paragraphs": [
-          "Workspace setup Set a workspace name and URL."
-        ]
-      },
-      {
-        "title": "Installation layouts",
-        "anchor": "installation-layouts",
-        "paragraphs": [
-          "Single app: each block pulls only the necessary fields and Form Kit through registry dependencies. Run the registry setup in Installation first.",
-          "Monorepo: install Field Kit and Form Kit into their own existing feature workspaces first. Blocks depend on these workspaces and never copy them into a second package. Add each block to a dedicated blocks workspace and declare local dependencies on the feature packages. The block adapters use @features/field-kit/fields/* and @features/form-kit; if your package names differ, update those small adapter files."
-        ]
-      }
-    ],
-    "symbols": []
-  },
-  {
-    "url": "/docs/blocks/password-reset",
-    "title": "Request password reset",
-    "description": "Request a password reset by email.",
-    "context": "Blocks",
-    "sections": [
-      {
-        "title": "",
-        "anchor": "",
-        "paragraphs": [
-          "Send an expiring link from your server. Show the same message whether or not the account exists.",
-          "Install: block-password-reset (JSX) · Project setup"
-        ]
-      },
-      {
-        "title": "Preview",
-        "anchor": "preview",
-        "paragraphs": [
-          "This preview checks inputs locally. It sends and saves nothing."
-        ]
-      },
-      {
-        "title": "Installation",
-        "anchor": "installation",
-        "paragraphs": [
-          "Register the namespace, then choose your layout.",
-          "In a single app, the CLI includes Form Kit and the required fields. Import the block from src/features/blocks/block-password-reset.tsx.",
-          "In a monorepo, set up separate @features/field-kit, @features/form-kit, and @features/blocks workspaces and register the namespace in each. This block requires Form Kit's root export @features/form-kit and exactly these field exports: @features/field-kit/fields/text. Export just those fields in the workspace manifest.",
-          "In each workspace, review the dry run before installing.",
-          "From the repository root declare the block workspace dependencies. The filter must match your actual blocks package name; this example uses @features/blocks. Quotes keep the workspace ranges literal.",
-          "Then install the workspace block into its own package, not into Field Kit or Form Kit.",
-          "The workspace block writes src/block-password-reset.tsx and small import adapters; it does not install another field or form system.",
-          "Merge this public subpath into the existing @features/blocks package manifest; preserve exports for other installed blocks.",
-          "With the example consuming app named web, add the workspace dependency from the repository root (change the filter to the app's actual package name):"
-        ]
-      },
-      {
-        "title": "Consumer imports",
-        "anchor": "consumer-imports",
-        "paragraphs": [
-          "Choose the one path matching your installation and project's alias."
-        ]
-      },
-      {
-        "title": "Integrate",
-        "anchor": "integrate",
-        "paragraphs": [
-          "The onSubmit callback receives validated output. It can return a promise. Add mapServerError to turn backend validation failures into field or form errors; do not expose raw internal server errors to users.",
-          "Client-side validation is a convenience, not authentication. Enforce all password, rate-limit, verification, authorization and session rules server-side. Never log raw credentials."
-        ]
-      },
-      {
-        "title": "API reference",
-        "anchor": "api-reference",
-        "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (email: string); optionally returns a Promise. isPending Set to true while pending. Defaults to false. mapServerError Turn server errors into safe field or form messages. Additional props No additional initial-value props. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Match the page hierarchy."
-        ]
-      },
-      {
-        "title": "Behavior",
-        "anchor": "behavior",
-        "paragraphs": [
-          "The block supports keyboard navigation and focuses fields with errors. Keep the surrounding page accessible and validate submissions on the server."
-        ]
-      },
-      {
-        "title": "Edge cases",
-        "anchor": "edge-cases",
-        "paragraphs": [
-          "Test invalid addresses and a failed request. A real service should return a neutral acknowledgement whether the email belongs to an account or not; apply throttling and token expiry server-side. The local preview sends nothing.",
-          "Next: Form Kit error handling and all examples."
-        ]
-      },
-      {
-        "title": "Object-based rendering",
-        "anchor": "object-based-rendering",
-        "paragraphs": [
-          "Only this example needs the configuration plugin. Open Code for the typed settings, Zod schema, mock submission, and JSON checks. The object config renders the email input and uses the same neutral status message; a valid submission resets the input. It does not send a reset email or disclose whether the account exists.",
-          "For a single app, install form-kit-config with its dependencies. In a monorepo, install field-kit-config-workspace and export its config. Add Field Kit as a Form Kit dependency, then install form-kit-config-workspace and export its config. See Form configuration."
-        ]
-      }
-    ],
-    "symbols": [
-      "Choose",
-      "ConfiguredBlock",
-      "ConfiguredForm",
-      "Connect",
-      "Email",
-      "Enter",
-      "For",
-      "FormFieldDefinition",
-      "FormKit",
-      "FormKit.Actions",
-      "FormKit.Field",
-      "FormKit.Submit",
-      "FormKitServerErrors",
-      "Heading",
-      "Input",
-      "JSON",
-      "JSON.parse",
-      "JSON.stringify",
-      "Local",
-      "Monorepo",
-      "Never",
-      "No",
-      "PasswordResetBlock",
-      "PasswordResetBlockProps",
-      "PasswordResetInput",
-      "PasswordResetValues",
-      "Preview",
-      "Promise",
-      "Replace",
-      "Request",
-      "Send",
-      "Sending",
-      "Simulate",
-      "Standalone",
-      "TextField",
-      "The",
-      "autoComplete",
-      "className",
-      "defaultValues",
-      "fieldState",
-      "fieldState.error",
-      "formState",
-      "formState.isSubmitting",
-      "headingId",
-      "initialValues",
-      "inputType",
-      "isPending",
-      "mapServerError",
-      "onBlur",
-      "onChange",
-      "onSubmit",
-      "onValueChange",
-      "parseFormConfig",
-      "pendingChildren",
-      "resetOnSuccess",
-      "setFeedback",
-      "setTimeout",
-      "useFormKitLocalization",
-      "useId",
-      "useState"
-    ]
-  },
-  {
-    "url": "/docs/blocks/sign-in",
-    "title": "Sign in",
-    "description": "Sign in with email and password.",
-    "context": "Blocks",
-    "sections": [
-      {
-        "title": "",
-        "anchor": "",
-        "paragraphs": [
-          "The form checks the email and password format. Your app verifies credentials and starts the session.",
-          "Native Input Enter a value with a native HTML input. TextField Enter text, email, passwords, phone numbers, URLs, or search terms. PasswordField Show or hide a password.",
-          "Install: block-sign-in (JSX) · Project setup"
-        ]
-      },
-      {
-        "title": "Preview",
-        "anchor": "preview",
-        "paragraphs": [
-          "This preview checks inputs locally. It sends and saves nothing."
-        ]
-      },
-      {
-        "title": "Installation",
-        "anchor": "installation",
-        "paragraphs": [
-          "Register the namespace, then choose your layout.",
-          "In a single app, the CLI includes Form Kit and the required fields. Import the block from src/features/blocks/block-sign-in.tsx.",
-          "In a monorepo, set up separate @features/field-kit, @features/form-kit, and @features/blocks workspaces and register the namespace in each. This block requires Form Kit's root export @features/form-kit and exactly these field exports: @features/field-kit/fields/text, @features/field-kit/fields/checkbox. Export just those fields in the workspace manifest.",
-          "In each workspace, review the dry run before installing.",
-          "From the repository root declare the block workspace dependencies. The filter must match your actual blocks package name; this example uses @features/blocks. Quotes keep the workspace ranges literal.",
-          "Then install the workspace block into its own package, not into Field Kit or Form Kit.",
-          "The workspace block writes src/block-sign-in.tsx and small import adapters; it does not install another field or form system.",
-          "Merge this public subpath into the existing @features/blocks package manifest; preserve exports for other installed blocks.",
-          "With the example consuming app named web, add the workspace dependency from the repository root (change the filter to the app's actual package name):"
-        ]
-      },
-      {
-        "title": "Consumer imports",
-        "anchor": "consumer-imports",
-        "paragraphs": [
-          "Choose the one path matching your installation and project's alias."
-        ]
-      },
-      {
-        "title": "Integrate",
-        "anchor": "integrate",
-        "paragraphs": [
-          "The onSubmit callback receives validated output. It can return a promise. Add mapServerError to turn backend validation failures into field or form errors; do not expose raw internal server errors to users.",
-          "Client-side validation is a convenience, not authentication. Enforce all password, rate-limit, verification, authorization and session rules server-side. Never log raw credentials."
-        ]
-      },
-      {
-        "title": "API reference",
-        "anchor": "api-reference",
-        "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (email: string, password: string, remember: boolean); optionally returns a Promise. isPending Set to true while pending. Defaults to false. mapServerError Turn server errors into safe field or form messages. Additional props Optional forgotPasswordHref navigation URL. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Match the page hierarchy."
-        ]
-      },
-      {
-        "title": "Behavior",
-        "anchor": "behavior",
-        "paragraphs": [
-          "The block supports keyboard navigation and focuses fields with errors. Keep the surrounding page accessible and validate submissions on the server."
-        ]
-      },
-      {
-        "title": "Edge cases",
-        "anchor": "edge-cases",
-        "paragraphs": [
-          "Use synthetic credentials in the preview. Test empty password, invalid email, a server rejection mapped to a neutral form error, and repeated clicks while pending. Session storage and remember-me lifetime depend on your backend.",
-          "Next: Form Kit error handling and all examples."
-        ]
-      },
-      {
-        "title": "Object-based rendering",
-        "anchor": "object-based-rendering",
-        "paragraphs": [
-          "Only this example needs the configuration plugin. Open Code for the typed settings, Zod schema, mock submission, and JSON checks. The object config uses the same email, password and remember-me fields as the JSX block. Optional navigation (such as a forgot-password link) remains trusted JSX alongside the configured fields; never log the credentials.",
-          "For a single app, install form-kit-config with its dependencies. In a monorepo, install field-kit-config-workspace and export its config. Add Field Kit as a Form Kit dependency, then install form-kit-config-workspace and export its config. See Form configuration."
-        ]
-      }
-    ],
-    "symbols": [
-      "CheckboxField",
-      "Choose",
-      "ConfiguredBlock",
-      "ConfiguredForm",
-      "Connect",
-      "Email",
-      "Enter",
-      "For",
-      "Forgot",
-      "FormFieldDefinition",
-      "FormKit",
-      "FormKit.Actions",
-      "FormKit.Field",
-      "FormKit.Submit",
-      "FormKitServerErrors",
-      "Heading",
-      "Input",
-      "JSON",
-      "JSON.parse",
-      "JSON.stringify",
-      "Keep",
-      "Local",
-      "Monorepo",
-      "Never",
-      "Password",
-      "Preview",
-      "Promise",
-      "Replace",
-      "Sign",
-      "SignInBlock",
-      "SignInBlockProps",
-      "SignInInput",
-      "SignInValues",
-      "Signing",
-      "Simulate",
-      "Standalone",
-      "TextField",
-      "The",
-      "You",
-      "autoComplete",
-      "className",
-      "defaultValues",
-      "fieldState",
-      "fieldState.error",
-      "forgotPasswordHref",
-      "formState",
-      "formState.isSubmitting",
-      "headingId",
-      "initialValues",
-      "inputType",
-      "isPending",
-      "mapServerError",
-      "onBlur",
-      "onChange",
-      "onSubmit",
-      "onValueChange",
-      "parseFormConfig",
-      "pendingChildren",
-      "resetOnSuccess",
-      "setFeedback",
-      "setTimeout",
-      "useFormKitLocalization",
-      "useId",
-      "useState"
-    ]
-  },
-  {
-    "url": "/docs/blocks/sign-up",
-    "title": "Create account",
-    "description": "Create an account and confirm the password.",
-    "context": "Blocks",
-    "sections": [
-      {
-        "title": "",
-        "anchor": "",
-        "paragraphs": [
-          "The form checks the name, email, and matching passwords. It leaves the confirmation out of the submitted data.",
-          "Install: block-sign-up (JSX) · Project setup"
-        ]
-      },
-      {
-        "title": "Preview",
-        "anchor": "preview",
-        "paragraphs": [
-          "This preview checks inputs locally. It sends and saves nothing."
-        ]
-      },
-      {
-        "title": "Installation",
-        "anchor": "installation",
-        "paragraphs": [
-          "Register the namespace, then choose your layout.",
-          "In a single app, the CLI includes Form Kit and the required fields. Import the block from src/features/blocks/block-sign-up.tsx.",
-          "In a monorepo, set up separate @features/field-kit, @features/form-kit, and @features/blocks workspaces and register the namespace in each. This block requires Form Kit's root export @features/form-kit and exactly these field exports: @features/field-kit/fields/text. Export just those fields in the workspace manifest.",
-          "In each workspace, review the dry run before installing.",
-          "From the repository root declare the block workspace dependencies. The filter must match your actual blocks package name; this example uses @features/blocks. Quotes keep the workspace ranges literal.",
-          "Then install the workspace block into its own package, not into Field Kit or Form Kit.",
-          "The workspace block writes src/block-sign-up.tsx and small import adapters; it does not install another field or form system.",
-          "Merge this public subpath into the existing @features/blocks package manifest; preserve exports for other installed blocks.",
-          "With the example consuming app named web, add the workspace dependency from the repository root (change the filter to the app's actual package name):"
-        ]
-      },
-      {
-        "title": "Consumer imports",
-        "anchor": "consumer-imports",
-        "paragraphs": [
-          "Choose the one path matching your installation and project's alias."
-        ]
-      },
-      {
-        "title": "Integrate",
-        "anchor": "integrate",
-        "paragraphs": [
-          "The onSubmit callback receives validated output. It can return a promise. Add mapServerError to turn backend validation failures into field or form errors; do not expose raw internal server errors to users.",
-          "Client-side validation is a convenience, not authentication. Enforce all password, rate-limit, verification, authorization and session rules server-side. Never log raw credentials."
-        ]
-      },
-      {
-        "title": "API reference",
-        "anchor": "api-reference",
-        "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (name: string, email: string, password: string (confirmation excluded)); optionally returns a Promise. isPending Set to true while pending. Defaults to false. mapServerError Turn server errors into safe field or form messages. Additional props No additional initial-value or navigation props. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Match the page hierarchy."
-        ]
-      },
-      {
-        "title": "Behavior",
-        "anchor": "behavior",
-        "paragraphs": [
-          "The block supports keyboard navigation and focuses fields with errors. Keep the surrounding page accessible and validate submissions on the server."
-        ]
-      },
-      {
-        "title": "Edge cases",
-        "anchor": "edge-cases",
-        "paragraphs": [
-          "Try different passwords to see a field-specific confirmation error. Submission excludes confirmation. The local eight-character check is not a server password policy; enforce your actual registration and verification rules on the server.",
-          "Next: Form Kit error handling and all examples."
-        ]
-      },
-      {
-        "title": "Object-based rendering",
-        "anchor": "object-based-rendering",
-        "paragraphs": [
-          "Only this example needs the configuration plugin. Open Code for the typed settings, Zod schema, mock submission, and JSON checks. The trusted schema still checks the confirmation field against the password and transforms the validated output to omit confirmPassword. Do not put this executable validation logic in JSON.",
-          "For a single app, install form-kit-config with its dependencies. In a monorepo, install field-kit-config-workspace and export its config. Add Field Kit as a Form Kit dependency, then install form-kit-config-workspace and export its config. See Form configuration."
-        ]
-      }
-    ],
-    "symbols": [
-      "Choose",
-      "ConfiguredBlock",
-      "ConfiguredForm",
-      "Confirm",
-      "Connect",
-      "Create",
-      "Creating",
-      "Email",
-      "Enter",
-      "For",
-      "FormFieldDefinition",
-      "FormKit",
-      "FormKit.Actions",
-      "FormKit.Field",
-      "FormKit.Submit",
-      "FormKitServerErrors",
-      "Heading",
-      "Input",
-      "JSON",
-      "JSON.parse",
-      "JSON.stringify",
-      "Local",
-      "Monorepo",
-      "Name",
-      "Never",
-      "No",
-      "Password",
-      "Passwords",
-      "Preview",
-      "Promise",
-      "Replace",
-      "SignUpBlock",
-      "SignUpBlockProps",
-      "SignUpInput",
-      "SignUpValues",
-      "Simulate",
-      "Standalone",
-      "TextField",
-      "The",
-      "Use",
-      "autoComplete",
-      "className",
-      "confirmPassword",
-      "defaultValues",
-      "fieldState",
-      "fieldState.error",
-      "formState",
-      "formState.isSubmitting",
-      "headingId",
-      "initialValues",
-      "inputType",
-      "isPending",
-      "mapServerError",
-      "onBlur",
-      "onChange",
-      "onSubmit",
-      "onValueChange",
-      "parseFormConfig",
-      "pendingChildren",
-      "resetOnSuccess",
-      "setFeedback",
-      "setTimeout",
-      "useFormKitLocalization",
-      "useId",
-      "useState"
-    ]
-  },
-  {
-    "url": "/docs/blocks/workspace-setup",
-    "title": "Workspace setup",
-    "description": "Set a workspace name and URL.",
-    "context": "Blocks",
-    "sections": [
-      {
-        "title": "",
-        "anchor": "",
-        "paragraphs": [
-          "Users enter a name, slug, and optional description. Check permissions and slug availability before saving.",
-          "Install: block-workspace-setup (JSX) · Project setup"
-        ]
-      },
-      {
-        "title": "Preview",
-        "anchor": "preview",
-        "paragraphs": [
-          "The local preview only reports submission success after validation. It never calls a service."
-        ]
-      },
-      {
-        "title": "Installation",
-        "anchor": "installation",
-        "paragraphs": [
-          "Register the namespace, then choose your layout.",
-          "In a single app, the CLI includes Form Kit and the required fields. Import the block from src/features/blocks/block-workspace-setup.tsx.",
-          "In a monorepo, set up separate @features/field-kit, @features/form-kit, and @features/blocks workspaces and register the namespace in each. This block requires Form Kit's root export @features/form-kit and exactly these field exports: @features/field-kit/fields/text, @features/field-kit/fields/textarea. Export just those fields in the workspace manifest.",
-          "In each workspace, review the dry run before installing.",
-          "From the repository root declare the block workspace dependencies. The filter must match your actual blocks package name; this example uses @features/blocks. Quotes keep the workspace ranges literal.",
-          "Then install the workspace block into its own package, not into Field Kit or Form Kit.",
-          "The workspace block writes src/block-workspace-setup.tsx and small import adapters; it does not install another field or form system.",
-          "Merge this public subpath into the existing @features/blocks package manifest; preserve exports for other installed blocks.",
-          "With the example consuming app named web, add the workspace dependency from the repository root (change the filter to the app's actual package name):"
-        ]
-      },
-      {
-        "title": "Consumer imports",
-        "anchor": "consumer-imports",
-        "paragraphs": [
-          "Choose the one path matching your installation and project's alias."
-        ]
-      },
-      {
-        "title": "Integrate",
-        "anchor": "integrate",
-        "paragraphs": [
-          "The onSubmit callback receives validated output. It can return a promise. Add mapServerError to turn backend validation failures into field or form errors; do not expose raw internal server errors to users.",
-          "Validate permissions and slug uniqueness on the server before creating the workspace."
-        ]
-      },
-      {
-        "title": "API reference",
-        "anchor": "api-reference",
-        "paragraphs": [
-          "Prop Type / meaning onSubmit Receives validated output (name: string, slug: string, description: string); optionally returns a Promise. isPending Set to true while pending. Defaults to false. mapServerError Turn server errors into safe field or form messages. Additional props Optional partial initial values. heading Optional heading level ( \"h2\" through \"h6\" ); defaults to \"h2\" . Match the page hierarchy."
-        ]
-      },
-      {
-        "title": "Behavior",
-        "anchor": "behavior",
-        "paragraphs": [
-          "The block supports keyboard navigation and focuses fields with errors. Keep the surrounding page accessible and validate submissions on the server."
-        ]
-      },
-      {
-        "title": "Edge cases",
-        "anchor": "edge-cases",
-        "paragraphs": [
-          "Try uppercase slug characters, repeated hyphens or a duplicate slug reported by the backend. Confirm membership and uniqueness in the application; this form has no tenant or business permission model.",
-          "Next: Form Kit error handling and all examples."
-        ]
-      },
-      {
-        "title": "Object-based rendering",
-        "anchor": "object-based-rendering",
-        "paragraphs": [
-          "Only this example needs the configuration plugin. Open Code for the typed settings, Zod schema, mock submission, and JSON checks. The trusted schema enforces the lowercase workspace slug and description limits. The configured form retains values after save; Reset restores the initial defaults. Slug uniqueness and workspace creation belong on the server.",
-          "For a single app, install form-kit-config with its dependencies. In a monorepo, install field-kit-config-workspace and export its config. Add Field Kit as a Form Kit dependency, then install form-kit-config-workspace and export its config. See Form configuration."
-        ]
-      }
-    ],
-    "symbols": [
-      "Choose",
-      "ConfiguredBlock",
-      "ConfiguredForm",
-      "Connect",
-      "Create",
-      "Creating",
-      "Description",
-      "Design",
-      "Enter",
-      "For",
-      "FormFieldDefinition",
-      "FormKit",
-      "FormKit.Actions",
-      "FormKit.Field",
-      "FormKit.Reset",
-      "FormKit.Submit",
-      "FormKitServerErrors",
-      "Heading",
-      "Input",
-      "JSON",
-      "JSON.parse",
-      "JSON.stringify",
-      "Keep",
-      "Local",
-      "Lowercase",
-      "Monorepo",
-      "Never",
-      "No",
-      "Partial",
-      "Preview",
-      "Promise",
-      "Replace",
-      "Reset",
-      "Set",
-      "Simulate",
-      "Standalone",
-      "TextField",
-      "TextareaField",
-      "The",
-      "URL",
-      "Use",
-      "What",
-      "Workspace",
-      "WorkspaceSetupBlock",
-      "WorkspaceSetupBlockProps",
-      "WorkspaceSetupInput",
-      "WorkspaceSetupValues",
-      "autoComplete",
-      "className",
-      "defaultValues",
-      "fieldState",
-      "fieldState.error",
-      "formState",
-      "formState.isSubmitting",
-      "headingId",
-      "initialValues",
-      "isPending",
-      "mapServerError",
-      "onBlur",
-      "onChange",
-      "onClick",
-      "onSubmit",
-      "onValueChange",
-      "parseFormConfig",
-      "pendingChildren",
-      "setFeedback",
-      "setTimeout",
-      "useFormKitLocalization",
-      "useId",
-      "useState"
-    ]
-  },
-  {
     "url": "/docs/changelog",
     "title": "Changelog",
     "description": "See what changed in Feature Kit.",
@@ -935,6 +133,18 @@
         "anchor": "",
         "paragraphs": [
           "These are development milestones. See the commit history for details."
+        ]
+      },
+      {
+        "title": "December 28, 2026",
+        "anchor": "december-28-2026",
+        "paragraphs": []
+      },
+      {
+        "title": "Independent plugins and Shell Kit",
+        "anchor": "independent-plugins-and-shell-kit",
+        "paragraphs": [
+          "All twenty field families have an independent source workspace and catalog. Field Kit core remains separate, and existing individual registry IDs and install paths are compatible. Shell Kit composes responsive navigation, headers, inset, sections, and loading, error, empty and data states. Both installation layouts are available. The five optional Blocks and their ten registry entries are retired. Field Kit, Form Kit and the individual plugins remain available."
         ]
       },
       {
@@ -1318,10 +528,10 @@
         ]
       },
       {
-        "title": "Component, block or kit?",
-        "anchor": "component-block-or-kit",
+        "title": "Component or kit?",
+        "anchor": "component-or-kit",
         "paragraphs": [
-          "A component handles one interaction. A kit adds behavior, such as treating an empty number as null. A block combines components into a complete form.",
+          "A component handles one interaction. A kit adds behavior, such as treating an empty number as null.",
           "Read the installation guide or use the AI agent workflow to inspect and install the capability you need."
         ]
       }
@@ -1339,7 +549,7 @@
         "anchor": "",
         "paragraphs": [
           "Use readOnly to keep a value visible and selectable, or disabled to prevent interaction. Use Field Kit for currency, dates, or empty numbers.",
-          "TextField Enter text, email, passwords, phone numbers, URLs, or search terms. TextField form binding Validate, submit, and reset. NumberField Enter a number with optional limits and steps. NumberField form binding Validate, submit, and reset. DateTimeField Enter local dates and times without timezone conversion. DateTimeField form binding Validate, submit, and reset. PasswordField Show or hide a password. Password form binding Validate, submit, and reset. Sign in block Sign in with email and password."
+          "TextField Enter text, email, passwords, phone numbers, URLs, or search terms. TextField form binding Validate, submit, and reset. NumberField Enter a number with optional limits and steps. NumberField form binding Validate, submit, and reset. DateTimeField Enter local dates and times without timezone conversion. DateTimeField form binding Validate, submit, and reset. PasswordField Show or hide a password. Password form binding Validate, submit, and reset."
         ]
       },
       {
@@ -1911,7 +1121,7 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use a field for one value, a form for related inputs, or a block for a complete flow. Previews use local or mock data."
+          "Use a field for one value, a form for related inputs, or a shell for a complete application layout. Previews use local or mock data."
         ]
       },
       {
@@ -1941,17 +1151,17 @@
         ]
       },
       {
-        "title": "Fields and controls",
-        "anchor": "fields-and-controls",
+        "title": "Application layouts",
+        "anchor": "application-layouts",
         "paragraphs": [
-          "Form fields — 18 controls, 16 families: typed validation, reset and parsed output. All basic fields — 20 isolated plugins, states and accessible value contracts. Typed and JSON configuration — Shared renderer, runtime shape validation and state ownership. Field integration examples — Standalone filters, remote options, dependent values and Form Kit binding. UI components — Native shadcn primitives and installation dependencies."
+          "Shell Kit — responsive sidebar, header, sections and stable content states."
         ]
       },
       {
-        "title": "Installable blocks",
-        "anchor": "installable-blocks",
+        "title": "Fields and controls",
+        "anchor": "fields-and-controls",
         "paragraphs": [
-          "Account settings — Editable profile, validation, preferences and reset. Sign in — Credential collection and pending state; no authentication. Registration — Confirmation validation and parsed registration payload. Password reset request — Email collection, neutral acknowledgement, no enumeration. Workspace setup — Workspace editor, slug constraints and settings.",
+          "Form fields — 18 controls, 16 families: typed validation, reset and parsed output. All basic fields — 20 isolated plugins, states and accessible value contracts. Typed and JSON configuration — Shared renderer, runtime shape validation and state ownership. Field integration examples — Standalone filters, remote options, dependent values and Form Kit binding. UI components — Native shadcn primitives and installation dependencies.",
           "Plan installations in the Import Builder. The example source index maps live sources to readable Markdown; previews are not registry entries."
         ]
       }
@@ -1968,14 +1178,14 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use Field Kit for inputs, Form Kit for validation and submission, or Blocks for complete forms. Install the code with shadcn and edit it in your project."
+          "Use Field Kit for inputs, Form Kit for validation and submission, and Shell Kit for application layouts. Install the code with shadcn and edit it in your project."
         ]
       },
       {
         "title": "Choose a kit",
         "anchor": "choose-a-kit",
         "paragraphs": [
-          "Field Kit Add a single input or a group of fields. Form Kit Validate, submit, and reset forms. Plugins Add optional controls to either kit. Components Try the shadcn controls. Registry catalog Browse kits and plugins."
+          "Field Kit Add a single input or a group of fields. Form Kit Validate, submit, and reset forms. Shell Kit Compose responsive application layouts. Plugins Add optional controls to either kit. Components Try the shadcn controls. Registry catalog Browse kits and plugins."
         ]
       },
       {
@@ -1990,7 +1200,7 @@
         "title": "Explore the ecosystem",
         "anchor": "explore-the-ecosystem",
         "paragraphs": [
-          "Installation Install Feature Kit with the shadcn CLI. Examples Try a field, form, or block. AI agents Help your coding agent install Feature Kit. Import Builder Generate commands for your project. Contributing Build and share a reusable feature. Changelog See what changed in Feature Kit."
+          "Installation Install Feature Kit with the shadcn CLI. Examples Try a field, form, or shell. AI agents Help your coding agent install Feature Kit. Import Builder Generate commands for your project. Contributing Build and share a reusable feature. Changelog See what changed in Feature Kit."
         ]
       }
     ],
@@ -2023,7 +1233,7 @@
         "title": "Install a capability",
         "anchor": "install-a-capability",
         "paragraphs": [
-          "Choose the capability Select a full kit, shared core, optional plugin or block from the catalog. Install the smallest capability that meets the goal. Choose the project layout Select the registry item variant matching the standalone application or monorepo workspace. Preview the installation Run the generated dry-run command to inspect file targets and dependencies. Install and integrate Run the installation command, review the Git diff and connect the feature to your application's data and domain logic.",
+          "Choose the capability Select a full kit, shared core or optional plugin from the catalog. Install the smallest capability that meets the goal. Choose the project layout Select the registry item variant matching the standalone application or monorepo workspace. Preview the installation Run the generated dry-run command to inspect file targets and dependencies. Install and integrate Run the installation command, review the Git diff and connect the feature to your application's data and domain logic.",
           "Do not overwrite customizations Keep existing UI components. Resolve any differences in the proposed file targets and review changes before writing the installed source."
         ]
       },
@@ -2060,7 +1270,7 @@
         "title": "Monorepo",
         "anchor": "monorepo",
         "paragraphs": [
-          "Detailed monorepo package setup and public exports Create an official Base UI monorepo for a fresh consumer (or use an existing workspace): Keep reusable features separate from app routes and the shared UI workspace. Install each kit from its own feature workspace, with its own manifest, local primitives and public exports. Register the feature workspaces Add features/* to the existing package manager workspace configuration, alongside apps and packages. Each feature must have its own package.json, React dependencies and TypeScript configuration. Configure the feature's own aliases Use package-qualified aliases that point to files in the feature's own source directory. Unlike a generic @ alias, these also work when the app compiles the feature's TypeScript source. A Field Kit example: For Form Kit, use @features/form-kit; for Blocks, use @features/blocks. The shipped cross-kit bridges import @features/field-kit and @features/form-kit, so keep these package names or deliberately update the bridge imports to match your actual names. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset. Configure TypeScript and source exports For unbuilt source consumed by a bundler, use moduleResolution Bundler and module ESNext (the default shadcn React-library base config may use NodeNext). Resolve the package-qualified paths within the feature: Declare the package exports in its package.json. This example assumes the full Field Kit is installed and owns its shadcn primitives: The example exports assume the full Field Kit plus its optional configuration entry. Expose only installed subpaths; omit the root export when the core and individual field plugins are installed without the full barrel. The direct field import below works with the partial text-field package. For Form Kit use the same package-qualified UI, lib and hooks exports and add ./config and ./layout when installed. Declare @features/field-kit as a workspace dependency when installing Form Kit configuration; Blocks need both @features/field-kit and @features/form-kit. Register and install from the feature workspace Register the Feature Kit namespace in each selected package, not only in apps/web. Choose the workspace entry, preview, then install it separately in the appropriate workspace. The CLI resolves dependencies and rewrites component imports without moving the package's source out of its explicit target. Consume the feature from your web application Add the installed feature package as an application workspace dependency (for pnpm, workspace:*). Import its public API using the package name, for example: Configure Next.js transpilePackages for the feature packages when consuming source. Ensure Tailwind scans features/**/*.{ts,tsx} from the actual stylesheet location (for the default shared stylesheet packages/ui/src/styles/globals.css, use @source \"../../../../features/**/*.{ts,tsx}\";). Keep the shared theme in the app; there is no need to import multiple global themes. Keep React Hook Form and its resolver on one compatible workspace version: mixed copies can create incompatible form context and TypeScript contracts. Inspect the package-manager dependency tree and deduplicate or align the workspace catalog rather than changing generated code. Run typecheck in the features and in the consuming app, then build the app itself. Use feature-qualified local aliases The native shadcn CLI uses the selected workspace's aliases to determine file and dependency placement. Running the workspace variant from apps/web in the official monorepo would put feature source in the app and primitives in packages/ui. Instead install from features/field-kit or features/form-kit. Keep package-qualified aliases and validate the actual app build; a feature-only typecheck does not prove cross-package import resolution. The shadcn monorepo guide explains the underlying workspace behavior."
+          "Detailed monorepo package setup and public exports Create an official Base UI monorepo for a fresh consumer (or use an existing workspace): Keep reusable features separate from app routes and the shared UI workspace. Install each kit from its own feature workspace, with its own manifest, local primitives and public exports. Register the feature workspaces Add features/* to the existing package manager workspace configuration, alongside apps and packages. Each feature must have its own package.json, React dependencies and TypeScript configuration. Configure the feature's own aliases Use package-qualified aliases that point to files in the feature's own source directory. Unlike a generic @ alias, these also work when the app compiles the feature's TypeScript source. A Field Kit example: For Form Kit, use @features/form-kit; for Shell Kit, use @features/shell-kit. The shipped cross-kit bridges import @features/field-kit and @features/form-kit, so keep these package names or deliberately update the bridge imports to match your actual names. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset. Configure TypeScript and source exports For unbuilt source consumed by a bundler, use moduleResolution Bundler and module ESNext (the default shadcn React-library base config may use NodeNext). Resolve the package-qualified paths within the feature: Declare the package exports in its package.json. This example assumes the full Field Kit is installed and owns its shadcn primitives: The example exports assume the full Field Kit plus its optional configuration entry. Expose only installed subpaths; omit the root export when the core and individual field plugins are installed without the full barrel. The direct field import below works with the partial text-field package. For Form Kit use the same package-qualified UI, lib and hooks exports and add ./config and ./layout when installed. Declare @features/field-kit as a workspace dependency when installing Form Kit configuration. Register and install from the feature workspace Register the Feature Kit namespace in each selected package, not only in apps/web. Choose the workspace entry, preview, then install it separately in the appropriate workspace. The CLI resolves dependencies and rewrites component imports without moving the package's source out of its explicit target. Consume the feature from your web application Add the installed feature package as an application workspace dependency (for pnpm, workspace:*). Import its public API using the package name, for example: Configure Next.js transpilePackages for the feature packages when consuming source. Ensure Tailwind scans features/**/*.{ts,tsx} from the actual stylesheet location (for the default shared stylesheet packages/ui/src/styles/globals.css, use @source \"../../../../features/**/*.{ts,tsx}\";). Keep the shared theme in the app; there is no need to import multiple global themes. Keep React Hook Form and its resolver on one compatible workspace version: mixed copies can create incompatible form context and TypeScript contracts. Inspect the package-manager dependency tree and deduplicate or align the workspace catalog rather than changing generated code. Run typecheck in the features and in the consuming app, then build the app itself. Use feature-qualified local aliases The native shadcn CLI uses the selected workspace's aliases to determine file and dependency placement. Running the workspace variant from apps/web in the official monorepo would put feature source in the app and primitives in packages/ui. Instead install from features/field-kit or features/form-kit. Keep package-qualified aliases and validate the actual app build; a feature-only typecheck does not prove cross-package import resolution. The shadcn monorepo guide explains the underlying workspace behavior."
         ]
       },
       {
@@ -2366,7 +1576,7 @@
         "anchor": "integrate-with-form-kit",
         "paragraphs": [
           "Use the form controller to supply value, onValueChange, name, onBlur, ref and field error feedback. Field Kit remains independent of Zod and React Hook Form; your application's form lifecycle decides when to validate and submit.",
-          "Integration patterns includes typed controller and URL filter examples. See Form Kit for the complete form lifecycle, Blocks for ready-to-install compositions and all reference examples for more integrations."
+          "Integration patterns includes typed controller and URL filter examples. See Form Kit for the complete form lifecycle and all reference examples for more integrations."
         ]
       }
     ],
@@ -2563,7 +1773,7 @@
         "title": "Global documentation preview settings",
         "anchor": "global-documentation-preview-settings",
         "paragraphs": [
-          "The language selector in each live preview toolbar saves the example language (English or Urdu) in this browser. Direction follows the language automatically: English is LTR and Urdu is RTL. They apply to live previews as you navigate between controls, workflows and blocks. English remains the fallback for demo strings without a supplied translation. The installed kits do not persist these settings.",
+          "The language selector in each live preview toolbar saves the example language (English or Urdu) in this browser. Direction follows the language automatically: English is LTR and Urdu is RTL. They apply to live previews as you navigate between controls and workflows. English remains the fallback for demo strings without a supplied translation. The installed kits do not persist these settings.",
           "An optional translateCopy callback can translate caller-provided string copy when the application explicitly chooses that mode. If omitted, literal labels, descriptions and errors remain unchanged. The provider never translates stored values, identifiers or credentials."
         ]
       }
@@ -3496,7 +2706,7 @@
           "Use the form root and typed compound components from the installed public package. Pass normal native form attributes such as id and className; the root owns onSubmit, reset, noValidate and aria-busy.",
           "API Contract schema, defaultValues, onSubmit Required; schema input/output types infer controller and parsed submission types. children React nodes or a typed render callback receiving the form instance. isPending Optional caller-owned pending state. resetOnSuccess Optional reset to original defaults after successful submit; false by default. mapServerError, fallbackError Optional safe error adapter and fallback message. localization, validationMode Optional language/direction preferences and validation mode (default onSubmit). FormKit.Field React Hook Form controller; typed control, name and render callback. FormKit.Actions Layout-neutral action container. FormKit.Submit, FormKit.Reset Native buttons with pending/disabled semantics.",
           "Use useFormContext, useFormState, useController, useWatch, useFieldArray and useFormKitPending for composing larger workflows. Complete public API includes exact types, error mapping and hook contracts.",
-          "For complete ready-to-install compositions, use Blocks. See Field Kit for reusable standalone controls and all reference examples for more integrations."
+          "See Field Kit for reusable standalone controls and all reference examples for more integrations."
         ]
       }
     ],
@@ -3657,7 +2867,7 @@
         "title": "Global documentation preview settings",
         "anchor": "global-documentation-preview-settings",
         "paragraphs": [
-          "The language selector in each live preview toolbar saves the example language (English or Urdu) in this browser. Direction follows the language automatically: English is LTR and Urdu is RTL. They apply to live previews as you navigate between controls, workflows and blocks. English remains the fallback for demo strings without a supplied translation. The installed kits do not persist these settings.",
+          "The language selector in each live preview toolbar saves the example language (English or Urdu) in this browser. Direction follows the language automatically: English is LTR and Urdu is RTL. They apply to live previews as you navigate between controls and workflows. English remains the fallback for demo strings without a supplied translation. The installed kits do not persist these settings.",
           "An optional translateCopy callback can translate caller-provided string copy when the application explicitly chooses that mode. If omitted, literal labels, descriptions and errors remain unchanged. The provider never translates stored values, identifiers or credentials."
         ]
       }
@@ -4063,7 +3273,7 @@
         "anchor": "",
         "paragraphs": [
           "Install each plugin once. Use FormKit.bindField to connect it to a controller.",
-          "PasswordField Show or hide a password. SlugField Edit a URL slug and optionally format it on blur. CurrencyField Enter exact amounts and display them in local currency format. ColorPaletteField Choose a color by name or swatch. Sign in block Sign in with email and password.",
+          "PasswordField Show or hide a password. SlugField Edit a URL slug and optionally format it on blur. CurrencyField Enter exact amounts and display them in local currency format. ColorPaletteField Choose a color by name or swatch.",
           "Install: Form Kit + the optional plugins · Project setup"
         ]
       },
@@ -4234,6 +3444,86 @@
       "useFormContext",
       "useFormKitPending",
       "useState"
+    ]
+  },
+  {
+    "url": "/kits/shell-kit/guide",
+    "title": "Shell Kit",
+    "description": "Compose a responsive application layout with navigation, headers, sections, and stable loading and result states.",
+    "context": "Shell Kit",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": [
+          "Shell Kit is an application frame, not a dashboard or data layer. Compose its provider, sidebar, inset and header around any feature. The host supplies navigation, profile/theme actions, authorization, queries, mutations and the content of each section.",
+          "Install: shell-kit · Project setup"
+        ]
+      },
+      {
+        "title": "Preview",
+        "anchor": "preview",
+        "paragraphs": [
+          "Try the navigation toggle, select a section, and switch the preview between data, loading, empty, and error. The shell observes its own container width, so the mobile drawer works when embedded as well as in a full application. The drawer has accessible dialog semantics, Escape dismissal, and an explicit close action."
+        ]
+      },
+      {
+        "title": "Installation",
+        "anchor": "installation",
+        "paragraphs": [
+          "Set up a TypeScript React application with Base UI shadcn components using Installation. Use the single-app entry from its root, or run the workspace entry in an existing features/shell-kit package with the install aliases and root export pointing to src/index.ts. Review the CLI change preview, keep existing UI customizations, and expose the copied package to your app."
+        ]
+      },
+      {
+        "title": "Composition",
+        "anchor": "composition",
+        "paragraphs": [
+          "The application chooses the navigation elements, their accessible names and active state. The header actions slot can contain profile, theme or sign-out controls; none are installed by default. Use one primary main landmark (the inset defaults to main; choose as=\"div\" when embedding)."
+        ]
+      },
+      {
+        "title": "API reference",
+        "anchor": "api-reference",
+        "paragraphs": [
+          "Component Responsibility Provider Owns sidebar state and responsive container measurement. Accepts defaultOpen , controlled open and onOpenChange , sidebarWidth , compactAt and normal div styling props. Sidebar Takes navigation children, optional header/footer, label and description. Renders inline on wider containers and a modal drawer on compact containers. Trigger Accessible button toggles inline sidebar or mobile drawer. Pass a localized label . Inset Flexible main content area; use as=\"div\" for an embedded shell. Header Optional title, children, actions, showTrigger and triggerLabel . SecondaryHeader Optional second row for breadcrumbs, tabs, or a local toolbar. Section Title, description, actions, and children. Preserves section structure and semantics. State Receives state ( loading , error , empty , or data ), optional state render nodes, and data children. useShellKit Reads controlled/compact state and exposes setOpen and closeMobile . Use closeMobile after navigation."
+        ]
+      },
+      {
+        "title": "State boundaries",
+        "anchor": "state-boundaries",
+        "paragraphs": [
+          "Use a route-owned query or other state to choose the next state. Keep Shell Kit independent of query libraries and never use UI visibility as authorization.",
+          "Choose a reserve height appropriate to the result region. A larger loaded result can grow naturally; no fixed-height clipping or false promise of identical dimensions for arbitrary content."
+        ]
+      }
+    ],
+    "symbols": [
+      "Current",
+      "Everything",
+      "Files",
+      "Main",
+      "No",
+      "Optional",
+      "Overview",
+      "React.ReactNode",
+      "Refresh",
+      "Retry",
+      "Review",
+      "Settings",
+      "ShellKit",
+      "ShellKit.Header",
+      "ShellKit.Inset",
+      "ShellKit.Provider",
+      "ShellKit.SecondaryHeader",
+      "ShellKit.Section",
+      "ShellKit.Sidebar",
+      "ShellKit.State",
+      "Summary",
+      "Workspace",
+      "WorkspaceLayout",
+      "Your",
+      "minHeight",
+      "onClick"
     ]
   },
   {
@@ -4838,7 +4128,7 @@
         "title": "Publish to a registry",
         "anchor": "publish-to-a-registry",
         "paragraphs": [
-          "In a Feature Kit checkout, put the file in features/field-kit/src/plugins. Add this entry to features/plugins/catalog.json.",
+          "In a Feature Kit checkout, put the file in features/plugins/src/plugins. Add this entry to features/plugins/catalog.json.",
           "List direct registry dependencies only. Use packages for extra npm dependencies. Run pnpm registry:build and pnpm registry:check. Publish the generated registry and point your project's @feature-kit namespace at that host.",
           "For a workspace, use @feature-kit/field-initials-workspace in the Field Kit package and export ./plugins/initials from ./src/plugins/initials.tsx. These example IDs exist only after you publish them."
         ]
@@ -5329,7 +4619,7 @@
           "Register the namespace first. In the Import Builder, choose Plugins and select just the controls you need.",
           "For a single app, install the slug plugin with this command.",
           "For a monorepo, run each command from the repository root. Skip the second command for standalone use.",
-          "Export the field from the Field Kit workspace as ./fields/slug. The app imports @features/field-kit/fields/slug and, if needed, @features/form-kit.",
+          "The repository source lives in the independent @features/plugins workspace. Existing monorepo registry installs keep their compatible Field Kit destination. Export the field from that installed workspace as ./fields/slug. The app imports @features/field-kit/fields/slug and, if needed, @features/form-kit.",
           "Existing component imports and registry names still work. The optional JSON configuration bundle includes every supported control. For a smaller install, use JSX."
         ]
       }
@@ -5543,7 +4833,7 @@
         "anchor": "",
         "paragraphs": [
           "PasswordField adds a visibility button to TextField. The value stays a string. Your app handles validation and authentication.",
-          "Native Input Enter a value with a native HTML input. TextField password variant Enter text, email, passwords, phone numbers, URLs, or search terms. Sign in block Sign in with email and password.",
+          "Native Input Enter a value with a native HTML input. TextField password variant Enter text, email, passwords, phone numbers, URLs, or search terms.",
           "Install: field-password · Project setup"
         ]
       },
@@ -6576,7 +5866,7 @@
         "anchor": "",
         "paragraphs": [
           "Use type to select text, email, password, search, tel or url. Values stay as strings, including phone numbers and leading zeroes. Pass autoComplete, inputMode and maxLength where appropriate.",
-          "Native Input Enter a value with a native HTML input. PasswordField Show or hide a password. Sign in block Sign in with email and password.",
+          "Native Input Enter a value with a native HTML input. PasswordField Show or hide a password.",
           "Install: field-text · Project setup"
         ]
       },

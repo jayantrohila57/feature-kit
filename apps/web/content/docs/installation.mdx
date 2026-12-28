@@ -30,7 +30,7 @@ The [registry JSON](/r/registry.json) is also available for developers and tools
 <Steps>
   <Step title="Choose the capability">
 
-  Select a full kit, shared core, optional plugin or block from the catalog. Install the smallest capability that meets the goal.
+  Select a full kit, shared core or optional plugin from the catalog. Install the smallest capability that meets the goal.
 
   </Step>
   <Step title="Choose the project layout">
@@ -189,7 +189,7 @@ pnpm-workspace.yaml
   }
   ```
 
-  For Form Kit, use @features/form-kit; for Blocks, use @features/blocks. The shipped cross-kit bridges import @features/field-kit and @features/form-kit, so keep these package names or deliberately update the bridge imports to match your actual names. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset.
+  For Form Kit, use @features/form-kit; for Shell Kit, use @features/shell-kit. The shipped cross-kit bridges import @features/field-kit and @features/form-kit, so keep these package names or deliberately update the bridge imports to match your actual names. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset.
 
   </Step>
   <Step title="Configure TypeScript and source exports">
@@ -228,7 +228,7 @@ pnpm-workspace.yaml
   }
   ```
 
-  The example exports assume the full Field Kit plus its optional configuration entry. Expose only installed subpaths; omit the root export when the core and individual field plugins are installed without the full barrel. The direct field import below works with the partial text-field package. For Form Kit use the same package-qualified UI, lib and hooks exports and add ./config and ./layout when installed. Declare @features/field-kit as a workspace dependency when installing Form Kit configuration; Blocks need both @features/field-kit and @features/form-kit.
+  The example exports assume the full Field Kit plus its optional configuration entry. Expose only installed subpaths; omit the root export when the core and individual field plugins are installed without the full barrel. The direct field import below works with the partial text-field package. For Form Kit use the same package-qualified UI, lib and hooks exports and add ./config and ./layout when installed. Declare @features/field-kit as a workspace dependency when installing Form Kit configuration.
 
   </Step>
   <Step title="Register and install from the feature workspace">

@@ -1,7 +1,8 @@
 "use client";
 
-import { CheckboxGroupField, DateTimeField, FieldKit } from "@features/field-kit";
+import { FieldKit } from "@features/field-kit";
 import { FormKit } from "@features/form-kit";
+import { CheckboxGroupField, DateTimeField } from "@features/plugins";
 import { useState } from "react";
 import { z } from "zod";
 import { PreviewFormContent, PreviewFormFooter } from "./preview.form-card";

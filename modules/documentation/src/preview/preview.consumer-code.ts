@@ -22,6 +22,7 @@ export function getConsumerCode(code: string, alias: ConsumerAlias) {
       )
       .replaceAll("@/src/features/form-kit/form-layout", "@features/form-kit/layout")
       .replaceAll("@/src/features/form-kit", "@features/form-kit")
+      .replaceAll("@/src/features/shell-kit", "@features/shell-kit")
       // Form Kit declares Button and the workspace guide exposes its local UI subpath.
       // If the consumer already uses an equivalent UI primitive, preserve that alias instead.
       .replaceAll("@/components/ui/button", "@features/form-kit/components/ui/button")

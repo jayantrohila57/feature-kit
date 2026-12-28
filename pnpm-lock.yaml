@@ -298,31 +298,6 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  features/blocks:
-    dependencies:
-      '@features/field-kit':
-        specifier: workspace:*
-        version: link:../field-kit
-      '@features/form-kit':
-        specifier: workspace:*
-        version: link:../form-kit
-      react:
-        specifier: 'catalog:'
-        version: 19.3.1
-      zod:
-        specifier: 4.6.7
-        version: 4.6.7
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.12
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.3.4
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
   features/field-kit:
     dependencies:
       '@base-ui/react':
@@ -350,9 +325,9 @@ importers:
       '@base-ui/react':
         specifier: 1.10.0
         version: 1.10.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@features/field-kit':
+      '@features/plugins':
         specifier: workspace:*
-        version: link:../field-kit
+        version: link:../plugins
       '@hookform/resolvers':
         specifier: 5.9.2
         version: 5.9.2(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.91.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
@@ -385,17 +360,70 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  features/plugins:
+    dependencies:
+      '@base-ui/react':
+        specifier: 1.10.0
+        version: 1.10.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@features/field-kit':
+        specifier: workspace:*
+        version: link:../field-kit
+      '@packages/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  features/shell-kit:
+    dependencies:
+      '@base-ui/react':
+        specifier: 1.10.0
+        version: 1.10.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@packages/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   modules/documentation:
     dependencies:
-      '@features/blocks':
-        specifier: workspace:*
-        version: link:../../features/blocks
       '@features/field-kit':
         specifier: workspace:*
         version: link:../../features/field-kit
       '@features/form-kit':
         specifier: workspace:*
         version: link:../../features/form-kit
+      '@features/plugins':
+        specifier: workspace:*
+        version: link:../../features/plugins
+      '@features/shell-kit':
+        specifier: workspace:*
+        version: link:../../features/shell-kit
       '@modules/registry':
         specifier: workspace:*
         version: link:../registry

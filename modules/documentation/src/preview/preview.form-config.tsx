@@ -1,12 +1,12 @@
 "use client";
 
-import { TextareaField } from "@features/field-kit";
 import { FormKit } from "@features/form-kit";
 import {
   ConfiguredForm,
   type FormFieldDefinition,
   parseFormConfig,
 } from "@features/form-kit/config";
+import { TextareaField } from "@features/plugins";
 import { Button } from "@packages/ui/components/button";
 import { useState } from "react";
 import { z } from "zod";

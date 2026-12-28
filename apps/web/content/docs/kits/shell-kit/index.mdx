@@ -1,0 +1,77 @@
+---
+title: Shell Kit
+description: Compose a responsive application layout with navigation, headers, sections, and stable loading and result states.
+icon: PanelsTopLeft
+---
+
+Shell Kit is an application frame, not a dashboard or data layer. Compose its provider, sidebar, inset and header around any feature. The host supplies navigation, profile/theme actions, authorization, queries, mutations and the content of each section.
+
+**Install:** [shell-kit](#installation) · [Project setup](/docs/installation)
+
+## Preview
+
+<ShellKitPreview />
+
+Try the navigation toggle, select a section, and switch the preview between data, loading, empty, and error. The shell observes its own container width, so the mobile drawer works when embedded as well as in a full application. The drawer has accessible dialog semantics, Escape dismissal, and an explicit close action.
+
+## Installation
+
+<RegistryCards names={["shell-kit"]} />
+
+Set up a TypeScript React application with Base UI shadcn components using [Installation](/docs/installation). Use the single-app entry from its root, or run the workspace entry in an existing `features/shell-kit` package with the install aliases and root export pointing to `src/index.ts`. Review the CLI change preview, keep existing UI customizations, and expose the copied package to your app.
+
+## Composition
+
+```tsx
+import { ShellKit } from "@/src/features/shell-kit";
+
+export function WorkspaceLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <ShellKit.Provider>
+      <ShellKit.Sidebar label="Main navigation" header="Workspace">
+        <button type="button">Overview</button>
+      </ShellKit.Sidebar>
+      <ShellKit.Inset>
+        <ShellKit.Header title="Workspace" />
+        <ShellKit.SecondaryHeader>Optional subnavigation</ShellKit.SecondaryHeader>
+        <ShellKit.Section title="Summary">{children}</ShellKit.Section>
+      </ShellKit.Inset>
+    </ShellKit.Provider>
+  );
+}
+```
+
+The application chooses the navigation elements, their accessible names and active state. The header actions slot can contain profile, theme or sign-out controls; none are installed by default. Use one primary main landmark (the inset defaults to `main`; choose `as="div"` when embedding).
+
+## API reference
+
+| Component | Responsibility |
+| --- | --- |
+| Provider | Owns sidebar state and responsive container measurement. Accepts `defaultOpen`, controlled `open` and `onOpenChange`, `sidebarWidth`, `compactAt` and normal div styling props. |
+| Sidebar | Takes navigation children, optional header/footer, label and description. Renders inline on wider containers and a modal drawer on compact containers. |
+| Trigger | Accessible button toggles inline sidebar or mobile drawer. Pass a localized `label`. |
+| Inset | Flexible main content area; use `as="div"` for an embedded shell. |
+| Header | Optional title, children, actions, `showTrigger` and `triggerLabel`. |
+| SecondaryHeader | Optional second row for breadcrumbs, tabs, or a local toolbar. |
+| Section | Title, description, actions, and children. Preserves section structure and semantics. |
+| State | Receives `state` (`loading`, `error`, `empty`, or `data`), optional state render nodes, and data children. |
+| useShellKit | Reads controlled/compact state and exposes `setOpen` and `closeMobile`. Use `closeMobile` after navigation. |
+
+## State boundaries
+
+Use a route-owned query or other state to choose the next state. Keep Shell Kit independent of query libraries and never use UI visibility as authorization.
+
+```tsx
+<ShellKit.Section title="Files" description="Your uploaded documents">
+  <ShellKit.State
+    state={state}
+    style={{ minHeight: 240 }}
+    error={<button type="button" onClick={retry}>Retry</button>}
+    empty={<p>No files uploaded.</p>}
+  >
+    {children}
+  </ShellKit.State>
+</ShellKit.Section>
+```
+
+Choose a reserve height appropriate to the result region. A larger loaded result can grow naturally; no fixed-height clipping or false promise of identical dimensions for arbitrary content.

@@ -1,7 +1,7 @@
 "use client";
 
-import { PasswordField } from "@features/field-kit/fields/password";
-import { isValidSlug, SlugField } from "@features/field-kit/fields/slug";
+import { PasswordField } from "@features/plugins/fields/password";
+import { isValidSlug, SlugField } from "@features/plugins/fields/slug";
 import { useState } from "react";
 import { DocsPreview } from "./preview.panel";
 

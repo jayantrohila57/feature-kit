@@ -139,10 +139,7 @@ test("all individual field registry variants install only their matching layout"
       item.meta.featureKit.role === "plugin" &&
       !item.name.startsWith("field-kit-"),
   );
-  assert.equal(
-    controls.length,
-    32 + items.filter((item) => item.meta?.featureKit?.pluginId).length,
-  );
+  assert.equal(controls.length, 40);
   for (const item of controls) {
     const workspace = item.meta?.featureKit?.layout === "monorepo";
     const baseName = item.name.replace(/-workspace$/, "");
@@ -201,7 +198,7 @@ test("ambiguous workspaces, cross-owner dependencies and unresolved prerequisite
     ["form-kit;rm"],
     ["form-kit", "field-text"],
     ["form-kit-config"],
-    ["block-sign-in"],
+    ["retired-block-sign-in"],
     ["field-text", "form-kit-layout"],
   ]) {
     assert.equal(getPreviewInstallCommand({ ...input, registryItems }, lookup), undefined);
@@ -251,10 +248,7 @@ test("published registry detail paths fix the matching source layout, while guid
       item.meta.featureKit.role === "plugin" &&
       !item.name.startsWith("field-kit-"),
   );
-  assert.equal(
-    variants.length,
-    32 + items.filter((item) => item.meta?.featureKit?.pluginId).length,
-  );
+  assert.equal(variants.length, 40);
   for (const item of variants) {
     const workspace = item.meta?.featureKit?.layout === "monorepo";
     const alias = getRegistryRouteAlias(`/kits/${item.name}`, lookup);

@@ -1,19 +1,17 @@
 "use client";
 
+import { type FieldBaseProps, FieldKit, useFieldKit } from "@features/field-kit";
 import {
   CheckboxField,
   CheckboxGroupField,
   DateTimeField,
-  type FieldBaseProps,
-  FieldKit,
   NumberField,
   RadioField,
   SelectField,
   SwitchField,
   TextareaField,
   TextField,
-  useFieldKit,
-} from "@features/field-kit";
+} from "@features/plugins";
 import { Button } from "@packages/ui/components/button";
 import { cloneElement, type ReactElement } from "react";
 import { DocsPreview } from "./preview.panel";

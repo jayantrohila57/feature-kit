@@ -9,7 +9,6 @@
     "changelog",
     "kits",
     "components",
-    "plugins",
-    "blocks"
+    "plugins"
   ]
 }

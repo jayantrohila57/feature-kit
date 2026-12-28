@@ -26,9 +26,6 @@ test("other exact titles and owner-qualified matches", () => {
   for (const [query, url] of [
     ["text", "/plugins/text"],
     ["select", "/components/select"],
-    ["sign in", "/docs/blocks/sign-in"],
-    ["sign-in", "/docs/blocks/sign-in"],
-    ["login", "/docs/blocks/sign-in"],
     ["checkbox field", "/plugins/checkbox"],
     ["checkbox binding", "/plugins/checkbox"],
     ["checkbox primitive", "/components/checkbox"],

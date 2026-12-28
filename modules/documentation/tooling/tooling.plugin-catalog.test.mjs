@@ -20,7 +20,7 @@ const fieldPlugins = registry.filter(
 );
 
 test("all 20 independently installable field controls have a single plugin guide and both unchanged registry variants", () => {
-  assert.equal(registry.length, 62);
+  assert.equal(registry.length, 54);
   assert.equal(fieldPlugins.length, 20);
   const meta = JSON.parse(read("apps/web/content/docs/plugins/meta.json"));
   const index = read("apps/web/content/docs/plugins/index.mdx");

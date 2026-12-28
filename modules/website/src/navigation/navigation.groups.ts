@@ -223,5 +223,22 @@ export const siteNavigationGroups: Readonly<Record<string, readonly SiteNavigati
         },
       ],
     },
+    {
+      title: "Shell Kit",
+      links: [
+        {
+          title: "Shell Kit guide",
+          href: "/kits/shell-kit/guide",
+          description: "Application layout and states",
+          icon: Layers,
+        },
+        {
+          title: "Install Shell Kit",
+          href: "/kits/shell-kit",
+          description: "Install the kit",
+          icon: Download,
+        },
+      ],
+    },
   ],
 };

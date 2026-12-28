@@ -301,6 +301,11 @@ export default function HomePage() {
       icon: ListChecks,
       detail: "Works with your own inputs.",
     },
+    {
+      item: getRegisteredItem("shell-kit"),
+      icon: Layers3,
+      detail: "Composable application frames.",
+    },
   ];
   return (
     <main id="main-content" tabIndex={-1} className="flex-1">
@@ -316,12 +321,12 @@ export default function HomePage() {
               id="hero-title"
               className="site-container content-space pb-3 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[5rem]"
             >
-              React fields and forms.
+              React fields, forms, and shells.
               <br />
               <span className="text-link">Edit the source.</span>
             </h1>
             <p className="site-container py-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Add fields, forms, or complete blocks to your React or Next.js app with{" "}
+              Add fields, forms, and application layouts to your React or Next.js app with{" "}
               <InlineLink href="https://ui.shadcn.com/">shadcn</InlineLink>. The code lives in your
               project.
             </p>

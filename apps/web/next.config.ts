@@ -70,6 +70,11 @@ const nextConfig: NextConfig = {
         destination: "/kits/form-kit/guide/:path*",
         permanent: true,
       },
+      {
+        source: "/docs/kits/shell-kit/:path*",
+        destination: "/kits/shell-kit/guide/:path*",
+        permanent: true,
+      },
       ...Object.entries(legacyDocumentationRoutes).flatMap(([path, destination]) => [
         { source: `/docs/${path}`, destination, permanent: true },
         {
@@ -89,8 +94,9 @@ const nextConfig: NextConfig = {
     "@modules/website",
     "@modules/registry",
     "@features/field-kit",
+    "@features/plugins",
     "@features/form-kit",
-    "@features/blocks",
+    "@features/shell-kit",
   ],
 };
 

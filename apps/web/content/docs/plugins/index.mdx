@@ -50,6 +50,6 @@ pnpm dlx shadcn@4.24.1 add @feature-kit/field-slug-workspace --cwd features/fiel
 pnpm dlx shadcn@4.24.1 add @feature-kit/form-kit-workspace --cwd features/form-kit
 ```
 
-Export the field from the Field Kit workspace as `./fields/slug`. The app imports `@features/field-kit/fields/slug` and, if needed, `@features/form-kit`.
+The repository source lives in the independent `@features/plugins` workspace. Existing monorepo registry installs keep their compatible Field Kit destination. Export the field from that installed workspace as `./fields/slug`. The app imports `@features/field-kit/fields/slug` and, if needed, `@features/form-kit`.
 
 Existing component imports and registry names still work. The optional JSON configuration bundle includes every supported control. For a smaller install, [use JSX](/plugins/integration).

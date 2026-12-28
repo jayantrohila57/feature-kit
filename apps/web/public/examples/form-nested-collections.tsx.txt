@@ -1,6 +1,5 @@
 "use client";
 
-import { TextField } from "@features/field-kit";
 import {
   type FieldPath,
   FormKit,
@@ -11,6 +10,7 @@ import {
   useFormState,
   useWatch,
 } from "@features/form-kit";
+import { TextField } from "@features/plugins";
 import { Button } from "@packages/ui/components/button";
 import { useId, useState } from "react";
 import { z } from "zod";

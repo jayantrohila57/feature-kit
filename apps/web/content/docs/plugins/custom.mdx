@@ -12,7 +12,7 @@ Install [TextField](/kits/field-text). Save this file as `plugins/initials.tsx` 
 "use client";
 
 import { TextField, type TextFieldProps } from "../fields/field-text";
-import { defineFieldPlugin } from "./contract";
+import { defineFieldPlugin } from "../core";
 
 type InitialsProps = Omit<TextFieldProps, "type" | "maxLength">;
 
@@ -39,7 +39,7 @@ Use `initialsPlugin.Component` with [local state or FormKit.bindField](/plugins/
 
 ## Publish to a registry
 
-In a Feature Kit checkout, put the file in `features/field-kit/src/plugins`. Add this entry to `features/plugins/catalog.json`.
+In a Feature Kit checkout, put the file in `features/plugins/src/plugins`. Add this entry to `features/plugins/catalog.json`.
 
 ```json
 {
