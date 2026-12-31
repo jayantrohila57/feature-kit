@@ -20,7 +20,7 @@ const fieldPlugins = registry.filter(
 );
 
 test("all 20 independently installable field controls have a single plugin guide and both unchanged registry variants", () => {
-  assert.equal(registry.length, 54);
+  assert.equal(registry.length, 66);
   assert.equal(fieldPlugins.length, 20);
   const meta = JSON.parse(read("apps/web/content/docs/plugins/meta.json"));
   const index = read("apps/web/content/docs/plugins/index.mdx");
@@ -63,4 +63,39 @@ test("all 20 independently installable field controls have a single plugin guide
     toPublicDocumentationPath("/docs/kits/form-kit/fields/optional-plugins"),
     "/kits/form-kit/guide/plugin-form",
   );
+});
+
+test("listing controls have both install layouts, Field Kit dependencies and canonical guides", () => {
+  const configs = {
+    "filter-kit": {
+      fields: ["field-select", "field-text"],
+      exports: [
+        "@features/field-kit/core",
+        "@features/field-kit/fields/select",
+        "@features/field-kit/fields/text",
+      ],
+    },
+    "pagination-kit": {
+      fields: ["field-select", "field-number"],
+      exports: ["@features/field-kit/fields/select", "@features/field-kit/fields/number"],
+    },
+    "listing-kit": { fields: [], exports: [] },
+  };
+  for (const [kit, config] of Object.entries(configs)) {
+    const single = registry.find((entry) => entry.name === kit);
+    const workspace = registry.find((entry) => entry.name === `${kit}-workspace`);
+    assert(single && workspace);
+    assert.equal(single.meta.featureKit.layout, "single");
+    assert.equal(workspace.meta.featureKit.layout, "monorepo");
+    assert.deepEqual(
+      single.registryDependencies.filter((dep) => dep.startsWith("@feature-kit/")).sort(),
+      config.fields.map((field) => `@feature-kit/${field}`).sort(),
+    );
+    assert.deepEqual((workspace.meta.workspacePrerequisites ?? []).sort(), config.exports.sort());
+    assert(!workspace.registryDependencies.some((dep) => dep.startsWith("@feature-kit/field-")));
+    assert.equal(toPublicDocumentationPath(`/docs/kits/${kit}`), `/kits/${kit}/guide`);
+    assert.equal(toSourceDocumentationPath(`/kits/${kit}/guide`), `/docs/kits/${kit}`);
+    assert.equal(search.filter((entry) => entry.url === `/kits/${kit}/guide`).length, 1);
+    assert(docs[`kits/${kit}`].includes(`@feature-kit/${kit}-workspace`));
+  }
 });

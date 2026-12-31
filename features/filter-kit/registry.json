@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-filter-kit",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "filter-kit",
+      "title": "Filter Kit",
+      "description": "Controlled filter toolbar using existing Field Kit search and select inputs.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "@feature-kit/field-text",
+        "@feature-kit/field-select",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/filter-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/filter-kit/filter-kit.tsx"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/filter-kit/index.ts"
+        },
+        {
+          "path": "registry/fields.single.ts",
+          "type": "registry:file",
+          "target": "~/src/features/filter-kit/field-bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "filter-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "dependencies": ["lucide-react@1.96.0"]
+    },
+    {
+      "name": "filter-kit-workspace",
+      "title": "Filter Kit",
+      "description": "Controlled filter toolbar using existing Field Kit search and select inputs.",
+      "type": "registry:block",
+      "registryDependencies": ["button", "popover"],
+      "files": [
+        {
+          "path": "src/filter-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/filter-kit.tsx"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        },
+        {
+          "path": "registry/fields.workspace.ts",
+          "type": "registry:file",
+          "target": "~/src/field-bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "filter-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        },
+        "workspacePrerequisites": [
+          "@features/field-kit/core",
+          "@features/field-kit/fields/text",
+          "@features/field-kit/fields/select"
+        ]
+      },
+      "dependencies": ["lucide-react@1.96.0"]
+    }
+  ]
+}

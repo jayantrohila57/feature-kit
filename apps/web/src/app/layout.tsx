@@ -14,6 +14,8 @@ import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME } from "@modules/website/brand";
 import { getMetadataBase } from "@modules/website/origin";
 import { Providers } from "@modules/website/providers";
+import { SiteMonitoring } from "./monitoring";
+import sitemap from "./sitemap";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -58,6 +60,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const { VERCEL_ENV } = process.env;
   return (
     <html
       lang="en"
@@ -90,6 +93,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <LandingFooter />
           </div>
         </Providers>
+        {VERCEL_ENV === "production" && (
+          <SiteMonitoring
+            origin={getMetadataBase().origin}
+            allowedPaths={sitemap()
+              .map(({ url }) => new URL(url).pathname)
+              .filter((pathname) => pathname !== "/import")}
+          />
+        )}
       </body>
     </html>
   );

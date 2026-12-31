@@ -1596,6 +1596,16 @@
           "target": "~/src/features/shell-kit/shell-kit.tsx"
         },
         {
+          "path": "features/shell-kit/src/shell-list.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/shell-kit/shell-list.tsx"
+        },
+        {
+          "path": "features/shell-kit/src/shell-list.state.ts",
+          "type": "registry:file",
+          "target": "~/src/features/shell-kit/shell-list.state.ts"
+        },
+        {
           "path": "features/shell-kit/src/index.ts",
           "type": "registry:file",
           "target": "~/src/features/shell-kit/index.ts"
@@ -1629,6 +1639,16 @@
           "target": "~/src/shell-kit.tsx"
         },
         {
+          "path": "features/shell-kit/src/shell-list.tsx",
+          "type": "registry:component",
+          "target": "~/src/shell-list.tsx"
+        },
+        {
+          "path": "features/shell-kit/src/shell-list.state.ts",
+          "type": "registry:file",
+          "target": "~/src/shell-list.state.ts"
+        },
+        {
           "path": "features/shell-kit/src/index.ts",
           "type": "registry:file",
           "target": "~/src/index.ts"
@@ -1637,6 +1657,637 @@
       "meta": {
         "featureKit": {
           "kit": "shell-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "breadcrumbs-kit",
+      "title": "Breadcrumbs Kit",
+      "description": "Accessible router-independent navigation trails with optional home and collapsed ancestors.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "dropdown-menu",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "features/breadcrumbs-kit/src/breadcrumbs-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/breadcrumbs-kit/breadcrumbs-kit.tsx"
+        },
+        {
+          "path": "features/breadcrumbs-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/breadcrumbs-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "breadcrumbs-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "breadcrumbs-kit-workspace",
+      "title": "Breadcrumbs Kit",
+      "description": "Accessible router-independent navigation trails with optional home and collapsed ancestors.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "dropdown-menu",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "features/breadcrumbs-kit/src/breadcrumbs-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/breadcrumbs-kit.tsx"
+        },
+        {
+          "path": "features/breadcrumbs-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "breadcrumbs-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "action-kit",
+      "title": "Action Kit",
+      "description": "Composable theme, account, sign-out and callback-driven application actions.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "avatar",
+        "alert-dialog"
+      ],
+      "files": [
+        {
+          "path": "features/action-kit/src/account-action.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/account-action.tsx"
+        },
+        {
+          "path": "features/action-kit/src/account-menu.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/account-menu.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-button.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-confirmation.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-confirmation.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-group.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-kit.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-runner.ts",
+          "type": "registry:file",
+          "target": "~/src/features/action-kit/action-runner.ts"
+        },
+        {
+          "path": "features/action-kit/src/action-tooltip.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-tooltip.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action.types.ts",
+          "type": "registry:file",
+          "target": "~/src/features/action-kit/action.types.ts"
+        },
+        {
+          "path": "features/action-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/action-kit/index.ts"
+        },
+        {
+          "path": "features/action-kit/src/sign-out-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/sign-out-button.tsx"
+        },
+        {
+          "path": "features/action-kit/src/theme-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/theme-button.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "action-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "action-kit-workspace",
+      "title": "Action Kit",
+      "description": "Composable theme, account, sign-out and callback-driven application actions.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "avatar",
+        "alert-dialog"
+      ],
+      "files": [
+        {
+          "path": "features/action-kit/src/account-action.tsx",
+          "type": "registry:component",
+          "target": "~/src/account-action.tsx"
+        },
+        {
+          "path": "features/action-kit/src/account-menu.tsx",
+          "type": "registry:component",
+          "target": "~/src/account-menu.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-button.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-confirmation.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-confirmation.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-group.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-kit.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action-runner.ts",
+          "type": "registry:file",
+          "target": "~/src/action-runner.ts"
+        },
+        {
+          "path": "features/action-kit/src/action-tooltip.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-tooltip.tsx"
+        },
+        {
+          "path": "features/action-kit/src/action.types.ts",
+          "type": "registry:file",
+          "target": "~/src/action.types.ts"
+        },
+        {
+          "path": "features/action-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        },
+        {
+          "path": "features/action-kit/src/sign-out-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/sign-out-button.tsx"
+        },
+        {
+          "path": "features/action-kit/src/theme-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/theme-button.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "action-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "uploader-kit",
+      "title": "Uploader Kit",
+      "description": "Persistent multi-file uploader queue, real host-adapter progress, nested Trace and reversible sheet layout.",
+      "dependencies": [
+        "lucide-react@1.96.0",
+        "zustand@5.1.1"
+      ],
+      "registryDependencies": [
+        "button",
+        "sheet",
+        "input",
+        "spinner",
+        "trace",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "features/uploader-kit/src/uploader.store.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader.store.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader.provider.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/uploader-kit/uploader.provider.tsx"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-layout.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/uploader-kit/uploader-layout.tsx"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.types.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader-queue.types.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.controller.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader-queue.controller.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.provider.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/uploader-kit/uploader-queue.provider.tsx"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.labels.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader-queue.labels.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.status.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader-queue.status.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/uploader-kit/uploader-queue.tsx"
+        },
+        {
+          "path": "features/uploader-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "uploader-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "uploader-kit-workspace",
+      "title": "Uploader Kit",
+      "description": "Persistent multi-file uploader queue, real host-adapter progress, nested Trace and reversible sheet layout.",
+      "dependencies": [
+        "lucide-react@1.96.0",
+        "zustand@5.1.1"
+      ],
+      "registryDependencies": [
+        "button",
+        "sheet",
+        "input",
+        "spinner",
+        "trace",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "features/uploader-kit/src/uploader.store.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader.store.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader.provider.tsx",
+          "type": "registry:component",
+          "target": "~/src/uploader.provider.tsx"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-layout.tsx",
+          "type": "registry:component",
+          "target": "~/src/uploader-layout.tsx"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.types.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader-queue.types.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.controller.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader-queue.controller.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.provider.tsx",
+          "type": "registry:component",
+          "target": "~/src/uploader-queue.provider.tsx"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.labels.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader-queue.labels.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.status.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader-queue.status.ts"
+        },
+        {
+          "path": "features/uploader-kit/src/uploader-queue.tsx",
+          "type": "registry:component",
+          "target": "~/src/uploader-queue.tsx"
+        },
+        {
+          "path": "features/uploader-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "uploader-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "filter-kit",
+      "title": "Filter Kit",
+      "description": "Controlled filter toolbar using existing Field Kit search and select inputs.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "@feature-kit/field-text",
+        "@feature-kit/field-select",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "features/filter-kit/src/filter-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/filter-kit/filter-kit.tsx"
+        },
+        {
+          "path": "features/filter-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/filter-kit/index.ts"
+        },
+        {
+          "path": "features/filter-kit/registry/fields.single.ts",
+          "type": "registry:file",
+          "target": "~/src/features/filter-kit/field-bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "filter-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "filter-kit-workspace",
+      "title": "Filter Kit",
+      "description": "Controlled filter toolbar using existing Field Kit search and select inputs.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "features/filter-kit/src/filter-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/filter-kit.tsx"
+        },
+        {
+          "path": "features/filter-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        },
+        {
+          "path": "features/filter-kit/registry/fields.workspace.ts",
+          "type": "registry:file",
+          "target": "~/src/field-bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "filter-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        },
+        "workspacePrerequisites": [
+          "@features/field-kit/core",
+          "@features/field-kit/fields/text",
+          "@features/field-kit/fields/select"
+        ]
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "pagination-kit",
+      "title": "Pagination Kit",
+      "description": "Compact controlled offset pagination with Field Kit page size and optional page jump.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "@feature-kit/field-select",
+        "@feature-kit/field-number"
+      ],
+      "files": [
+        {
+          "path": "features/pagination-kit/src/pagination-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/pagination-kit/pagination-kit.tsx"
+        },
+        {
+          "path": "features/pagination-kit/src/pagination.state.ts",
+          "type": "registry:file",
+          "target": "~/src/features/pagination-kit/pagination.state.ts"
+        },
+        {
+          "path": "features/pagination-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/pagination-kit/index.ts"
+        },
+        {
+          "path": "features/pagination-kit/registry/fields.single.ts",
+          "type": "registry:file",
+          "target": "~/src/features/pagination-kit/field-bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "pagination-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "pagination-kit-workspace",
+      "title": "Pagination Kit",
+      "description": "Compact controlled offset pagination with Field Kit page size and optional page jump.",
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/pagination-kit/src/pagination-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/pagination-kit.tsx"
+        },
+        {
+          "path": "features/pagination-kit/src/pagination.state.ts",
+          "type": "registry:file",
+          "target": "~/src/pagination.state.ts"
+        },
+        {
+          "path": "features/pagination-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        },
+        {
+          "path": "features/pagination-kit/registry/fields.workspace.ts",
+          "type": "registry:file",
+          "target": "~/src/field-bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "pagination-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        },
+        "workspacePrerequisites": [
+          "@features/field-kit/fields/select",
+          "@features/field-kit/fields/number"
+        ]
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "listing-kit",
+      "title": "Listing Kit",
+      "description": "Compose host results or use the controlled TanStack server listing adapter.",
+      "dependencies": [
+        "@tanstack/react-table@8.21.3"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/listing-kit/src/listing-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/listing-kit/listing-kit.tsx"
+        },
+        {
+          "path": "features/listing-kit/src/listing-state.ts",
+          "type": "registry:file",
+          "target": "~/src/features/listing-kit/listing-state.ts"
+        },
+        {
+          "path": "features/listing-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/listing-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "listing-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "type": "registry:block"
+    },
+    {
+      "name": "listing-kit-workspace",
+      "title": "Listing Kit",
+      "description": "Compose host results or use the controlled TanStack server listing adapter.",
+      "dependencies": [
+        "@tanstack/react-table@8.21.3"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "features/listing-kit/src/listing-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/listing-kit.tsx"
+        },
+        {
+          "path": "features/listing-kit/src/listing-state.ts",
+          "type": "registry:file",
+          "target": "~/src/listing-state.ts"
+        },
+        {
+          "path": "features/listing-kit/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "listing-kit",
           "layout": "monorepo",
           "role": "kit"
         }

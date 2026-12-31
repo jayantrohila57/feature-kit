@@ -18,3 +18,12 @@ export {
   ShellTrigger,
   useShellKit,
 } from "./shell-kit";
+
+export {
+  ShellList,
+  ShellListContent,
+  ShellListFooter,
+  ShellListRoot,
+  ShellListToolbar,
+} from "./shell-list";
+export { getListScrollEdges } from "./shell-list.state";

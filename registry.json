@@ -7,6 +7,12 @@
     "features/field-kit/registry.json",
     "features/form-kit/registry.json",
     "features/plugins/registry.json",
-    "features/shell-kit/registry.json"
+    "features/shell-kit/registry.json",
+    "features/breadcrumbs-kit/registry.json",
+    "features/action-kit/registry.json",
+    "features/uploader-kit/registry.json",
+    "features/filter-kit/registry.json",
+    "features/pagination-kit/registry.json",
+    "features/listing-kit/registry.json"
   ]
 }

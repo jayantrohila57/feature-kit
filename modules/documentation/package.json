@@ -23,7 +23,13 @@
     "sonner": "catalog:",
     "zod": "4.6.7",
     "@features/plugins": "workspace:*",
-    "@features/shell-kit": "workspace:*"
+    "@features/shell-kit": "workspace:*",
+    "@features/breadcrumbs-kit": "workspace:*",
+    "@features/action-kit": "workspace:*",
+    "@features/uploader-kit": "workspace:*",
+    "@features/listing-kit": "workspace:*",
+    "@features/filter-kit": "workspace:*",
+    "@features/pagination-kit": "workspace:*"
   },
   "devDependencies": {
     "@types/mdx": "2.0.14",

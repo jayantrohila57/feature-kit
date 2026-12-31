@@ -1,0 +1,41 @@
+---
+title: Pagination Kit
+description: Controlled offset pagination with Field Kit page size and optional page jump inputs.
+icon: ChevronsUpDown
+---
+
+Pagination Kit changes the server query; it never slices a fetched page to pretend it has the complete data. The host supplies the resolved page metadata.
+
+<ListingKitsPreview />
+
+## Installation
+
+<RegistryCards names={["pagination-kit"]} />
+
+The single-app entry installs the required Select Field and Number Field. In a monorepo, install `field-select-workspace` and `field-number-workspace` into the Field Kit package, expose both field subpaths, declare the package dependency, and then install `pagination-kit-workspace` separately. See the [workspace setup](/docs/installation#monorepo).
+
+## Offset and limit
+
+```tsx
+import { useState } from "react";
+import { PaginationKit, toOffsetLimit } from "@/src/features/pagination-kit";
+
+function HistoryPageControls() {
+  const [state, setState] = useState({ pageIndex: 0, pageSize: 20 });
+  const { offset, limit } = toOffsetLimit(state);
+  // The host requests { offset, limit } and supplies its resolved metadata here.
+  const result = { itemCount: 20, totalCount: 41 };
+  return (
+    <PaginationKit
+      state={state}
+      result={result}
+      onChange={setState}
+      pageSizes={[10, 20, 50]}
+    />
+  );
+}
+```
+
+The compact default shows result range, navigation, and page size. Set `showJump={true}` to explicitly include the page-jump form. The sample metadata is illustrative, not a real server response. Page indices are zero-based; the displayed page number is one-based. `onChange` is an atomic update and changing page size resets index to zero.
+
+If the server cannot supply `totalCount`, supply `itemCount` and explicit `hasNextPage`. The kit then hides last-page and jump controls and never invents a total. A server can retrieve one extra row within its validated page-size maximum to compute `hasNextPage`, then return only the requested rows. Disable navigation while loading. When a confirmed total shrinks, the host can use `clampPageIndex` to request the last valid page.

@@ -1,16 +1,22 @@
 # Feature Kit
 
-Add fields and forms to React or Next.js with the shadcn CLI. The source lives in your project, so you can edit it.
+Add fields, forms, layouts, listings, breadcrumbs and actions to React or Next.js with the shadcn CLI. The source lives in your project, so you can edit it.
 
 [Documentation](https://feature-kits.vercel.app/docs) · [Installation](https://feature-kits.vercel.app/docs/installation) · [Kit catalog](https://feature-kits.vercel.app/kits) · [Import Builder](https://feature-kits.vercel.app/import)
 
 ## Available kits
 
-| Kit       | What it does                                                   |
-| --------- | -------------------------------------------------------------- |
-| Field Kit | Adds labels, feedback, and state to individual inputs.         |
-| Form Kit  | Validates and submits forms with your own inputs or Field Kit. |
-| Shell Kit | Composes a responsive application frame and content states.    |
+| Kit             | What it does                                                                              |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| Field Kit       | Adds labels, feedback, and state to individual inputs.                                    |
+| Form Kit        | Validates and submits forms with your own inputs or Field Kit.                            |
+| Shell Kit       | Composes a responsive application frame and content states.                               |
+| Breadcrumbs Kit | Renders route trails with home, overflow, counts and badges.                              |
+| Action Kit      | Reuses theme, account, sign-out and custom actions with optional promise feedback.        |
+| Uploader Kit    | Multi-file queue, host-driven progress, nested workflow traces and minimized status card. |
+| Filter Kit      | Compact controlled filters built on Field Kit inputs.                                     |
+| Pagination Kit  | Compact, server-driven offset pagination with accurate result counts.                     |
+| Listing Kit     | Compose result states and optional TanStack-powered listing state.                        |
 
 Try the [examples](https://feature-kits.vercel.app/docs/examples). See the [changelog](CHANGELOG.md) for updates.
 

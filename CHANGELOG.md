@@ -4,6 +4,14 @@ Track user-visible changes and releases. The [website changelog](https://feature
 
 ## Unreleased
 
+- Add compound `ShellKit.List` slots for a full-available-height workspace with independent scrolling, optional toolbar and footer, plus a controlled TanStack server listing adapter.
+- Add Field Kit-backed compact Filter Kit and Pagination Kit with editable applied filter chips, honest server metadata and optional page jump.
+
+- Add Uploader Kit with a memory-only multi-file queue, authenticated host adapter, acknowledged-byte progress, real nested Trace stages, retry/cancel/reconnect, transient password prompts, and synchronized minimize/restore.
+
+- Add Breadcrumbs Kit with accessible router-neutral trails, optional counts/status badges and collapsed ancestors.
+- Add Action Kit with independent theme, account, sign-out and custom action files, icon/full variants, optional confirmation and promise-toast feedback.
+
 - Separate all twenty field plugin families and the opt-in configuration renderer into an independent plugin workspace, retaining compatible registry IDs and install targets.
 - Add Shell Kit for responsive sidebars, application headers, insets, sections, and content states in single-app and workspace layouts.
 - Retire the five optional Blocks and their ten registry entries, keeping Field Kit and Form Kit available.

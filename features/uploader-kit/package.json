@@ -1,0 +1,29 @@
+{
+  "name": "@features/uploader-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.10.0",
+    "@packages/ui": "workspace:*",
+    "react": "catalog:",
+    "lucide-react": "catalog:",
+    "zustand": "5.1.1",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "@types/react-dom": "catalog:"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./queue": "./src/uploader-queue.tsx",
+    "./queue-provider": "./src/uploader-queue.provider.tsx",
+    "./types": "./src/uploader-queue.types.ts"
+  }
+}

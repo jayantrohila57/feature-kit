@@ -58,6 +58,16 @@ const nextConfig: NextConfig = {
     ];
     return [
       ...movedFields,
+      {
+        source: "/docs/uploader",
+        destination: "/kits/uploader-kit/guide#migrating-the-legacy-uploader",
+        permanent: true,
+      },
+      {
+        source: "/docs/examples/layout/shell-top-nav",
+        destination: "/kits/shell-kit/guide#top-navigation-only",
+        permanent: true,
+      },
       { source: "/docs/plugins/:path*", destination: "/plugins/:path*", permanent: true },
       { source: "/docs/components/:path*", destination: "/components/:path*", permanent: true },
       {
@@ -71,10 +81,30 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/docs/kits/breadcrumbs-kit/:path*",
+        destination: "/kits/breadcrumbs-kit/guide/:path*",
+        permanent: true,
+      },
+      {
+        source: "/docs/kits/uploader-kit/:path*",
+        destination: "/kits/uploader-kit/guide/:path*",
+        permanent: true,
+      },
+      {
+        source: "/docs/kits/action-kit/:path*",
+        destination: "/kits/action-kit/guide/:path*",
+        permanent: true,
+      },
+      {
         source: "/docs/kits/shell-kit/:path*",
         destination: "/kits/shell-kit/guide/:path*",
         permanent: true,
       },
+      ...["filter-kit", "pagination-kit", "listing-kit"].map((kit) => ({
+        source: `/docs/kits/${kit}/:path*`,
+        destination: `/kits/${kit}/guide/:path*`,
+        permanent: true,
+      })),
       ...Object.entries(legacyDocumentationRoutes).flatMap(([path, destination]) => [
         { source: `/docs/${path}`, destination, permanent: true },
         {
@@ -97,6 +127,9 @@ const nextConfig: NextConfig = {
     "@features/plugins",
     "@features/form-kit",
     "@features/shell-kit",
+    "@features/action-kit",
+    "@features/uploader-kit",
+    "@features/breadcrumbs-kit",
   ],
 };
 

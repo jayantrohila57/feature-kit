@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-breadcrumbs-kit",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "breadcrumbs-kit",
+      "title": "Breadcrumbs Kit",
+      "description": "Accessible router-independent navigation trails with optional home and collapsed ancestors.",
+      "type": "registry:block",
+      "dependencies": ["lucide-react@1.96.0"],
+      "registryDependencies": ["breadcrumb", "button", "dropdown-menu", "badge"],
+      "files": [
+        {
+          "path": "src/breadcrumbs-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/breadcrumbs-kit/breadcrumbs-kit.tsx"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/breadcrumbs-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "breadcrumbs-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      }
+    },
+    {
+      "name": "breadcrumbs-kit-workspace",
+      "title": "Breadcrumbs Kit",
+      "description": "Accessible router-independent navigation trails with optional home and collapsed ancestors.",
+      "type": "registry:block",
+      "dependencies": ["lucide-react@1.96.0"],
+      "registryDependencies": ["breadcrumb", "button", "dropdown-menu", "badge"],
+      "files": [
+        {
+          "path": "src/breadcrumbs-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/breadcrumbs-kit.tsx"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "breadcrumbs-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      }
+    }
+  ]
+}

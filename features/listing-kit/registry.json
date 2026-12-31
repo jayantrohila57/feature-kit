@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-listing-kit",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "listing-kit",
+      "title": "Listing Kit",
+      "description": "Compose host results or use the controlled TanStack server listing adapter.",
+      "type": "registry:block",
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/listing-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/listing-kit/listing-kit.tsx"
+        },
+        {
+          "path": "src/listing-state.ts",
+          "type": "registry:file",
+          "target": "~/src/features/listing-kit/listing-state.ts"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/listing-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "listing-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "dependencies": ["@tanstack/react-table@8.21.3"]
+    },
+    {
+      "name": "listing-kit-workspace",
+      "title": "Listing Kit",
+      "description": "Compose host results or use the controlled TanStack server listing adapter.",
+      "type": "registry:block",
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/listing-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/listing-kit.tsx"
+        },
+        {
+          "path": "src/listing-state.ts",
+          "type": "registry:file",
+          "target": "~/src/listing-state.ts"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "listing-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      },
+      "dependencies": ["@tanstack/react-table@8.21.3"]
+    }
+  ]
+}

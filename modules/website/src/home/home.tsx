@@ -302,10 +302,28 @@ export default function HomePage() {
       detail: "Works with your own inputs.",
     },
     {
+      item: getRegisteredItem("breadcrumbs-kit"),
+      icon: Layers3,
+      detail: "Reusable breadcrumbs kit.",
+    },
+    {
+      item: getRegisteredItem("uploader-kit"),
+      icon: Layers3,
+      detail: "Persistent uploader layout.",
+    },
+    {
+      item: getRegisteredItem("action-kit"),
+      icon: Layers3,
+      detail: "Reusable action kit.",
+    },
+    {
       item: getRegisteredItem("shell-kit"),
       icon: Layers3,
       detail: "Composable application frames.",
     },
+    { item: getRegisteredItem("filter-kit"), icon: Layers3, detail: "Field-powered toolbar." },
+    { item: getRegisteredItem("pagination-kit"), icon: Layers3, detail: "Server page controls." },
+    { item: getRegisteredItem("listing-kit"), icon: Layers3, detail: "Composable result states." },
   ];
   return (
     <main id="main-content" tabIndex={-1} className="flex-1">

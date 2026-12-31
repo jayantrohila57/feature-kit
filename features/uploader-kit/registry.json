@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-uploader-kit",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "uploader-kit",
+      "title": "Uploader Kit",
+      "description": "Persistent multi-file uploader queue, real host-adapter progress, nested Trace and reversible sheet layout.",
+      "type": "registry:block",
+      "dependencies": ["lucide-react@1.96.0", "zustand@5.1.1"],
+      "registryDependencies": ["button", "sheet", "input", "spinner", "trace", "card"],
+      "files": [
+        {
+          "path": "src/uploader.store.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader.store.ts"
+        },
+        {
+          "path": "src/uploader.provider.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/uploader-kit/uploader.provider.tsx"
+        },
+        {
+          "path": "src/uploader-layout.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/uploader-kit/uploader-layout.tsx"
+        },
+        {
+          "path": "src/uploader-queue.types.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader-queue.types.ts"
+        },
+        {
+          "path": "src/uploader-queue.controller.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader-queue.controller.ts"
+        },
+        {
+          "path": "src/uploader-queue.provider.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/uploader-kit/uploader-queue.provider.tsx"
+        },
+        {
+          "path": "src/uploader-queue.labels.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader-queue.labels.ts"
+        },
+        {
+          "path": "src/uploader-queue.status.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/uploader-queue.status.ts"
+        },
+        {
+          "path": "src/uploader-queue.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/uploader-kit/uploader-queue.tsx"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/uploader-kit/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "uploader-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      }
+    },
+    {
+      "name": "uploader-kit-workspace",
+      "title": "Uploader Kit",
+      "description": "Persistent multi-file uploader queue, real host-adapter progress, nested Trace and reversible sheet layout.",
+      "type": "registry:block",
+      "dependencies": ["lucide-react@1.96.0", "zustand@5.1.1"],
+      "registryDependencies": ["button", "sheet", "input", "spinner", "trace", "card"],
+      "files": [
+        {
+          "path": "src/uploader.store.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader.store.ts"
+        },
+        {
+          "path": "src/uploader.provider.tsx",
+          "type": "registry:component",
+          "target": "~/src/uploader.provider.tsx"
+        },
+        {
+          "path": "src/uploader-layout.tsx",
+          "type": "registry:component",
+          "target": "~/src/uploader-layout.tsx"
+        },
+        {
+          "path": "src/uploader-queue.types.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader-queue.types.ts"
+        },
+        {
+          "path": "src/uploader-queue.controller.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader-queue.controller.ts"
+        },
+        {
+          "path": "src/uploader-queue.provider.tsx",
+          "type": "registry:component",
+          "target": "~/src/uploader-queue.provider.tsx"
+        },
+        {
+          "path": "src/uploader-queue.labels.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader-queue.labels.ts"
+        },
+        {
+          "path": "src/uploader-queue.status.ts",
+          "type": "registry:file",
+          "target": "~/src/uploader-queue.status.ts"
+        },
+        {
+          "path": "src/uploader-queue.tsx",
+          "type": "registry:component",
+          "target": "~/src/uploader-queue.tsx"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "uploader-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      }
+    }
+  ]
+}

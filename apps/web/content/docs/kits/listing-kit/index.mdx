@@ -1,0 +1,62 @@
+---
+title: Listing Kit
+description: Compose a toolbar, host-rendered results, pagination and honest loading, error and empty states.
+icon: LayoutList
+---
+
+Listing Kit provides the result shell and an optional headless TanStack Table adapter. Pass the actual table, list, cards, or grid as children. The host still owns authorization, actual query execution, cache, and persistence.
+
+<ListingKitsPreview />
+
+## Installation
+
+<RegistryCards names={["listing-kit"]} />
+
+Listing Kit works independently. Optionally install [Filter Kit](/kits/filter-kit/guide) for the toolbar and [Pagination Kit](/kits/pagination-kit/guide) for query controls.
+
+## Compose existing results
+
+```tsx
+import { ListingKit, type ListingStatus } from "@/src/features/listing-kit";
+import { FilterKit } from "@/src/features/filter-kit";
+import { PaginationKit, type PaginationState, type PaginationResult } from "@/src/features/pagination-kit";
+import type { ReactNode } from "react";
+
+function HistoryListing({ children, status, search, onSearch, page, result, onPage }: {
+  children: ReactNode;
+  status: ListingStatus;
+  search: string;
+  onSearch: (value: string) => void;
+  page: PaginationState;
+  result: PaginationResult;
+  onPage: (next: PaginationState) => void;
+}) {
+  return (
+    <ListingKit label="Import history" status={status}
+      toolbar={<FilterKit.Toolbar label="History filters">
+        <FilterKit.Search label="Search history" value={search} onValueChange={onSearch} />
+      </FilterKit.Toolbar>}
+      pagination={<PaginationKit state={page} result={result}
+        onChange={onPage} disabled={status.state === "loading"} />}
+    >{children}</ListingKit>
+  );
+}
+```
+
+The caller's `onSearch` resets the page index and updates a real server-supported query. Pass `status={{ state: "ready" }}` only when data is resolved. Other states take a message, with optional loading placeholder/retained content, empty action, or error retry callback. Do not show request failures as empty results. The pagination jump uses native form submission, so render this listing outside a nested form.
+
+## TanStack-powered listing state
+
+`useServerListing` exposes controlled TanStack Table state without a forced table renderer. It treats returned rows as one server page: manual pagination, filtering and sorting are enabled, with optional controlled row selection and column visibility.
+
+```tsx
+import { useServerListing } from "@/src/features/listing-kit";
+
+const table = useServerListing({
+  data: rows, columns, getRowId: (row) => row.id,
+  total: totalCount,
+  pagination: { state: page, onChange: setPage },
+});
+```
+
+Use TanStack column definitions and render `table.getRowModel().rows` in your own table, list or grid. Combine with [Shell Kit](/kits/shell-kit/guide) for a full-available-height layout. An undefined total is unknown; use confirmed server metadata for navigation, not TanStack's unknown-total next-page prediction. Connect only filters and sorting the endpoint actually supports. Reset page index on changed filter or sort; the adapter resets it on page-size changes.

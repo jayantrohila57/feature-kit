@@ -159,19 +159,25 @@ export function getCompactDocumentationBreadcrumbs(
   const leaf = crumbs.at(-1);
   const [first] = crumbs;
   if (!first || !leaf || crumbs.length < 2) return crumbs;
-  const ownerLabel = pathname.startsWith("/kits/shell-kit/guide")
-    ? "Shell Kit"
-    : pathname.startsWith("/kits/form-kit/guide")
-      ? "Form Kit"
-      : pathname.startsWith("/kits/field-kit/guide")
-        ? "Field Kit"
-        : pathname.startsWith("/plugins")
-          ? "Plugins"
-          : pathname.startsWith("/components")
-            ? "Components"
-            : pathname.startsWith("/kits/")
-              ? crumbs[1]?.title
-              : undefined;
+  const ownerLabel = pathname.startsWith("/kits/uploader-kit/guide")
+    ? "Uploader Kit"
+    : pathname.startsWith("/kits/action-kit/guide")
+      ? "Action Kit"
+      : pathname.startsWith("/kits/breadcrumbs-kit/guide")
+        ? "Breadcrumbs Kit"
+        : pathname.startsWith("/kits/shell-kit/guide")
+          ? "Shell Kit"
+          : pathname.startsWith("/kits/form-kit/guide")
+            ? "Form Kit"
+            : pathname.startsWith("/kits/field-kit/guide")
+              ? "Field Kit"
+              : pathname.startsWith("/plugins")
+                ? "Plugins"
+                : pathname.startsWith("/components")
+                  ? "Components"
+                  : pathname.startsWith("/kits/")
+                    ? crumbs[1]?.title
+                    : undefined;
   const owner = crumbs.slice(0, -1).find((crumb) => crumb.title === ownerLabel);
   if (ownerLabel === leaf.title) return pathname.startsWith("/kits/") ? [first, leaf] : [leaf];
   return [owner ?? first, leaf];

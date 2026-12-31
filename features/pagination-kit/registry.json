@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-pagination-kit",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "pagination-kit",
+      "title": "Pagination Kit",
+      "description": "Compact controlled offset pagination with Field Kit page size and optional page jump.",
+      "type": "registry:block",
+      "registryDependencies": ["button", "@feature-kit/field-select", "@feature-kit/field-number"],
+      "files": [
+        {
+          "path": "src/pagination-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/pagination-kit/pagination-kit.tsx"
+        },
+        {
+          "path": "src/pagination.state.ts",
+          "type": "registry:file",
+          "target": "~/src/features/pagination-kit/pagination.state.ts"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/pagination-kit/index.ts"
+        },
+        {
+          "path": "registry/fields.single.ts",
+          "type": "registry:file",
+          "target": "~/src/features/pagination-kit/field-bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "pagination-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      },
+      "dependencies": ["lucide-react@1.96.0"]
+    },
+    {
+      "name": "pagination-kit-workspace",
+      "title": "Pagination Kit",
+      "description": "Compact controlled offset pagination with Field Kit page size and optional page jump.",
+      "type": "registry:block",
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/pagination-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/pagination-kit.tsx"
+        },
+        {
+          "path": "src/pagination.state.ts",
+          "type": "registry:file",
+          "target": "~/src/pagination.state.ts"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        },
+        {
+          "path": "registry/fields.workspace.ts",
+          "type": "registry:file",
+          "target": "~/src/field-bridge.ts"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "pagination-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        },
+        "workspacePrerequisites": [
+          "@features/field-kit/fields/select",
+          "@features/field-kit/fields/number"
+        ]
+      },
+      "dependencies": ["lucide-react@1.96.0"]
+    }
+  ]
+}
