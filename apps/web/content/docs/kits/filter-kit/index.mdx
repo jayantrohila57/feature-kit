@@ -1,0 +1,49 @@
+---
+title: Filter Kit
+description: Compose a compact filter toolbar using existing Field Kit inputs and controlled query state.
+icon: ListFilter
+---
+
+Filter Kit is the toolbar for a listing. It uses Field Kit fields and state rather than another set of inputs. The host owns the request, debounce, cancellation, URL, and server-supported filters.
+
+<ListingKitsPreview />
+
+## Installation
+
+<RegistryCards names={["filter-kit"]} />
+
+The single-app entry installs the required Text Field and Select Field and their Field Kit core dependency. In a monorepo, install `field-text-workspace` and `field-select-workspace` in the Field Kit workspace first. Expose `@features/field-kit/core` and the `@features/field-kit/fields/*` exports using the [workspace setup](/docs/installation#monorepo); then declare the Field Kit workspace dependency and install `filter-kit-workspace` in its own package.
+
+## Toolbar and controlled values
+
+```tsx
+import { FilterKit, useFilterKit } from "@/src/features/filter-kit";
+
+const initial = { search: "", status: "all" };
+const statuses = [
+  { value: "all", label: "All statuses" },
+  { value: "complete", label: "Complete" },
+  { value: "failed", label: "Failed" },
+];
+
+function HistoryFilters({ values, onChange }: {
+  values: typeof initial;
+  onChange: (next: typeof initial) => void;
+}) {
+  const fields = useFilterKit({ values, onValuesChange: onChange });
+  return (
+    <FilterKit.Toolbar label="History filters" onReset={() => onChange(initial)}>
+      <FilterKit.Search label="Search history" hideLabel {...fields.bind("search")} />
+      <FilterKit.Select label="Status" hideLabel options={statuses}
+        value={fields.values.status}
+        onValueChange={(value) => value !== null && fields.setValue("status", value)} />
+    </FilterKit.Toolbar>
+  );
+}
+```
+
+`onChange` is the host's query update. Reset page index to zero as part of that same update. Only expose search and status when supported by the endpoint. Other actual Field Kit inputs can be composed as toolbar children. Use `actions` for related controls. Connect [Pagination Kit](/kits/pagination-kit/guide) and [Listing Kit](/kits/listing-kit/guide) when needed.
+
+## Compact filter bar
+
+Use `filter` to put `FilterKit.Popover` beside the main field group, with actual Field Kit editors inside. Pass `active={<FilterKit.Active ... />}` for removable, optionally editable applied filters. The host controls its draft and applied state; do not add unsupported operators or invent filter values.

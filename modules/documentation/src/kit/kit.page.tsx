@@ -57,7 +57,15 @@ function kitGuideSlug(item: RegistryCatalogItem): string[] | undefined {
   const kit = item.meta?.featureKit?.kit;
   if (
     getRegistryItemRole(item) === "kit" &&
-    (kit === "field-kit" || kit === "form-kit" || kit === "shell-kit")
+    (kit === "field-kit" ||
+      kit === "form-kit" ||
+      kit === "shell-kit" ||
+      kit === "action-kit" ||
+      kit === "uploader-kit" ||
+      kit === "filter-kit" ||
+      kit === "pagination-kit" ||
+      kit === "listing-kit" ||
+      kit === "breadcrumbs-kit")
   ) {
     return ["kits", kit];
   }

@@ -40,6 +40,14 @@ See the [authoring example](../apps/web/content/docs/plugins/custom.mdx) and [in
 
 An independent, application-neutral Shell Kit will own the composable application frame: provider and responsive sidebar, header and inset, optional secondary header, sections and stable loading/error/empty/data slots. Route code supplies content, links, session information and actions; Shell Kit performs no fetching or authentication. The sidebar is keyboard-accessible, mobile-safe, and can be controlled by a host. Installation uses its own standalone/workspace registry entries; docs and import builder discover it as a kit.
 
+## Breadcrumbs Kit and Action Kit
+
+Breadcrumbs Kit accepts ordered, typed route segments from the host and renders accessible links, current page, optional home and collapsed ancestors. It never derives route names from opaque identifiers or requires a particular router. Action Kit provides controlled theme controls, account and custom actions, and duplicate-submit guarded asynchronous actions with optional confirmation. Router adapters, theme persistence, authentication, permissions, and application data belong to the host. Both independently install in single and workspace layouts and compose with Shell Kit without a direct dependency.
+
+## Uploader Kit
+
+Uploader Layout composes the unmodified shared Sheet and an app-root Zustand visibility controller. Explicit Minimize, backdrop press and Escape always minimize. Host-owned work status selects active minimize versus idle closing for the separate Close button; the separate floating square status card restores the same layout. The layout supplies no file selection, transfer, storage, API or synthetic production state. Mount one provider and controller above changing routes; work data and lifecycle stay in the host. A separate reduced-motion-aware visual morph animates only uploader-specific surfaces.
+
 ## Installation contract
 
 - React-first, Next.js adapters where required; Base UI initially. Consumer shadcn styling is independent from feature behavior.

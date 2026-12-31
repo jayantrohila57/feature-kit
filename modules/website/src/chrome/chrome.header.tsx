@@ -95,7 +95,7 @@ export function HeaderActionCell({
     <div
       data-header-action-cell={kind}
       className={cn(
-        "flex h-full w-auto aspect-square min-w-0 shrink-0 items-center justify-center",
+        "flex h-full w-[var(--chrome-row-height)] min-w-0 shrink-0 items-center justify-center",
         kind === "search" && "lg:aspect-auto lg:w-auto lg:px-2 xl:flex-1 xl:shrink",
         className,
       )}

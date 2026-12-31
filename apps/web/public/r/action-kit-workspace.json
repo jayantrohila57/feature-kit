@@ -1,0 +1,97 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-kit-workspace",
+  "title": "Action Kit",
+  "description": "Composable theme, account, sign-out and callback-driven application actions.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "avatar",
+    "alert-dialog"
+  ],
+  "files": [
+    {
+      "path": "features/action-kit/src/account-action.tsx",
+      "content": "\"use client\";\n\nimport { UserRound } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport type { ActionVariant } from \"./action.types\";\nimport { ActionTooltip } from \"./action-tooltip\";\n\nexport function AccountAction({\n  href,\n  label = \"Account\",\n  variant = \"full\",\n}: {\n  href: string;\n  label?: string;\n  variant?: ActionVariant;\n}) {\n  return (\n    <ActionTooltip variant={variant} label={label}>\n      <Button\n        nativeButton={false}\n        render={<a href={href} />}\n        variant=\"ghost\"\n        size={variant === \"icon\" ? \"icon\" : \"default\"}\n        aria-label={label}\n        title={label}\n      >\n        <UserRound aria-hidden=\"true\" />\n        {variant === \"full\" && label}\n      </Button>\n    </ActionTooltip>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/account-action.tsx"
+    },
+    {
+      "path": "features/action-kit/src/account-menu.tsx",
+      "content": "\"use client\";\n\nimport { LoaderCircle, LogOut, UserRound } from \"lucide-react\";\nimport type { ReactNode } from \"react\";\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\";\nimport type { AccountIdentity, ActionDescriptor, ActionVariant } from \"./action.types\";\nimport { Confirmation } from \"./action-confirmation\";\nimport { useAction } from \"./action-runner\";\nimport { ActionTooltip } from \"./action-tooltip\";\n\nexport function AccountMenu({\n  identity,\n  accountHref,\n  accountLabel = \"Account\",\n  menuLabel = \"Account menu\",\n  variant = \"icon\",\n  signOut,\n  children,\n  errorMessage = \"Could not sign out. Try again.\",\n}: {\n  identity?: AccountIdentity;\n  accountHref?: string;\n  accountLabel?: string;\n  menuLabel?: string;\n  variant?: ActionVariant;\n  signOut: ActionDescriptor;\n  children?: ReactNode;\n  errorMessage?: string;\n}) {\n  const runner = useAction(signOut);\n  return (\n    <>\n      <DropdownMenu>\n        <ActionTooltip variant={variant} label={menuLabel}>\n          <DropdownMenuTrigger\n            render={\n              <Button\n                variant=\"ghost\"\n                size={variant === \"icon\" ? \"icon\" : \"default\"}\n                aria-label={menuLabel}\n                title={menuLabel}\n                aria-busy={runner.pending}\n              />\n            }\n          >\n            {runner.pending ? (\n              <LoaderCircle aria-hidden=\"true\" className=\"motion-safe:animate-spin\" />\n            ) : (\n              <Avatar size=\"sm\">\n                {identity?.image && <AvatarImage src={identity.image} alt=\"\" />}\n                <AvatarFallback>\n                  {identity?.initials ?? <UserRound aria-hidden=\"true\" className=\"size-3.5\" />}\n                </AvatarFallback>\n              </Avatar>\n            )}\n            {variant === \"full\" && (identity?.name ?? accountLabel)}\n          </DropdownMenuTrigger>\n        </ActionTooltip>\n        <DropdownMenuContent align=\"end\" className=\"min-w-44\">\n          {(identity?.name || identity?.subtitle) && (\n            <>\n              <DropdownMenuGroup>\n                <DropdownMenuLabel>\n                  <span className=\"block font-medium text-foreground\">{identity?.name}</span>\n                  {identity?.subtitle && (\n                    <span className=\"block truncate\">{identity.subtitle}</span>\n                  )}\n                </DropdownMenuLabel>\n              </DropdownMenuGroup>\n              <DropdownMenuSeparator />\n            </>\n          )}\n          {accountHref && (\n            <DropdownMenuItem render={<a href={accountHref} />}>\n              <UserRound />\n              {accountLabel}\n            </DropdownMenuItem>\n          )}\n          {children}\n          <DropdownMenuItem\n            variant={signOut.destructive ? \"destructive\" : \"default\"}\n            disabled={signOut.disabled || runner.pending}\n            onClick={runner.request}\n          >\n            <LogOut />\n            {signOut.label}\n          </DropdownMenuItem>\n        </DropdownMenuContent>\n      </DropdownMenu>\n      {runner.error && (\n        <span role=\"alert\" className=\"text-xs text-destructive\">\n          {errorMessage}\n        </span>\n      )}\n      <Confirmation action={signOut} runner={runner} />\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/account-menu.tsx"
+    },
+    {
+      "path": "features/action-kit/src/action-button.tsx",
+      "content": "\"use client\";\n\nimport { LoaderCircle, MousePointerClick } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport type { ActionDescriptor, ActionVariant } from \"./action.types\";\nimport { Confirmation } from \"./action-confirmation\";\nimport { useAction } from \"./action-runner\";\nimport { ActionTooltip } from \"./action-tooltip\";\n\nexport function ActionButton({\n  action,\n  variant = \"full\",\n  errorMessage = \"Action failed. Try again.\",\n}: {\n  action: ActionDescriptor;\n  variant?: ActionVariant;\n  errorMessage?: string;\n}) {\n  const runner = useAction(action);\n  return (\n    <>\n      <ActionTooltip variant={variant} label={action.label}>\n        <Button\n          variant={action.destructive ? \"destructive\" : \"ghost\"}\n          size={variant === \"icon\" ? \"icon\" : \"default\"}\n          aria-label={action.label}\n          title={action.label}\n          disabled={action.disabled || runner.pending}\n          aria-busy={runner.pending}\n          onClick={runner.request}\n        >\n          {runner.pending ? (\n            <LoaderCircle aria-hidden=\"true\" className=\"motion-safe:animate-spin\" />\n          ) : (\n            (action.icon ?? <MousePointerClick aria-hidden=\"true\" />)\n          )}\n          {variant === \"full\" && <span>{action.label}</span>}\n        </Button>\n      </ActionTooltip>\n      {runner.error && (\n        <span role=\"alert\" className=\"text-xs text-destructive\">\n          {errorMessage}\n        </span>\n      )}\n      <Confirmation action={action} runner={runner} />\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/action-button.tsx"
+    },
+    {
+      "path": "features/action-kit/src/action-confirmation.tsx",
+      "content": "\"use client\";\n\nimport {\n  AlertDialog,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n} from \"@/components/ui/alert-dialog\";\nimport { Button } from \"@/components/ui/button\";\nimport type { ActionDescriptor } from \"./action.types\";\nimport type { useAction } from \"./action-runner\";\n\nexport function Confirmation({\n  action,\n  runner,\n}: {\n  action: ActionDescriptor;\n  runner: ReturnType<typeof useAction>;\n}) {\n  const confirmation = action.confirmation;\n  if (!confirmation) return null;\n  return (\n    <AlertDialog open={runner.confirming} onOpenChange={runner.setConfirming}>\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>{confirmation.title}</AlertDialogTitle>\n          <AlertDialogDescription>{confirmation.description}</AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <Button variant=\"outline\" onClick={() => runner.setConfirming(false)}>\n            {confirmation.cancelLabel ?? \"Cancel\"}\n          </Button>\n          <Button\n            variant={action.destructive ? \"destructive\" : \"default\"}\n            onClick={() => {\n              void runner.execute();\n            }}\n          >\n            {confirmation.confirmLabel ?? \"Continue\"}\n          </Button>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/action-confirmation.tsx"
+    },
+    {
+      "path": "features/action-kit/src/action-group.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\n\nexport function ActionGroup({\n  children,\n  label = \"Actions\",\n}: {\n  children: ReactNode;\n  label?: string;\n}) {\n  return (\n    <fieldset aria-label={label} className=\"flex min-w-0 flex-wrap items-center gap-1\">\n      {children}\n    </fieldset>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/action-group.tsx"
+    },
+    {
+      "path": "features/action-kit/src/action-kit.tsx",
+      "content": "\"use client\";\n\nimport { AccountAction } from \"./account-action\";\nimport { AccountMenu } from \"./account-menu\";\nimport { ActionButton } from \"./action-button\";\nimport { ActionGroup } from \"./action-group\";\nimport { SignOutButton } from \"./sign-out-button\";\nimport { ThemeButton } from \"./theme-button\";\n\nexport const ActionKit = {\n  Group: ActionGroup,\n  Button: ActionButton,\n  ThemeButton,\n  AccountMenu,\n  AccountAction,\n  SignOutButton,\n};\n",
+      "type": "registry:component",
+      "target": "~/src/action-kit.tsx"
+    },
+    {
+      "path": "features/action-kit/src/action-runner.ts",
+      "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport type { ActionDescriptor } from \"./action.types\";\n\nexport function useAction(action: ActionDescriptor) {\n  const lock = useRef(false);\n  const [pending, setPending] = useState(false);\n  const [error, setError] = useState(false);\n  const [confirming, setConfirming] = useState(false);\n  async function execute(callback = action.onAction) {\n    if (lock.current || action.disabled) return;\n    lock.current = true;\n    setPending(true);\n    setError(false);\n    setConfirming(false);\n    try {\n      let promise: Promise<void>;\n      try {\n        promise = Promise.resolve(callback());\n      } catch (cause) {\n        promise = Promise.reject(cause);\n      }\n      try {\n        action.toast?.track(promise, action.toast.messages);\n      } catch {\n        /* Feedback must not change the action result. */\n      }\n      await promise;\n    } catch (cause) {\n      setError(true);\n      try {\n        action.onError?.(cause);\n      } catch {\n        /* A consumer observer must not lock the action. */\n      }\n    } finally {\n      lock.current = false;\n      setPending(false);\n    }\n  }\n  return {\n    pending,\n    error,\n    confirming,\n    setConfirming,\n    execute,\n    request: () => {\n      if (!lock.current && !action.disabled) {\n        if (action.confirmation) setConfirming(true);\n        else void execute();\n      }\n    },\n  };\n}\n",
+      "type": "registry:file",
+      "target": "~/src/action-runner.ts"
+    },
+    {
+      "path": "features/action-kit/src/action-tooltip.tsx",
+      "content": "\"use client\";\n\nimport { cloneElement, type ReactElement, useId, useState } from \"react\";\nimport type { ActionVariant } from \"./action.types\";\n\nexport function ActionTooltip({\n  variant,\n  label,\n  children,\n}: {\n  variant: ActionVariant;\n  label: string;\n  children: ReactElement<{ \"aria-describedby\"?: string }>;\n}) {\n  const id = useId();\n  const [dismissed, setDismissed] = useState(false);\n  if (variant === \"full\") return children;\n  return (\n    <span\n      className=\"group/action-tip relative inline-flex shrink-0\"\n      onPointerLeave={() => setDismissed(false)}\n      onBlurCapture={() => setDismissed(false)}\n      onClickCapture={() => setDismissed(true)}\n      onKeyDownCapture={(event) => {\n        if (event.key === \"Escape\") setDismissed(true);\n      }}\n    >\n      {cloneElement(children, { \"aria-describedby\": id })}\n      <span\n        id={id}\n        role=\"tooltip\"\n        className={\n          dismissed\n            ? \"sr-only\"\n            : \"pointer-events-none invisible absolute start-1/2 bottom-full z-50 mb-1 -translate-x-1/2 rtl:translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs text-background group-hover/action-tip:visible group-focus-within/action-tip:visible\"\n        }\n      >\n        {label}\n      </span>\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/action-tooltip.tsx"
+    },
+    {
+      "path": "features/action-kit/src/action.types.ts",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\n\nexport type ActionVariant = \"icon\" | \"full\";\nexport type ThemeMode = \"light\" | \"dark\" | \"system\";\nexport type ActionConfirmation = {\n  title: string;\n  description: string;\n  confirmLabel?: string;\n  cancelLabel?: string;\n};\nexport type ActionToastMessages = { loading: string; success: string; error: string };\nexport type ActionToast = {\n  messages: ActionToastMessages;\n  track: (promise: Promise<void>, messages: ActionToastMessages) => void;\n};\nexport type ActionDescriptor = {\n  label: string;\n  icon?: ReactNode;\n  onAction: () => void | Promise<void>;\n  disabled?: boolean;\n  destructive?: boolean;\n  confirmation?: ActionConfirmation;\n  onError?: (error: unknown) => void;\n  toast?: ActionToast;\n};\n\nexport type AccountIdentity = {\n  name?: string;\n  subtitle?: string;\n  image?: string;\n  initials?: string;\n};\n",
+      "type": "registry:file",
+      "target": "~/src/action.types.ts"
+    },
+    {
+      "path": "features/action-kit/src/index.ts",
+      "content": "\"use client\";\n\nexport { AccountAction } from \"./account-action\";\nexport { AccountMenu } from \"./account-menu\";\nexport type {\n  AccountIdentity,\n  ActionConfirmation,\n  ActionDescriptor,\n  ActionToast,\n  ActionToastMessages,\n  ActionVariant,\n  ThemeMode,\n} from \"./action.types\";\nexport { ActionButton } from \"./action-button\";\nexport { ActionGroup } from \"./action-group\";\nexport { ActionKit } from \"./action-kit\";\nexport { SignOutButton } from \"./sign-out-button\";\nexport { ThemeButton } from \"./theme-button\";\n",
+      "type": "registry:file",
+      "target": "~/src/index.ts"
+    },
+    {
+      "path": "features/action-kit/src/sign-out-button.tsx",
+      "content": "\"use client\";\n\nimport { LogOut } from \"lucide-react\";\nimport type { ActionDescriptor, ActionVariant } from \"./action.types\";\nimport { ActionButton } from \"./action-button\";\n\nexport function SignOutButton({\n  action,\n  variant = \"full\",\n}: {\n  action: ActionDescriptor;\n  variant?: ActionVariant;\n}) {\n  return <ActionButton variant={variant} action={{ ...action, icon: action.icon ?? <LogOut /> }} />;\n}\n",
+      "type": "registry:component",
+      "target": "~/src/sign-out-button.tsx"
+    },
+    {
+      "path": "features/action-kit/src/theme-button.tsx",
+      "content": "\"use client\";\n\nimport { LoaderCircle, Monitor, Moon, Sun } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\";\nimport type { ActionToast, ActionVariant, ThemeMode } from \"./action.types\";\nimport { useAction } from \"./action-runner\";\nimport { ActionTooltip } from \"./action-tooltip\";\n\nconst themeIcons = { light: Sun, dark: Moon, system: Monitor };\nexport function ThemeButton({\n  value,\n  onChange,\n  label = \"Theme\",\n  variant = \"icon\",\n  toast,\n  onError,\n  errorMessage = \"Could not change theme. Try again.\",\n  labels = { light: \"Light\", dark: \"Dark\", system: \"System\" },\n}: {\n  value: ThemeMode;\n  onChange: (value: ThemeMode) => void | Promise<void>;\n  toast?: ActionToast;\n  onError?: (error: unknown) => void;\n  errorMessage?: string;\n  label?: string;\n  variant?: ActionVariant;\n  labels?: Record<ThemeMode, string>;\n}) {\n  const Icon = themeIcons[value];\n  const runner = useAction({\n    label,\n    onAction: () => {},\n    ...(toast ? { toast } : {}),\n    ...(onError ? { onError } : {}),\n  });\n  return (\n    <>\n      <DropdownMenu>\n        <ActionTooltip variant={variant} label={label}>\n          <DropdownMenuTrigger\n            render={\n              <Button\n                variant=\"ghost\"\n                size={variant === \"icon\" ? \"icon\" : \"default\"}\n                aria-label={label}\n                title={label}\n                disabled={runner.pending}\n                aria-busy={runner.pending}\n              />\n            }\n          >\n            {runner.pending ? (\n              <LoaderCircle aria-hidden=\"true\" className=\"motion-safe:animate-spin\" />\n            ) : (\n              <Icon aria-hidden=\"true\" />\n            )}\n            {variant === \"full\" && label}\n          </DropdownMenuTrigger>\n        </ActionTooltip>\n        <DropdownMenuContent align=\"end\">\n          <DropdownMenuRadioGroup\n            value={value}\n            onValueChange={(next) => {\n              if (next !== value && (next === \"light\" || next === \"dark\" || next === \"system\"))\n                void runner.execute(() => onChange(next));\n            }}\n          >\n            {([\"light\", \"dark\", \"system\"] as const).map((mode) => {\n              const ModeIcon = themeIcons[mode];\n              return (\n                <DropdownMenuRadioItem key={mode} value={mode}>\n                  <ModeIcon aria-hidden=\"true\" />\n                  {labels[mode]}\n                </DropdownMenuRadioItem>\n              );\n            })}\n          </DropdownMenuRadioGroup>\n        </DropdownMenuContent>\n      </DropdownMenu>\n      {runner.error && (\n        <span role=\"alert\" className=\"text-xs text-destructive\">\n          {errorMessage}\n        </span>\n      )}\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/theme-button.tsx"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "action-kit",
+      "layout": "monorepo",
+      "role": "kit"
+    }
+  },
+  "type": "registry:block"
+}

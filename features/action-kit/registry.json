@@ -1,0 +1,161 @@
+{
+  "$schema": "../../schemas/shadcn-registry.json",
+  "name": "feature-kit-action-kit",
+  "homepage": "https://feature-kits.vercel.app",
+  "items": [
+    {
+      "name": "action-kit",
+      "title": "Action Kit",
+      "description": "Composable theme, account, sign-out and callback-driven application actions.",
+      "type": "registry:block",
+      "dependencies": ["lucide-react@1.96.0"],
+      "registryDependencies": ["button", "dropdown-menu", "avatar", "alert-dialog"],
+      "files": [
+        {
+          "path": "src/account-action.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/account-action.tsx"
+        },
+        {
+          "path": "src/account-menu.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/account-menu.tsx"
+        },
+        {
+          "path": "src/action-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-button.tsx"
+        },
+        {
+          "path": "src/action-confirmation.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-confirmation.tsx"
+        },
+        {
+          "path": "src/action-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-group.tsx"
+        },
+        {
+          "path": "src/action-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-kit.tsx"
+        },
+        {
+          "path": "src/action-runner.ts",
+          "type": "registry:file",
+          "target": "~/src/features/action-kit/action-runner.ts"
+        },
+        {
+          "path": "src/action-tooltip.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/action-tooltip.tsx"
+        },
+        {
+          "path": "src/action.types.ts",
+          "type": "registry:file",
+          "target": "~/src/features/action-kit/action.types.ts"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/features/action-kit/index.ts"
+        },
+        {
+          "path": "src/sign-out-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/sign-out-button.tsx"
+        },
+        {
+          "path": "src/theme-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/action-kit/theme-button.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "action-kit",
+          "layout": "single",
+          "role": "kit"
+        }
+      }
+    },
+    {
+      "name": "action-kit-workspace",
+      "title": "Action Kit",
+      "description": "Composable theme, account, sign-out and callback-driven application actions.",
+      "type": "registry:block",
+      "dependencies": ["lucide-react@1.96.0"],
+      "registryDependencies": ["button", "dropdown-menu", "avatar", "alert-dialog"],
+      "files": [
+        {
+          "path": "src/account-action.tsx",
+          "type": "registry:component",
+          "target": "~/src/account-action.tsx"
+        },
+        {
+          "path": "src/account-menu.tsx",
+          "type": "registry:component",
+          "target": "~/src/account-menu.tsx"
+        },
+        {
+          "path": "src/action-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-button.tsx"
+        },
+        {
+          "path": "src/action-confirmation.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-confirmation.tsx"
+        },
+        {
+          "path": "src/action-group.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-group.tsx"
+        },
+        {
+          "path": "src/action-kit.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-kit.tsx"
+        },
+        {
+          "path": "src/action-runner.ts",
+          "type": "registry:file",
+          "target": "~/src/action-runner.ts"
+        },
+        {
+          "path": "src/action-tooltip.tsx",
+          "type": "registry:component",
+          "target": "~/src/action-tooltip.tsx"
+        },
+        {
+          "path": "src/action.types.ts",
+          "type": "registry:file",
+          "target": "~/src/action.types.ts"
+        },
+        {
+          "path": "src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/index.ts"
+        },
+        {
+          "path": "src/sign-out-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/sign-out-button.tsx"
+        },
+        {
+          "path": "src/theme-button.tsx",
+          "type": "registry:component",
+          "target": "~/src/theme-button.tsx"
+        }
+      ],
+      "meta": {
+        "featureKit": {
+          "kit": "action-kit",
+          "layout": "monorepo",
+          "role": "kit"
+        }
+      }
+    }
+  ]
+}

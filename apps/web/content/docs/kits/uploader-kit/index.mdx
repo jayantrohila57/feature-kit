@@ -1,0 +1,80 @@
+---
+title: Uploader Kit
+description: Multi-file selection, acknowledged-byte transfer progress, durable import traces, and a persistent minimized uploader.
+icon: Upload
+---
+
+Uploader Kit combines the unchanged Sheet layout with a separate memory-only file queue and typed, application-owned transport adapter. The active chooser Card stays at the bottom of numbered Step 1; preview file metadata and optional encrypted password before Start, without premature Trace stages. Start upload retains the selected-file preview and shows acknowledged transfer and verification in Step 1. The host must hold verified files in waiting_processing with no processing job queued. Start processing explicitly requests the real processing phase and creates Step 2; View summary explicitly appends Step 3 only after active work settles. Unresolved files may be deferred without deletion. Stage statuses align in a fixed grid; expanded journal entries and controls stack vertically. No planned backend progress appears before Start. Password-required items remain pending until explicit Resume processing. Durable journal events include only actual recorded stage/substep status and time. Done dismisses; Upload more starts a fresh visible conversation without deleting durable history. Hosts can provide View files and View import history callbacks and use showBatch to reopen a durable import through their own history screen. Your application's authenticated backend supplies the actual data.
+
+## Preview
+
+<UploaderKitPreview />
+
+This preview uses an explicitly synthetic local adapter. No file bytes are read or sent. Choose files or inject samples, then start the upload and explicitly start processing, and view the summary after work settles. The locked PDF sample accepts the demonstration password **demo**; the interrupted sample demonstrates retry. Actual applications supply their own adapter and never use sample progress.
+
+## Installation
+
+<RegistryCards names={["uploader-kit"]} />
+
+Use the standalone or workspace registry variant documented in [Installation](/docs/installation). The kit uses the official [Base UI Trace](https://ui.shadcn.com/docs/components/base/trace), Button, Sheet, Input, and Spinner primitives. Preserve any existing customized components; Trace is upstream MIT-licensed and uses the existing Base UI Collapsible.
+
+## Composition
+
+```tsx
+import { UploaderKit, useUploaderKit } from "@/src/features/uploader-kit";
+
+function OpenUpload() {
+  const { open } = useUploaderKit();
+  return <button type="button" onClick={open}>Open upload</button>;
+}
+
+<UploaderKit.Provider>
+  <UploaderKit.QueueProvider
+    adapter={authenticatedAdapter}
+    limits={{ maxFiles: 20, maxBytesPerFile: 10 * 1024 * 1024 }}
+  >
+    <OpenUpload />
+    {routeContent}
+    <UploaderKit.QueueLayout
+      title="Uploads"
+      description="Choose files and review import progress."
+    />
+  </UploaderKit.QueueProvider>
+</UploaderKit.Provider>
+```
+
+Mount both providers once in the authenticated application shell above changing routes, and key the provider by actor identity to clear memory when accounts change. Provide a stable, actor-scoped adapter. The draft controller holds `File` objects in memory, not local storage, mutation cache or the visibility store. Closing, minimizing and route navigation retain the selection; full reload does not retain file bytes. A one-shot recovery of unfinished server work appears minimized, without opening the sheet.
+
+## Migrating the legacy uploader
+
+The former `/docs/uploader` guide described `CommonUploaderButton`, a spreadsheet-template workflow with client-side record parsing and validation. Uploader Kit is its successor for durable file transfer and import processing, **not** a drop-in replacement. Move parsing, template generation, row-level validation, and record submission into your application or its authenticated adapter; the new kit does not implement these legacy features. Replace the old button with `useUploaderKit().open`, mount the queue providers as shown above, and adapt your actual server operations before enabling the new workflow.
+
+## Adapter contract
+
+Use the exported `UploaderAdapter`, `UploaderBatch`, `UploaderItem` and `UploaderDraftFile` types. These are transport-neutral data contracts; your application chooses its API and authorization policy.
+
+| Operation | Responsibility |
+| --- | --- |
+| inspectFile (optional) | Inspect locally via the host and return encrypted, unencrypted or unknown. Only confirmed encrypted drafts show an optional password field. |
+| createBatch | Prepare owned uploads and create a durable batch using the stable idempotency key. Return the actual batch and a draft-ID to item-ID assignment map. |
+| transfer | Send the file for the specified batch/item. Report only acknowledged bytes through onProgress. Respect AbortSignal, verify the original file on resume, and return the actual updated batch. |
+| startProcessing | Explicit, idempotent request to start processing only verified waiting_processing files after transfer settles. Return the authoritative batch, with processingStartedAt or processingStarted marking real start. |
+| listBatches / getBatch | Load durable history and refresh tracked work, with owner scoping. |
+| retryItem | Retry eligible backend processing; return the updated batch. |
+| cancelItem / cancelBatch | Cancel unfinished server work, including active upload sessions where applicable. Return server-confirmed state. |
+| submitPassword | Submit the user-entered password directly, using a memory-only request. Return the updated batch; do not log or persist passwords. |
+| subscribe (optional) | Notify the controller when durable state changes. The controller refreshes real batch data and also polls to recover from disconnected events. |
+
+The upload adapter is responsible for actual checksum verification, acknowledged chunk offsets, idempotency and cancellation. A resumed upload after a reload requires reselecting the original file; the queue validates name and size while the adapter must verify the full checksum against the original upload before sending any remaining bytes. Canceled and completed records remain honest server results, not local assumptions.
+
+## Workflow and status
+
+Selected files show metadata and optional password only before upload; each upload and processing phase has its own per-file Trace Card grouping actual stages and journal details, with actions last. On reconnect, absent preflight evidence is labeled unknown. Each batch has expandable per-file Trace rows representing the actual reported stage: upload, verifying, metadata, extracting and indexing. The host supplies states such as waiting for upload, waiting_processing, queued, running, completed, failed, blocked, password required and canceled. The queue shows only acknowledged transfer bytes and actual completed-file counts, not fabricated processing percentages. Unsupported or blocked work stays distinguishable from completion. Post-upload password inputs are cleared on submission, minimize or unmount. Optional preflight passwords are kept only in private memory, assigned to the corresponding item and submitted once after the server reports password required; they are cleared after use, failures, removal, cancellation or unmount. Unknown files retain the normal post-upload prompt.
+
+The browser's native leave-page warning is active only while selected file bytes are being prepared/transferred. Durable backend processing continues without the warning. Failed network operations preserve recoverable drafts or acknowledged state, and retry and cancel are explicit actions. A later authoritative server response clears obsolete local interruption state and releases file references once the upload is finalized, canceled, failed, or has reached durable processing.
+
+## Layout and customization
+
+The separate Minimize icon and outside press/Escape always minimize. Close dismisses idle/draft layouts without clearing the draft; during active work Close minimizes for safety. Clicking the square card restores the same sheet with a measured 420ms geometric animation and synchronized native backdrop. Reduced-motion users receive immediate transitions.
+
+Supply `renderFileIcon(({ name, mimeType }) => ...)` on QueueLayout or UploaderQueueBody to render your existing file-type icon for selected and durable rows; MIME is optional and the neutral file glyph is the fallback. Use `labels` on QueueLayout to supply localized labels and formatting. The original `UploaderKit.Layout` remains available for a custom host controller; it accepts host title, description, status, children and optional footer, with sheetProps/sheetClassName/sheetStyle preserving your native Sheet. Use `UploaderQueueBody`, `UploaderQueueFooter` and `useUploaderQueueStatus` for custom composition. There is no dependency on a particular router, storage provider, API transport, authentication library, or application.

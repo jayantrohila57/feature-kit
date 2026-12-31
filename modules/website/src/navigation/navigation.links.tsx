@@ -225,7 +225,7 @@ export function SiteMobileMenu() {
   return (
     <div
       data-header-mobile-menu
-      className="flex h-full aspect-square w-auto shrink-0 items-center justify-center lg:hidden"
+      className="flex h-full w-[var(--chrome-row-height)] shrink-0 items-center justify-center lg:hidden"
     >
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger

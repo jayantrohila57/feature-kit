@@ -136,9 +136,35 @@
         ]
       },
       {
+        "title": "Current development",
+        "anchor": "current-development",
+        "paragraphs": []
+      },
+      {
+        "title": "Listing composition",
+        "anchor": "listing-composition",
+        "paragraphs": [
+          "Compound Shell List provides the fixed toolbar, independent scrolling content and optional pagination footer. Filter Kit and Pagination Kit reuse Field Kit inputs in compact controls. Listing Kit exposes controlled TanStack server state without imposing a renderer."
+        ]
+      },
+      {
         "title": "December 28, 2026",
         "anchor": "december-28-2026",
         "paragraphs": []
+      },
+      {
+        "title": "Uploader layout",
+        "anchor": "uploader-layout",
+        "paragraphs": [
+          "Add the persistent Uploader Layout shell for host-provided work status and reversible minimize/restore."
+        ]
+      },
+      {
+        "title": "Breadcrumbs and actions",
+        "anchor": "breadcrumbs-and-actions",
+        "paragraphs": [
+          "Breadcrumbs Kit provides route-neutral links, overflow, optional counts and status badges. Action Kit provides individually reusable controls, icon/full variants, callback-driven theme and sign-out, confirmations and optional localized promise feedback."
+        ]
       },
       {
         "title": "Independent plugins and Shell Kit",
@@ -1154,7 +1180,7 @@
         "title": "Application layouts",
         "anchor": "application-layouts",
         "paragraphs": [
-          "Shell Kit — responsive sidebar, header, sections and stable content states."
+          "Shell Kit — responsive sidebar, header, sections and stable content states. Filter Kit — Field Kit input toolbar for host queries. Pagination Kit — server-side page controls. Listing Kit — combine a toolbar, results and pagination."
         ]
       },
       {
@@ -1162,7 +1188,8 @@
         "anchor": "fields-and-controls",
         "paragraphs": [
           "Form fields — 18 controls, 16 families: typed validation, reset and parsed output. All basic fields — 20 isolated plugins, states and accessible value contracts. Typed and JSON configuration — Shared renderer, runtime shape validation and state ownership. Field integration examples — Standalone filters, remote options, dependent values and Form Kit binding. UI components — Native shadcn primitives and installation dependencies.",
-          "Plan installations in the Import Builder. The example source index maps live sources to readable Markdown; previews are not registry entries."
+          "Plan installations in the Import Builder. The example source index maps live sources to readable Markdown; previews are not registry entries.",
+          "Breadcrumbs Kit — accessible route trails. Action Kit — reusable theme, account and custom actions. Uploader Kit — persistent multi-file queue, workflow Trace and minimized status."
         ]
       }
     ],
@@ -1178,14 +1205,14 @@
         "title": "",
         "anchor": "",
         "paragraphs": [
-          "Use Field Kit for inputs, Form Kit for validation and submission, and Shell Kit for application layouts. Install the code with shadcn and edit it in your project."
+          "Use Field Kit for inputs, Form Kit for validation and submission, Shell Kit for application layouts, Breadcrumbs Kit for navigation trails, and Action Kit for reusable actions. Install the code with shadcn and edit it in your project."
         ]
       },
       {
         "title": "Choose a kit",
         "anchor": "choose-a-kit",
         "paragraphs": [
-          "Field Kit Add a single input or a group of fields. Form Kit Validate, submit, and reset forms. Shell Kit Compose responsive application layouts. Plugins Add optional controls to either kit. Components Try the shadcn controls. Registry catalog Browse kits and plugins."
+          "Field Kit Add a single input or a group of fields. Form Kit Validate, submit, and reset forms. Breadcrumbs Kit Compose a navigation trail. Uploader Kit Select files and track durable import workflows. Action Kit Reuse application actions. Shell Kit Compose responsive application layouts. Filter Kit Build a field-powered filter toolbar. Pagination Kit Navigate server results honestly. Listing Kit Compose result states, filters and pagination. Plugins Add optional controls to either kit. Components Try the shadcn controls. Registry catalog Browse kits and plugins."
         ]
       },
       {
@@ -1193,7 +1220,7 @@
         "anchor": "how-it-fits-into-a-project",
         "paragraphs": [
           "Keep your shadcn components and theme. The CLI installs each kit and its dependencies. Your app handles routing, permissions, and data storage.",
-          "Table and listing kits are possible future additions. Check the registry for available kits."
+          "Use compound Shell List for the full-height layout, Listing Kit for the optional TanStack state, and Filter Kit and Pagination Kit for controlled query inputs. Your app supplies the table, grid, cards or list, plus data and authorization. Check the registry for available kits."
         ]
       },
       {
@@ -1270,7 +1297,7 @@
         "title": "Monorepo",
         "anchor": "monorepo",
         "paragraphs": [
-          "Detailed monorepo package setup and public exports Create an official Base UI monorepo for a fresh consumer (or use an existing workspace): Keep reusable features separate from app routes and the shared UI workspace. Install each kit from its own feature workspace, with its own manifest, local primitives and public exports. Register the feature workspaces Add features/* to the existing package manager workspace configuration, alongside apps and packages. Each feature must have its own package.json, React dependencies and TypeScript configuration. Configure the feature's own aliases Use package-qualified aliases that point to files in the feature's own source directory. Unlike a generic @ alias, these also work when the app compiles the feature's TypeScript source. A Field Kit example: For Form Kit, use @features/form-kit; for Shell Kit, use @features/shell-kit. The shipped cross-kit bridges import @features/field-kit and @features/form-kit, so keep these package names or deliberately update the bridge imports to match your actual names. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset. Configure TypeScript and source exports For unbuilt source consumed by a bundler, use moduleResolution Bundler and module ESNext (the default shadcn React-library base config may use NodeNext). Resolve the package-qualified paths within the feature: Declare the package exports in its package.json. This example assumes the full Field Kit is installed and owns its shadcn primitives: The example exports assume the full Field Kit plus its optional configuration entry. Expose only installed subpaths; omit the root export when the core and individual field plugins are installed without the full barrel. The direct field import below works with the partial text-field package. For Form Kit use the same package-qualified UI, lib and hooks exports and add ./config and ./layout when installed. Declare @features/field-kit as a workspace dependency when installing Form Kit configuration. Register and install from the feature workspace Register the Feature Kit namespace in each selected package, not only in apps/web. Choose the workspace entry, preview, then install it separately in the appropriate workspace. The CLI resolves dependencies and rewrites component imports without moving the package's source out of its explicit target. Consume the feature from your web application Add the installed feature package as an application workspace dependency (for pnpm, workspace:*). Import its public API using the package name, for example: Configure Next.js transpilePackages for the feature packages when consuming source. Ensure Tailwind scans features/**/*.{ts,tsx} from the actual stylesheet location (for the default shared stylesheet packages/ui/src/styles/globals.css, use @source \"../../../../features/**/*.{ts,tsx}\";). Keep the shared theme in the app; there is no need to import multiple global themes. Keep React Hook Form and its resolver on one compatible workspace version: mixed copies can create incompatible form context and TypeScript contracts. Inspect the package-manager dependency tree and deduplicate or align the workspace catalog rather than changing generated code. Run typecheck in the features and in the consuming app, then build the app itself. Use feature-qualified local aliases The native shadcn CLI uses the selected workspace's aliases to determine file and dependency placement. Running the workspace variant from apps/web in the official monorepo would put feature source in the app and primitives in packages/ui. Instead install from features/field-kit or features/form-kit. Keep package-qualified aliases and validate the actual app build; a feature-only typecheck does not prove cross-package import resolution. The shadcn monorepo guide explains the underlying workspace behavior."
+          "Detailed monorepo package setup and public exports Create an official Base UI monorepo for a fresh consumer (or use an existing workspace): Keep reusable features separate from app routes and the shared UI workspace. Install each kit from its own feature workspace, with its own manifest, local primitives and public exports. Register the feature workspaces Add features/* to the existing package manager workspace configuration, alongside apps and packages. Each feature must have its own package.json, React dependencies and TypeScript configuration. Configure the feature's own aliases Use package-qualified aliases that point to files in the feature's own source directory. Unlike a generic @ alias, these also work when the app compiles the feature's TypeScript source. A Field Kit example: For Form Kit, use @features/form-kit; for Shell Kit, use @features/shell-kit; for Breadcrumbs Kit, use @features/breadcrumbs-kit; for Action Kit, use @features/action-kit; for Uploader Kit, use @features/uploader-kit. The shipped cross-kit bridges import @features/field-kit and @features/form-kit, so keep these package names or deliberately update the bridge imports to match your actual names. Keep the CSS path local (for example src/styles/globals.css), preserving your shadcn configuration and theme. Add a local utility file compatible with your selected shadcn preset. Configure TypeScript and source exports For unbuilt source consumed by a bundler, use moduleResolution Bundler and module ESNext (the default shadcn React-library base config may use NodeNext). Resolve the package-qualified paths within the feature: Declare the package exports in its package.json. This example assumes the full Field Kit is installed and owns its shadcn primitives: The example exports assume the full Field Kit plus its optional configuration entry. Expose only installed subpaths; omit the root export when the core and individual field plugins are installed without the full barrel. The direct field import below works with the partial text-field package. For Form Kit use the same package-qualified UI, lib and hooks exports and add ./config and ./layout when installed. Declare @features/field-kit as a workspace dependency when installing Form Kit configuration. Register and install from the feature workspace Register the Feature Kit namespace in each selected package, not only in apps/web. Choose the workspace entry, preview, then install it separately in the appropriate workspace. The CLI resolves dependencies and rewrites component imports without moving the package's source out of its explicit target. Consume the feature from your web application Add the installed feature package as an application workspace dependency (for pnpm, workspace:*). Import its public API using the package name, for example: Configure Next.js transpilePackages for the feature packages when consuming source. Ensure Tailwind scans features/**/*.{ts,tsx} from the actual stylesheet location (for the default shared stylesheet packages/ui/src/styles/globals.css, use @source \"../../../../features/**/*.{ts,tsx}\";). Keep the shared theme in the app; there is no need to import multiple global themes. Keep React Hook Form and its resolver on one compatible workspace version: mixed copies can create incompatible form context and TypeScript contracts. Inspect the package-manager dependency tree and deduplicate or align the workspace catalog rather than changing generated code. Run typecheck in the features and in the consuming app, then build the app itself. Use feature-qualified local aliases The native shadcn CLI uses the selected workspace's aliases to determine file and dependency placement. Running the workspace variant from apps/web in the official monorepo would put feature source in the app and primitives in packages/ui. Instead install from features/field-kit or features/form-kit. Keep package-qualified aliases and validate the actual app build; a feature-only typecheck does not prove cross-package import resolution. The shadcn monorepo guide explains the underlying workspace behavior."
         ]
       },
       {
@@ -1316,6 +1343,117 @@
       "compilerOptions",
       "moduleResolution",
       "noEmit"
+    ]
+  },
+  {
+    "url": "/kits/action-kit/guide",
+    "title": "Action Kit",
+    "description": "Reusable theme, account, and custom actions with accessible icon and full-button variants.",
+    "context": "Action Kit",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": [
+          "Action Kit works anywhere in your application: headers, forms, cards, sections, dialogs and menus. Each action supports icon-only and full-button variants, with accessible labels and tooltips on icon controls. The host owns theme persistence, routing, data and authorization."
+        ]
+      },
+      {
+        "title": "Preview",
+        "anchor": "preview",
+        "paragraphs": []
+      },
+      {
+        "title": "Installation",
+        "anchor": "installation",
+        "paragraphs": [
+          "Install in a single React app or existing feature workspace using Installation."
+        ]
+      },
+      {
+        "title": "Usage",
+        "anchor": "usage",
+        "paragraphs": [
+          "Component Responsibility Group Optional compact group; no header or toolbar dependency. Button Custom callback action with icon/full variant, pending lock, optional confirmation, error reporting. ThemeButton Controlled light, dark or system selector. Host implements persistence and actual theme application. AccountAction Link to host-provided account destination. AccountMenu Optional identity avatar and details, account link, custom menu entries and sign-out callback. SignOutButton Generic sign-out callback action with a default icon.",
+          "Action descriptors take a label, optional icon, callback, disabled/destructive options, optional confirmation title and message, and optional onError callback. A pending action prevents duplicate submission. When a callback rejects, the action shows an error and re-enables. No account access or sign-out implementation is provided; applications must enforce authorization server-side.",
+          "Each action owns its own source file and can be imported individually from the copied feature. Workspace package subpath exports such as @features/action-kit/theme-button and @features/action-kit/sign-out-button also expose standalone actions. The root ActionKit composition remains available. Both variants use the same action behavior. Use icon with an accessible tooltip, or full for a visible label and icon."
+        ]
+      },
+      {
+        "title": "Optional toast feedback",
+        "anchor": "optional-toast-feedback",
+        "paragraphs": [
+          "Pass a toast adapter per action (or to ThemeButton). The adapter receives the same promise the action awaits and localized messages. The kit does not install a global toaster. For example, with an existing Sonner provider:",
+          "A synchronous theme change has no artificial delay. Asynchronous actions are busy and locked until their promise settles. Errors remain available to an onError callback and accessible inline status."
+        ]
+      }
+    ],
+    "symbols": [
+      "ActionKit",
+      "ActionKit.AccountAction",
+      "ActionKit.Group",
+      "ActionKit.SignOutButton",
+      "ActionKit.ThemeButton",
+      "Could",
+      "Sign",
+      "Signed",
+      "Signing",
+      "onAction",
+      "onChange",
+      "setTheme",
+      "signOut",
+      "themeFeedback"
+    ]
+  },
+  {
+    "url": "/kits/breadcrumbs-kit/guide",
+    "title": "Breadcrumbs Kit",
+    "description": "Compose accessible route trails with home, linked ancestors, current page and overflow navigation.",
+    "context": "Breadcrumbs Kit",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": [
+          "Breadcrumbs Kit is independent of Shell Kit, Next.js and TanStack Router. Supply meaningful route labels and real destination URLs from your application's router; it does not infer labels from IDs."
+        ]
+      },
+      {
+        "title": "Preview",
+        "anchor": "preview",
+        "paragraphs": []
+      },
+      {
+        "title": "Installation",
+        "anchor": "installation",
+        "paragraphs": [
+          "Use the standalone entry at your application root or the workspace entry from an existing feature workspace. See Installation."
+        ]
+      },
+      {
+        "title": "Usage",
+        "anchor": "usage",
+        "paragraphs": [
+          "Property Purpose items Ordered entries with stable id, translated label, optional href, icon, count, localized countLabel and badge. Last item is current. home Optional home href, label and icon; defaults to a house icon. maxVisible Maximum visible elements including the overflow control, minimum three. Defaults to four. onNavigate Optional host callback for unmodified primary link clicks; preserve native modified clicks. label, overflowLabel Localized accessibility labels. separator Optional separator content; defaults to slash.",
+          "Counts are supplied by the host URL registry or page query. Zero is displayed, and hidden ancestors keep their counts in the overflow menu. Supply a localized countLabel for assistive technology. No extra placeholder appears for uncounted crumbs. An optional badge descriptor accepts label, variant (default, secondary, outline or destructive), and accessibleLabel. Status labels like New or Beta can appear alongside a count and remain visible in overflow; the host defines their meaning.",
+          "Use your router's navigation callback to keep client-side routing. Ancestors are real links, current page has aria-current, and the overflow menu is keyboard navigable. No route or session data is fetched.",
+          "Compose with Shell Kit's secondary header, or use the trail independently."
+        ]
+      }
+    ],
+    "symbols": [
+      "Beta",
+      "BreadcrumbsKit",
+      "BreadcrumbsKit.Trail",
+      "Home",
+      "New",
+      "Overview",
+      "Profile",
+      "Project",
+      "Projects",
+      "Settings",
+      "Workspaces",
+      "countLabel"
     ]
   },
   {
@@ -1793,6 +1931,68 @@
       "onClick",
       "setRtl",
       "useState"
+    ]
+  },
+  {
+    "url": "/kits/filter-kit/guide",
+    "title": "Filter Kit",
+    "description": "Compose a compact filter toolbar using existing Field Kit inputs and controlled query state.",
+    "context": "Documentation",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": [
+          "Filter Kit is the toolbar for a listing. It uses Field Kit fields and state rather than another set of inputs. The host owns the request, debounce, cancellation, URL, and server-supported filters."
+        ]
+      },
+      {
+        "title": "Installation",
+        "anchor": "installation",
+        "paragraphs": [
+          "The single-app entry installs the required Text Field and Select Field and their Field Kit core dependency. In a monorepo, install field-text-workspace and field-select-workspace in the Field Kit workspace first. Expose @features/field-kit/core and the @features/field-kit/fields/* exports using the workspace setup; then declare the Field Kit workspace dependency and install filter-kit-workspace in its own package."
+        ]
+      },
+      {
+        "title": "Toolbar and controlled values",
+        "anchor": "toolbar-and-controlled-values",
+        "paragraphs": [
+          "onChange is the host's query update. Reset page index to zero as part of that same update. Only expose search and status when supported by the endpoint. Other actual Field Kit inputs can be composed as toolbar children. Use actions for related controls. Connect Pagination Kit and Listing Kit when needed."
+        ]
+      },
+      {
+        "title": "Compact filter bar",
+        "anchor": "compact-filter-bar",
+        "paragraphs": [
+          "Use filter to put FilterKit.Popover beside the main field group, with actual Field Kit editors inside. Pass active={<FilterKit.Active ... />} for removable, optionally editable applied filters. The host controls its draft and applied state; do not add unsupported operators or invent filter values."
+        ]
+      }
+    ],
+    "symbols": [
+      "All",
+      "Complete",
+      "Content",
+      "Documents",
+      "Failed",
+      "FilterKit",
+      "FilterKit.Search",
+      "FilterKit.Select",
+      "FilterKit.Toolbar",
+      "Footer",
+      "History",
+      "HistoryFilters",
+      "Root",
+      "Search",
+      "ShellKit.List",
+      "Status",
+      "Toolbar",
+      "hideLabel",
+      "onChange",
+      "onReset",
+      "onValueChange",
+      "onValuesChange",
+      "setValue",
+      "useFilterKit"
     ]
   },
   {
@@ -3447,6 +3647,122 @@
     ]
   },
   {
+    "url": "/kits/listing-kit/guide",
+    "title": "Listing Kit",
+    "description": "Compose a toolbar, host-rendered results, pagination and honest loading, error and empty states.",
+    "context": "Documentation",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": [
+          "Listing Kit provides the result shell and an optional headless TanStack Table adapter. Pass the actual table, list, cards, or grid as children. The host still owns authorization, actual query execution, cache, and persistence."
+        ]
+      },
+      {
+        "title": "Installation",
+        "anchor": "installation",
+        "paragraphs": [
+          "Listing Kit works independently. Optionally install Filter Kit for the toolbar and Pagination Kit for query controls."
+        ]
+      },
+      {
+        "title": "Compose existing results",
+        "anchor": "compose-existing-results",
+        "paragraphs": [
+          "The caller's onSearch resets the page index and updates a real server-supported query. Pass status={{ state: \"ready\" }} only when data is resolved. Other states take a message, with optional loading placeholder/retained content, empty action, or error retry callback. Do not show request failures as empty results. The pagination jump uses native form submission, so render this listing outside a nested form."
+        ]
+      },
+      {
+        "title": "TanStack-powered listing state",
+        "anchor": "tanstack-powered-listing-state",
+        "paragraphs": [
+          "useServerListing exposes controlled TanStack Table state without a forced table renderer. It treats returned rows as one server page: manual pagination, filtering and sorting are enabled, with optional controlled row selection and column visibility.",
+          "Use TanStack column definitions and render table.getRowModel().rows in your own table, list or grid. Combine with Shell Kit for a full-available-height layout. An undefined total is unknown; use confirmed server metadata for navigation, not TanStack's unknown-total next-page prediction. Connect only filters and sorting the endpoint actually supports. Reset page index on changed filter or sort; the adapter resets it on page-size changes."
+        ]
+      }
+    ],
+    "symbols": [
+      "Content",
+      "Documents",
+      "FilterKit",
+      "FilterKit.Search",
+      "FilterKit.Toolbar",
+      "Footer",
+      "History",
+      "HistoryListing",
+      "Import",
+      "ListingKit",
+      "ListingStatus",
+      "PaginationKit",
+      "PaginationResult",
+      "PaginationState",
+      "ReactNode",
+      "Root",
+      "Search",
+      "ShellKit.List",
+      "Toolbar",
+      "getRowId",
+      "onChange",
+      "onPage",
+      "onSearch",
+      "onValueChange",
+      "setPage",
+      "totalCount",
+      "useServerListing"
+    ]
+  },
+  {
+    "url": "/kits/pagination-kit/guide",
+    "title": "Pagination Kit",
+    "description": "Controlled offset pagination with Field Kit page size and optional page jump inputs.",
+    "context": "Documentation",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": [
+          "Pagination Kit changes the server query; it never slices a fetched page to pretend it has the complete data. The host supplies the resolved page metadata."
+        ]
+      },
+      {
+        "title": "Installation",
+        "anchor": "installation",
+        "paragraphs": [
+          "The single-app entry installs the required Select Field and Number Field. In a monorepo, install field-select-workspace and field-number-workspace into the Field Kit package, expose both field subpaths, declare the package dependency, and then install pagination-kit-workspace separately. See the workspace setup."
+        ]
+      },
+      {
+        "title": "Offset and limit",
+        "anchor": "offset-and-limit",
+        "paragraphs": [
+          "The compact default shows result range, navigation, and page size. Set showJump={true} to explicitly include the page-jump form. The sample metadata is illustrative, not a real server response. Page indices are zero-based; the displayed page number is one-based. onChange is an atomic update and changing page size resets index to zero.",
+          "If the server cannot supply totalCount, supply itemCount and explicit hasNextPage. The kit then hides last-page and jump controls and never invents a total. A server can retrieve one extra row within its validated page-size maximum to compute hasNextPage, then return only the requested rows. Disable navigation while loading. When a confirmed total shrinks, the host can use clampPageIndex to request the last valid page."
+        ]
+      }
+    ],
+    "symbols": [
+      "Content",
+      "Documents",
+      "Footer",
+      "HistoryPageControls",
+      "PaginationKit",
+      "Root",
+      "ShellKit.List",
+      "The",
+      "Toolbar",
+      "itemCount",
+      "onChange",
+      "pageIndex",
+      "pageSize",
+      "pageSizes",
+      "setState",
+      "toOffsetLimit",
+      "totalCount",
+      "useState"
+    ]
+  },
+  {
     "url": "/kits/shell-kit/guide",
     "title": "Shell Kit",
     "description": "Compose a responsive application layout with navigation, headers, sections, and stable loading and result states.",
@@ -3489,18 +3805,37 @@
         ]
       },
       {
+        "title": "Top navigation only",
+        "anchor": "top-navigation-only",
+        "paragraphs": [
+          "For a shell without a sidebar, omit ShellKit.Sidebar and set showTrigger={false} on the header. Put normal links in ShellKit.SecondaryHeader; these wrap on smaller screens. The host supplies the actual routes and marks the active link with aria-current=\"page\".",
+          "This replaces the older DashboardShell showSidebar={false} topNavigation={...} example with the current component slots. ShellKit.Inset already renders the main landmark; do not add another main element inside it."
+        ]
+      },
+      {
         "title": "State boundaries",
         "anchor": "state-boundaries",
         "paragraphs": [
           "Use a route-owned query or other state to choose the next state. Keep Shell Kit independent of query libraries and never use UI visibility as authorization.",
           "Choose a reserve height appropriate to the result region. A larger loaded result can grow naturally; no fixed-height clipping or false promise of identical dimensions for arbitrary content."
         ]
+      },
+      {
+        "title": "Full-height listing layout",
+        "anchor": "full-height-listing-layout",
+        "paragraphs": [
+          "Use the compound ShellKit.List slots inside an available-height flex column. The optional toolbar and footer stay fixed, and the content alone scrolls. It supports tables, grids, or any host renderer; it never sets viewport height, fetches data, or requires pagination.",
+          "Omit the footer for unpaginated grids or the toolbar when no controls are needed. Give the containing workspace a bounded available height and min-h-0. The scroll fades are decorative, disappear during keyboard interaction, and can be disabled with scrollFade={false}."
+        ]
       }
     ],
     "symbols": [
+      "Content",
       "Current",
+      "Documents",
       "Everything",
       "Files",
+      "Footer",
       "Main",
       "No",
       "Optional",
@@ -3509,21 +3844,113 @@
       "Refresh",
       "Retry",
       "Review",
+      "Root",
       "Settings",
       "ShellKit",
       "ShellKit.Header",
       "ShellKit.Inset",
+      "ShellKit.List",
       "ShellKit.Provider",
       "ShellKit.SecondaryHeader",
       "ShellKit.Section",
       "ShellKit.Sidebar",
       "ShellKit.State",
       "Summary",
+      "Toolbar",
+      "TopNavigationLayout",
       "Workspace",
       "WorkspaceLayout",
       "Your",
+      "activePath",
+      "className",
       "minHeight",
-      "onClick"
+      "onClick",
+      "showTrigger"
+    ]
+  },
+  {
+    "url": "/kits/uploader-kit/guide",
+    "title": "Uploader Kit",
+    "description": "Multi-file selection, acknowledged-byte transfer progress, durable import traces, and a persistent minimized uploader.",
+    "context": "Uploader Kit",
+    "sections": [
+      {
+        "title": "",
+        "anchor": "",
+        "paragraphs": [
+          "Uploader Kit combines the unchanged Sheet layout with a separate memory-only file queue and typed, application-owned transport adapter. The active chooser Card stays at the bottom of numbered Step 1; preview file metadata and optional encrypted password before Start, without premature Trace stages. Start upload retains the selected-file preview and shows acknowledged transfer and verification in Step 1. The host must hold verified files in waiting_processing with no processing job queued. Start processing explicitly requests the real processing phase and creates Step 2; View summary explicitly appends Step 3 only after active work settles. Unresolved files may be deferred without deletion. Stage statuses align in a fixed grid; expanded journal entries and controls stack vertically. No planned backend progress appears before Start. Password-required items remain pending until explicit Resume processing. Durable journal events include only actual recorded stage/substep status and time. Done dismisses; Upload more starts a fresh visible conversation without deleting durable history. Hosts can provide View files and View import history callbacks and use showBatch to reopen a durable import through their own history screen. Your application's authenticated backend supplies the actual data."
+        ]
+      },
+      {
+        "title": "Preview",
+        "anchor": "preview",
+        "paragraphs": [
+          "This preview uses an explicitly synthetic local adapter. No file bytes are read or sent. Choose files or inject samples, then start the upload and explicitly start processing, and view the summary after work settles. The locked PDF sample accepts the demonstration password demo; the interrupted sample demonstrates retry. Actual applications supply their own adapter and never use sample progress."
+        ]
+      },
+      {
+        "title": "Installation",
+        "anchor": "installation",
+        "paragraphs": [
+          "Use the standalone or workspace registry variant documented in Installation. The kit uses the official Base UI Trace, Button, Sheet, Input, and Spinner primitives. Preserve any existing customized components; Trace is upstream MIT-licensed and uses the existing Base UI Collapsible."
+        ]
+      },
+      {
+        "title": "Composition",
+        "anchor": "composition",
+        "paragraphs": [
+          "Mount both providers once in the authenticated application shell above changing routes, and key the provider by actor identity to clear memory when accounts change. Provide a stable, actor-scoped adapter. The draft controller holds File objects in memory, not local storage, mutation cache or the visibility store. Closing, minimizing and route navigation retain the selection; full reload does not retain file bytes. A one-shot recovery of unfinished server work appears minimized, without opening the sheet."
+        ]
+      },
+      {
+        "title": "Migrating the legacy uploader",
+        "anchor": "migrating-the-legacy-uploader",
+        "paragraphs": [
+          "The former /docs/uploader guide described CommonUploaderButton, a spreadsheet-template workflow with client-side record parsing and validation. Uploader Kit is its successor for durable file transfer and import processing, not a drop-in replacement. Move parsing, template generation, row-level validation, and record submission into your application or its authenticated adapter; the new kit does not implement these legacy features. Replace the old button with useUploaderKit().open, mount the queue providers as shown above, and adapt your actual server operations before enabling the new workflow."
+        ]
+      },
+      {
+        "title": "Adapter contract",
+        "anchor": "adapter-contract",
+        "paragraphs": [
+          "Use the exported UploaderAdapter, UploaderBatch, UploaderItem and UploaderDraftFile types. These are transport-neutral data contracts; your application chooses its API and authorization policy.",
+          "Operation Responsibility inspectFile (optional) Inspect locally via the host and return encrypted, unencrypted or unknown. Only confirmed encrypted drafts show an optional password field. createBatch Prepare owned uploads and create a durable batch using the stable idempotency key. Return the actual batch and a draft-ID to item-ID assignment map. transfer Send the file for the specified batch/item. Report only acknowledged bytes through onProgress. Respect AbortSignal, verify the original file on resume, and return the actual updated batch. startProcessing Explicit, idempotent request to start processing only verified waiting_processing files after transfer settles. Return the authoritative batch, with processingStartedAt or processingStarted marking real start. listBatches / getBatch Load durable history and refresh tracked work, with owner scoping. retryItem Retry eligible backend processing; return the updated batch. cancelItem / cancelBatch Cancel unfinished server work, including active upload sessions where applicable. Return server-confirmed state. submitPassword Submit the user-entered password directly, using a memory-only request. Return the updated batch; do not log or persist passwords. subscribe (optional) Notify the controller when durable state changes. The controller refreshes real batch data and also polls to recover from disconnected events.",
+          "The upload adapter is responsible for actual checksum verification, acknowledged chunk offsets, idempotency and cancellation. A resumed upload after a reload requires reselecting the original file; the queue validates name and size while the adapter must verify the full checksum against the original upload before sending any remaining bytes. Canceled and completed records remain honest server results, not local assumptions."
+        ]
+      },
+      {
+        "title": "Workflow and status",
+        "anchor": "workflow-and-status",
+        "paragraphs": [
+          "Selected files show metadata and optional password only before upload; each upload and processing phase has its own per-file Trace Card grouping actual stages and journal details, with actions last. On reconnect, absent preflight evidence is labeled unknown. Each batch has expandable per-file Trace rows representing the actual reported stage: upload, verifying, metadata, extracting and indexing. The host supplies states such as waiting for upload, waiting_processing, queued, running, completed, failed, blocked, password required and canceled. The queue shows only acknowledged transfer bytes and actual completed-file counts, not fabricated processing percentages. Unsupported or blocked work stays distinguishable from completion. Post-upload password inputs are cleared on submission, minimize or unmount. Optional preflight passwords are kept only in private memory, assigned to the corresponding item and submitted once after the server reports password required; they are cleared after use, failures, removal, cancellation or unmount. Unknown files retain the normal post-upload prompt.",
+          "The browser's native leave-page warning is active only while selected file bytes are being prepared/transferred. Durable backend processing continues without the warning. Failed network operations preserve recoverable drafts or acknowledged state, and retry and cancel are explicit actions. A later authoritative server response clears obsolete local interruption state and releases file references once the upload is finalized, canceled, failed, or has reached durable processing."
+        ]
+      },
+      {
+        "title": "Layout and customization",
+        "anchor": "layout-and-customization",
+        "paragraphs": [
+          "The separate Minimize icon and outside press/Escape always minimize. Close dismisses idle/draft layouts without clearing the draft; during active work Close minimizes for safety. Clicking the square card restores the same sheet with a measured 420ms geometric animation and synchronized native backdrop. Reduced-motion users receive immediate transitions.",
+          "Supply renderFileIcon(({ name, mimeType }) => ...) on QueueLayout or UploaderQueueBody to render your existing file-type icon for selected and durable rows; MIME is optional and the neutral file glyph is the fallback. Use labels on QueueLayout to supply localized labels and formatting. The original UploaderKit.Layout remains available for a custom host controller; it accepts host title, description, status, children and optional footer, with sheetProps/sheetClassName/sheetStyle preserving your native Sheet. Use UploaderQueueBody, UploaderQueueFooter and useUploaderQueueStatus for custom composition. There is no dependency on a particular router, storage provider, API transport, authentication library, or application."
+        ]
+      }
+    ],
+    "symbols": [
+      "Choose",
+      "Open",
+      "OpenUpload",
+      "UploaderKit",
+      "UploaderKit.Provider",
+      "UploaderKit.QueueLayout",
+      "UploaderKit.QueueProvider",
+      "Uploads",
+      "authenticatedAdapter",
+      "maxBytesPerFile",
+      "maxFiles",
+      "onClick",
+      "routeContent",
+      "useUploaderKit",
+      "yourAuthenticatedAdapter"
     ]
   },
   {

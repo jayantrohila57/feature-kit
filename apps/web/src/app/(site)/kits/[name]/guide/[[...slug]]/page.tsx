@@ -6,8 +6,29 @@ import { notFound } from "next/navigation";
 
 type GuidePageProps = { params: Promise<{ name: string; slug?: string[] }> };
 
-function isGuideKit(name: string | undefined): name is "field-kit" | "form-kit" | "shell-kit" {
-  return name === "field-kit" || name === "form-kit" || name === "shell-kit";
+function isGuideKit(
+  name: string | undefined,
+): name is
+  | "field-kit"
+  | "form-kit"
+  | "breadcrumbs-kit"
+  | "action-kit"
+  | "uploader-kit"
+  | "filter-kit"
+  | "pagination-kit"
+  | "listing-kit"
+  | "shell-kit" {
+  return (
+    name === "field-kit" ||
+    name === "form-kit" ||
+    name === "shell-kit" ||
+    name === "action-kit" ||
+    name === "uploader-kit" ||
+    name === "filter-kit" ||
+    name === "pagination-kit" ||
+    name === "listing-kit" ||
+    name === "breadcrumbs-kit"
+  );
 }
 
 function sourceProps({ params }: GuidePageProps) {

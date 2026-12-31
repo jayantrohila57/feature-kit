@@ -139,6 +139,9 @@ function contextFor(slug) {
   if (slug === "components" || slug.startsWith("components/")) return "Components";
   if (slug.startsWith("kits/field-kit")) return "Field Kit";
   if (slug.startsWith("kits/form-kit")) return "Form Kit";
+  if (slug.startsWith("kits/breadcrumbs-kit")) return "Breadcrumbs Kit";
+  if (slug.startsWith("kits/uploader-kit")) return "Uploader Kit";
+  if (slug.startsWith("kits/action-kit")) return "Action Kit";
   if (slug.startsWith("kits/shell-kit")) return "Shell Kit";
   return "Documentation";
 }

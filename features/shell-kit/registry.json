@@ -17,6 +17,16 @@
           "target": "~/src/features/shell-kit/shell-kit.tsx"
         },
         {
+          "path": "src/shell-list.tsx",
+          "type": "registry:component",
+          "target": "~/src/features/shell-kit/shell-list.tsx"
+        },
+        {
+          "path": "src/shell-list.state.ts",
+          "type": "registry:file",
+          "target": "~/src/features/shell-kit/shell-list.state.ts"
+        },
+        {
           "path": "src/index.ts",
           "type": "registry:file",
           "target": "~/src/features/shell-kit/index.ts"
@@ -42,6 +52,16 @@
           "path": "src/shell-kit.tsx",
           "type": "registry:component",
           "target": "~/src/shell-kit.tsx"
+        },
+        {
+          "path": "src/shell-list.tsx",
+          "type": "registry:component",
+          "target": "~/src/shell-list.tsx"
+        },
+        {
+          "path": "src/shell-list.state.ts",
+          "type": "registry:file",
+          "target": "~/src/shell-list.state.ts"
         },
         {
           "path": "src/index.ts",

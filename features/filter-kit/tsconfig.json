@@ -1,0 +1,14 @@
+{
+  "extends": "../../packages/config/tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "paths": {
+      "@/components/ui/*": ["../../packages/ui/src/components/*"],
+      "@features/field-kit": ["../field-kit/src/index.ts"],
+      "@features/plugins/fields/*": ["../plugins/src/fields/field-*.tsx"]
+    }
+  },
+  "include": ["src"]
+}

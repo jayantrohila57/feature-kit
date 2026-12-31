@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-kit-workspace",
+  "title": "Filter Kit",
+  "description": "Controlled filter toolbar using existing Field Kit search and select inputs.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "features/filter-kit/src/filter-kit.tsx",
+      "content": "\"use client\";\n\nimport { ListFilter, X } from \"lucide-react\";\nimport type { ReactNode } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from \"@/components/ui/popover\";\nimport {\n  FieldKit,\n  type FieldKitLocalizationOptions,\n  SelectField,\n  TextField,\n  type TextFieldProps,\n  useFieldKit,\n} from \"./field-bridge\";\n\nexport type FilterKitToolbarProps = {\n  label: string;\n  children: ReactNode;\n  actions?: ReactNode;\n  filter?: ReactNode;\n  active?: ReactNode;\n  onReset?: () => void;\n  resetLabel?: string;\n  resetDisabled?: boolean;\n  className?: string;\n  localization?: FieldKitLocalizationOptions;\n};\n\n/** Native focus order with no toolbar-role arrow-key trap. Host controls filter values and queries. */\nexport function FilterToolbar({\n  label,\n  children,\n  actions,\n  filter,\n  active,\n  onReset,\n  resetLabel = \"Reset filters\",\n  resetDisabled,\n  className,\n  localization,\n}: FilterKitToolbarProps) {\n  return (\n    <fieldset\n      data-slot=\"filter-kit-toolbar\"\n      className={[\n        \"flex min-w-0 flex-wrap items-end gap-2 border-0 p-0 [&_[data-slot=button]]:h-7 [&_[data-slot=input]]:h-7 [&_[data-slot=select-trigger]]:h-7\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <legend className=\"sr-only\">{label}</legend>\n      <FieldKit\n        localization={localization}\n        className=\"min-w-0 flex-1 flex-row flex-wrap items-end gap-2 [&>[data-slot=field]]:w-auto [&>[data-slot=field]]:min-w-0\"\n      >\n        {children}\n      </FieldKit>\n      {filter && <div className=\"shrink-0\">{filter}</div>}\n      {(onReset || actions) && (\n        <div className=\"ms-auto flex shrink-0 flex-wrap items-center gap-1\">\n          {onReset && (\n            <Button type=\"button\" variant=\"ghost\" disabled={resetDisabled} onClick={onReset}>\n              {resetLabel}\n            </Button>\n          )}\n          {actions}\n        </div>\n      )}\n      {active && <div className=\"w-full min-w-0\">{active}</div>}\n    </fieldset>\n  );\n}\n\n/** Mirrors Field Kit state instead of creating another binding or validation layer. */\nexport const useFilterKit = useFieldKit;\n\n/** Search changes only the native input type; value and accessibility remain Field Kit-owned. */\nexport function FilterSearch(props: Omit<TextFieldProps, \"type\">) {\n  return <TextField {...props} type=\"search\" />;\n}\n\n/** Toolbar shows one compact control; domain filters remain caller-owned drafts. */\nexport function FilterPopover({\n  label,\n  open,\n  onOpenChange,\n  activeCount = 0,\n  children,\n}: {\n  label: string;\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n  activeCount?: number;\n  children: ReactNode;\n}) {\n  return (\n    <Popover open={open} onOpenChange={onOpenChange}>\n      <PopoverTrigger\n        render={\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            size=\"default\"\n            className=\"h-7 gap-1.5 px-2 text-xs sm:h-7\"\n            aria-label={label}\n            title={label}\n          >\n            <ListFilter aria-hidden className=\"size-4\" />\n            <span className=\"hidden sm:inline\">{label}</span>\n            {activeCount > 0 && (\n              <span className=\"text-xs tabular-nums text-muted-foreground\">{activeCount}</span>\n            )}\n          </Button>\n        }\n      />\n      <PopoverContent\n        align=\"start\"\n        className=\"w-[min(19rem,calc(100vw-1rem))] [&_[data-slot=popover-viewport]]:p-3 [&_[data-slot=button]]:h-7 [&_[data-slot=input-control]]:h-7 [&_[data-slot=input]]:h-full [&_[data-slot=input]]:text-xs\"\n      >\n        <PopoverTitle className=\"mb-3 text-sm\">{label}</PopoverTitle>\n        {children}\n      </PopoverContent>\n    </Popover>\n  );\n}\nexport type ActiveFilter = {\n  id: string;\n  label: string;\n  value: string;\n  removeLabel: string;\n  onRemove: () => void;\n  operator?: string;\n  onEdit?: () => void;\n  editLabel?: string;\n};\nexport function ActiveFilters({\n  items,\n  label,\n  clearLabel,\n  onClear,\n}: {\n  items: readonly ActiveFilter[];\n  label: string;\n  clearLabel?: string;\n  onClear?: () => void;\n}) {\n  if (!items.length) return null;\n  return (\n    <fieldset\n      data-slot=\"filter-kit-active\"\n      className=\"mt-2 flex min-w-0 flex-wrap items-center gap-1.5 border-0 p-0\"\n    >\n      <legend className=\"sr-only\">{label}</legend>\n      {items.map((item) => {\n        const copy = (\n          <span key={item.id} className=\"min-w-0 break-all\">\n            <span className=\"font-medium\">{item.label}</span> {item.operator ?? \":\"} {item.value}\n          </span>\n        );\n        return item.onEdit ? (\n          <span\n            key={item.id}\n            className=\"inline-flex min-h-7 max-w-full min-w-0 items-center gap-1 rounded-md bg-accent/70 px-1.5 text-xs sm:min-h-6\"\n          >\n            <button\n              type=\"button\"\n              onClick={item.onEdit}\n              aria-label={item.editLabel ?? `${item.label}: ${item.value}`}\n              className=\"min-w-0 py-1 text-start hover:underline focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              {copy}\n            </button>\n            <button\n              type=\"button\"\n              onClick={item.onRemove}\n              aria-label={item.removeLabel}\n              className=\"grid size-6 shrink-0 place-items-center rounded hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              <X aria-hidden className=\"size-3\" />\n            </button>\n          </span>\n        ) : (\n          <button\n            type=\"button\"\n            key={item.id}\n            onClick={item.onRemove}\n            aria-label={item.removeLabel}\n            className=\"inline-flex min-h-7 max-w-full min-w-0 items-center gap-1.5 rounded-md bg-accent/70 px-2 py-1 text-xs focus-visible:ring-2 focus-visible:ring-ring sm:min-h-6\"\n          >\n            {copy}\n            <X aria-hidden className=\"size-3 shrink-0\" />\n          </button>\n        );\n      })}\n      {onClear && (\n        <button\n          type=\"button\"\n          onClick={onClear}\n          className=\"min-h-7 px-1.5 text-xs text-muted-foreground hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring sm:min-h-6\"\n        >\n          {clearLabel ?? \"Clear filters\"}\n        </button>\n      )}\n    </fieldset>\n  );\n}\n\n/** Existing plugins are reused, not cloned. Other Field Kit plugins can be children. */\nexport const FilterKit = Object.freeze({\n  Toolbar: FilterToolbar,\n  Search: FilterSearch,\n  Select: SelectField,\n  Popover: FilterPopover,\n  Active: ActiveFilters,\n});\n",
+      "type": "registry:component",
+      "target": "~/src/filter-kit.tsx"
+    },
+    {
+      "path": "features/filter-kit/src/index.ts",
+      "content": "export {\n  type ActiveFilter,\n  ActiveFilters,\n  FilterKit,\n  type FilterKitToolbarProps,\n  FilterPopover,\n  FilterSearch,\n  FilterToolbar,\n  useFilterKit,\n} from \"./filter-kit\";\n",
+      "type": "registry:file",
+      "target": "~/src/index.ts"
+    },
+    {
+      "path": "features/filter-kit/registry/fields.workspace.ts",
+      "content": "import type { FieldKit } from \"@features/field-kit/core\";\n\nexport { FieldKit, useFieldKit } from \"@features/field-kit/core\";\nexport { SelectField } from \"@features/field-kit/fields/select\";\nexport { TextField, type TextFieldProps } from \"@features/field-kit/fields/text\";\nexport type FieldKitLocalizationOptions = NonNullable<\n  Parameters<typeof FieldKit>[0][\"localization\"]\n>;\n",
+      "type": "registry:file",
+      "target": "~/src/field-bridge.ts"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "filter-kit",
+      "layout": "monorepo",
+      "role": "kit"
+    },
+    "workspacePrerequisites": [
+      "@features/field-kit/core",
+      "@features/field-kit/fields/text",
+      "@features/field-kit/fields/select"
+    ]
+  },
+  "type": "registry:block"
+}

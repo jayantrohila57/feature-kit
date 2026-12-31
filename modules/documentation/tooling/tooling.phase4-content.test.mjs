@@ -106,7 +106,10 @@ test("shipped catalog scope and public headings are explicit", () => {
   }
   const introduction = readDoc("index.mdx");
   assert.match(introduction, /Field Kit.*Form Kit.*Shell Kit/);
-  assert.match(introduction, /future/i);
+  for (const kit of ["filter-kit", "pagination-kit", "listing-kit"]) {
+    assert.ok(introduction.includes(`/kits/${kit}/guide`), kit);
+  }
+  assert.doesNotMatch(introduction, /listing kits are possible future additions/i);
 });
 
 test("every renamed canonical heading retains its exact legacy alias", () => {

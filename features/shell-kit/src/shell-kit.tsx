@@ -22,6 +22,8 @@ import {
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 
+import { ShellList } from "./shell-list";
+
 type ShellContext = {
   compact: boolean;
   open: boolean;
@@ -387,6 +389,7 @@ export function ShellSectionState({
 
 export const ShellKit = {
   Provider: ShellProvider,
+  List: ShellList,
   Sidebar: ShellSidebar,
   Trigger: ShellTrigger,
   Inset: ShellInset,

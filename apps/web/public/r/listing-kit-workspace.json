@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "listing-kit-workspace",
+  "title": "Listing Kit",
+  "description": "Compose host results or use the controlled TanStack server listing adapter.",
+  "dependencies": [
+    "@tanstack/react-table@8.21.3"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "features/listing-kit/src/listing-kit.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Button } from \"@/components/ui/button\";\n\nexport type ListingStatus =\n  | { state: \"ready\" }\n  | { state: \"loading\"; message: ReactNode; keepContent?: boolean; placeholder?: ReactNode }\n  | { state: \"empty\"; message: ReactNode; action?: ReactNode }\n  | { state: \"error\"; message: ReactNode; retry?: () => void; retryLabel?: string };\n\nexport type ListingKitProps = {\n  label: string;\n  toolbar?: ReactNode;\n  pagination?: ReactNode;\n  status: ListingStatus;\n  children: ReactNode;\n  className?: string;\n};\n\n/** Layout and state shell only; the host supplies rows, cards, grid, table, filters and requests. */\nexport function ListingKit({\n  label,\n  toolbar,\n  pagination,\n  status,\n  children,\n  className,\n}: ListingKitProps) {\n  const contentVisible =\n    status.state === \"ready\" || (status.state === \"loading\" && status.keepContent);\n  return (\n    <section\n      aria-label={label}\n      data-slot=\"listing-kit\"\n      className={[\"flex min-w-0 flex-col\", className].filter(Boolean).join(\" \")}\n    >\n      {toolbar && <div className=\"min-w-0 border-b border-border pb-2\">{toolbar}</div>}\n      <div className=\"min-w-0 py-2\">\n        <div className=\"min-w-0\" aria-busy={status.state === \"loading\"}>\n          {contentVisible && children}\n        </div>\n        {status.state === \"loading\" && (\n          <div\n            role=\"status\"\n            className={\n              status.keepContent\n                ? \"text-xs text-muted-foreground\"\n                : \"flex min-h-24 flex-col items-center justify-center gap-2 text-sm text-muted-foreground\"\n            }\n          >\n            {status.placeholder}\n            {status.message}\n          </div>\n        )}\n        {status.state === \"empty\" && (\n          <div\n            role=\"status\"\n            className=\"flex min-h-24 flex-col items-center justify-center gap-2 px-2 text-center text-sm text-muted-foreground\"\n          >\n            {status.message}\n            {status.action}\n          </div>\n        )}\n        {status.state === \"error\" && (\n          <div\n            role=\"alert\"\n            className=\"flex min-h-24 flex-col items-center justify-center gap-2 px-2 text-center text-sm text-muted-foreground\"\n          >\n            {status.message}\n            {status.retry && (\n              <Button type=\"button\" variant=\"outline\" onClick={status.retry}>\n                {status.retryLabel ?? \"Retry\"}\n              </Button>\n            )}\n          </div>\n        )}\n      </div>\n      {pagination && <div className=\"min-w-0 border-t border-border pt-2\">{pagination}</div>}\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/src/listing-kit.tsx"
+    },
+    {
+      "path": "features/listing-kit/src/listing-state.ts",
+      "content": "\"use client\";\n\nimport {\n  type ColumnDef,\n  type ColumnFiltersState,\n  getCoreRowModel,\n  type PaginationState,\n  type RowSelectionState,\n  type SortingState,\n  type Updater,\n  useReactTable,\n  type VisibilityState,\n} from \"@tanstack/react-table\";\n\nconst applyUpdater = <T>(updater: Updater<T>, previous: T): T =>\n  typeof updater === \"function\" ? (updater as (value: T) => T)(previous) : updater;\n\ntype Controlled<T> = { state: T; onChange: (next: T) => void };\nexport type ListingOptions<T> = {\n  data: T[];\n  columns: ColumnDef<T>[];\n  getRowId: (row: T) => string;\n  /** Undefined means unknown; never misreport zero while loading. */\n  total?: number;\n  pagination: Controlled<PaginationState>;\n  filters?: Controlled<ColumnFiltersState>;\n  sorting?: Controlled<SortingState>;\n  selection?: Controlled<RowSelectionState>;\n  visibility?: Controlled<VisibilityState>;\n};\n\n/** Server data belongs to the caller. This adapter never filters, sorts, paginates, or fetches it again.\n * Optional controls must be backed by an actual route contract. */\nexport function useServerListing<T>({\n  data,\n  columns,\n  getRowId,\n  total,\n  pagination,\n  filters,\n  sorting,\n  selection,\n  visibility,\n}: ListingOptions<T>) {\n  return useReactTable({\n    data,\n    columns,\n    getRowId,\n    getCoreRowModel: getCoreRowModel(),\n    manualPagination: true,\n    manualFiltering: true,\n    manualSorting: true,\n    autoResetPageIndex: false,\n    ...(total === undefined ? { pageCount: -1 } : { rowCount: total }),\n    enableSorting: Boolean(sorting),\n    enableColumnFilters: Boolean(filters),\n    enableRowSelection: Boolean(selection),\n    enableHiding: Boolean(visibility),\n    state: {\n      pagination: pagination.state,\n      ...(filters ? { columnFilters: filters.state } : {}),\n      ...(sorting ? { sorting: sorting.state } : {}),\n      ...(selection ? { rowSelection: selection.state } : {}),\n      ...(visibility ? { columnVisibility: visibility.state } : {}),\n    },\n    onPaginationChange: (updater) => {\n      const next = applyUpdater(updater, pagination.state);\n      pagination.onChange(\n        next.pageSize === pagination.state.pageSize ? next : { ...next, pageIndex: 0 },\n      );\n    },\n    ...(filters\n      ? {\n          onColumnFiltersChange: (updater: Updater<ColumnFiltersState>) =>\n            filters.onChange(applyUpdater(updater, filters.state)),\n        }\n      : {}),\n    ...(sorting\n      ? {\n          onSortingChange: (updater: Updater<SortingState>) =>\n            sorting.onChange(applyUpdater(updater, sorting.state)),\n        }\n      : {}),\n    ...(selection\n      ? {\n          onRowSelectionChange: (updater: Updater<RowSelectionState>) =>\n            selection.onChange(applyUpdater(updater, selection.state)),\n        }\n      : {}),\n    ...(visibility\n      ? {\n          onColumnVisibilityChange: (updater: Updater<VisibilityState>) =>\n            visibility.onChange(applyUpdater(updater, visibility.state)),\n        }\n      : {}),\n  });\n}\n",
+      "type": "registry:file",
+      "target": "~/src/listing-state.ts"
+    },
+    {
+      "path": "features/listing-kit/src/index.ts",
+      "content": "\"use client\";\n\nexport { ListingKit, type ListingKitProps, type ListingStatus } from \"./listing-kit\";\nexport { type ListingOptions, useServerListing } from \"./listing-state\";\n",
+      "type": "registry:file",
+      "target": "~/src/index.ts"
+    }
+  ],
+  "meta": {
+    "featureKit": {
+      "kit": "listing-kit",
+      "layout": "monorepo",
+      "role": "kit"
+    }
+  },
+  "type": "registry:block"
+}

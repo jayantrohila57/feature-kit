@@ -57,6 +57,36 @@ The application chooses the navigation elements, their accessible names and acti
 | State | Receives `state` (`loading`, `error`, `empty`, or `data`), optional state render nodes, and data children. |
 | useShellKit | Reads controlled/compact state and exposes `setOpen` and `closeMobile`. Use `closeMobile` after navigation. |
 
+## Top navigation only
+
+For a shell without a sidebar, omit `ShellKit.Sidebar` and set `showTrigger={false}` on the header. Put normal links in `ShellKit.SecondaryHeader`; these wrap on smaller screens. The host supplies the actual routes and marks the active link with `aria-current="page"`.
+
+```tsx
+import { ShellKit } from "@/src/features/shell-kit";
+
+export function TopNavigationLayout({ children, activePath }: {
+  children: React.ReactNode;
+  activePath: string;
+}) {
+  return (
+    <ShellKit.Provider>
+      <ShellKit.Inset>
+        <ShellKit.Header title="Workspace" showTrigger={false} />
+        <ShellKit.SecondaryHeader>
+          <nav aria-label="Workspace" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a href="/overview" aria-current={activePath === "/overview" ? "page" : undefined}>Overview</a>
+            <a href="/files" aria-current={activePath === "/files" ? "page" : undefined}>Files</a>
+          </nav>
+        </ShellKit.SecondaryHeader>
+        <ShellKit.Section title="Workspace">{children}</ShellKit.Section>
+      </ShellKit.Inset>
+    </ShellKit.Provider>
+  );
+}
+```
+
+This replaces the older `DashboardShell showSidebar={false} topNavigation={...}` example with the current component slots. `ShellKit.Inset` already renders the main landmark; do not add another main element inside it.
+
 ## State boundaries
 
 Use a route-owned query or other state to choose the next state. Keep Shell Kit independent of query libraries and never use UI visibility as authorization.
@@ -75,3 +105,17 @@ Use a route-owned query or other state to choose the next state. Keep Shell Kit 
 ```
 
 Choose a reserve height appropriate to the result region. A larger loaded result can grow naturally; no fixed-height clipping or false promise of identical dimensions for arbitrary content.
+
+## Full-height listing layout
+
+Use the compound `ShellKit.List` slots inside an available-height flex column. The optional toolbar and footer stay fixed, and the content alone scrolls. It supports tables, grids, or any host renderer; it never sets viewport height, fetches data, or requires pagination.
+
+```tsx
+<ShellKit.List.Root aria-label="Documents">
+  <ShellKit.List.Toolbar>{toolbar}</ShellKit.List.Toolbar>
+  <ShellKit.List.Content>{children}</ShellKit.List.Content>
+  <ShellKit.List.Footer>{pagination}</ShellKit.List.Footer>
+</ShellKit.List.Root>
+```
+
+Omit the footer for unpaginated grids or the toolbar when no controls are needed. Give the containing workspace a bounded available height and `min-h-0`. The scroll fades are decorative, disappear during keyboard interaction, and can be disabled with `scrollFade={false}`.

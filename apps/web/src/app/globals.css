@@ -119,8 +119,17 @@ html:has([data-builder-secondary-header]) {
   }
 }
 /* One structural divider between adjacent header actions, not outlined buttons. */
-[data-header-actions] > [data-header-action-cell] + [data-header-action-cell] {
+[data-header-actions]
+  > [data-header-action-cell]
+  + :is([data-header-action-cell], [data-header-mobile-menu]) {
   border-inline-start: 1px solid var(--border);
+}
+
+/* The top editorial spacer is useful on desktop, but wastes a full chrome row on phones. */
+@media (max-width: 767px) {
+  main > [data-home-section-gap]:first-child {
+    display: none;
+  }
 }
 
 /* Structural icon cells stay square even when adjacent text wraps. */

@@ -11,7 +11,15 @@ export function generateStaticParams() {
       slug[0] !== "components" &&
       !(
         slug[0] === "kits" &&
-        (slug[1] === "field-kit" || slug[1] === "form-kit" || slug[1] === "shell-kit")
+        (slug[1] === "field-kit" ||
+          slug[1] === "form-kit" ||
+          slug[1] === "shell-kit" ||
+          slug[1] === "action-kit" ||
+          slug[1] === "uploader-kit" ||
+          slug[1] === "filter-kit" ||
+          slug[1] === "pagination-kit" ||
+          slug[1] === "listing-kit" ||
+          slug[1] === "breadcrumbs-kit")
       ),
   );
 }

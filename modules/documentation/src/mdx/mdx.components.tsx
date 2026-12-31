@@ -51,7 +51,9 @@ import {
   RangeFieldPreview,
   TextTransformPreview,
 } from "../preview/preview.input-fields";
+import { ListingKitsPreview } from "../preview/preview.listing-kits";
 import { FieldLocalizationPreview, FormLocalizationPreview } from "../preview/preview.localization";
+import { ActionKitPreview, BreadcrumbsKitPreview } from "../preview/preview.new-kits";
 import {
   ColorPaletteFieldPreview,
   CurrencyFieldPreview,
@@ -61,6 +63,7 @@ import { PeriodFieldPreview } from "../preview/preview.period-fields";
 import { SelectionFieldPreview } from "../preview/preview.selection-fields";
 import { ShellKitPreview } from "../preview/preview.shell-kit";
 import { TextVariantsPreview } from "../preview/preview.text-variants";
+import { UploaderKitPreview } from "../preview/preview.uploader-kit";
 import { DocsCallout } from "./mdx.callout";
 import { DocsLinkCard, DocsLinkCards } from "./mdx.cards";
 import { Step, Steps } from "./mdx.steps";
@@ -404,6 +407,10 @@ export function getMDXComponents(components?: MDXComponents, headingAliases?: He
     FormAsyncValidationPreview,
     PeriodFieldPreview,
     ShellKitPreview,
+    UploaderKitPreview,
+    ActionKitPreview,
+    BreadcrumbsKitPreview,
+    ListingKitsPreview,
     SelectionFieldPreview,
     DecimalFieldPreview,
     CodeFieldPreview,

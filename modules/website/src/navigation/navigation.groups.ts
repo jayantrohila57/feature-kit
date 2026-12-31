@@ -224,6 +224,80 @@ export const siteNavigationGroups: Readonly<Record<string, readonly SiteNavigati
       ],
     },
     {
+      title: "Breadcrumbs Kit",
+      links: [
+        {
+          title: "Breadcrumbs Kit guide",
+          href: "/kits/breadcrumbs-kit/guide",
+          description: "Reusable breadcrumbs kit",
+          icon: Layers,
+        },
+        {
+          title: "Install Breadcrumbs Kit",
+          href: "/kits/breadcrumbs-kit",
+          description: "Install the kit",
+          icon: Download,
+        },
+      ],
+    },
+    {
+      title: "Uploader Kit",
+      links: [
+        {
+          title: "Uploader Kit guide",
+          href: "/kits/uploader-kit/guide",
+          description: "Persistent uploader layout",
+          icon: Layers,
+        },
+        {
+          title: "Install Uploader Kit",
+          href: "/kits/uploader-kit",
+          description: "Install the kit",
+          icon: Download,
+        },
+      ],
+    },
+    {
+      title: "Action Kit",
+      links: [
+        {
+          title: "Action Kit guide",
+          href: "/kits/action-kit/guide",
+          description: "Reusable action kit",
+          icon: Layers,
+        },
+        {
+          title: "Install Action Kit",
+          href: "/kits/action-kit",
+          description: "Install the kit",
+          icon: Download,
+        },
+      ],
+    },
+    {
+      title: "Listing controls",
+      links: [
+        {
+          title: "Filter Kit",
+          href: "/kits/filter-kit/guide",
+          description: "Field-powered filter toolbar",
+          icon: ListFilter,
+        },
+        {
+          title: "Pagination Kit",
+          href: "/kits/pagination-kit/guide",
+          description: "Server page controls",
+          icon: ChevronsUpDown,
+        },
+        {
+          title: "Listing Kit",
+          href: "/kits/listing-kit/guide",
+          description: "Compose result states and navigation",
+          icon: Layers,
+        },
+      ],
+    },
+    {
       title: "Shell Kit",
       links: [
         {

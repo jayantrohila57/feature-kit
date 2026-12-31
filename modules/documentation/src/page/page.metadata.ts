@@ -10,9 +10,15 @@ export function documentationTitle(title: string, slugs: readonly string[]): str
       ? "Field Kit"
       : kit === "form-kit"
         ? "Form Kit"
-        : kit === "shell-kit"
-          ? "Shell Kit"
-          : title;
+        : kit === "breadcrumbs-kit"
+          ? "Breadcrumbs Kit"
+          : kit === "uploader-kit"
+            ? "Uploader Kit"
+            : kit === "action-kit"
+              ? "Action Kit"
+              : kit === "shell-kit"
+                ? "Shell Kit"
+                : title;
   if (!group) return `${owner} guide`;
   return title.startsWith(owner) ? title : `${title} · ${owner}`;
 }

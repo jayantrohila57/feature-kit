@@ -1,0 +1,29 @@
+{
+  "name": "@features/action-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.10.0",
+    "@packages/ui": "workspace:*",
+    "react": "catalog:",
+    "lucide-react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./action-button": "./src/action-button.tsx",
+    "./action-group": "./src/action-group.tsx",
+    "./theme-button": "./src/theme-button.tsx",
+    "./account-menu": "./src/account-menu.tsx",
+    "./account-action": "./src/account-action.tsx",
+    "./sign-out-button": "./src/sign-out-button.tsx"
+  }
+}

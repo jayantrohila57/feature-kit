@@ -1,4 +1,14 @@
 {
   "title": "Kits",
-  "pages": ["form-kit", "field-kit", "shell-kit"]
+  "pages": [
+    "form-kit",
+    "field-kit",
+    "shell-kit",
+    "breadcrumbs-kit",
+    "action-kit",
+    "uploader-kit",
+    "filter-kit",
+    "pagination-kit",
+    "listing-kit"
+  ]
 }

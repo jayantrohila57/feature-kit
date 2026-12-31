@@ -1,0 +1,46 @@
+---
+title: Breadcrumbs Kit
+description: Compose accessible route trails with home, linked ancestors, current page and overflow navigation.
+icon: Route
+---
+
+Breadcrumbs Kit is independent of Shell Kit, Next.js and TanStack Router. Supply meaningful route labels and real destination URLs from your application's router; it does not infer labels from IDs.
+
+## Preview
+
+<BreadcrumbsKitPreview />
+
+## Installation
+
+<RegistryCards names={["breadcrumbs-kit"]} />
+
+Use the standalone entry at your application root or the workspace entry from an existing feature workspace. See [Installation](/docs/installation).
+
+## Usage
+
+```tsx
+import { BreadcrumbsKit } from "@/src/features/breadcrumbs-kit";
+
+<BreadcrumbsKit.Trail
+  home={{ href: "/", label: "Home" }}
+  items={[
+    { id: "projects", label: "Projects", href: "/projects" },
+    { id: "detail", label: "Overview" },
+  ]}
+/>
+```
+
+| Property | Purpose |
+| --- | --- |
+| items | Ordered entries with stable id, translated label, optional href, icon, count, localized countLabel and badge. Last item is current. |
+| home | Optional home href, label and icon; defaults to a house icon. |
+| maxVisible | Maximum visible elements including the overflow control, minimum three. Defaults to four. |
+| onNavigate | Optional host callback for unmodified primary link clicks; preserve native modified clicks. |
+| label, overflowLabel | Localized accessibility labels. |
+| separator | Optional separator content; defaults to slash. |
+
+Counts are supplied by the host URL registry or page query. Zero is displayed, and hidden ancestors keep their counts in the overflow menu. Supply a localized countLabel for assistive technology. No extra placeholder appears for uncounted crumbs. An optional badge descriptor accepts label, variant (default, secondary, outline or destructive), and accessibleLabel. Status labels like New or Beta can appear alongside a count and remain visible in overflow; the host defines their meaning.
+
+Use your router's navigation callback to keep client-side routing. Ancestors are real links, current page has aria-current, and the overflow menu is keyboard navigable. No route or session data is fetched.
+
+Compose with Shell Kit's secondary header, or use the trail independently.

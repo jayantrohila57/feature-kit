@@ -1,0 +1,61 @@
+---
+title: Action Kit
+description: Reusable theme, account, and custom actions with accessible icon and full-button variants.
+icon: MousePointerClick
+---
+
+Action Kit works anywhere in your application: headers, forms, cards, sections, dialogs and menus. Each action supports icon-only and full-button variants, with accessible labels and tooltips on icon controls. The host owns theme persistence, routing, data and authorization.
+
+## Preview
+
+<ActionKitPreview />
+
+## Installation
+
+<RegistryCards names={["action-kit"]} />
+
+Install in a single React app or existing feature workspace using [Installation](/docs/installation).
+
+## Usage
+
+```tsx
+import { ActionKit } from "@/src/features/action-kit";
+
+<ActionKit.Group>
+  <ActionKit.ThemeButton value={theme} onChange={setTheme} variant="icon" />
+  <ActionKit.AccountAction href="/account" variant="full" />
+  <ActionKit.SignOutButton
+    variant="full"
+    action={{ label: "Sign out", onAction: signOut }}
+  />
+</ActionKit.Group>
+```
+
+| Component | Responsibility |
+| --- | --- |
+| Group | Optional compact group; no header or toolbar dependency. |
+| Button | Custom callback action with icon/full variant, pending lock, optional confirmation, error reporting. |
+| ThemeButton | Controlled light, dark or system selector. Host implements persistence and actual theme application. |
+| AccountAction | Link to host-provided account destination. |
+| AccountMenu | Optional identity avatar and details, account link, custom menu entries and sign-out callback. |
+| SignOutButton | Generic sign-out callback action with a default icon. |
+
+Action descriptors take a label, optional icon, callback, disabled/destructive options, optional confirmation title and message, and optional onError callback. A pending action prevents duplicate submission. When a callback rejects, the action shows an error and re-enables. No account access or sign-out implementation is provided; applications must enforce authorization server-side.
+
+Each action owns its own source file and can be imported individually from the copied feature. Workspace package subpath exports such as @features/action-kit/theme-button and @features/action-kit/sign-out-button also expose standalone actions. The root ActionKit composition remains available. Both variants use the same action behavior. Use icon with an accessible tooltip, or full for a visible label and icon.
+
+## Optional toast feedback
+
+Pass a toast adapter per action (or to ThemeButton). The adapter receives the same promise the action awaits and localized messages. The kit does not install a global toaster. For example, with an existing Sonner provider:
+
+```tsx
+const feedback = {
+  messages: { loading: "Signing out…", success: "Signed out", error: "Could not sign out" },
+  track: (promise, messages) => { toast.promise(promise, messages); },
+};
+
+<ActionKit.SignOutButton action={{ label: "Sign out", onAction: signOut, toast: feedback }} />
+<ActionKit.ThemeButton value={theme} onChange={setTheme} toast={themeFeedback} />
+```
+
+A synchronous theme change has no artificial delay. Asynchronous actions are busy and locked until their promise settles. Errors remain available to an onError callback and accessible inline status.

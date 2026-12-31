@@ -12,15 +12,17 @@
     "check": "biome check --error-on-warnings ."
   },
   "dependencies": {
+    "@modules/documentation": "workspace:*",
+    "@modules/website": "workspace:*",
+    "@packages/fumadocs": "workspace:*",
+    "@packages/ui": "workspace:*",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.1.1",
+    "fumadocs-core": "catalog:",
     "fumadocs-mdx": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "@packages/ui": "workspace:*",
-    "@packages/fumadocs": "workspace:*",
-    "@modules/website": "workspace:*",
-    "@modules/documentation": "workspace:*",
-    "fumadocs-core": "catalog:"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "catalog:",

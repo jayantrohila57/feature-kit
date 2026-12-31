@@ -304,6 +304,22 @@
     },
     {
       "components": [
+        "ListingKitsPreview"
+      ],
+      "source": "/examples/listing-kits.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/filter-kit",
+        "/api/docs/markdown/kits/listing-kit",
+        "/api/docs/markdown/kits/pagination-kit"
+      ],
+      "publicDocumentation": [
+        "/kits/filter-kit/guide",
+        "/kits/listing-kit/guide",
+        "/kits/pagination-kit/guide"
+      ]
+    },
+    {
+      "components": [
         "FieldLocalizationPreview",
         "FormLocalizationPreview"
       ],
@@ -315,6 +331,21 @@
       "publicDocumentation": [
         "/kits/field-kit/guide/localization",
         "/kits/form-kit/guide/localization"
+      ]
+    },
+    {
+      "components": [
+        "BreadcrumbsKitPreview",
+        "ActionKitPreview"
+      ],
+      "source": "/examples/new-kits.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/action-kit",
+        "/api/docs/markdown/kits/breadcrumbs-kit"
+      ],
+      "publicDocumentation": [
+        "/kits/action-kit/guide",
+        "/kits/breadcrumbs-kit/guide"
       ]
     },
     {
@@ -399,6 +430,18 @@
       ],
       "publicDocumentation": [
         "/plugins/text"
+      ]
+    },
+    {
+      "components": [
+        "UploaderKitPreview"
+      ],
+      "source": "/examples/uploader-kit.tsx.txt",
+      "documentation": [
+        "/api/docs/markdown/kits/uploader-kit"
+      ],
+      "publicDocumentation": [
+        "/kits/uploader-kit/guide"
       ]
     }
   ]
