@@ -141,107 +141,104 @@ export function PaginationKit({
     <nav
       aria-label={copy.navigation}
       data-slot="pagination-kit"
-      className={[
-        "grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-2 py-1.5 min-[390px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={["@container/pagination min-w-0", className].filter(Boolean).join(" ")}
     >
-      <span
-        data-slot="pagination-range"
-        role="status"
-        aria-atomic="true"
-        className="col-start-1 row-start-1 min-w-0 text-xs text-muted-foreground"
-      >
-        {copy.range(info.range, info.totalCount)}
-      </span>
-      <div
-        data-slot="pagination-navigation"
-        className="col-span-2 col-start-1 row-start-2 flex min-w-0 flex-wrap items-center justify-center gap-1 min-[390px]:col-span-1 min-[390px]:col-start-2 min-[390px]:row-start-1"
-      >
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={copy.first}
-          disabled={disabled || !info.canPrevious}
-          onClick={() => requestPage(0)}
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-2 py-1.5 @min-[390px]/pagination:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <span
+          data-slot="pagination-range"
+          role="status"
+          aria-atomic="true"
+          className="col-start-1 row-start-1 min-w-0 text-xs text-muted-foreground"
         >
-          <ChevronsLeft aria-hidden className="size-4 rtl:rotate-180" />
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={copy.previous}
-          disabled={disabled || !info.canPrevious}
-          onClick={() =>
-            requestPage(
-              Math.min(
-                state.pageIndex - 1,
-                info.pageCount === undefined
-                  ? state.pageIndex - 1
-                  : Math.max(0, info.pageCount - 1),
-              ),
-            )
-          }
-        >
-          <ChevronLeft aria-hidden className="size-4 rtl:rotate-180" />
-        </Button>
-        <span className="min-w-0 shrink-0 whitespace-nowrap px-1 text-xs tabular-nums text-muted-foreground">
-          {copy.position(page, info.pageCount)}
+          {copy.range(info.range, info.totalCount)}
         </span>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={copy.next}
-          disabled={disabled || !info.canNext}
-          onClick={() => requestPage(state.pageIndex + 1)}
+        <div
+          data-slot="pagination-navigation"
+          className="col-span-2 col-start-1 row-start-2 flex min-w-0 flex-wrap items-center justify-center gap-1 @min-[390px]/pagination:col-span-1 @min-[390px]/pagination:col-start-2 @min-[390px]/pagination:row-start-1"
         >
-          <ChevronRight aria-hidden className="size-4 rtl:rotate-180" />
-        </Button>
-        {info.pageCount !== undefined && (
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            aria-label={copy.last}
-            disabled={disabled || info.pageCount === 0 || state.pageIndex === info.pageCount - 1}
-            onClick={() => requestPage(Math.max(0, (info.pageCount ?? 0) - 1))}
+            aria-label={copy.first}
+            disabled={disabled || !info.canPrevious}
+            onClick={() => requestPage(0)}
           >
-            <ChevronsRight aria-hidden className="size-4 rtl:rotate-180" />
+            <ChevronsLeft aria-hidden className="size-4 rtl:rotate-180" />
           </Button>
-        )}
-        {showJump && info.canJump && info.pageCount !== undefined && (
-          <PageJump
-            key={`${state.pageIndex}:${state.pageSize}:${info.pageCount}`}
-            page={page}
-            pageCount={info.pageCount}
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={copy.previous}
+            disabled={disabled || !info.canPrevious}
+            onClick={() =>
+              requestPage(
+                Math.min(
+                  state.pageIndex - 1,
+                  info.pageCount === undefined
+                    ? state.pageIndex - 1
+                    : Math.max(0, info.pageCount - 1),
+                ),
+              )
+            }
+          >
+            <ChevronLeft aria-hidden className="size-4 rtl:rotate-180" />
+          </Button>
+          <span className="min-w-0 shrink-0 whitespace-nowrap px-1 text-xs tabular-nums text-muted-foreground">
+            {copy.position(page, info.pageCount)}
+          </span>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={copy.next}
+            disabled={disabled || !info.canNext}
+            onClick={() => requestPage(state.pageIndex + 1)}
+          >
+            <ChevronRight aria-hidden className="size-4 rtl:rotate-180" />
+          </Button>
+          {info.pageCount !== undefined && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={copy.last}
+              disabled={disabled || info.pageCount === 0 || state.pageIndex === info.pageCount - 1}
+              onClick={() => requestPage(Math.max(0, (info.pageCount ?? 0) - 1))}
+            >
+              <ChevronsRight aria-hidden className="size-4 rtl:rotate-180" />
+            </Button>
+          )}
+          {showJump && info.canJump && info.pageCount !== undefined && (
+            <PageJump
+              key={`${state.pageIndex}:${state.pageSize}:${info.pageCount}`}
+              page={page}
+              pageCount={info.pageCount}
+              disabled={disabled}
+              labels={copy}
+              onJump={requestPage}
+            />
+          )}
+        </div>
+        <div
+          data-slot="pagination-size"
+          className="col-start-2 row-start-1 flex items-center justify-end gap-2 @min-[390px]/pagination:col-start-3"
+        >
+          <SelectField
+            label={copy.pageSize}
+            hideLabel
+            className="w-16 shrink-0"
+            value={String(state.pageSize)}
+            options={options.map((size) => ({ value: String(size), label: String(size) }))}
             disabled={disabled}
-            labels={copy}
-            onJump={requestPage}
+            onValueChange={(value) => {
+              const size = Number(value);
+              if (!disabled && options.includes(size) && size !== state.pageSize)
+                onChange(withPageSize(state, size));
+            }}
           />
-        )}
-      </div>
-      <div
-        data-slot="pagination-size"
-        className="col-start-2 row-start-1 flex items-center justify-end gap-2 min-[390px]:col-start-3"
-      >
-        <SelectField
-          label={copy.pageSize}
-          hideLabel
-          className="w-16 shrink-0"
-          value={String(state.pageSize)}
-          options={options.map((size) => ({ value: String(size), label: String(size) }))}
-          disabled={disabled}
-          onValueChange={(value) => {
-            const size = Number(value);
-            if (!disabled && options.includes(size) && size !== state.pageSize)
-              onChange(withPageSize(state, size));
-          }}
-        />
+        </div>
       </div>
     </nav>
   );
